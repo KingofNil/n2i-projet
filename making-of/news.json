@@ -1,5 +1,40 @@
 [
   {
+    "id": "2026-12-03-23-07-trois-questions-de-logique-ajoutees-a-l-applicatio",
+    "date": "2026-12-03T23:07:32.430Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Trois questions de logique ajoutées à l'application !",
+    "summary": "Une nouvelle fonctionnalité de test de logique a été intégrée, enrichissant l'expérience utilisateur.",
+    "body": [
+      "Après nos récents ajouts, nous avons désormais intégré un test de logique qui pose trois questions en utilisant des données depuis notre API. Ce développement est l'œuvre de Sasha dans le cadre de la tâche R4-03.",
+      "Le fichier 'logique.js' a été créé, implémentant la logique derrière le test. Il inclut la gestion des erreurs, l'affichage des questions et le calcul des scores. De plus, des éléments d'interface ont été ajoutés pour afficher les résultats et gérer les interactions utilisateur.",
+      "Ces modifications enrichissent le contenu interactif de notre application, permettant d’engager les utilisateurs de manière ludique. À noter qu'aucun workflow GitHub n'a échoué depuis notre dernière mise à jour, ce qui témoigne d'une progression fluide."
+    ],
+    "highlights": [
+      "Ajout d'un test de logique avec trois questions.",
+      "Interface améliorée pour afficher les questions et résultats.",
+      "Pas d'échecs de workflow signalés."
+    ],
+    "next": "Tests fonctionnels et vérification de l'intégration du test de logique.",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 3,
+      "insertions": 253,
+      "deletions": 1
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "12ff39001b1094d9e738119c1bc4a055ba48b329",
+        "short": "12ff390",
+        "subject": "[R4-03.1] test de logique avec 3 questions depuis /api/tests",
+        "author": "sashavlk5931",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/12ff39001b1094d9e738119c1bc4a055ba48b329"
+      }
+    ]
+  },
+  {
     "id": "2026-12-03-23-05-optimisations-significatives-de-greenskill-appliqu",
     "date": "2026-12-03T23:05:07.047Z",
     "branch": "main",
