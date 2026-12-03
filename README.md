@@ -20,6 +20,15 @@ Pour la version terminal (80 colonnes) :
 curl -s http://localhost:8080
 ```
 
+## Architecture
+
+Un seul serveur Node.js sans dépendance (`app/server.js`) répond sur le port `8080` et distribue les quatre points d'entrée :
+
+- **Le site mobile** (`app/public/`) : HTML, CSS et JavaScript natifs, sans framework ni étape de build. La balise `<html>` porte `data-biome` (`desert`, `montagne`, `jungle`, `banquise`, `ocean`, `savane`) et n'utilise que `var(--encre)`, `var(--surface)`, `var(--fond)` et `var(--alerte)`.
+- **L'API JSON** (`/api/*`, implémentée dans `app/api/`) : suit le contrat figé dans [contracts/api.md](contracts/api.md), avec les données de test dans `data/mock/`.
+- **La version terminal** (`app/curl/`) : déclenchée automatiquement sur `GET /` quand le client est un terminal (`curl`, `wget`, etc.).
+- **Le serveur MCP** (`/mcp`, implémenté dans `app/mcp/`) : serveur HTTP JSON-RPC 2.0 connecté à l'API.
+
 ## Les écrans
 
 | Écran | URL | Ce qu'il fait |
@@ -41,12 +50,17 @@ curl -s http://localhost:8080
 
 ## Les défis
 
-- **Sujet national (2018, Stéphane Lévin)** : check-lists, cockpit portable et télé-assistance.
-- **curl-moi ça** : version terminal 80 colonnes (`app/curl/`).
-- **GreenSkill** : skill IA appliquée pour éviter le code gourmand.
-- **IA qu'à demander** : serveur MCP en HTTP sur `/mcp` (`app/mcp/`).
-- **Making-of** : journal automatique du projet (`making-of/`).
-- **Prends tes ailes** : polices allégées et mémoire maîtrisée (300 Mo max.).
+L'application répond au **sujet national** (2018, Stéphane Lévin) avec ses trois axes : check-lists et planification, cockpit portable (position, itinéraire, météo, alertes) et télé-assistance (vigilance et remontée au QG). Elle relève aussi les cinq défis de l'équipe :
+
+**curl-moi ça** *(en cours)* — Une version terminal en texte brut (`text/plain; charset=utf-8`), limitée à 80 colonnes, est servie sur `http://localhost:8080` via `curl -s http://localhost:8080`. Le code se trouve dans `app/curl/` (`app/curl/index.js`), actuellement en version minimale de démonstration avant l'ajout de toutes les rubriques.
+
+**GreenSkill** *(en cours)* — Une skill IA dédiée chasse le code gourmand (requêtes inutiles, scripts lourds, dépendances superflues) sur l'ensemble du projet. L'audit et l'application systématique restent à finaliser.
+
+**IA qu'à demander** — Le serveur MCP en HTTP JSON-RPC 2.0 est accessible en `POST` sur `http://localhost:8080/mcp` et implémenté dans `app/mcp/` (`index.js`, `outils.js`, `securite.js`). Il expose des outils branchés sur l'API pour consulter l'état de l'explorateur, la météo, le parcours, le centre d'urgence, et agir avec confirmation (`MCP_TOKEN`, contrôle d'`Origin` et limite de 30 appels par minute).
+
+**Making-of** — Le journal du projet est généré automatiquement à chaque avancée sur `main` grâce aux workflows GitHub Actions. Vous pouvez le consulter dans le dossier `making-of/` (`making-of/index.html` et `making-of/news/`).
+
+**Prends tes ailes** *(en cours)* — L'application vise une empreinte mémoire inférieure à 300 Mo et des polices allégées. Les polices (`Atkinson Hyperlegible` et `Bricolage Grotesque`) sont configurées dans `app/public/css/fonts.css` et doivent encore être auto-hébergées en `.woff2` allégé.
 
 ## L'équipe
 
@@ -61,4 +75,4 @@ curl -s http://localhost:8080
 
 ## Licence
 
-Ce projet est sous licence MIT. Consultez [LICENSE](LICENSE) pour le texte complet.
+Le code du projet est distribué sous licence MIT (voir [LICENSE](LICENSE)). Les polices de la charte (`Atkinson Hyperlegible` et `Bricolage Grotesque`, déclarées dans `app/public/css/fonts.css`) sont sous licence libre SIL Open Font License (OFL).
