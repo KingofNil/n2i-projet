@@ -84,3 +84,27 @@ details.tache[open] > summary .plus { display: none; }
 .code .copier { position: absolute; top: 8px; right: 8px; min-height: 44px; padding: 0 16px; border-radius: var(--rayon); border: 1.5px solid var(--surface); background: transparent; color: var(--surface); font: 700 16px var(--texte); cursor: pointer; }
 .direct { display: inline-flex; gap: 6px; align-items: center; }
 .pied { padding: 8px 16px 32px; font-size: 16px; }
+
+/* Page perso : branche, étapes, prompts, choix du rôle */
+details.tache > summary .t { font-size: 18px; }
+.branche { background: var(--fond); border-radius: var(--rayon); padding: 12px 14px; display: grid; gap: 4px; }
+.branche .lbl { font-weight: 700; font-size: 16px; }
+.nom-branche { font: 800 clamp(18px, 5.4vw, 24px)/1.2 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.etat-branche { display: inline-flex; gap: 6px; align-items: flex-start; font-size: 16px; }
+.etat-branche svg { flex: none; margin-top: 2px; }
+.etapes { display: grid; gap: 8px; }
+details.etape { background: var(--fond); border-radius: var(--rayon); }
+details.etape.suivante { border: var(--filet); }
+details.etape > summary { list-style: none; cursor: pointer; padding: 10px 12px; min-height: 48px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+details.etape > summary::-webkit-details-marker { display: none; }
+details.etape.faite > summary .t { text-decoration: line-through; text-decoration-thickness: 1px; opacity: .75; }
+.corps-etape { padding: 0 12px 12px; display: grid; gap: 10px; }
+.corps-etape .code pre { max-height: 50vh; overflow: auto; }
+details.infos { border-top: var(--filet-leger); padding-top: 8px; }
+details.infos > summary { cursor: pointer; font-weight: 700; min-height: 48px; display: flex; align-items: center; }
+details.infos > div { margin-top: 10px; }
+details.prompt0 > summary .aide { font-size: 16px; }
+.carte.role h3 { margin-bottom: 6px; }
+.carte.role .bouton { margin-top: 10px; }
+.carte.role.pris { opacity: .7; }
+.pris-par { display: inline-flex; gap: 6px; align-items: center; font-weight: 700; margin: 10px 0 0; }

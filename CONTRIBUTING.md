@@ -3,6 +3,11 @@
 Votre page perso de la **Matrice** vous dit quoi faire : `http://83.228.210.76:8420/p/<votre-prenom>`
 (prénoms : `maixent`, `arthur-c`, `timothe`, `sasha`, `arthur-p`, `jules`).
 
+1. **Choisissez votre rôle** sur votre page (R1 à R6) : premier arrivé, premier servi.
+2. **Collez le « Prompt 0 · Démarrage »** une fois dans votre IA (Claude Code, Cursor ou ChatGPT).
+3. **Pour chaque étape**, copiez son prompt : l'IA travaille, committe `[R3-02.1] …` et pousse. L'étape passe « Faite » toute seule.
+4. **La dernière étape** de chaque tâche ouvre la Pull Request (titre `[R3-02] …`) et la merge : la tâche passe « Validée ».
+
 ## La règle d'or
 
 **Une tâche = une branche. L'ID entre crochets dans chaque commit. On ne touche qu'à ses fichiers. On merge avant l'heure indiquée.**

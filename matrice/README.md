@@ -5,7 +5,11 @@ Qui fait quoi pendant la Nuit de l'Info, en direct. **Personne ne coche rien** :
 - `/` : vue d'ensemble (complétion par personne, par défi, globale ; jalons et comptes à rebours ; derniers commits).
 - `/p/<prenom>` : page perso (prochaine tâche en haut, détails, fichiers autorisés, commandes git à copier, tâches bonus).
 - `/api/state` : tout l'état en JSON. `/events` : le même état en direct (Server-Sent Events).
-- `POST /hook` : webhook GitHub optionnel (signature `X-Hub-Signature-256` vérifiée), hors authentification.
+- `/api/prompts/<prenom>` : les prompts IA de la personne (Prompt 0 + une par étape), avec son prénom et sa branche.
+- `POST /api/choisir` `{slug, role}` et `POST /api/liberer` `{slug}` : choix du rôle, premier arrivé, premier servi (enregistré dans `CHOIX_FILE`).
+- `POST /hook` : webhook GitHub optionnel (signature `X-Hub-Signature-256` vérifiée).
+
+Accès libre par défaut. `MATRICE_USER` + `MATRICE_PASS` réactivent une authentification basique.
 
 Node 18 ou plus, **zéro dépendance**, aucun build : `server.js` + `public/` + `tasks.json`.
 
@@ -17,11 +21,19 @@ Le serveur garde un clone dans `REPO_DIR`. Toutes les `FETCH_EVERY` secondes (et
 | État | Règle |
 |---|---|
 | À faire | aucune trace |
-| En cours | une branche distante porte le nom `branch` de la tâche (ou contient son ID), ou un commit `[ID]` existe hors de main |
-| Validée | un commit dont le message contient `[ID]` est atteignable depuis `origin/main` |
+| En cours | une branche distante porte le nom `branch` de la tâche (ou contient son ID), ou un commit `[ID]` existe hors de main, ou une étape est faite |
+| Étape faite | un commit contenant son sous-ID (`[R3-02.1]`) existe sur n'importe quelle branche ; l'étape « merge » est faite quand la tâche est validée |
+| Validée | un commit dont le message contient `[ID]` ou un de ses sous-IDs est atteignable depuis `origin/main` (titre de PR compris) |
 | En retard | pas validée et `merge_by` est dépassé |
 
-La complétion est pondérée par `weight` (1 à 3). Les tâches bonus (`owner: null`) ne comptent pas.
+La complétion compte les étapes faites, pondérées par le `weight` de la tâche (une tâche validée compte entière). Les tâches bonus (`owner: null`) ne comptent pas.
+
+La matrice signale aussi tout commit d'une tâche qui touche un fichier hors de sa liste `files` (vue d'ensemble et page perso).
+
+## Rôles et prompts
+
+Les tâches appartiennent à un rôle (`owner: "R3"`). Chacun choisit son rôle sur sa page ; `{slug}` et `{prenom}` sont alors remplacés partout (branches, fichiers, prompts).
+Les prompts sont générés : modifiez `matrice/prompts/etapes.mjs`, puis `node matrice/prompts/generer.mjs` (réécrit `steps` dans `tasks.json` et `matrice/prompts/prompts.json`), puis committez les trois fichiers.
 
 ## Convention de commit
 
@@ -38,17 +50,18 @@ Vérifiez le JSON avant de pousser : `node -e "JSON.parse(require('fs').readFile
 ## Lancer en local
 
 ```bash
-MATRICE_USER=equipe MATRICE_PASS=secret REPO_DIR=/tmp/n2i-repo PORT=8420 node matrice/server.js
-# http://localhost:8420  (identifiant equipe / secret)
+TASKS_LOCAL=1 REPO_DIR=/tmp/n2i-repo CHOIX_FILE=/tmp/choix.json PORT=8420 node matrice/server.js
+# http://localhost:8420  (TASKS_LOCAL=1 : lit tasks.json et les prompts locaux au lieu d'origin/main)
 ```
 
-Sans `MATRICE_USER` et `MATRICE_PASS`, le serveur **refuse de démarrer**.
+
 
 ## Configuration
 
 | Variable | Défaut | Rôle |
 |---|---|---|
-| `MATRICE_USER`, `MATRICE_PASS` | — (obligatoires) | authentification basique |
+| `MATRICE_USER`, `MATRICE_PASS` | — | authentification basique (optionnelle) |
+| `CHOIX_FILE` | `~/n2i/choix.json` | qui a pris quel rôle |
 | `PORT` | `8420` | port HTTP |
 | `REPO_URL` | `https://github.com/KingofNil/n2i-projet.git` | dépôt suivi |
 | `REPO_DIR` | `~/n2i/repo` | clone local (créé s'il manque) |
@@ -73,7 +86,7 @@ ssh half 'sudo ufw allow 8420/tcp'
 
 Accès au dépôt privé : clé de déploiement lecture seule `~/.ssh/n2i_deploy` sur le VPS, déclarée dans GitHub › Settings › Deploy keys (« matrice VPS »).
 
-`~/n2i/.env` (`chmod 600`, jamais dans le dépôt) contient `MATRICE_USER`, `MATRICE_PASS`, `REPO_URL=git@github.com:KingofNil/n2i-projet.git`, `SSH_KEY=~/.ssh/n2i_deploy` et éventuellement `HOOK_SECRET`.
+`~/n2i/.env` (`chmod 600`, jamais dans le dépôt) contient `REPO_URL=git@github.com:KingofNil/n2i-projet.git`, `SSH_KEY=~/.ssh/n2i_deploy` et éventuellement `HOOK_SECRET`.
 
 - **Redémarrer** : `ssh half 'pm2 restart matrice'`
 - **Logs** : `ssh half 'pm2 logs matrice --lines 50'` (ou `~/n2i/logs/`)

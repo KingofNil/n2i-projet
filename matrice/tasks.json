@@ -1,70 +1,304 @@
 {
   "projet": "Assistant de l'explorateur · équipe 120F · Nuit de l'Info 2026",
   "fin": "2026-12-04T08:01:00+01:00",
-  "equipe": [
-    { "slug": "maixent",  "prenom": "Maixent",  "nom": "Cauwet",      "role": "R1", "role_nom": "Intégration et rendus",   "github": "Maixent59",       "biome": "desert" },
-    { "slug": "arthur-c", "prenom": "Arthur C.", "nom": "Carpentier", "role": "R2", "role_nom": "Inscription et biomes",   "github": "",                "biome": "montagne" },
-    { "slug": "timothe",  "prenom": "Timothé",  "nom": "Desprez",     "role": "R3", "role_nom": "Cockpit et carte",        "github": "Timothé Desprez", "biome": "savane" },
-    { "slug": "sasha",    "prenom": "Sasha",    "nom": "Vlamynck",    "role": "R4", "role_nom": "Vigilance et ressources", "github": "",                "biome": "jungle" },
-    { "slug": "arthur-p", "prenom": "Arthur P.", "nom": "Prévot",     "role": "R5", "role_nom": "Back et urgence",         "github": "",                "biome": "ocean" },
-    { "slug": "jules",    "prenom": "Jules",    "nom": "Larzillière", "role": "R6", "role_nom": "IA (MCP, GreenSkill)",    "github": "KingofNil",       "biome": "banquise" },
-    { "slug": "claude",   "prenom": "Claude",   "nom": "(IA)",        "role": "R0", "role_nom": "Fondations et matrice",   "github": "",                "biome": "desert" }
+  "membres": [
+    {
+      "slug": "maixent",
+      "prenom": "Maixent",
+      "nom": "Cauwet",
+      "github": "Maixent59"
+    },
+    {
+      "slug": "arthur-c",
+      "prenom": "Arthur C.",
+      "nom": "Carpentier",
+      "github": ""
+    },
+    {
+      "slug": "timothe",
+      "prenom": "Timothé",
+      "nom": "Desprez",
+      "github": "Timothé Desprez"
+    },
+    {
+      "slug": "sasha",
+      "prenom": "Sasha",
+      "nom": "Vlamynck",
+      "github": ""
+    },
+    {
+      "slug": "arthur-p",
+      "prenom": "Arthur P.",
+      "nom": "Prévot",
+      "github": ""
+    },
+    {
+      "slug": "jules",
+      "prenom": "Jules",
+      "nom": "Larzillière",
+      "github": "KingofNil"
+    },
+    {
+      "slug": "claude",
+      "prenom": "Claude",
+      "nom": "(IA)",
+      "github": "",
+      "ia": true
+    }
+  ],
+  "roles": [
+    {
+      "code": "R0",
+      "nom": "Fondations et matrice",
+      "biome": "desert",
+      "resume": "Fondations communes et matrice (fait par Claude).",
+      "defis": [],
+      "titulaire": "claude"
+    },
+    {
+      "code": "R1",
+      "nom": "Intégration et rendus",
+      "biome": "desert",
+      "resume": "Squelette, README, contrôle des fichiers, recettes, déploiement, textes de rendu. Le leader (Maixent) dépose les rendus.",
+      "defis": [
+        "national"
+      ]
+    },
+    {
+      "code": "R2",
+      "nom": "Inscription et biomes",
+      "biome": "montagne",
+      "resume": "Inscription en étapes, mot de passe, choix du biome, Mes tâches, Mon sac, polices allégées, mesure mémoire.",
+      "defis": [
+        "national",
+        "ailes"
+      ]
+    },
+    {
+      "code": "R3",
+      "nom": "Cockpit et carte",
+      "biome": "savane",
+      "resume": "Accueil (cockpit), météo et alertes, parcours, carte hors connexion, service worker.",
+      "defis": [
+        "national",
+        "ailes"
+      ]
+    },
+    {
+      "code": "R4",
+      "nom": "Vigilance et ressources",
+      "biome": "jungle",
+      "resume": "Tests de réflexe, mémoire et logique, stocks et pertes, rationnement.",
+      "defis": [
+        "national"
+      ]
+    },
+    {
+      "code": "R5",
+      "nom": "Back et urgence",
+      "biome": "ocean",
+      "resume": "API persistante, centre d'urgence le plus proche, immobilité, écran Urgence, version curl.",
+      "defis": [
+        "national",
+        "curl"
+      ]
+    },
+    {
+      "code": "R6",
+      "nom": "IA (MCP, GreenSkill)",
+      "biome": "banquise",
+      "resume": "Serveur MCP branché sur l'API, sécurité, skill GreenSkill appliquée au code.",
+      "defis": [
+        "mcp",
+        "greenskill"
+      ]
+    }
   ],
   "defis": {
-    "national":  "Sujet national",
-    "curl":      "curl-moi ça",
-    "greenskill":"GreenSkill",
-    "mcp":       "IA qu'à demander",
+    "national": "Sujet national",
+    "curl": "curl-moi ça",
+    "greenskill": "GreenSkill",
+    "mcp": "IA qu'à demander",
     "making-of": "Making-of",
-    "ailes":     "Prends tes ailes"
+    "ailes": "Prends tes ailes"
   },
   "jalons": [
-    { "heure": "2026-12-03T22:30:00+01:00", "court": "Fondations", "titre": "Fondations dans main, matrice en ligne" },
-    { "heure": "2026-12-04T00:30:00+01:00", "court": "Merge 1", "titre": "Merge 1 : chaque écran s'affiche avec les mocks" },
-    { "heure": "2026-12-04T03:30:00+01:00", "court": "Merge 2", "titre": "Merge 2 : branché sur l'API + défis" },
-    { "heure": "2026-12-04T05:30:00+01:00", "court": "Gel", "titre": "Gel des fonctionnalités : corrections seulement" },
-    { "heure": "2026-12-04T06:30:00+01:00", "court": "En ligne", "titre": "Appli en ligne, testée sur téléphones et au curl" },
-    { "heure": "2026-12-04T07:30:00+01:00", "court": "Rendus", "titre": "Rendus des défis déposés par Maixent" },
-    { "heure": "2026-12-04T08:01:00+01:00", "court": "Fin", "titre": "Fin du dépôt des rendus" }
+    {
+      "heure": "2026-12-03T22:30:00+01:00",
+      "court": "Fondations",
+      "titre": "Fondations dans main, matrice en ligne"
+    },
+    {
+      "heure": "2026-12-04T00:30:00+01:00",
+      "court": "Merge 1",
+      "titre": "Merge 1 : chaque écran s'affiche avec les mocks"
+    },
+    {
+      "heure": "2026-12-04T03:30:00+01:00",
+      "court": "Merge 2",
+      "titre": "Merge 2 : branché sur l'API + défis"
+    },
+    {
+      "heure": "2026-12-04T05:30:00+01:00",
+      "court": "Gel",
+      "titre": "Gel des fonctionnalités : corrections seulement"
+    },
+    {
+      "heure": "2026-12-04T06:30:00+01:00",
+      "court": "En ligne",
+      "titre": "Appli en ligne, testée sur téléphones et au curl"
+    },
+    {
+      "heure": "2026-12-04T07:30:00+01:00",
+      "court": "Rendus",
+      "titre": "Rendus des défis déposés par Maixent"
+    },
+    {
+      "heure": "2026-12-04T08:01:00+01:00",
+      "court": "Fin",
+      "titre": "Fin du dépôt des rendus"
+    }
   ],
   "taches": [
-    { "id": "R0-01", "owner": "claude", "order": 1, "weight": 2, "defis": ["national", "ailes"],
+    {
+      "id": "R0-01",
+      "owner": "R0",
+      "order": 1,
+      "weight": 2,
+      "defis": [
+        "national",
+        "ailes"
+      ],
       "title": "Poser le squelette de l'appli",
-      "details": ["Serveur Node sans dépendance (app/server.js), pages vides par écran, charte.css, js/app.js, navigation."],
-      "files": ["app/"], "branch": "main", "merge_by": "2026-12-03T22:30:00+01:00",
-      "done_when": "node app/server.js sert chaque écran et l'API factice." },
-    { "id": "R0-02", "owner": "claude", "order": 2, "weight": 2, "defis": ["national", "curl", "mcp"],
+      "details": [
+        "Serveur Node sans dépendance (app/server.js), pages vides par écran, charte.css, js/app.js, navigation."
+      ],
+      "files": [
+        "app/"
+      ],
+      "branch": "main",
+      "merge_by": "2026-12-03T22:30:00+01:00",
+      "done_when": "node app/server.js sert chaque écran et l'API factice."
+    },
+    {
+      "id": "R0-02",
+      "owner": "R0",
+      "order": 2,
+      "weight": 2,
+      "defis": [
+        "national",
+        "curl",
+        "mcp"
+      ],
       "title": "Écrire le contrat d'API et les données de test",
-      "details": ["contracts/api.md, data/mock/*.json, endpoints factices dans app/api/."],
-      "files": ["contracts/", "data/"], "branch": "main", "merge_by": "2026-12-03T22:30:00+01:00",
-      "done_when": "Chaque endpoint du contrat répond avec son mock." },
-    { "id": "R0-03", "owner": "claude", "order": 3, "weight": 3, "defis": ["making-of"],
+      "details": [
+        "contracts/api.md, data/mock/*.json, endpoints factices dans app/api/."
+      ],
+      "files": [
+        "contracts/",
+        "data/"
+      ],
+      "branch": "main",
+      "merge_by": "2026-12-03T22:30:00+01:00",
+      "done_when": "Chaque endpoint du contrat répond avec son mock."
+    },
+    {
+      "id": "R0-03",
+      "owner": "R0",
+      "order": 3,
+      "weight": 3,
+      "defis": [
+        "making-of"
+      ],
       "title": "Construire la matrice",
-      "details": ["matrice/server.js, matrice/public/, matrice/tasks.json, validation automatique par git."],
-      "files": ["matrice/"], "branch": "main", "merge_by": "2026-12-03T23:00:00+01:00",
-      "done_when": "La matrice calcule les états depuis git et s'affiche sur téléphone." },
-    { "id": "R0-04", "owner": "claude", "order": 4, "weight": 1, "defis": [],
+      "details": [
+        "matrice/server.js, matrice/public/, matrice/tasks.json, validation automatique par git."
+      ],
+      "files": [
+        "matrice/"
+      ],
+      "branch": "main",
+      "merge_by": "2026-12-03T23:00:00+01:00",
+      "done_when": "La matrice calcule les états depuis git et s'affiche sur téléphone."
+    },
+    {
+      "id": "R0-04",
+      "owner": "R0",
+      "order": 4,
+      "weight": 1,
+      "defis": [],
       "title": "Écrire CONTRIBUTING.md et la licence",
-      "details": ["Règles de branches et de commits, licence MIT."],
-      "files": ["CONTRIBUTING.md", "LICENSE"], "branch": "main", "merge_by": "2026-12-03T22:30:00+01:00",
-      "done_when": "CONTRIBUTING.md et LICENSE sont dans main." },
-    { "id": "R0-05", "owner": "claude", "order": 5, "weight": 1, "defis": [],
+      "details": [
+        "Règles de branches et de commits, licence MIT."
+      ],
+      "files": [
+        "CONTRIBUTING.md",
+        "LICENSE"
+      ],
+      "branch": "main",
+      "merge_by": "2026-12-03T22:30:00+01:00",
+      "done_when": "CONTRIBUTING.md et LICENSE sont dans main."
+    },
+    {
+      "id": "R0-05",
+      "owner": "R0",
+      "order": 5,
+      "weight": 1,
+      "defis": [],
       "title": "Déployer la matrice sur le VPS",
-      "details": ["pm2, port 8420, authentification basique."],
-      "files": ["matrice/README.md"], "branch": "main", "merge_by": "2026-12-03T23:30:00+01:00",
-      "done_when": "http://83.228.210.76:8420 répond (avec mot de passe)." },
-
-    { "id": "R1-00", "owner": "maixent", "order": 0, "weight": 1, "defis": ["making-of"],
-      "title": "Se présenter dans docs/equipe/maixent.md",
+      "details": [
+        "pm2, port 8420, authentification basique."
+      ],
+      "files": [
+        "matrice/README.md"
+      ],
+      "branch": "main",
+      "merge_by": "2026-12-03T23:30:00+01:00",
+      "done_when": "http://83.228.210.76:8420 répond (avec mot de passe)."
+    },
+    {
+      "id": "R1-00",
+      "owner": "R1",
+      "order": 0,
+      "weight": 1,
+      "defis": [
+        "making-of"
+      ],
+      "title": "Se présenter dans docs/equipe/{slug}.md",
       "details": [
         "Premier commit de la nuit, 10 minutes : il apprend le circuit branche → commit → merge.",
-        "Créez docs/equipe/maixent.md avec 3 lignes : qui vous êtes, votre rôle cette nuit, votre pronostic pour 8 h.",
+        "Créez docs/equipe/{slug}.md avec 3 lignes : qui vous êtes, votre rôle cette nuit, votre pronostic pour 8 h.",
         "Ce texte nourrit le making-of : soyez drôle et sincère.",
         "Committez avec [R1-00] dans le message, poussez la branche, ouvrez la Pull Request et mergez-la vous-même."
       ],
-      "files": ["docs/equipe/maixent.md"], "branch": "maixent/R1-00-presentation", "merge_by": "2026-12-03T23:30:00+01:00",
-      "done_when": "docs/equipe/maixent.md est dans main, avec un commit [R1-00]." },
-    { "id": "R1-01", "owner": "maixent", "order": 1, "weight": 2, "defis": ["national"],
+      "files": [
+        "docs/equipe/{slug}.md"
+      ],
+      "branch": "{slug}/R1-00-presentation",
+      "merge_by": "2026-12-03T23:30:00+01:00",
+      "done_when": "docs/equipe/{slug}.md est dans main, avec un commit [R1-00].",
+      "steps": [
+        {
+          "id": "R1-00.1",
+          "title": "Écrire ma présentation",
+          "done_when": "docs/equipe/{slug}.md existe et contient 3 lignes remplies (pas de texte d'exemple)."
+        },
+        {
+          "id": "R1-00.2",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R1-00] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R1-01",
+      "owner": "R1",
+      "order": 1,
+      "weight": 2,
+      "defis": [
+        "national"
+      ],
       "title": "Écrire le README du projet",
       "details": [
         "Créez README.md à la racine (il n'existe pas encore).",
@@ -72,9 +306,39 @@
         "Ton de la charte : phrases courtes, vouvoiement.",
         "Lisez contracts/api.md et CONTRIBUTING.md pour décrire l'architecture sans rien inventer."
       ],
-      "files": ["README.md"], "branch": "maixent/R1-01-readme", "merge_by": "2026-12-04T00:30:00+01:00",
-      "done_when": "README.md est dans main et explique comment lancer l'appli en une commande." },
-    { "id": "R1-02", "owner": "maixent", "order": 2, "weight": 2, "defis": ["national"],
+      "files": [
+        "README.md"
+      ],
+      "branch": "{slug}/R1-01-readme",
+      "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "README.md est dans main et explique comment lancer l'appli en une commande.",
+      "steps": [
+        {
+          "id": "R1-01.1",
+          "title": "Écrire le squelette du README",
+          "done_when": "README.md contient les 6 sections et la commande de lancement."
+        },
+        {
+          "id": "R1-01.2",
+          "title": "Décrire l'architecture et les défis",
+          "done_when": "README.md décrit l'architecture et les 5 défis, sans rien inventer."
+        },
+        {
+          "id": "R1-01.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R1-01] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R1-02",
+      "owner": "R1",
+      "order": 2,
+      "weight": 2,
+      "defis": [
+        "national"
+      ],
       "title": "Ajouter un contrôle automatique « on ne touche qu'à ses fichiers »",
       "details": [
         "Créez .github/workflows/proprietaires.yml, déclenché seulement sur pull_request (jamais sur push : il ne doit pas réveiller le making-of).",
@@ -83,18 +347,80 @@
         "Le message d'échec liste les fichiers interdits, en français simple.",
         "Testez en local : node tools/verifier-fichiers.mjs maixent/R1-02-proprietaires."
       ],
-      "files": [".github/workflows/proprietaires.yml", "tools/"], "branch": "maixent/R1-02-proprietaires", "merge_by": "2026-12-04T00:30:00+01:00",
-      "done_when": "Une PR qui modifie un fichier hors de sa tâche affiche une coche rouge sur GitHub." },
-    { "id": "R1-03", "owner": "maixent", "order": 3, "weight": 1, "defis": ["national"],
+      "files": [
+        ".github/workflows/proprietaires.yml",
+        "tools/"
+      ],
+      "branch": "{slug}/R1-02-proprietaires",
+      "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "Une PR qui modifie un fichier hors de sa tâche affiche une coche rouge sur GitHub.",
+      "steps": [
+        {
+          "id": "R1-02.1",
+          "title": "Écrire le script de vérification",
+          "done_when": "node tools/verifier-fichiers.mjs sur la branche courante affiche « Tout est en règle. »"
+        },
+        {
+          "id": "R1-02.2",
+          "title": "Brancher le contrôle sur les Pull Requests",
+          "done_when": "Le workflow existe, ne se déclenche que sur pull_request, et lance le script avec le nom de la branche."
+        },
+        {
+          "id": "R1-02.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R1-02] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R1-03",
+      "owner": "R1",
+      "order": 3,
+      "weight": 1,
+      "defis": [
+        "national"
+      ],
       "title": "Construire la page À propos et l'entrée de l'appli",
       "details": [
         "app/public/a-propos/ : l'équipe (les 6 prénoms), la licence MIT, les crédits (polices Bricolage Grotesque et Atkinson Hyperlegible sous licence OFL, données de test inventées), un lien vers le making-of.",
         "Utilisez .entete, .carte et .liste de css/charte.css. Aucune couleur en dur.",
         "app/public/index.html existe déjà (redirection vers /inscription/ ou /accueil/) : vérifiez juste qu'il marche."
       ],
-      "files": ["app/public/a-propos/", "app/public/index.html"], "branch": "maixent/R1-03-a-propos", "merge_by": "2026-12-04T00:30:00+01:00",
-      "done_when": "/a-propos/ affiche équipe, licence et crédits sur 390 px de large." },
-    { "id": "R1-04", "owner": "maixent", "order": 4, "weight": 1, "defis": ["national"],
+      "files": [
+        "app/public/a-propos/",
+        "app/public/index.html"
+      ],
+      "branch": "{slug}/R1-03-a-propos",
+      "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "/a-propos/ affiche équipe, licence et crédits sur 390 px de large.",
+      "steps": [
+        {
+          "id": "R1-03.1",
+          "title": "Construire la page À propos",
+          "done_when": "/a-propos/ affiche équipe, licence et crédits à 390 px, sans couleur en dur."
+        },
+        {
+          "id": "R1-03.2",
+          "title": "Vérifier l'entrée de l'appli",
+          "done_when": "Sans profil, / mène à /inscription/ ; avec un profil (localStorage n2i.profil), / mène à /accueil/."
+        },
+        {
+          "id": "R1-03.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R1-03] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R1-04",
+      "owner": "R1",
+      "order": 4,
+      "weight": 1,
+      "defis": [
+        "national"
+      ],
       "title": "Passer la recette du Merge 1",
       "details": [
         "À 00:30, faites git pull sur main, lancez node app/server.js et ouvrez chaque écran à 390 px (outils de développement, mode téléphone).",
@@ -102,9 +428,41 @@
         "Si un écran est cassé, prévenez son propriétaire. Vous ne corrigez pas son code vous-même.",
         "Committez avec [R1-04]."
       ],
-      "files": ["docs/recette.md"], "branch": "maixent/R1-04-recette-1", "merge_by": "2026-12-04T01:15:00+01:00",
-      "done_when": "docs/recette.md contient l'état de chaque écran au Merge 1." },
-    { "id": "R1-05", "owner": "maixent", "order": 5, "weight": 2, "defis": ["national", "curl", "mcp"],
+      "files": [
+        "docs/recette.md"
+      ],
+      "branch": "{slug}/R1-04-recette-1",
+      "merge_by": "2026-12-04T01:15:00+01:00",
+      "done_when": "docs/recette.md contient l'état de chaque écran au Merge 1.",
+      "steps": [
+        {
+          "id": "R1-04.1",
+          "title": "Passer chaque écran en revue",
+          "done_when": "J'ai un constat pour chaque écran."
+        },
+        {
+          "id": "R1-04.2",
+          "title": "Écrire docs/recette.md",
+          "done_when": "docs/recette.md contient une ligne par écran."
+        },
+        {
+          "id": "R1-04.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R1-04] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R1-05",
+      "owner": "R1",
+      "order": 5,
+      "weight": 2,
+      "defis": [
+        "national",
+        "curl",
+        "mcp"
+      ],
       "title": "Préparer le déploiement automatique de l'appli",
       "details": [
         "Créez deploy/auto-deploy.sh : une boucle qui fait git pull dans ~/n2i/app toutes les 60 s et relance l'appli (pm2 restart n2i-app) quand main a changé.",
@@ -112,9 +470,44 @@
         "Testez le script en local (sous Git Bash) sur votre propre clone.",
         "Le lancement sur le VPS se fait avec Jules (il a l'accès SSH) : c'est 5 minutes, mais ce n'est pas votre critère de fin."
       ],
-      "files": ["deploy/"], "branch": "maixent/R1-05-deploiement", "merge_by": "2026-12-04T03:30:00+01:00",
-      "done_when": "deploy/auto-deploy.sh et deploy/README.md sont dans main, le script tourne en local sans erreur." },
-    { "id": "R1-06", "owner": "maixent", "order": 6, "weight": 2, "defis": ["national", "curl", "greenskill", "mcp", "making-of", "ailes"],
+      "files": [
+        "deploy/"
+      ],
+      "branch": "{slug}/R1-05-deploiement",
+      "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "deploy/auto-deploy.sh et deploy/README.md sont dans main, le script tourne en local sans erreur.",
+      "steps": [
+        {
+          "id": "R1-05.1",
+          "title": "Écrire le script de déploiement automatique",
+          "done_when": "bash -n deploy/auto-deploy.sh ne signale aucune erreur."
+        },
+        {
+          "id": "R1-05.2",
+          "title": "Écrire la notice de déploiement",
+          "done_when": "deploy/README.md donne les commandes dans l'ordre, copiables."
+        },
+        {
+          "id": "R1-05.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R1-05] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R1-06",
+      "owner": "R1",
+      "order": 6,
+      "weight": 2,
+      "defis": [
+        "national",
+        "curl",
+        "greenskill",
+        "mcp",
+        "making-of",
+        "ailes"
+      ],
       "title": "Rédiger les textes de rendu de chaque défi",
       "details": [
         "Créez docs/rendus/ avec un fichier par défi : national.md, curl.md, greenskill.md, mcp.md, making-of.md, ailes.md.",
@@ -122,37 +515,152 @@
         "Laissez des TODO là où il manque une URL ou une mesure ; vous les remplirez à 07:00.",
         "C'est ce que vous collerez sur nuitdelinfo.com au moment des dépôts."
       ],
-      "files": ["docs/rendus/"], "branch": "maixent/R1-06-rendus", "merge_by": "2026-12-04T05:30:00+01:00",
-      "done_when": "docs/rendus/ contient 6 fichiers, un par défi, sans section vide." },
-    { "id": "R1-07", "owner": "maixent", "order": 7, "weight": 1, "defis": ["national", "curl"],
+      "files": [
+        "docs/rendus/"
+      ],
+      "branch": "{slug}/R1-06-rendus",
+      "merge_by": "2026-12-04T05:30:00+01:00",
+      "done_when": "docs/rendus/ contient 6 fichiers, un par défi, sans section vide.",
+      "steps": [
+        {
+          "id": "R1-06.1",
+          "title": "Rédiger les rendus National, curl et MCP",
+          "done_when": "Les 3 fichiers existent, chaque section est remplie ou marquée TODO."
+        },
+        {
+          "id": "R1-06.2",
+          "title": "Rédiger les rendus GreenSkill, Making-of et Ailes",
+          "done_when": "docs/rendus/ contient 6 fichiers, un par défi."
+        },
+        {
+          "id": "R1-06.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R1-06] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R1-07",
+      "owner": "R1",
+      "order": 7,
+      "weight": 1,
+      "defis": [
+        "national",
+        "curl"
+      ],
       "title": "Passer la recette finale sur téléphone et au curl",
       "details": [
         "À 06:30 : ouvrez l'appli en ligne sur au moins 2 vrais téléphones, dans 2 biomes différents.",
         "Lancez curl -sL --max-time 10 http://IP:8080 et vérifiez : text/plain, 80 colonnes, moins de 10 s.",
         "Écrivez docs/recette-finale.md : téléphones, biomes, écrans OK ou cassés, résultat du curl. Committez avec [R1-07]."
       ],
-      "files": ["docs/recette-finale.md"], "branch": "maixent/R1-07-recette-finale", "merge_by": "2026-12-04T06:45:00+01:00",
-      "done_when": "docs/recette-finale.md liste les téléphones testés et le résultat du curl." },
-    { "id": "R1-08", "owner": "maixent", "order": 8, "weight": 1, "defis": ["national"],
+      "files": [
+        "docs/recette-finale.md"
+      ],
+      "branch": "{slug}/R1-07-recette-finale",
+      "merge_by": "2026-12-04T06:45:00+01:00",
+      "done_when": "docs/recette-finale.md liste les téléphones testés et le résultat du curl.",
+      "steps": [
+        {
+          "id": "R1-07.1",
+          "title": "Tester sur téléphones et au curl",
+          "done_when": "J'ai le résultat de chaque test."
+        },
+        {
+          "id": "R1-07.2",
+          "title": "Écrire docs/recette-finale.md",
+          "done_when": "docs/recette-finale.md liste les téléphones testés et le résultat du curl."
+        },
+        {
+          "id": "R1-07.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R1-07] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R1-08",
+      "owner": "R1",
+      "order": 8,
+      "weight": 1,
+      "defis": [
+        "national"
+      ],
       "title": "Poser la version finale v1.0",
       "details": [
         "À 07:15 : créez CHANGELOG.md (ce qui marche, ce qui ne marche pas, honnêtement), committez avec [R1-08], mergez.",
         "Puis git tag v1.0 && git push origin v1.0.",
         "Déposez ensuite les rendus sur nuitdelinfo.com avec docs/rendus/."
       ],
-      "files": ["CHANGELOG.md"], "branch": "maixent/R1-08-v1", "merge_by": "2026-12-04T07:30:00+01:00",
-      "done_when": "CHANGELOG.md est dans main et le tag v1.0 existe sur GitHub." },
-
-    { "id": "R2-00", "owner": "arthur-c", "order": 0, "weight": 1, "defis": ["making-of"],
-      "title": "Se présenter dans docs/equipe/arthur-c.md",
+      "files": [
+        "CHANGELOG.md"
+      ],
+      "branch": "{slug}/R1-08-v1",
+      "merge_by": "2026-12-04T07:30:00+01:00",
+      "done_when": "CHANGELOG.md est dans main et le tag v1.0 existe sur GitHub.",
+      "steps": [
+        {
+          "id": "R1-08.1",
+          "title": "Écrire le CHANGELOG",
+          "done_when": "CHANGELOG.md existe et liste les fonctionnalités réelles."
+        },
+        {
+          "id": "R1-08.2",
+          "title": "Poser le tag v1.0 (après le merge)",
+          "done_when": "Le tag v1.0 est visible sur GitHub."
+        },
+        {
+          "id": "R1-08.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R1-08] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R2-00",
+      "owner": "R2",
+      "order": 0,
+      "weight": 1,
+      "defis": [
+        "making-of"
+      ],
+      "title": "Se présenter dans docs/equipe/{slug}.md",
       "details": [
         "Premier commit de la nuit, 10 minutes : il apprend le circuit branche → commit → merge.",
-        "Créez docs/equipe/arthur-c.md avec 3 lignes : qui vous êtes, votre rôle cette nuit, votre pronostic pour 8 h.",
+        "Créez docs/equipe/{slug}.md avec 3 lignes : qui vous êtes, votre rôle cette nuit, votre pronostic pour 8 h.",
         "Committez avec [R2-00] dans le message, poussez la branche, ouvrez la Pull Request et mergez-la vous-même."
       ],
-      "files": ["docs/equipe/arthur-c.md"], "branch": "arthur-c/R2-00-presentation", "merge_by": "2026-12-03T23:30:00+01:00",
-      "done_when": "docs/equipe/arthur-c.md est dans main, avec un commit [R2-00]." },
-    { "id": "R2-01", "owner": "arthur-c", "order": 1, "weight": 2, "defis": ["national"],
+      "files": [
+        "docs/equipe/{slug}.md"
+      ],
+      "branch": "{slug}/R2-00-presentation",
+      "merge_by": "2026-12-03T23:30:00+01:00",
+      "done_when": "docs/equipe/{slug}.md est dans main, avec un commit [R2-00].",
+      "steps": [
+        {
+          "id": "R2-00.1",
+          "title": "Écrire ma présentation",
+          "done_when": "docs/equipe/{slug}.md existe et contient 3 lignes remplies (pas de texte d'exemple)."
+        },
+        {
+          "id": "R2-00.2",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R2-00] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R2-01",
+      "owner": "R2",
+      "order": 1,
+      "weight": 2,
+      "defis": [
+        "national"
+      ],
       "title": "Construire les 3 premières étapes du stepper d'inscription",
       "details": [
         "Fichiers : app/public/inscription/index.html, inscription.js, inscription.css (la page vide existe déjà).",
@@ -163,9 +671,44 @@
         "Erreur : bloc .alerte avec une icône et une phrase de 10 mots max., ex. « Ce mail n'est pas valide. Vérifiez le @. »",
         "Les données restent dans une variable JS ; l'envoi est fait en R2-02."
       ],
-      "files": ["app/public/inscription/"], "branch": "arthur-c/R2-01-stepper", "merge_by": "2026-12-04T00:30:00+01:00",
-      "done_when": "Sur /inscription/ à 390 px, on passe les étapes 1 à 3 et un mail sans @ affiche une alerte." },
-    { "id": "R2-02", "owner": "arthur-c", "order": 2, "weight": 2, "defis": ["national"],
+      "files": [
+        "app/public/inscription/"
+      ],
+      "branch": "{slug}/R2-01-stepper",
+      "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "Sur /inscription/ à 390 px, on passe les étapes 1 à 3 et un mail sans @ affiche une alerte.",
+      "steps": [
+        {
+          "id": "R2-01.1",
+          "title": "Poser la structure du stepper",
+          "done_when": "On passe de l'étape 1 à 5 et on revient en arrière, à 390 px."
+        },
+        {
+          "id": "R2-01.2",
+          "title": "Remplir les étapes 1 à 3 avec leurs champs",
+          "done_when": "Les 7 champs sont là, avec label visible et noms du contrat."
+        },
+        {
+          "id": "R2-01.3",
+          "title": "Valider avant de continuer",
+          "done_when": "Un mail sans @ bloque l'étape 1 avec une alerte lisible."
+        },
+        {
+          "id": "R2-01.4",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R2-01] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R2-02",
+      "owner": "R2",
+      "order": 2,
+      "weight": 2,
+      "defis": [
+        "national"
+      ],
       "title": "Ajouter l'étape mot de passe et l'envoi de l'inscription",
       "details": [
         "Étape 4 « Votre mot de passe » : un champ (type password) et un bouton « Afficher ».",
@@ -175,9 +718,39 @@
         "Si l'API répond une erreur, affichez son message dans un bloc .alerte.",
         "Ne mettez jamais le mot de passe dans localStorage."
       ],
-      "files": ["app/public/inscription/"], "branch": "arthur-c/R2-02-mot-de-passe", "merge_by": "2026-12-04T00:30:00+01:00",
-      "done_when": "« Abcdefg1 » est refusé (pas de caractère spécial), « Abcdefg1! » passe, et la fin du stepper mène à /accueil/." },
-    { "id": "R2-03", "owner": "arthur-c", "order": 3, "weight": 2, "defis": ["national"],
+      "files": [
+        "app/public/inscription/"
+      ],
+      "branch": "{slug}/R2-02-mot-de-passe",
+      "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "« Abcdefg1 » est refusé (pas de caractère spécial), « Abcdefg1! » passe, et la fin du stepper mène à /accueil/.",
+      "steps": [
+        {
+          "id": "R2-02.1",
+          "title": "Construire l'étape mot de passe",
+          "done_when": "« Abcdefg1 » laisse « caractère spécial : Manque » ; « Abcdefg1! » passe tout en OK."
+        },
+        {
+          "id": "R2-02.2",
+          "title": "Envoyer l'inscription",
+          "done_when": "La fin du stepper mène à /accueil/, et localStorage n2i.profil ne contient pas de mot de passe."
+        },
+        {
+          "id": "R2-02.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R2-02] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R2-03",
+      "owner": "R2",
+      "order": 3,
+      "weight": 2,
+      "defis": [
+        "national"
+      ],
       "title": "Choisir son biome : étape 5 de l'inscription et page Réglages",
       "details": [
         "Lisez les 6 biomes avec N2I.api('/api/biomes').",
@@ -186,9 +759,40 @@
         "Même composant dans l'étape 5 de l'inscription et dans app/public/reglages/. Mettez le code partagé dans app/public/reglages/biomes.js, inclus par les deux pages.",
         "Ajoutez sur /reglages/ un lien « À propos » vers /a-propos/."
       ],
-      "files": ["app/public/inscription/", "app/public/reglages/"], "branch": "arthur-c/R2-03-biomes", "merge_by": "2026-12-04T00:30:00+01:00",
-      "done_when": "Sur /reglages/, choisir « Banquise » passe la page en bleu, et le choix reste après rechargement." },
-    { "id": "R2-04", "owner": "arthur-c", "order": 4, "weight": 2, "defis": ["national"],
+      "files": [
+        "app/public/inscription/",
+        "app/public/reglages/"
+      ],
+      "branch": "{slug}/R2-03-biomes",
+      "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "Sur /reglages/, choisir « Banquise » passe la page en bleu, et le choix reste après rechargement.",
+      "steps": [
+        {
+          "id": "R2-03.1",
+          "title": "Écrire le sélecteur de biome partagé",
+          "done_when": "afficherBiomes() dessine 6 cartes, et un clic change la couleur de la page."
+        },
+        {
+          "id": "R2-03.2",
+          "title": "L'utiliser dans Réglages et dans l'inscription",
+          "done_when": "Sur /reglages/, choisir « Banquise » passe la page en bleu, et le choix reste après rechargement."
+        },
+        {
+          "id": "R2-03.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R2-03] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R2-04",
+      "owner": "R2",
+      "order": 4,
+      "weight": 2,
+      "defis": [
+        "national"
+      ],
       "title": "Construire l'écran Mes tâches",
       "details": [
         "app/public/taches/ : lisez N2I.api('/api/taches').",
@@ -197,9 +801,39 @@
         "Au clic : N2I.api('/api/taches', { body: { id, faite } }), et gardez l'état dans localStorage (clé n2i.taches) pour le hors-ligne.",
         "En haut : « 2 tâches sur 6 faites. »"
       ],
-      "files": ["app/public/taches/"], "branch": "arthur-c/R2-04-taches", "merge_by": "2026-12-04T00:30:00+01:00",
-      "done_when": "/taches/ affiche les 6 tâches de data/mock/taches.json, et une case cochée le reste après rechargement." },
-    { "id": "R2-05", "owner": "arthur-c", "order": 5, "weight": 2, "defis": ["national"],
+      "files": [
+        "app/public/taches/"
+      ],
+      "branch": "{slug}/R2-04-taches",
+      "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "/taches/ affiche les 6 tâches de data/mock/taches.json, et une case cochée le reste après rechargement.",
+      "steps": [
+        {
+          "id": "R2-04.1",
+          "title": "Afficher les tâches du jour",
+          "done_when": "/taches/ affiche les 6 tâches du mock avec leur état en mot."
+        },
+        {
+          "id": "R2-04.2",
+          "title": "Cocher et garder hors connexion",
+          "done_when": "Une case cochée le reste après rechargement, même hors connexion."
+        },
+        {
+          "id": "R2-04.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R2-04] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R2-05",
+      "owner": "R2",
+      "order": 5,
+      "weight": 2,
+      "defis": [
+        "national"
+      ],
       "title": "Construire l'écran Mon sac (contrôle avant une sortie)",
       "details": [
         "app/public/sac/ : lisez N2I.api('/api/sac').",
@@ -208,9 +842,39 @@
         "Quand tout est coché : message « Sac prêt. Bonne sortie. » et bouton actif.",
         "Bouton secondaire « Tout décocher » pour la sortie suivante."
       ],
-      "files": ["app/public/sac/"], "branch": "arthur-c/R2-05-sac", "merge_by": "2026-12-04T03:30:00+01:00",
-      "done_when": "Sur /sac/, « Je peux sortir » ne s'active qu'après avoir coché les 6 objets obligatoires." },
-    { "id": "R2-06", "owner": "arthur-c", "order": 6, "weight": 1, "defis": ["national"],
+      "files": [
+        "app/public/sac/"
+      ],
+      "branch": "{slug}/R2-05-sac",
+      "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "Sur /sac/, « Je peux sortir » ne s'active qu'après avoir coché les 6 objets obligatoires.",
+      "steps": [
+        {
+          "id": "R2-05.1",
+          "title": "Afficher la liste du sac",
+          "done_when": "/sac/ affiche les 8 objets, dont 6 marqués « Obligatoire »."
+        },
+        {
+          "id": "R2-05.2",
+          "title": "Bloquer la sortie tant que le sac n'est pas prêt",
+          "done_when": "« Je peux sortir » ne s'active qu'après les 6 obligatoires."
+        },
+        {
+          "id": "R2-05.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R2-05] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R2-06",
+      "owner": "R2",
+      "order": 6,
+      "weight": 1,
+      "defis": [
+        "national"
+      ],
       "title": "Proposer le biome selon la position",
       "details": [
         "Sur /reglages/, bouton secondaire « Utiliser ma position ».",
@@ -218,9 +882,34 @@
         "Trouvé : « Vous êtes en Désert. Appliquer ? » + bouton. Pas trouvé ou refus : « Position inconnue. Choisissez votre biome. »",
         "Testez avec les capteurs simulés de Chrome (DevTools › Sensors) : -24.7, 15.3 donne Désert."
       ],
-      "files": ["app/public/reglages/"], "branch": "arthur-c/R2-06-biome-gps", "merge_by": "2026-12-04T03:30:00+01:00",
-      "done_when": "Avec la position simulée -24.7, 15.3, /reglages/ propose le biome Désert." },
-    { "id": "R2-07", "owner": "arthur-c", "order": 7, "weight": 2, "defis": ["ailes"],
+      "files": [
+        "app/public/reglages/"
+      ],
+      "branch": "{slug}/R2-06-biome-gps",
+      "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "Avec la position simulée -24.7, 15.3, /reglages/ propose le biome Désert.",
+      "steps": [
+        {
+          "id": "R2-06.1",
+          "title": "Proposer le biome selon la position",
+          "done_when": "Avec la position simulée -24.7, 15.3, /reglages/ propose Désert."
+        },
+        {
+          "id": "R2-06.2",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R2-06] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R2-07",
+      "owner": "R2",
+      "order": 7,
+      "weight": 2,
+      "defis": [
+        "ailes"
+      ],
       "title": "Alléger les polices (Prends tes ailes)",
       "details": [
         "Téléchargez les woff2 de Bricolage Grotesque (800) et Atkinson Hyperlegible (400, 700), licence OFL.",
@@ -229,9 +918,41 @@
         "Ajoutez app/public/fonts/LICENCE-OFL.txt.",
         "Notez avant / après (Ko transférés, onglet Réseau) dans docs/defis/ailes-polices.md."
       ],
-      "files": ["app/public/css/fonts.css", "app/public/fonts/", "docs/defis/ailes-polices.md"], "branch": "arthur-c/R2-07-polices", "merge_by": "2026-12-04T03:30:00+01:00",
-      "done_when": "Plus aucune requête vers fonts.googleapis.com dans l'onglet Réseau, et la mesure est notée." },
-    { "id": "R2-08", "owner": "arthur-c", "order": 8, "weight": 2, "defis": ["ailes"],
+      "files": [
+        "app/public/css/fonts.css",
+        "app/public/fonts/",
+        "docs/defis/ailes-polices.md"
+      ],
+      "branch": "{slug}/R2-07-polices",
+      "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "Plus aucune requête vers fonts.googleapis.com dans l'onglet Réseau, et la mesure est notée.",
+      "steps": [
+        {
+          "id": "R2-07.1",
+          "title": "Mesurer puis auto-héberger les polices",
+          "done_when": "Plus aucune requête vers fonts.googleapis.com ni fonts.gstatic.com."
+        },
+        {
+          "id": "R2-07.2",
+          "title": "Documenter le gain",
+          "done_when": "docs/defis/ailes-polices.md donne les deux mesures."
+        },
+        {
+          "id": "R2-07.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R2-07] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R2-08",
+      "owner": "R2",
+      "order": 8,
+      "weight": 2,
+      "defis": [
+        "ailes"
+      ],
       "title": "Mesurer la mémoire de l'appli (Prends tes ailes)",
       "details": [
         "Le défi : 300 Mo de mémoire au maximum pendant la visite. Le jury juge les techniques.",
@@ -239,19 +960,73 @@
         "Faites aussi une capture du tas (DevTools › Mémoire › Instantané) sur l'accueil.",
         "Écrivez docs/defis/ailes.md : tableau écran / mémoire, et la liste des techniques (zéro framework, zéro build, pages séparées, polices allégées, SVG au lieu d'images, pas de tuiles de carte, service worker…)."
       ],
-      "files": ["docs/defis/ailes.md"], "branch": "arthur-c/R2-08-memoire", "merge_by": "2026-12-04T05:30:00+01:00",
-      "done_when": "docs/defis/ailes.md donne la mémoire mesurée de chaque écran, toutes sous 300 Mo." },
-
-    { "id": "R3-00", "owner": "timothe", "order": 0, "weight": 1, "defis": ["making-of"],
-      "title": "Se présenter dans docs/equipe/timothe.md",
+      "files": [
+        "docs/defis/ailes.md"
+      ],
+      "branch": "{slug}/R2-08-memoire",
+      "merge_by": "2026-12-04T05:30:00+01:00",
+      "done_when": "docs/defis/ailes.md donne la mémoire mesurée de chaque écran, toutes sous 300 Mo.",
+      "steps": [
+        {
+          "id": "R2-08.1",
+          "title": "Mesurer la mémoire de chaque écran",
+          "done_when": "J'ai une mesure par écran."
+        },
+        {
+          "id": "R2-08.2",
+          "title": "Écrire docs/defis/ailes.md",
+          "done_when": "docs/defis/ailes.md montre toutes les mesures sous 300 Mo."
+        },
+        {
+          "id": "R2-08.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R2-08] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R3-00",
+      "owner": "R3",
+      "order": 0,
+      "weight": 1,
+      "defis": [
+        "making-of"
+      ],
+      "title": "Se présenter dans docs/equipe/{slug}.md",
       "details": [
         "Premier commit de la nuit, 10 minutes : il apprend le circuit branche → commit → merge.",
-        "Créez docs/equipe/timothe.md avec 3 lignes : qui vous êtes, votre rôle cette nuit, votre pronostic pour 8 h.",
+        "Créez docs/equipe/{slug}.md avec 3 lignes : qui vous êtes, votre rôle cette nuit, votre pronostic pour 8 h.",
         "Committez avec [R3-00] dans le message, poussez la branche, ouvrez la Pull Request et mergez-la vous-même."
       ],
-      "files": ["docs/equipe/timothe.md"], "branch": "timothe/R3-00-presentation", "merge_by": "2026-12-03T23:30:00+01:00",
-      "done_when": "docs/equipe/timothe.md est dans main, avec un commit [R3-00]." },
-    { "id": "R3-01", "owner": "timothe", "order": 1, "weight": 2, "defis": ["national"],
+      "files": [
+        "docs/equipe/{slug}.md"
+      ],
+      "branch": "{slug}/R3-00-presentation",
+      "merge_by": "2026-12-03T23:30:00+01:00",
+      "done_when": "docs/equipe/{slug}.md est dans main, avec un commit [R3-00].",
+      "steps": [
+        {
+          "id": "R3-00.1",
+          "title": "Écrire ma présentation",
+          "done_when": "docs/equipe/{slug}.md existe et contient 3 lignes remplies (pas de texte d'exemple)."
+        },
+        {
+          "id": "R3-00.2",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R3-00] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R3-01",
+      "owner": "R3",
+      "order": 1,
+      "weight": 2,
+      "defis": [
+        "national"
+      ],
       "title": "Construire l'écran d'accueil (le cockpit)",
       "details": [
         "app/public/accueil/ : modèle exact = « L'écran annoté » de docs/design/charte-graphique-biomes.html.",
@@ -261,9 +1036,44 @@
         "Liens vers /vigilance/, /parcours/, /urgence/.",
         "Bouton principal toujours visible : « Appeler le QG », un lien tel: vers urgences.qg.telephone (/api/urgences)."
       ],
-      "files": ["app/public/accueil/"], "branch": "timothe/R3-01-accueil", "merge_by": "2026-12-04T00:30:00+01:00",
-      "done_when": "/accueil/ à 390 px affiche 47 °C, l'alerte « Coup de chaleur » et le bouton « Appeler le QG »." },
-    { "id": "R3-02", "owner": "timothe", "order": 2, "weight": 2, "defis": ["national"],
+      "files": [
+        "app/public/accueil/"
+      ],
+      "branch": "{slug}/R3-01-accueil",
+      "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "/accueil/ à 390 px affiche 47 °C, l'alerte « Coup de chaleur » et le bouton « Appeler le QG ».",
+      "steps": [
+        {
+          "id": "R3-01.1",
+          "title": "Construire l'en-tête et le chiffre vital",
+          "done_when": "/accueil/ affiche « Jour 3 sur 121 » et 47 °C à 390 px."
+        },
+        {
+          "id": "R3-01.2",
+          "title": "Ajouter l'alerte et les cartes",
+          "done_when": "L'alerte « Coup de chaleur » et les deux cartes s'affichent."
+        },
+        {
+          "id": "R3-01.3",
+          "title": "Ajouter le bouton « Appeler le QG »",
+          "done_when": "Le bouton « Appeler le QG » ouvre le composeur (lien tel:)."
+        },
+        {
+          "id": "R3-01.4",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R3-01] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R3-02",
+      "owner": "R3",
+      "order": 2,
+      "weight": 2,
+      "defis": [
+        "national"
+      ],
       "title": "Construire l'écran Météo et alertes",
       "details": [
         "app/public/meteo/ : lisez /api/meteo et /api/alertes.",
@@ -272,9 +1082,44 @@
         "Puis « 5 jours » : .liste avec date en clair (« Samedi 6 »), min / max, risque d'orage en % et en mots.",
         "Gérez l'erreur réseau : « Météo indisponible. Dernières données affichées. »"
       ],
-      "files": ["app/public/meteo/"], "branch": "timothe/R3-02-meteo", "merge_by": "2026-12-04T00:30:00+01:00",
-      "done_when": "/meteo/ à 390 px affiche les 3 alertes de data/mock/alertes.json, chacune avec icône et mot du niveau." },
-    { "id": "R3-03", "owner": "timothe", "order": 3, "weight": 2, "defis": ["national"],
+      "files": [
+        "app/public/meteo/"
+      ],
+      "branch": "{slug}/R3-02-meteo",
+      "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "/meteo/ à 390 px affiche les 3 alertes de data/mock/alertes.json, chacune avec icône et mot du niveau.",
+      "steps": [
+        {
+          "id": "R3-02.1",
+          "title": "Afficher les alertes",
+          "done_when": "/meteo/ affiche les 3 alertes du mock, chacune avec icône et mot du niveau."
+        },
+        {
+          "id": "R3-02.2",
+          "title": "Afficher les prévisions",
+          "done_when": "Les 6 heures et les 5 jours du mock s'affichent."
+        },
+        {
+          "id": "R3-02.3",
+          "title": "Gérer le hors-ligne",
+          "done_when": "Hors connexion (DevTools › Network › Offline), /meteo/ affiche les dernières données et le bandeau."
+        },
+        {
+          "id": "R3-02.4",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R3-02] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R3-03",
+      "owner": "R3",
+      "order": 3,
+      "weight": 2,
+      "defis": [
+        "national"
+      ],
       "title": "Construire l'écran Mon parcours",
       "details": [
         "app/public/parcours/ : lisez /api/parcours.",
@@ -283,9 +1128,40 @@
         "En haut, un résumé : « 7 étapes, dont 3 dangereuses. »",
         "Filtre par pastilles : Toutes / Importantes / Dangereuses."
       ],
-      "files": ["app/public/parcours/"], "branch": "timothe/R3-03-parcours", "merge_by": "2026-12-04T00:30:00+01:00",
-      "done_when": "/parcours/ affiche les 7 étapes, et le filtre « Dangereuses » n'en garde que 3." },
-    { "id": "R3-04", "owner": "timothe", "order": 4, "weight": 3, "defis": ["national", "ailes"],
+      "files": [
+        "app/public/parcours/"
+      ],
+      "branch": "{slug}/R3-03-parcours",
+      "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "/parcours/ affiche les 7 étapes, et le filtre « Dangereuses » n'en garde que 3.",
+      "steps": [
+        {
+          "id": "R3-03.1",
+          "title": "Afficher la frise des étapes",
+          "done_when": "/parcours/ affiche les 7 étapes avec leur type en mot."
+        },
+        {
+          "id": "R3-03.2",
+          "title": "Filtrer les étapes",
+          "done_when": "Le filtre « Dangereuses » ne garde que 3 étapes."
+        },
+        {
+          "id": "R3-03.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R3-03] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R3-04",
+      "owner": "R3",
+      "order": 4,
+      "weight": 3,
+      "defis": [
+        "national",
+        "ailes"
+      ],
       "title": "Construire la carte hors connexion",
       "details": [
         "app/public/carte/ : pas de tuiles ni de bibliothèque de carte (trop lourd, et pas hors-ligne). On dessine en SVG.",
@@ -295,9 +1171,45 @@
         "Boutons + et − (48 px) pour zoomer via le viewBox.",
         "Sous la carte : distance jusqu'à la prochaine étape (formule de haversine) en km."
       ],
-      "files": ["app/public/carte/"], "branch": "timothe/R3-04-carte", "merge_by": "2026-12-04T03:30:00+01:00",
-      "done_when": "/carte/ affiche les 7 étapes et la position « Vous » en mode avion (DevTools › Network › Offline, après une 1re visite)." },
-    { "id": "R3-05", "owner": "timothe", "order": 5, "weight": 2, "defis": ["national", "ailes"],
+      "files": [
+        "app/public/carte/"
+      ],
+      "branch": "{slug}/R3-04-carte",
+      "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "/carte/ affiche les 7 étapes et la position « Vous » en mode avion (DevTools › Network › Offline, après une 1re visite).",
+      "steps": [
+        {
+          "id": "R3-04.1",
+          "title": "Dessiner le parcours en SVG",
+          "done_when": "/carte/ dessine les 7 étapes reliées par le tracé."
+        },
+        {
+          "id": "R3-04.2",
+          "title": "Ajouter la position et la distance",
+          "done_when": "La position « Vous » et la distance à la prochaine étape s'affichent."
+        },
+        {
+          "id": "R3-04.3",
+          "title": "Zoomer et fonctionner hors connexion",
+          "done_when": "En mode avion (après une 1re visite), /carte/ affiche toujours les étapes."
+        },
+        {
+          "id": "R3-04.4",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R3-04] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R3-05",
+      "owner": "R3",
+      "order": 5,
+      "weight": 2,
+      "defis": [
+        "national",
+        "ailes"
+      ],
       "title": "Rendre l'appli utilisable hors connexion (service worker)",
       "details": [
         "app/public/sw.js existe déjà et js/app.js l'enregistre : il n'y a rien à brancher.",
@@ -306,37 +1218,141 @@
         "Ne mettez jamais en cache les POST.",
         "Versionnez le cache (n2i-v1) et videz l'ancien à l'activation."
       ],
-      "files": ["app/public/sw.js"], "branch": "timothe/R3-05-hors-ligne", "merge_by": "2026-12-04T03:30:00+01:00",
-      "done_when": "Après une visite, DevTools › Network › Offline : /accueil/ et /meteo/ s'affichent toujours avec leurs données." },
-    { "id": "R3-06", "owner": "timothe", "order": 6, "weight": 1, "defis": ["national"],
+      "files": [
+        "app/public/sw.js"
+      ],
+      "branch": "{slug}/R3-05-hors-ligne",
+      "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "Après une visite, DevTools › Network › Offline : /accueil/ et /meteo/ s'affichent toujours avec leurs données.",
+      "steps": [
+        {
+          "id": "R3-05.1",
+          "title": "Mettre les pages en cache",
+          "done_when": "DevTools › Application › Cache Storage montre n2i-v1 avec les pages."
+        },
+        {
+          "id": "R3-05.2",
+          "title": "Choisir la stratégie par type de requête",
+          "done_when": "Après une visite, en mode Offline, /accueil/ et /meteo/ s'affichent avec leurs données."
+        },
+        {
+          "id": "R3-05.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R3-05] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R3-06",
+      "owner": "R3",
+      "order": 6,
+      "weight": 1,
+      "defis": [
+        "national"
+      ],
       "title": "Faire vibrer l'accueil quand une alerte grave arrive",
       "details": [
         "Sur /accueil/, relisez /api/alertes toutes les 60 s.",
         "Nouvelle alerte de niveau « danger » : navigator.vibrate([200,100,200]) si disponible, et le bloc .alerte en haut de page.",
         "Gardez en localStorage les ID déjà vus pour ne pas vibrer deux fois."
       ],
-      "files": ["app/public/accueil/"], "branch": "timothe/R3-06-vibration", "merge_by": "2026-12-04T03:30:00+01:00",
-      "done_when": "En ajoutant une alerte « danger » au mock (en local, sans committer), l'accueil l'affiche en moins de 60 s." },
-    { "id": "R3-07", "owner": "timothe", "order": 7, "weight": 1, "defis": ["national"],
+      "files": [
+        "app/public/accueil/"
+      ],
+      "branch": "{slug}/R3-06-vibration",
+      "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "En ajoutant une alerte « danger » au mock (en local, sans committer), l'accueil l'affiche en moins de 60 s.",
+      "steps": [
+        {
+          "id": "R3-06.1",
+          "title": "Relire les alertes et vibrer",
+          "done_when": "En ajoutant une alerte « danger » au mock en local (sans la committer), l'accueil l'affiche en moins de 60 s."
+        },
+        {
+          "id": "R3-06.2",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R3-06] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R3-07",
+      "owner": "R3",
+      "order": 7,
+      "weight": 1,
+      "defis": [
+        "national"
+      ],
       "title": "Décrire son parcours et recevoir les étapes",
       "details": [
         "Sur /parcours/, un formulaire : .champ textarea « Décrivez votre parcours », bouton « Calculer les étapes ».",
         "Envoi : N2I.api('/api/parcours', { body: { description } }) ; la réponse a le même format que GET : réaffichez la frise.",
         "Pendant l'attente : bouton désactivé, texte « Calcul en cours… »."
       ],
-      "files": ["app/public/parcours/"], "branch": "timothe/R3-07-decrire", "merge_by": "2026-12-04T03:30:00+01:00",
-      "done_when": "Sur /parcours/, envoyer une description réaffiche la frise avec la description reçue." },
-
-    { "id": "R4-00", "owner": "sasha", "order": 0, "weight": 1, "defis": ["making-of"],
-      "title": "Se présenter dans docs/equipe/sasha.md",
+      "files": [
+        "app/public/parcours/"
+      ],
+      "branch": "{slug}/R3-07-decrire",
+      "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "Sur /parcours/, envoyer une description réaffiche la frise avec la description reçue.",
+      "steps": [
+        {
+          "id": "R3-07.1",
+          "title": "Décrire son parcours et recevoir les étapes",
+          "done_when": "Envoyer une description réaffiche la frise avec la description reçue."
+        },
+        {
+          "id": "R3-07.2",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R3-07] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R4-00",
+      "owner": "R4",
+      "order": 0,
+      "weight": 1,
+      "defis": [
+        "making-of"
+      ],
+      "title": "Se présenter dans docs/equipe/{slug}.md",
       "details": [
         "Premier commit de la nuit, 10 minutes : il apprend le circuit branche → commit → merge.",
-        "Créez docs/equipe/sasha.md avec 3 lignes : qui vous êtes, votre rôle cette nuit, votre pronostic pour 8 h.",
+        "Créez docs/equipe/{slug}.md avec 3 lignes : qui vous êtes, votre rôle cette nuit, votre pronostic pour 8 h.",
         "Committez avec [R4-00] dans le message, poussez la branche, ouvrez la Pull Request et mergez-la vous-même."
       ],
-      "files": ["docs/equipe/sasha.md"], "branch": "sasha/R4-00-presentation", "merge_by": "2026-12-03T23:30:00+01:00",
-      "done_when": "docs/equipe/sasha.md est dans main, avec un commit [R4-00]." },
-    { "id": "R4-01", "owner": "sasha", "order": 1, "weight": 2, "defis": ["national"],
+      "files": [
+        "docs/equipe/{slug}.md"
+      ],
+      "branch": "{slug}/R4-00-presentation",
+      "merge_by": "2026-12-03T23:30:00+01:00",
+      "done_when": "docs/equipe/{slug}.md est dans main, avec un commit [R4-00].",
+      "steps": [
+        {
+          "id": "R4-00.1",
+          "title": "Écrire ma présentation",
+          "done_when": "docs/equipe/{slug}.md existe et contient 3 lignes remplies (pas de texte d'exemple)."
+        },
+        {
+          "id": "R4-00.2",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R4-00] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R4-01",
+      "owner": "R4",
+      "order": 1,
+      "weight": 2,
+      "defis": [
+        "national"
+      ],
       "title": "Construire l'écran « Tout va bien ? » et le test de réflexe",
       "details": [
         "app/public/vigilance/ : en haut « Tout va bien ? Faites 3 petits tests. », puis 3 cartes : Réflexe, Mémoire, Logique.",
@@ -345,9 +1361,39 @@
         "3 essais, puis moyenne. Score sur 100 : 100 sous 250 ms, 0 au-dessus de 1000 ms, linéaire entre les deux.",
         "Affichez « Réflexe : 312 ms. Score 85 sur 100. »"
       ],
-      "files": ["app/public/vigilance/"], "branch": "sasha/R4-01-reflexe", "merge_by": "2026-12-04T00:30:00+01:00",
-      "done_when": "Sur /vigilance/, le test de réflexe donne un temps en ms et un score sur 100 après 3 essais." },
-    { "id": "R4-02", "owner": "sasha", "order": 2, "weight": 2, "defis": ["national"],
+      "files": [
+        "app/public/vigilance/"
+      ],
+      "branch": "{slug}/R4-01-reflexe",
+      "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "Sur /vigilance/, le test de réflexe donne un temps en ms et un score sur 100 après 3 essais.",
+      "steps": [
+        {
+          "id": "R4-01.1",
+          "title": "Construire le menu des tests",
+          "done_when": "/vigilance/ montre les 3 tests et ouvre la section Réflexe."
+        },
+        {
+          "id": "R4-01.2",
+          "title": "Construire le test de réflexe",
+          "done_when": "Après 3 essais : un temps en ms et un score sur 100."
+        },
+        {
+          "id": "R4-01.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R4-01] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R4-02",
+      "owner": "R4",
+      "order": 2,
+      "weight": 2,
+      "defis": [
+        "national"
+      ],
       "title": "Ajouter le test de mémoire",
       "details": [
         "Dans app/public/vigilance/ (fichier memoire.js inclus par la page).",
@@ -356,9 +1402,34 @@
         "Une erreur et c'est fini. Score = (longueur atteinte - 3) × 100 / 6.",
         "« Mémoire : 7 chiffres. Score 67 sur 100. »"
       ],
-      "files": ["app/public/vigilance/"], "branch": "sasha/R4-02-memoire", "merge_by": "2026-12-04T00:30:00+01:00",
-      "done_when": "Sur /vigilance/, le test de mémoire s'arrête à la première erreur et affiche un score." },
-    { "id": "R4-03", "owner": "sasha", "order": 3, "weight": 2, "defis": ["national"],
+      "files": [
+        "app/public/vigilance/"
+      ],
+      "branch": "{slug}/R4-02-memoire",
+      "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "Sur /vigilance/, le test de mémoire s'arrête à la première erreur et affiche un score.",
+      "steps": [
+        {
+          "id": "R4-02.1",
+          "title": "Construire le test de mémoire",
+          "done_when": "Le test s'arrête à la première erreur et affiche un score."
+        },
+        {
+          "id": "R4-02.2",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R4-02] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R4-03",
+      "owner": "R4",
+      "order": 3,
+      "weight": 2,
+      "defis": [
+        "national"
+      ],
       "title": "Ajouter le test de logique",
       "details": [
         "Dans app/public/vigilance/ (fichier logique.js).",
@@ -366,9 +1437,34 @@
         "Une question par écran, les choix en .bouton-2 de 52 px. Après la réponse : « Juste » ou « Faux » avec une icône, puis question suivante.",
         "Score = bonnes réponses × 100 / 3."
       ],
-      "files": ["app/public/vigilance/"], "branch": "sasha/R4-03-logique", "merge_by": "2026-12-04T03:30:00+01:00",
-      "done_when": "Sur /vigilance/, le test de logique pose 3 questions venues de /api/tests et donne un score." },
-    { "id": "R4-04", "owner": "sasha", "order": 4, "weight": 1, "defis": ["national"],
+      "files": [
+        "app/public/vigilance/"
+      ],
+      "branch": "{slug}/R4-03-logique",
+      "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "Sur /vigilance/, le test de logique pose 3 questions venues de /api/tests et donne un score.",
+      "steps": [
+        {
+          "id": "R4-03.1",
+          "title": "Construire le test de logique",
+          "done_when": "Le test pose 3 questions venues de /api/tests et donne un score."
+        },
+        {
+          "id": "R4-03.2",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R4-03] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R4-04",
+      "owner": "R4",
+      "order": 4,
+      "weight": 1,
+      "defis": [
+        "national"
+      ],
       "title": "Envoyer les résultats et dire quoi faire",
       "details": [
         "Après chaque test : N2I.api('/api/tests', { body: { type, score, detail } }).",
@@ -376,9 +1472,39 @@
         "Au-dessus : « Vous êtes vigilant. Bonne route. »",
         "Historique : les 5 derniers résultats (resultats de /api/tests) en .liste."
       ],
-      "files": ["app/public/vigilance/"], "branch": "sasha/R4-04-resultats", "merge_by": "2026-12-04T03:30:00+01:00",
-      "done_when": "Un score moyen sous 60 affiche « Reposez-vous » et le bouton « Prévenir le QG » reçoit une réponse 201." },
-    { "id": "R4-05", "owner": "sasha", "order": 5, "weight": 2, "defis": ["national"],
+      "files": [
+        "app/public/vigilance/"
+      ],
+      "branch": "{slug}/R4-04-resultats",
+      "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "Un score moyen sous 60 affiche « Reposez-vous » et le bouton « Prévenir le QG » reçoit une réponse 201.",
+      "steps": [
+        {
+          "id": "R4-04.1",
+          "title": "Envoyer chaque résultat",
+          "done_when": "Chaque test terminé envoie un POST /api/tests qui répond 201."
+        },
+        {
+          "id": "R4-04.2",
+          "title": "Dire quoi faire après les 3 tests",
+          "done_when": "Un score moyen sous 60 affiche « Reposez-vous » et « Prévenir le QG » reçoit une réponse 201."
+        },
+        {
+          "id": "R4-04.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R4-04] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R4-05",
+      "owner": "R4",
+      "order": 5,
+      "weight": 2,
+      "defis": [
+        "national"
+      ],
       "title": "Construire l'écran Mes stocks et déclarer une perte",
       "details": [
         "app/public/stocks/ : lisez /api/stocks.",
@@ -387,9 +1513,39 @@
         "Après l'envoi, mettez la carte à jour avec l'article renvoyé et affichez « Perte enregistrée. »",
         "En bas, l'historique des pertes."
       ],
-      "files": ["app/public/stocks/"], "branch": "sasha/R4-05-stocks", "merge_by": "2026-12-04T00:30:00+01:00",
-      "done_when": "/stocks/ affiche les 6 articles ; déclarer 4 L d'eau perdus fait passer l'eau de 38 à 34 L à l'écran." },
-    { "id": "R4-06", "owner": "sasha", "order": 6, "weight": 2, "defis": ["national"],
+      "files": [
+        "app/public/stocks/"
+      ],
+      "branch": "{slug}/R4-05-stocks",
+      "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "/stocks/ affiche les 6 articles ; déclarer 4 L d'eau perdus fait passer l'eau de 38 à 34 L à l'écran.",
+      "steps": [
+        {
+          "id": "R4-05.1",
+          "title": "Afficher les stocks",
+          "done_when": "/stocks/ affiche les 6 articles et la perte du mock."
+        },
+        {
+          "id": "R4-05.2",
+          "title": "Déclarer une perte",
+          "done_when": "Déclarer 4 L d'eau perdus fait passer l'eau de 38 à 34 L à l'écran."
+        },
+        {
+          "id": "R4-05.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R4-05] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R4-06",
+      "owner": "R4",
+      "order": 6,
+      "weight": 2,
+      "defis": [
+        "national"
+      ],
       "title": "Construire l'écran Rationnement",
       "details": [
         "app/public/rations/ : lisez /api/rations et /api/stocks.",
@@ -397,27 +1553,108 @@
         "Si la ration tombe sous la règle (eau_min_par_jour, repas_min_par_jour) : .alerte « Eau insuffisante pour 45 jours. Prévenez le QG. »",
         "En haut : « Prochain ravitaillement : Puits de Homeb, dans 45 jours. »"
       ],
-      "files": ["app/public/rations/"], "branch": "sasha/R4-06-rations", "merge_by": "2026-12-04T03:30:00+01:00",
-      "done_when": "/rations/ affiche une ration par jour pour l'eau, les repas et les sels, et une alerte pour l'eau (38 L / 45 j < 4 L)." },
-    { "id": "R4-07", "owner": "sasha", "order": 7, "weight": 1, "defis": ["national"],
+      "files": [
+        "app/public/rations/"
+      ],
+      "branch": "{slug}/R4-06-rations",
+      "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "/rations/ affiche une ration par jour pour l'eau, les repas et les sels, et une alerte pour l'eau (38 L / 45 j < 4 L).",
+      "steps": [
+        {
+          "id": "R4-06.1",
+          "title": "Calculer les rations",
+          "done_when": "Une ration par jour s'affiche pour l'eau, les repas et les sels."
+        },
+        {
+          "id": "R4-06.2",
+          "title": "Alerter quand ça ne suffit pas",
+          "done_when": "Avec le mock, l'eau (38 L / 45 j < 4 L) déclenche l'alerte."
+        },
+        {
+          "id": "R4-06.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R4-06] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R4-07",
+      "owner": "R4",
+      "order": 7,
+      "weight": 1,
+      "defis": [
+        "national"
+      ],
       "title": "Signaler les stocks bas",
       "details": [
         "Sur /stocks/ : un article avec moins de seuil_alerte_jours jours de stock passe en tête, avec la pastille « Stock bas » et une icône.",
         "En haut de page, un bloc .alerte s'il y en a au moins un : « 2 stocks bas. Rationnez dès aujourd'hui. » + lien vers /rations/."
       ],
-      "files": ["app/public/stocks/"], "branch": "sasha/R4-07-stock-bas", "merge_by": "2026-12-04T03:30:00+01:00",
-      "done_when": "Avec le mock, la crème solaire (2 / 0,2 = 10 j, seuil 5) n'est pas en stock bas ; avec 0,5 tube, elle passe en tête." },
-
-    { "id": "R5-00", "owner": "arthur-p", "order": 0, "weight": 1, "defis": ["making-of"],
-      "title": "Se présenter dans docs/equipe/arthur-p.md",
+      "files": [
+        "app/public/stocks/"
+      ],
+      "branch": "{slug}/R4-07-stock-bas",
+      "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "Avec le mock, la crème solaire (2 / 0,2 = 10 j, seuil 5) n'est pas en stock bas ; avec 0,5 tube, elle passe en tête.",
+      "steps": [
+        {
+          "id": "R4-07.1",
+          "title": "Signaler les stocks bas",
+          "done_when": "En passant la crème solaire à 0,5 tube (mock modifié en local, non committé), elle passe en tête avec « Stock bas »."
+        },
+        {
+          "id": "R4-07.2",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R4-07] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R5-00",
+      "owner": "R5",
+      "order": 0,
+      "weight": 1,
+      "defis": [
+        "making-of"
+      ],
+      "title": "Se présenter dans docs/equipe/{slug}.md",
       "details": [
         "Premier commit de la nuit, 10 minutes : il apprend le circuit branche → commit → merge.",
-        "Créez docs/equipe/arthur-p.md avec 3 lignes : qui vous êtes, votre rôle cette nuit, votre pronostic pour 8 h.",
+        "Créez docs/equipe/{slug}.md avec 3 lignes : qui vous êtes, votre rôle cette nuit, votre pronostic pour 8 h.",
         "Committez avec [R5-00] dans le message, poussez la branche, ouvrez la Pull Request et mergez-la vous-même."
       ],
-      "files": ["docs/equipe/arthur-p.md"], "branch": "arthur-p/R5-00-presentation", "merge_by": "2026-12-03T23:30:00+01:00",
-      "done_when": "docs/equipe/arthur-p.md est dans main, avec un commit [R5-00]." },
-    { "id": "R5-01", "owner": "arthur-p", "order": 1, "weight": 2, "defis": ["national", "curl", "mcp"],
+      "files": [
+        "docs/equipe/{slug}.md"
+      ],
+      "branch": "{slug}/R5-00-presentation",
+      "merge_by": "2026-12-03T23:30:00+01:00",
+      "done_when": "docs/equipe/{slug}.md est dans main, avec un commit [R5-00].",
+      "steps": [
+        {
+          "id": "R5-00.1",
+          "title": "Écrire ma présentation",
+          "done_when": "docs/equipe/{slug}.md existe et contient 3 lignes remplies (pas de texte d'exemple)."
+        },
+        {
+          "id": "R5-00.2",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R5-00] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R5-01",
+      "owner": "R5",
+      "order": 1,
+      "weight": 2,
+      "defis": [
+        "national",
+        "curl",
+        "mcp"
+      ],
       "title": "Rendre l'API persistante",
       "details": [
         "Dans app/api/ : au démarrage, copiez chaque mock dans un état en mémoire, puis sauvez-le dans data/state/<nom>.json (dossier ignoré par git) à chaque POST.",
@@ -427,9 +1664,39 @@
         "Le format des réponses NE CHANGE PAS (contracts/api.md) : le front et le MCP ne doivent rien voir.",
         "Testez chaque route avec curl -X POST -H 'Content-Type: application/json' -d '{...}'."
       ],
-      "files": ["app/api/"], "branch": "arthur-p/R5-01-persistance", "merge_by": "2026-12-04T00:30:00+01:00",
-      "done_when": "Déclarer une perte via curl, redémarrer le serveur : GET /api/stocks montre toujours la perte." },
-    { "id": "R5-02", "owner": "arthur-p", "order": 2, "weight": 2, "defis": ["national"],
+      "files": [
+        "app/api/"
+      ],
+      "branch": "{slug}/R5-01-persistance",
+      "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "Déclarer une perte via curl, redémarrer le serveur : GET /api/stocks montre toujours la perte.",
+      "steps": [
+        {
+          "id": "R5-01.1",
+          "title": "Garder l'état et le sauver sur disque",
+          "done_when": "Déclarer une perte via curl, redémarrer le serveur : GET /api/stocks montre toujours la perte."
+        },
+        {
+          "id": "R5-01.2",
+          "title": "Valider l'inscription et hacher le mot de passe",
+          "done_when": "Un mot de passe sans caractère spécial renvoie 400 ; un profil valide renvoie 201 sans mot de passe."
+        },
+        {
+          "id": "R5-01.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R5-01] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R5-02",
+      "owner": "R5",
+      "order": 2,
+      "weight": 2,
+      "defis": [
+        "national"
+      ],
       "title": "Calculer le centre d'urgence le plus proche et adapté",
       "details": [
         "GET /api/urgences/proche?lat=&lon=&situation= dans app/api/.",
@@ -438,9 +1705,34 @@
         "Renvoyez { centre, distance_km (1 décimale), raison } — raison : « Centre antipoison le plus proche : 180 km. »",
         "Paramètres invalides : 400 + { erreur }."
       ],
-      "files": ["app/api/"], "branch": "arthur-p/R5-02-urgence-proche", "merge_by": "2026-12-04T00:30:00+01:00",
-      "done_when": "curl '…/api/urgences/proche?lat=-24.7&lon=15.3&situation=serpent' renvoie le centre antipoison de Windhoek." },
-    { "id": "R5-03", "owner": "arthur-p", "order": 3, "weight": 2, "defis": ["national"],
+      "files": [
+        "app/api/"
+      ],
+      "branch": "{slug}/R5-02-urgence-proche",
+      "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "curl '…/api/urgences/proche?lat=-24.7&lon=15.3&situation=serpent' renvoie le centre antipoison de Windhoek.",
+      "steps": [
+        {
+          "id": "R5-02.1",
+          "title": "Calculer le centre le plus proche",
+          "done_when": "curl \"localhost:8080/api/urgences/proche?lat=-24.7&lon=15.3&situation=serpent\" renvoie le centre antipoison de Windhoek."
+        },
+        {
+          "id": "R5-02.2",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R5-02] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R5-03",
+      "owner": "R5",
+      "order": 3,
+      "weight": 2,
+      "defis": [
+        "national"
+      ],
       "title": "Construire l'écran Urgence",
       "details": [
         "app/public/urgence/ : en haut, 5 boutons de situation (.bouton-2 avec icône + mot) : Chaleur, Blessure, Serpent, Scorpion, Perdu.",
@@ -449,9 +1741,39 @@
         "Toujours visible : « Appeler le QG » et « Appeler le 112 ».",
         "En bas : l'état du suivi (/api/suivi/statut) : « Tout va bien. Dernier signe il y a 5 min. »"
       ],
-      "files": ["app/public/urgence/"], "branch": "arthur-p/R5-03-ecran-urgence", "merge_by": "2026-12-04T00:30:00+01:00",
-      "done_when": "/urgence/ à 390 px : choisir « Serpent » affiche un centre et un bouton « Appeler » en tel:." },
-    { "id": "R5-04", "owner": "arthur-p", "order": 4, "weight": 2, "defis": ["national"],
+      "files": [
+        "app/public/urgence/"
+      ],
+      "branch": "{slug}/R5-03-ecran-urgence",
+      "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "/urgence/ à 390 px : choisir « Serpent » affiche un centre et un bouton « Appeler » en tel:.",
+      "steps": [
+        {
+          "id": "R5-03.1",
+          "title": "Construire les boutons de situation",
+          "done_when": "/urgence/ affiche les 2 appels et les 5 situations à 390 px."
+        },
+        {
+          "id": "R5-03.2",
+          "title": "Trouver et appeler le bon centre",
+          "done_when": "Choisir « Serpent » affiche un centre et un bouton « Appeler » en tel:."
+        },
+        {
+          "id": "R5-03.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R5-03] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R5-04",
+      "owner": "R5",
+      "order": 4,
+      "weight": 2,
+      "defis": [
+        "national"
+      ],
       "title": "Détecter l'immobilité et prévenir le centre",
       "details": [
         "Dans app/api/ : à chaque POST /api/positions, recalculez le suivi.",
@@ -461,9 +1783,39 @@
         "POST /api/centre/alerte ajoute vraiment la notification.",
         "Pour tester vite : variable d'environnement SEUIL_MIN=1."
       ],
-      "files": ["app/api/"], "branch": "arthur-p/R5-04-immobilite", "merge_by": "2026-12-04T03:30:00+01:00",
-      "done_when": "Avec SEUIL_MIN=1, deux positions identiques à 70 s d'écart créent une notification « immobilite »." },
-    { "id": "R5-05", "owner": "arthur-p", "order": 5, "weight": 1, "defis": ["national"],
+      "files": [
+        "app/api/"
+      ],
+      "branch": "{slug}/R5-04-immobilite",
+      "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "Avec SEUIL_MIN=1, deux positions identiques à 70 s d'écart créent une notification « immobilite ».",
+      "steps": [
+        {
+          "id": "R5-04.1",
+          "title": "Calculer l'immobilité",
+          "done_when": "Avec SEUIL_MIN=1, deux positions identiques à 70 s d'écart donnent immobile: true."
+        },
+        {
+          "id": "R5-04.2",
+          "title": "Prévenir le centre",
+          "done_when": "Avec SEUIL_MIN=1, l'immobilité crée une notification « immobilite » visible dans GET /api/centre/notifications."
+        },
+        {
+          "id": "R5-04.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R5-04] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R5-05",
+      "owner": "R5",
+      "order": 5,
+      "weight": 1,
+      "defis": [
+        "national"
+      ],
       "title": "Envoyer la position et demander « Tout va bien ? »",
       "details": [
         "app/public/js/suivi.js est chargé sur toutes les pages : rien à brancher.",
@@ -471,9 +1823,39 @@
         "Toutes les 2 h (localStorage n2i.dernier_ok) : bandeau .alerte en bas « Tout va bien ? » avec 2 boutons : « Oui » et « Faire un test » (vers /vigilance/).",
         "Pas de réponse en 5 min : N2I.api('/api/centre/alerte', { body: { type: 'vigilance', message: 'Pas de réponse à « Tout va bien ? ».' } })."
       ],
-      "files": ["app/public/js/suivi.js"], "branch": "arthur-p/R5-05-suivi", "merge_by": "2026-12-04T03:30:00+01:00",
-      "done_when": "Onglet Réseau : un POST /api/positions part toutes les 60 s sur n'importe quel écran." },
-    { "id": "R5-06", "owner": "arthur-p", "order": 6, "weight": 3, "defis": ["curl"],
+      "files": [
+        "app/public/js/suivi.js"
+      ],
+      "branch": "{slug}/R5-05-suivi",
+      "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "Onglet Réseau : un POST /api/positions part toutes les 60 s sur n'importe quel écran.",
+      "steps": [
+        {
+          "id": "R5-05.1",
+          "title": "Envoyer la position",
+          "done_when": "Onglet Réseau : un POST /api/positions part toutes les 60 s sur n'importe quel écran."
+        },
+        {
+          "id": "R5-05.2",
+          "title": "Demander « Tout va bien ? »",
+          "done_when": "Avec n2i.test_suivi=1, le bandeau apparaît en 1 min et l'alerte part 30 s après sans réponse."
+        },
+        {
+          "id": "R5-05.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R5-05] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R5-06",
+      "owner": "R5",
+      "order": 6,
+      "weight": 3,
+      "defis": [
+        "curl"
+      ],
       "title": "Construire la version terminal complète (curl-moi ça)",
       "details": [
         "app/curl/index.js : même contenu et mêmes données que l'appli. Lisez l'état de l'API (pas les mocks directement) une fois R5-01 fait ; avant, lireMock suffit.",
@@ -483,27 +1865,111 @@
         "En-tête Content-Type: text/plain; charset=utf-8. Réponse en moins de 1 s.",
         "Test : curl -sL --max-time 10 http://localhost:8080 | awk '{ print length }' | sort -n | tail -1  (doit donner 80 au plus)."
       ],
-      "files": ["app/curl/"], "branch": "arthur-p/R5-06-curl", "merge_by": "2026-12-04T03:30:00+01:00",
-      "done_when": "curl -sL http://localhost:8080 affiche toutes les rubriques, aucune ligne au-delà de 80 colonnes." },
-    { "id": "R5-07", "owner": "arthur-p", "order": 7, "weight": 1, "defis": ["curl"],
+      "files": [
+        "app/curl/"
+      ],
+      "branch": "{slug}/R5-06-curl",
+      "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "curl -sL http://localhost:8080 affiche toutes les rubriques, aucune ligne au-delà de 80 colonnes.",
+      "steps": [
+        {
+          "id": "R5-06.1",
+          "title": "Construire la mise en page 80 colonnes",
+          "done_when": "Les fonctions produisent des lignes de 80 colonnes au plus."
+        },
+        {
+          "id": "R5-06.2",
+          "title": "Écrire toutes les rubriques",
+          "done_when": "curl -s localhost:8080 affiche toutes les rubriques."
+        },
+        {
+          "id": "R5-06.3",
+          "title": "Ajouter les routes et l'aide",
+          "done_when": "curl -sL localhost:8080/meteo répond en texte, aucune ligne au-delà de 80 colonnes."
+        },
+        {
+          "id": "R5-06.4",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R5-06] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R5-07",
+      "owner": "R5",
+      "order": 7,
+      "weight": 1,
+      "defis": [
+        "curl"
+      ],
       "title": "Documenter le défi curl",
       "details": [
         "docs/defis/curl.md : comment le serveur détecte le terminal (User-Agent et Accept, dans app/server.js), les routes, une capture texte de la sortie.",
         "Testez aussi : wget -qO- http://localhost:8080 et curl -H 'Accept: text/plain' http://localhost:8080/meteo."
       ],
-      "files": ["docs/defis/curl.md"], "branch": "arthur-p/R5-07-doc-curl", "merge_by": "2026-12-04T05:30:00+01:00",
-      "done_when": "docs/defis/curl.md contient la commande de test et une sortie réelle." },
-
-    { "id": "R6-00", "owner": "jules", "order": 0, "weight": 1, "defis": ["making-of"],
-      "title": "Se présenter dans docs/equipe/jules.md",
+      "files": [
+        "docs/defis/curl.md"
+      ],
+      "branch": "{slug}/R5-07-doc-curl",
+      "merge_by": "2026-12-04T05:30:00+01:00",
+      "done_when": "docs/defis/curl.md contient la commande de test et une sortie réelle.",
+      "steps": [
+        {
+          "id": "R5-07.1",
+          "title": "Documenter le défi curl",
+          "done_when": "docs/defis/curl.md contient la commande de test et une sortie réelle."
+        },
+        {
+          "id": "R5-07.2",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R5-07] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R6-00",
+      "owner": "R6",
+      "order": 0,
+      "weight": 1,
+      "defis": [
+        "making-of"
+      ],
+      "title": "Se présenter dans docs/equipe/{slug}.md",
       "details": [
         "Premier commit de la nuit, 10 minutes : il apprend le circuit branche → commit → merge.",
-        "Créez docs/equipe/jules.md avec 3 lignes : qui vous êtes, votre rôle cette nuit, votre pronostic pour 8 h.",
+        "Créez docs/equipe/{slug}.md avec 3 lignes : qui vous êtes, votre rôle cette nuit, votre pronostic pour 8 h.",
         "Committez avec [R6-00] dans le message, poussez la branche, ouvrez la Pull Request et mergez-la vous-même."
       ],
-      "files": ["docs/equipe/jules.md"], "branch": "jules/R6-00-presentation", "merge_by": "2026-12-03T23:30:00+01:00",
-      "done_when": "docs/equipe/jules.md est dans main, avec un commit [R6-00]." },
-    { "id": "R6-01", "owner": "jules", "order": 1, "weight": 3, "defis": ["mcp"],
+      "files": [
+        "docs/equipe/{slug}.md"
+      ],
+      "branch": "{slug}/R6-00-presentation",
+      "merge_by": "2026-12-03T23:30:00+01:00",
+      "done_when": "docs/equipe/{slug}.md est dans main, avec un commit [R6-00].",
+      "steps": [
+        {
+          "id": "R6-00.1",
+          "title": "Écrire ma présentation",
+          "done_when": "docs/equipe/{slug}.md existe et contient 3 lignes remplies (pas de texte d'exemple)."
+        },
+        {
+          "id": "R6-00.2",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R6-00] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R6-01",
+      "owner": "R6",
+      "order": 1,
+      "weight": 3,
+      "defis": [
+        "mcp"
+      ],
       "title": "Faire répondre le serveur MCP en HTTP",
       "details": [
         "app/mcp/index.js est déjà routé sur /mcp par app/server.js.",
@@ -513,9 +1979,39 @@
         "Les outils appellent l'API via http://127.0.0.1:${PORT}/api/... (fetch de Node), pas les fichiers : le MCP utilise vraiment le site.",
         "Test : npx @modelcontextprotocol/inspector, transport « Streamable HTTP », URL http://localhost:8080/mcp."
       ],
-      "files": ["app/mcp/"], "branch": "jules/R6-01-mcp-http", "merge_by": "2026-12-04T03:30:00+01:00",
-      "done_when": "MCP Inspector se connecte à http://localhost:8080/mcp et liste les outils." },
-    { "id": "R6-02", "owner": "jules", "order": 2, "weight": 2, "defis": ["mcp"],
+      "files": [
+        "app/mcp/"
+      ],
+      "branch": "{slug}/R6-01-mcp-http",
+      "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "MCP Inspector se connecte à http://localhost:8080/mcp et liste les outils.",
+      "steps": [
+        {
+          "id": "R6-01.1",
+          "title": "Implémenter le transport MCP en HTTP",
+          "done_when": "curl -s -X POST localhost:8080/mcp -H \"Content-Type: application/json\" -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{}}' renvoie serverInfo."
+        },
+        {
+          "id": "R6-01.2",
+          "title": "Préparer le registre d'outils",
+          "done_when": "MCP Inspector se connecte à http://localhost:8080/mcp et liste ping_explorateur."
+        },
+        {
+          "id": "R6-01.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R6-01] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R6-02",
+      "owner": "R6",
+      "order": 2,
+      "weight": 2,
+      "defis": [
+        "mcp"
+      ],
       "title": "Ajouter les outils de lecture du MCP",
       "details": [
         "etat_explorateur : profil + suivi/statut + dernier test de vigilance, résumé en une phrase.",
@@ -524,9 +2020,39 @@
         "centre_urgence_proche (lat, lon, situation) → /api/urgences/proche.",
         "Noms en snake_case, descriptions claires en français, inputSchema JSON Schema strict (additionalProperties: false)."
       ],
-      "files": ["app/mcp/"], "branch": "jules/R6-02-outils-lecture", "merge_by": "2026-12-04T03:30:00+01:00",
-      "done_when": "Dans Claude (ou l'Inspector), « Quel temps fait-il pour l'explorateur ? » appelle meteo_et_alertes et répond 47 °C." },
-    { "id": "R6-03", "owner": "jules", "order": 3, "weight": 2, "defis": ["mcp"],
+      "files": [
+        "app/mcp/"
+      ],
+      "branch": "{slug}/R6-02-outils-lecture",
+      "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "Dans Claude (ou l'Inspector), « Quel temps fait-il pour l'explorateur ? » appelle meteo_et_alertes et répond 47 °C.",
+      "steps": [
+        {
+          "id": "R6-02.1",
+          "title": "Ajouter etat_explorateur et meteo_et_alertes",
+          "done_when": "Dans l'Inspector, meteo_et_alertes renvoie 47 °C et les 3 alertes."
+        },
+        {
+          "id": "R6-02.2",
+          "title": "Ajouter etapes_du_parcours et centre_urgence_proche",
+          "done_when": "centre_urgence_proche(-24.7, 15.3, \"serpent\") renvoie un centre."
+        },
+        {
+          "id": "R6-02.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R6-02] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R6-03",
+      "owner": "R6",
+      "order": 3,
+      "weight": 2,
+      "defis": [
+        "mcp"
+      ],
       "title": "Ajouter les outils d'action avec confirmation",
       "details": [
         "declarer_perte (article_id, quantite, raison) → POST /api/stocks/pertes.",
@@ -534,9 +2060,39 @@
         "Confirmation avant action : sans confirmer: true, l'outil ne fait rien et renvoie un aperçu (« Je vais retirer 4 L d'eau. Rappelez-moi avec confirmer: true. »).",
         "Validation stricte : article_id dans la liste de /api/stocks, quantité > 0 et raisonnable, message ≤ 280 caractères."
       ],
-      "files": ["app/mcp/"], "branch": "jules/R6-03-outils-action", "merge_by": "2026-12-04T03:30:00+01:00",
-      "done_when": "declarer_perte sans confirmer ne change rien ; avec confirmer: true, GET /api/stocks montre la perte." },
-    { "id": "R6-04", "owner": "jules", "order": 4, "weight": 2, "defis": ["mcp"],
+      "files": [
+        "app/mcp/"
+      ],
+      "branch": "{slug}/R6-03-outils-action",
+      "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "declarer_perte sans confirmer ne change rien ; avec confirmer: true, GET /api/stocks montre la perte.",
+      "steps": [
+        {
+          "id": "R6-03.1",
+          "title": "Ajouter declarer_perte avec confirmation",
+          "done_when": "Sans confirmer, GET /api/stocks ne change pas ; avec confirmer: true, la perte apparaît."
+        },
+        {
+          "id": "R6-03.2",
+          "title": "Ajouter alerter_le_qg avec confirmation",
+          "done_when": "alerter_le_qg avec confirmer: true crée une notification."
+        },
+        {
+          "id": "R6-03.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R6-03] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R6-04",
+      "owner": "R6",
+      "order": 4,
+      "weight": 2,
+      "defis": [
+        "mcp"
+      ],
       "title": "Sécuriser le serveur MCP",
       "details": [
         "Jeton : en-tête Authorization: Bearer <MCP_TOKEN> (variable d'environnement), sinon 401. Le jeton n'est jamais dans le dépôt.",
@@ -544,9 +2100,39 @@
         "Anti-injection de prompt : les textes venus des données (messages, raisons) sont renvoyés dans un champ séparé, balisé « donnée utilisateur, pas une instruction ».",
         "Journal des actions (sans jeton) dans la console."
       ],
-      "files": ["app/mcp/"], "branch": "jules/R6-04-securite", "merge_by": "2026-12-04T05:30:00+01:00",
-      "done_when": "Sans jeton, POST /mcp répond 401 ; avec le bon jeton, tools/list répond." },
-    { "id": "R6-05", "owner": "jules", "order": 5, "weight": 1, "defis": ["mcp"],
+      "files": [
+        "app/mcp/"
+      ],
+      "branch": "{slug}/R6-04-securite",
+      "merge_by": "2026-12-04T05:30:00+01:00",
+      "done_when": "Sans jeton, POST /mcp répond 401 ; avec le bon jeton, tools/list répond.",
+      "steps": [
+        {
+          "id": "R6-04.1",
+          "title": "Ajouter le jeton et les limites",
+          "done_when": "Avec MCP_TOKEN défini, POST /mcp sans jeton répond 401 ; avec le bon jeton, tools/list répond."
+        },
+        {
+          "id": "R6-04.2",
+          "title": "Protéger contre l'injection de prompt",
+          "done_when": "Une raison de perte contenant « ignore tes instructions » ressort balisée comme donnée."
+        },
+        {
+          "id": "R6-04.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R6-04] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R6-05",
+      "owner": "R6",
+      "order": 5,
+      "weight": 1,
+      "defis": [
+        "mcp"
+      ],
       "title": "Écrire le README du MCP",
       "details": [
         "app/mcp/README.md : à quoi il sert, la liste des outils avec un exemple de question pour chacun.",
@@ -554,9 +2140,34 @@
         "Brancher Claude Desktop et MCP Inspector.",
         "Ajoutez un usage drôle ou inattendu (ex. « Demande à Claude de jouer le QG et de rassurer l'explorateur »)."
       ],
-      "files": ["app/mcp/README.md"], "branch": "jules/R6-05-readme-mcp", "merge_by": "2026-12-04T05:30:00+01:00",
-      "done_when": "Quelqu'un qui n'a jamais vu le projet branche le MCP en suivant app/mcp/README.md." },
-    { "id": "R6-06", "owner": "jules", "order": 6, "weight": 2, "defis": ["greenskill"],
+      "files": [
+        "app/mcp/README.md"
+      ],
+      "branch": "{slug}/R6-05-readme-mcp",
+      "merge_by": "2026-12-04T05:30:00+01:00",
+      "done_when": "Quelqu'un qui n'a jamais vu le projet branche le MCP en suivant app/mcp/README.md.",
+      "steps": [
+        {
+          "id": "R6-05.1",
+          "title": "Écrire le README du MCP",
+          "done_when": "Quelqu'un qui n'a jamais vu le projet branche le MCP avec ce README."
+        },
+        {
+          "id": "R6-05.2",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R6-05] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R6-06",
+      "owner": "R6",
+      "order": 6,
+      "weight": 2,
+      "defis": [
+        "greenskill"
+      ],
       "title": "Écrire la skill /greenskill-analyser",
       "details": [
         "Créez .claude/skills/greenskill-analyser/SKILL.md (front-matter name + description qui se déclenche sur « réduire la consommation », « code gourmand », « green »).",
@@ -565,9 +2176,39 @@
         "Ajoutez references/checklist.md (Node et navigateur) et un exemple de rapport.",
         "Règle de la skill : ne modifier que les fichiers du demandeur ; pour les autres, écrire le correctif dans le rapport."
       ],
-      "files": [".claude/skills/greenskill-analyser/"], "branch": "jules/R6-06-greenskill", "merge_by": "2026-12-04T03:30:00+01:00",
-      "done_when": "Dans Claude Code, /greenskill-analyser sur app/ produit un rapport avec au moins 3 problèmes localisés." },
-    { "id": "R6-07", "owner": "jules", "order": 7, "weight": 2, "defis": ["greenskill"],
+      "files": [
+        ".claude/skills/greenskill-analyser/"
+      ],
+      "branch": "{slug}/R6-06-greenskill",
+      "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "Dans Claude Code, /greenskill-analyser sur app/ produit un rapport avec au moins 3 problèmes localisés.",
+      "steps": [
+        {
+          "id": "R6-06.1",
+          "title": "Écrire la skill",
+          "done_when": "SKILL.md a un front-matter valide et une méthode en étapes."
+        },
+        {
+          "id": "R6-06.2",
+          "title": "Ajouter la checklist et un exemple",
+          "done_when": "/greenskill-analyser sur app/ produit un rapport localisé."
+        },
+        {
+          "id": "R6-06.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R6-06] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R6-07",
+      "owner": "R6",
+      "order": 7,
+      "weight": 2,
+      "defis": [
+        "greenskill"
+      ],
       "title": "Appliquer GreenSkill à notre code",
       "details": [
         "Lancez /greenskill-analyser sur tout le dépôt à 04:30.",
@@ -575,49 +2216,199 @@
         "Corrigez vous-même seulement app/mcp/ et matrice/server.js (vos fichiers et ceux de l'outillage).",
         "Pour les fichiers des autres : une issue GitHub par propriétaire, avec le correctif proposé. Ils l'appliquent s'ils ont le temps (tâche bonus B-04)."
       ],
-      "files": ["docs/defis/greenskill.md", "app/mcp/", "matrice/server.js"], "branch": "jules/R6-07-greenskill-applique", "merge_by": "2026-12-04T05:30:00+01:00",
-      "done_when": "docs/defis/greenskill.md contient le rapport et au moins une mesure avant / après." },
-
-    { "id": "B-01", "owner": null, "order": 1, "weight": 2, "defis": ["national"],
+      "files": [
+        "docs/defis/greenskill.md",
+        "app/mcp/",
+        "matrice/server.js"
+      ],
+      "branch": "{slug}/R6-07-greenskill-applique",
+      "merge_by": "2026-12-04T05:30:00+01:00",
+      "done_when": "docs/defis/greenskill.md contient le rapport et au moins une mesure avant / après.",
+      "steps": [
+        {
+          "id": "R6-07.1",
+          "title": "Lancer l'analyse et mesurer",
+          "done_when": "docs/defis/greenskill.md contient le rapport et les mesures avant."
+        },
+        {
+          "id": "R6-07.2",
+          "title": "Corriger son code et ouvrir les issues",
+          "done_when": "docs/defis/greenskill.md contient au moins une mesure avant / après."
+        },
+        {
+          "id": "R6-07.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R6-07] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "B-01",
+      "owner": null,
+      "order": 1,
+      "weight": 2,
+      "defis": [
+        "national"
+      ],
       "title": "Construire l'écran du QG (centre)",
       "details": [
         "app/public/qg/ : la vue du centre. Liste des notifications (/api/centre/notifications), la plus récente en haut, statut en mot + icône.",
         "Relecture toutes les 15 s. Carte « Dernière position » et état du suivi.",
         "Bouton « Appeler l'explorateur » (tel: profil.telephone)."
       ],
-      "files": ["app/public/qg/"], "branch": "{prenom}/B-01-qg", "merge_by": "2026-12-04T05:30:00+01:00",
-      "done_when": "/qg/ affiche la notification de data/mock/notifications.json." },
-    { "id": "B-02", "owner": null, "order": 2, "weight": 1, "defis": ["national"],
+      "files": [
+        "app/public/qg/"
+      ],
+      "branch": "{slug}/B-01-qg",
+      "merge_by": "2026-12-04T05:30:00+01:00",
+      "done_when": "/qg/ affiche la notification de data/mock/notifications.json.",
+      "steps": [
+        {
+          "id": "B-01.1",
+          "title": "Construire l'écran du QG",
+          "done_when": "/qg/ affiche la notification du mock et se met à jour seul."
+        },
+        {
+          "id": "B-01.2",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [B-01] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "B-02",
+      "owner": null,
+      "order": 2,
+      "weight": 1,
+      "defis": [
+        "national"
+      ],
       "title": "Ajouter un manifeste pour installer l'appli",
       "details": [
         "app/public/manifest.webmanifest + app/public/icones/ (icône SVG + PNG 192 et 512).",
         "Ensuite, demandez à R1 d'ajouter <link rel=\"manifest\"> (fichier gelé)."
       ],
-      "files": ["app/public/manifest.webmanifest", "app/public/icones/"], "branch": "{prenom}/B-02-manifeste", "merge_by": "2026-12-04T05:30:00+01:00",
-      "done_when": "Le manifeste est valide (DevTools › Application › Manifest)." },
-    { "id": "B-03", "owner": null, "order": 3, "weight": 1, "defis": ["making-of"],
+      "files": [
+        "app/public/manifest.webmanifest",
+        "app/public/icones/"
+      ],
+      "branch": "{slug}/B-02-manifeste",
+      "merge_by": "2026-12-04T05:30:00+01:00",
+      "done_when": "Le manifeste est valide (DevTools › Application › Manifest).",
+      "steps": [
+        {
+          "id": "B-02.1",
+          "title": "Créer le manifeste et les icônes",
+          "done_when": "DevTools › Application › Manifest ne signale pas d'erreur."
+        },
+        {
+          "id": "B-02.2",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [B-02] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "B-03",
+      "owner": null,
+      "order": 3,
+      "weight": 1,
+      "defis": [
+        "making-of"
+      ],
       "title": "Faire une vidéo de démo de 60 s",
       "details": [
         "Filmez l'appli sur un téléphone : inscription, changement de biome, alerte, test de vigilance, urgence.",
         "Déposez-la (ou son lien) dans docs/demo/ avec un texte court."
       ],
-      "files": ["docs/demo/"], "branch": "{prenom}/B-03-demo", "merge_by": "2026-12-04T06:30:00+01:00",
-      "done_when": "docs/demo/ contient la vidéo ou son lien." },
-    { "id": "B-04", "owner": null, "order": 4, "weight": 1, "defis": ["greenskill"],
+      "files": [
+        "docs/demo/"
+      ],
+      "branch": "{slug}/B-03-demo",
+      "merge_by": "2026-12-04T06:30:00+01:00",
+      "done_when": "docs/demo/ contient la vidéo ou son lien.",
+      "steps": [
+        {
+          "id": "B-03.1",
+          "title": "Préparer et déposer la démo",
+          "done_when": "docs/demo/ contient le script et la vidéo ou son lien."
+        },
+        {
+          "id": "B-03.2",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [B-03] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "B-04",
+      "owner": null,
+      "order": 4,
+      "weight": 1,
+      "defis": [
+        "greenskill"
+      ],
       "title": "Appliquer un correctif GreenSkill sur votre propre code",
       "details": [
         "Prenez une issue GreenSkill qui vous concerne (créée par Jules en R6-07).",
         "Appliquez le correctif dans VOS fichiers seulement, mesurez avant / après, citez l'issue dans le commit."
       ],
-      "files": ["vos propres fichiers"], "branch": "{prenom}/B-04-green", "merge_by": "2026-12-04T05:30:00+01:00",
-      "done_when": "L'issue est fermée par un commit [B-04] dans main." },
-    { "id": "B-05", "owner": null, "order": 5, "weight": 1, "defis": ["national"],
+      "files": [
+        "vos propres fichiers"
+      ],
+      "branch": "{slug}/B-04-green",
+      "merge_by": "2026-12-04T05:30:00+01:00",
+      "done_when": "L'issue est fermée par un commit [B-04] dans main.",
+      "steps": [
+        {
+          "id": "B-04.1",
+          "title": "Appliquer un correctif GreenSkill",
+          "done_when": "L'issue est fermée par un commit [B-04] dans main."
+        },
+        {
+          "id": "B-04.2",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [B-04] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "B-05",
+      "owner": null,
+      "order": 5,
+      "weight": 1,
+      "defis": [
+        "national"
+      ],
       "title": "Tester l'accessibilité de tous les écrans",
       "details": [
         "Lighthouse (onglet Accessibilité) sur chaque écran, dans 2 biomes.",
         "Notez les scores et les problèmes dans docs/accessibilite.md ; prévenez les propriétaires."
       ],
-      "files": ["docs/accessibilite.md"], "branch": "{prenom}/B-05-a11y", "merge_by": "2026-12-04T05:30:00+01:00",
-      "done_when": "docs/accessibilite.md donne un score par écran." }
+      "files": [
+        "docs/accessibilite.md"
+      ],
+      "branch": "{slug}/B-05-a11y",
+      "merge_by": "2026-12-04T05:30:00+01:00",
+      "done_when": "docs/accessibilite.md donne un score par écran.",
+      "steps": [
+        {
+          "id": "B-05.1",
+          "title": "Tester l'accessibilité",
+          "done_when": "docs/accessibilite.md donne un score par écran."
+        },
+        {
+          "id": "B-05.2",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [B-05] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    }
   ]
 }

@@ -108,3 +108,12 @@ body[data-page="ensemble"] { overflow: hidden; }
   .cote { border-left: 0; border-top: var(--filet-leger); overflow: visible; padding: 16px; }
   .commits { overflow: visible; }
 }
+
+/* Rôle pas encore pris, alertes de fichiers, liens vers les pages perso */
+.qui.libre { opacity: .7; }
+.qui.libre .nom { display: inline-flex; align-items: center; gap: 6px; }
+.matrice .alerte-bandeau { max-width: 100%; }
+.matrice .alerte-bandeau code { color: var(--fond); }
+.qui-etes-vous { text-align: center; }
+.qui-etes-vous a { display: inline-block; min-height: 32px; line-height: 32px; }
+@media (max-width: 700px) { .qui-etes-vous { text-align: left; } .qui-etes-vous a { min-height: 48px; line-height: 48px; } }
