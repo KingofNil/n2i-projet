@@ -1,5 +1,40 @@
 [
   {
+    "id": "2026-12-03-22-28-nouvelle-presentation-de-maixent-pour-mieux-le-con",
+    "date": "2026-12-03T22:28:29.505Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Nouvelle présentation de Maixent pour mieux le connaître",
+    "summary": "Maixent, membre de l'équipe, se présente avec un nouveau fichier dédié.",
+    "body": [
+      "Aujourd'hui, un nouveau fichier a été ajouté pour présenter Maixent, un membre clé de l'équipe. Ce document détaille non seulement son parcours, mais aussi son rôle crucial pour la nuit.",
+      "Maixent, étudiant à l'EPSI Lille, s'occupе de l'intégration du serveur MCP avec l'API, ainsi que de sa sécurité, ce qui est essentiel pour garantir le bon fonctionnement de notre infrastructure pendant l'événement.",
+      "Pour ses prévisions, il a un plan audacieux pour interroger notre système sur les conditions météorologiques au Namib. Cela montre à quel point chaque membre est impliqué dans le succès collectif de la mission."
+    ],
+    "highlights": [
+      "Ajout d'un fichier de présentation pour Maixent",
+      "Détails sur son rôle et ses responsabilités",
+      "Plan ambitieux pour interroger notre système"
+    ],
+    "next": "Finaliser la présentation des autres membres de l'équipe",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 1,
+      "insertions": 5,
+      "deletions": 0
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "8f779ecd58fb27954ca708a4ab7b722bd90c4f3c",
+        "short": "8f779ec",
+        "subject": "[R6-00.1] présentation de Maixent (R6 · IA)",
+        "author": "Maixent59",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/8f779ecd58fb27954ca708a4ab7b722bd90c4f3c"
+      }
+    ]
+  },
+  {
     "id": "2026-12-03-22-26-validation-des-inscriptions-et-sauvegarde-des-etat",
     "date": "2026-12-03T22:26:42.334Z",
     "branch": "main",
