@@ -18,6 +18,7 @@
   var erreur = document.getElementById('erreur');
   var erreurTexte = document.getElementById('erreur-texte');
   var ETAPE_MDP = 4;
+  var biomesAffiches = false;
   var mdp = document.getElementById('mot_de_passe');
   var mdpVoir = document.getElementById('mdp-voir');
   var mdpLignes = document.querySelectorAll('#mdp-regles li');
@@ -148,6 +149,12 @@
     continuer.textContent = n === TOTAL ? 'Terminer' : 'Continuer';
     continuer.disabled = false;
     if (n === ETAPE_MDP) verifierMdp(); // désactivé tant qu'une règle manque
+    if (n === TOTAL && !biomesAffiches) {
+      // Étape 5 « Votre terrain » : sélecteur partagé (/reglages/biomes.js).
+      biomesAffiches = true;
+      profil.biome = profil.biome || N2I.biome();
+      afficherBiomes(document.getElementById('biomes'), function (id) { profil.biome = id; });
+    }
     if (focus) sections[n - 1].querySelector('h2').focus();
   }
 

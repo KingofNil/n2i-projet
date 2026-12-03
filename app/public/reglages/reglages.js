@@ -1,5 +1,5 @@
-// Écran « Réglages ». propriétaire : Arthur C., tâche R2-03
-// Données : voir contracts/api.md. Exemple :
-//   N2I.api('/api/meteo').then(function (meteo) { ... }).catch(function (e) { ... e.message ... });
-// Toujours N2I.esc() avant d'insérer du texte dans innerHTML.
+// Écran « Réglages » : choix du biome. propriétaire : Jules, rôle R2
+// Le sélecteur vient de biomes.js (partagé avec l'étape 5 de l'inscription).
 'use strict';
+
+afficherBiomes(document.getElementById('biomes'));

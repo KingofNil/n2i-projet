@@ -7,8 +7,10 @@
 <title>Inscription · Assistant de l'explorateur</title>
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/charte.css">
+<link rel="stylesheet" href="/reglages/biomes.css">
 <link rel="stylesheet" href="inscription.css">
 <script src="/js/app.js"></script>
+<script src="/reglages/biomes.js" defer></script>
 <script src="inscription.js" defer></script>
 </head>
 <body>
@@ -72,7 +74,9 @@
       </ul>
     </section>
     <section class="etape" data-etape="5" aria-labelledby="titre-5" hidden>
-      <h2 id="titre-5" tabindex="-1">Votre biome</h2>
+      <h2 id="titre-5" tabindex="-1">Votre terrain</h2>
+      <p class="aide">Touchez votre biome. Les couleurs changent tout de suite.</p>
+      <div id="biomes"></div>
     </section>
     <div class="actions">
       <div class="alerte" id="erreur" role="alert" hidden>
