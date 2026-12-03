@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-03** · Avancée · [Timothé rejoint la danse avec sa présentation](news/2026-12-03-22-46-timothe-rejoint-la-danse-avec-sa-presentation.md)
 - **2026-12-03** · Avancée · [Présentation d'Arthur C. : un nouveau membre en vue](news/2026-12-03-22-44-presentation-d-arthur-c-un-nouveau-membre-en-vue.md)
 - **2026-12-03** · Avancée · [Ajout de nouveaux outils d'action pour l'équipe sur le terrain](news/2026-12-03-22-42-ajout-de-nouveaux-outils-d-action-pour-l-equipe-su.md)
 - **2026-12-03** · Avancée · [Nouveaux outils ajoutés pour les situations d'urgence et la météo](news/2026-12-03-22-39-nouveaux-outils-ajoutes-pour-les-situations-d-urge.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-03** · Avancée · [Clé SSH pour accès au dépôt privé, fin du jeton GitHub](news/2026-12-03-21-35-cle-ssh-pour-acces-au-depot-prive-fin-du-jeton-git.md)
 - **2026-12-03** · Avancée · [Chaque tâche avance de manière autonome grâce à Git](news/2026-12-03-21-30-chaque-tache-avance-de-maniere-autonome-grace-a-gi.md)
 - **2026-12-03** · Avancée · [Nouvelle charte graphique par biome ajoutée](news/2026-12-03-20-30-nouvelle-charte-graphique-par-biome-ajoutee.md)
-- **2026-12-03** · Avancée · [Ajout de fonctionnalités clés pour l'application](news/2026-12-03-20-26-ajout-de-fonctionnalites-cles-pour-l-application.md)
 <!-- NEWS:END -->
