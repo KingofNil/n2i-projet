@@ -12,8 +12,8 @@ const VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05']; // la première est
 const SERVEUR = { name: 'explorateur', version: '1.0.0' };
 const TAILLE_MAX = 64 * 1024; // un message MCP tient largement dans 64 Ko
 
-// Registre d'outils : nom -> { description, inputSchema, executer(args) }. Rempli en R6-01.2.
-const OUTILS = new Map();
+// Registre d'outils : nom -> { name, description, inputSchema, handler(args) } (voir outils.js).
+const { OUTILS, DESCRIPTIONS, valider } = require('./outils');
 
 const JSON_TYPE = { 'Content-Type': 'application/json; charset=utf-8' };
 
@@ -54,18 +54,22 @@ const METHODES = {
     };
   },
   ping() { return {}; },
-  'tools/list'() {
-    const tools = [];
-    for (const [name, o] of OUTILS) tools.push({ name, description: o.description, inputSchema: o.inputSchema });
-    return { tools };
-  },
+  'tools/list'() { return { tools: DESCRIPTIONS }; },
   async 'tools/call'(params) {
     if (typeof params.name !== 'string') throw { code: -32602, message: 'Paramètre « name » manquant.' };
     const outil = OUTILS.get(params.name);
     if (!outil) throw { code: -32602, message: `Outil inconnu : ${params.name.slice(0, 64)}.` };
     const args = params.arguments === undefined ? {} : params.arguments;
     if (!estObjet(args)) throw { code: -32602, message: 'Les « arguments » doivent être un objet.' };
-    return outil.executer(args);
+    const probleme = valider(outil.inputSchema, args);
+    if (probleme) throw { code: -32602, message: probleme };
+    try {
+      return await outil.handler(args);
+    } catch (e) {
+      // Erreur métier (API en panne, article inconnu…) : c'est un résultat d'outil, lisible par l'IA.
+      if (e && typeof e.outil === 'string') return { content: [{ type: 'text', text: e.outil }], isError: true };
+      throw e;
+    }
   },
 };
 
