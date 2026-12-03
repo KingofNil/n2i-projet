@@ -1,6 +1,6 @@
 // Écran « Inscription » : stepper en 5 étapes. propriétaire : Jules, rôle R2
 // Étapes : 1 Vous joindre, 2 Qui êtes-vous ?, 3 Votre corps, 4 Mot de passe, 5 Biome.
-// Les valeurs saisies restent dans l'objet profil (l'envoi à POST /api/profil viendra en R2-02).
+// Les valeurs saisies restent dans l'objet profil ; « Terminer » les envoie à POST /api/profil.
 // Le mot de passe reste en mémoire seulement : jamais dans localStorage ni dans les logs.
 // Toujours N2I.esc() avant d'insérer du texte dans innerHTML.
 'use strict';
@@ -25,7 +25,7 @@
   // Les 4 règles du contrat : 8 caractères, une majuscule, un chiffre, un caractère spécial.
   var REGLES_MDP = {
     longueur: function (v) { return Array.from(v).length >= 8; },
-    majuscule: function (v) { return /\p{Lu}/u.test(v); },
+    majuscule: function (v) { return /[A-Z]/.test(v); }, // même règle que l'API
     chiffre: function (v) { return /\d/.test(v); },
     special: function (v) { return /[^\p{L}\p{N}\s]/u.test(v); }
   };
@@ -106,13 +106,47 @@
     for (var i = 0; i < champs.length; i++) profil[champs[i].name] = champs[i].name === 'mot_de_passe' ? champs[i].value : champs[i].value.trim();
   }
 
+  function montrerErreur(message) {
+    erreurTexte.textContent = message; // textContent : jamais d'injection HTML
+    erreur.hidden = false;
+  }
+
+  // Fin du stepper : POST /api/profil, puis l'accueil.
+  // Le mot de passe part dans le corps de la requête, mais n'est jamais stocké ni affiché.
+  function envoyer() {
+    var corps = {};
+    for (var cle in profil) corps[cle] = profil[cle];
+    corps.age = Number(profil.age);
+    corps.poids_kg = Number(profil.poids_kg);
+    corps.taille_cm = Number(profil.taille_cm);
+    corps.biome = profil.biome || N2I.biome();
+
+    cacherErreur();
+    continuer.disabled = true;
+    retour.disabled = true;
+    continuer.textContent = 'Envoi en cours…';
+
+    N2I.api('/api/profil', { body: corps }).then(function (reponse) {
+      delete reponse.mot_de_passe; // par sécurité : la réponse ne doit jamais l'avoir
+      N2I.setProfil(reponse);
+      delete profil.mot_de_passe;
+      mdp.value = '';
+      location.href = '/accueil/';
+    }).catch(function (e) {
+      montrerErreur(e.message || "L'envoi a échoué. Réessayez.");
+      continuer.disabled = false;
+      retour.disabled = false;
+      continuer.textContent = 'Terminer';
+    });
+  }
+
   function afficher(n, focus) {
     etape = n;
     for (var i = 0; i < sections.length; i++) sections[i].hidden = (i !== n - 1);
     progression.textContent = 'Étape ' + n + ' sur ' + TOTAL;
     retour.hidden = (n === 1);
     continuer.textContent = n === TOTAL ? 'Terminer' : 'Continuer';
-    continuer.disabled = (n === TOTAL); // l'envoi arrive en R2-02
+    continuer.disabled = false;
     if (n === ETAPE_MDP) verifierMdp(); // désactivé tant qu'une règle manque
     if (focus) sections[n - 1].querySelector('h2').focus();
   }
@@ -123,6 +157,7 @@
     if (!valider()) return; // « Continuer » ne passe pas
     if (etape === ETAPE_MDP && !verifierMdp()) return;
     if (etape < TOTAL) afficher(etape + 1, true);
+    else envoyer();
   });
 
   retour.addEventListener('click', function () {
