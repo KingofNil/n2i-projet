@@ -13,13 +13,76 @@
 </head>
 <body>
 <div class="app">
-  <header class="entete"><h1>Mes stocks</h1></header>
+  <header class="entete">
+    <h1>Mes stocks</h1>
+    <p id="stocks-maj">Chargement des stocks…</p>
+  </header>
+
   <main class="contenu" id="contenu">
-    <div class="page-vide">
-      <p><strong>Écran à construire.</strong></p>
-      <p>Stocks restants, déclarer une perte.</p>
-      <p class="aide">Propriétaire : Sasha · tâche R4-05</p>
+    <div id="stocks-alerte" class="alerte" role="alert" hidden>
+      <svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3L2 20h20L12 3z"/>
+        <path d="M12 10v4"/>
+        <path d="M12 17h.01"/>
+      </svg>
+      <strong id="stocks-alerte-msg"></strong>
     </div>
+    <button type="button" id="stocks-reessayer" class="bouton-2" hidden>Réessayer</button>
+
+    <section id="stocks-articles" class="stocks-articles" aria-label="Articles en stock" aria-live="polite"></section>
+
+    <section id="perte-zone" class="perte-zone" aria-label="Déclarer une perte" hidden>
+      <div id="perte-succes" class="carte perte-etat" role="status" tabindex="-1" hidden>
+        <svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M8.5 12.5l2.5 2.5 4.5-5"/>
+        </svg>
+        <strong>Perte enregistrée.</strong>
+      </div>
+
+      <button type="button" id="perte-ouvrir" class="bouton-2" aria-expanded="false" aria-controls="perte-form">
+        <svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        Déclarer une perte
+      </button>
+
+      <form id="perte-form" class="carte perte-form" novalidate hidden>
+        <h2 id="perte-form-titre" tabindex="-1">Déclarer une perte</h2>
+
+        <div class="champ">
+          <label for="perte-article">Article</label>
+          <select id="perte-article" name="article_id"></select>
+        </div>
+
+        <div class="champ">
+          <label for="perte-quantite">Quantité perdue</label>
+          <input id="perte-quantite" name="quantite" type="number" inputmode="decimal" min="0" step="any" autocomplete="off" aria-describedby="perte-unite">
+          <span id="perte-unite" class="aide"></span>
+        </div>
+
+        <div class="champ">
+          <label for="perte-raison">Raison</label>
+          <input id="perte-raison" name="raison" type="text" maxlength="200" autocomplete="off" placeholder="Ex. : gourde percée">
+        </div>
+
+        <div id="perte-erreur" class="alerte" role="alert" hidden>
+          <svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3L2 20h20L12 3z"/>
+            <path d="M12 10v4"/>
+            <path d="M12 17h.01"/>
+          </svg>
+          <strong id="perte-erreur-msg"></strong>
+        </div>
+
+        <button type="submit" id="perte-enregistrer" class="bouton">Enregistrer la perte</button>
+        <button type="button" id="perte-annuler" class="bouton-2">Annuler</button>
+      </form>
+    </section>
+
+    <section id="stocks-pertes" class="carte" aria-labelledby="pertes-titre" hidden>
+      <h2 id="pertes-titre">Pertes déclarées</h2>
+      <p id="pertes-vide" class="aide" hidden>Aucune perte déclarée.</p>
+      <ul id="pertes-liste" class="liste"></ul>
+    </section>
   </main>
 </div>
 </body>
