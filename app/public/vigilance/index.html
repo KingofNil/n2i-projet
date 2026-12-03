@@ -12,6 +12,7 @@
 <script src="vigilance.js" defer></script>
 <script src="reflexe.js" defer></script>
 <script src="memoire.js" defer></script>
+<script src="logique.js" defer></script>
 </head>
 <body>
 <div class="app">
@@ -142,8 +143,40 @@
     <section id="section-logique" class="section-test" data-section-test="logique" hidden>
       <div class="carte">
         <h2 tabindex="-1">Test de logique</h2>
-        <p>Bientôt disponible.</p>
+        <p id="logique-progression" aria-live="polite">Chargement des questions…</p>
       </div>
+
+      <div id="logique-alerte" class="alerte" role="alert" hidden>
+        <svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3L2 20h20L12 3z"/>
+          <path d="M12 10v4"/>
+          <path d="M12 17h.01"/>
+        </svg>
+        <strong id="logique-alerte-msg"></strong>
+      </div>
+      <button type="button" id="logique-reessayer" class="bouton-2" hidden>Réessayer</button>
+
+      <div id="logique-carte-question" class="carte" hidden>
+        <p id="logique-question" class="logique-question"></p>
+      </div>
+
+      <div id="logique-choix" class="logique-choix"></div>
+
+      <div id="logique-feedback" class="carte" role="status" hidden>
+        <strong id="logique-feedback-msg"></strong>
+      </div>
+
+      <button type="button" id="logique-suivant" class="bouton" hidden>Question suivante</button>
+
+      <div id="logique-resultat" class="carte resultat-test" role="status" hidden>
+        <svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M8.5 12.5l2.5 2.5 4.5-5"/>
+        </svg>
+        <p id="logique-resultat-msg"></p>
+      </div>
+
+      <button type="button" id="logique-refaire" class="bouton-2" hidden>Refaire le test</button>
       <button type="button" class="bouton-2" data-retour>Retour aux tests</button>
     </section>
   </main>

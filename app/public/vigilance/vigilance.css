@@ -121,6 +121,33 @@
   gap: var(--e4);
 }
 
+.logique-question {
+  margin: 0;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.logique-choix {
+  display: grid;
+  gap: var(--e3);
+}
+
+.logique-option {
+  min-height: 52px;
+  height: auto;
+  padding: var(--e2) var(--e4);
+  white-space: normal;
+}
+
+.logique-option.choisie {
+  background: var(--encre);
+  color: var(--surface);
+}
+
+.feedback-juste {
+  font-size: 18px;
+}
+
 .resultat-test {
   display: flex;
   align-items: center;
