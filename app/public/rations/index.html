@@ -13,13 +13,32 @@
 </head>
 <body>
 <div class="app">
-  <header class="entete"><h1>Rationnement</h1></header>
+  <header class="entete">
+    <h1>Rationnement</h1>
+    <p>Ce qu'il vous faut chaque jour.</p>
+  </header>
+
   <main class="contenu" id="contenu">
-    <div class="page-vide">
-      <p><strong>Écran à construire.</strong></p>
-      <p>Combien manger et boire par jour.</p>
-      <p class="aide">Propriétaire : Sasha · tâche R4-06</p>
+    <p id="rations-chargement" class="carte" role="status">Chargement des rations…</p>
+
+    <div id="rations-alerte" class="alerte" role="alert" hidden>
+      <svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3L2 20h20L12 3z"/>
+        <path d="M12 10v4"/>
+        <path d="M12 17h.01"/>
+      </svg>
+      <strong id="rations-alerte-msg"></strong>
     </div>
+    <button type="button" id="rations-reessayer" class="bouton-2" hidden>Réessayer</button>
+
+    <div id="rations-ravitaillement" class="carte rations-ravitaillement" hidden>
+      <svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 21V4M5 4h11l-2 4 2 4H5"/>
+      </svg>
+      <strong id="rations-ravitaillement-texte"></strong>
+    </div>
+
+    <section id="rations-besoins" class="rations-besoins" aria-label="Rations conseillées par jour"></section>
   </main>
 </div>
 </body>
