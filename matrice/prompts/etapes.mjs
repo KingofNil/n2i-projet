@@ -487,11 +487,11 @@ export default {
     etapes: [
       ['Calculer le centre le plus proche', [
         'Dans app/api/ : GET /api/urgences/proche?lat=&lon=&situation=.',
-        'Distance de haversine (rayon 6371 km) vers chaque centre de urgences.',
+        'Distance de haversine (rayon 6371 km) vers chaque centre de urgences ; on prend le plus PROCHE, pas le plus spécialisé.',
         'Garde les centres dont competences contient la situation ; s\'il n\'y en a aucun ou pas de situation, tous.',
-        'Réponse { centre, distance_km (1 décimale), raison } — raison : « Centre antipoison le plus proche : 180 km. »',
+        'Réponse { centre, distance_km (1 décimale), raison } — raison : « Centre le plus proche pour un serpent : 210.7 km. »',
         'lat / lon absents ou hors bornes, situation inconnue : 400 + { erreur }.',
-      ], 'curl "localhost:8080/api/urgences/proche?lat=-24.7&lon=15.3&situation=serpent" renvoie le centre antipoison de Windhoek.'],
+      ], 'curl "localhost:8080/api/urgences/proche?lat=-24.7&lon=15.3&situation=serpent" renvoie l\'Hôpital de Walvis Bay (210.7 km) ; avec situation=scorpion, le Centre antipoison de Windhoek (298.5 km).'],
     ],
   },
   'R5-03': {

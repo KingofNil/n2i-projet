@@ -1702,7 +1702,7 @@
         "GET /api/urgences/proche?lat=&lon=&situation= dans app/api/.",
         "Distance de haversine vers chaque centre de urgences.json.",
         "Gardez les centres dont competences contient la situation ; s'il n'y en a aucun, tous.",
-        "Renvoyez { centre, distance_km (1 décimale), raison } — raison : « Centre antipoison le plus proche : 180 km. »",
+        "Renvoyez { centre, distance_km (1 décimale), raison } — raison : « Centre le plus proche pour un serpent : 210.7 km. »",
         "Paramètres invalides : 400 + { erreur }."
       ],
       "files": [
@@ -1710,12 +1710,12 @@
       ],
       "branch": "{slug}/R5-02-urgence-proche",
       "merge_by": "2026-12-04T00:30:00+01:00",
-      "done_when": "curl '…/api/urgences/proche?lat=-24.7&lon=15.3&situation=serpent' renvoie le centre antipoison de Windhoek.",
+      "done_when": "curl '…/api/urgences/proche?lat=-24.7&lon=15.3&situation=serpent' renvoie l'Hôpital de Walvis Bay (210.7 km) ; avec situation=scorpion, le Centre antipoison de Windhoek (298.5 km).",
       "steps": [
         {
           "id": "R5-02.1",
           "title": "Calculer le centre le plus proche",
-          "done_when": "curl \"localhost:8080/api/urgences/proche?lat=-24.7&lon=15.3&situation=serpent\" renvoie le centre antipoison de Windhoek."
+          "done_when": "curl \"localhost:8080/api/urgences/proche?lat=-24.7&lon=15.3&situation=serpent\" renvoie l'Hôpital de Walvis Bay (210.7 km) ; avec situation=scorpion, le Centre antipoison de Windhoek (298.5 km)."
         },
         {
           "id": "R5-02.2",
