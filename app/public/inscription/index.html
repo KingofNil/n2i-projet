@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- propriétaire : Arthur C., tâche R2-01 — seul Arthur C. modifie ce dossier (app/public/inscription/) -->
+<!-- propriétaire : Jules, rôle R2 (tâches R2-01 à R2-03) — seul R2 modifie ce dossier (app/public/inscription/) -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -13,14 +13,31 @@
 </head>
 <body>
 <div class="app sans-nav">
-  <header class="entete"><h1>Inscription</h1></header>
-  <main class="contenu" id="contenu">
-    <div class="page-vide">
-      <p><strong>Écran à construire.</strong></p>
-      <p>Stepper : contact, identité, corps, mot de passe, biome.</p>
-      <p class="aide">Propriétaire : Arthur C. · tâche R2-01</p>
+  <header class="entete">
+    <h1>Inscription</h1>
+    <p id="progression" aria-live="polite">Étape 1 sur 5</p>
+  </header>
+  <form class="contenu stepper" id="stepper" novalidate>
+    <section class="etape" data-etape="1" aria-labelledby="titre-1">
+      <h2 id="titre-1" tabindex="-1">Vous joindre</h2>
+    </section>
+    <section class="etape" data-etape="2" aria-labelledby="titre-2" hidden>
+      <h2 id="titre-2" tabindex="-1">Qui êtes-vous ?</h2>
+    </section>
+    <section class="etape" data-etape="3" aria-labelledby="titre-3" hidden>
+      <h2 id="titre-3" tabindex="-1">Votre corps</h2>
+    </section>
+    <section class="etape" data-etape="4" aria-labelledby="titre-4" hidden>
+      <h2 id="titre-4" tabindex="-1">Votre mot de passe</h2>
+    </section>
+    <section class="etape" data-etape="5" aria-labelledby="titre-5" hidden>
+      <h2 id="titre-5" tabindex="-1">Votre biome</h2>
+    </section>
+    <div class="actions">
+      <button type="submit" class="bouton" id="continuer">Continuer</button>
+      <button type="button" class="bouton-2" id="retour" hidden>Retour</button>
     </div>
-  </main>
+  </form>
 </div>
 </body>
 </html>

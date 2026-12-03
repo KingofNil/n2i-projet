@@ -1,1 +1,10 @@
-/* Styles propres à l'écran « Inscription ». propriétaire : Arthur C., tâche R2-01 */
+/* Styles propres à l'écran « Inscription ». propriétaire : Jules, rôle R2 */
+
+/* Le formulaire occupe la hauteur restante : les boutons restent en bas. */
+.app.sans-nav { display: flex; flex-direction: column; }
+.stepper { flex: 1; grid-template-rows: auto 1fr; }
+.etape { display: grid; gap: var(--e4); align-content: start; }
+.etape h2:focus { outline: none; }
+.etape h2:focus-visible { outline: 4px solid var(--alerte); outline-offset: 3px; }
+.actions { display: grid; gap: var(--e3); align-self: end; }
+[hidden] { display: none !important; }
