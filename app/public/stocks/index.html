@@ -13,13 +13,29 @@
 </head>
 <body>
 <div class="app">
-  <header class="entete"><h1>Mes stocks</h1></header>
+  <header class="entete">
+    <h1>Mes stocks</h1>
+    <p id="stocks-maj">Chargement des stocks…</p>
+  </header>
+
   <main class="contenu" id="contenu">
-    <div class="page-vide">
-      <p><strong>Écran à construire.</strong></p>
-      <p>Stocks restants, déclarer une perte.</p>
-      <p class="aide">Propriétaire : Sasha · tâche R4-05</p>
+    <div id="stocks-alerte" class="alerte" role="alert" hidden>
+      <svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3L2 20h20L12 3z"/>
+        <path d="M12 10v4"/>
+        <path d="M12 17h.01"/>
+      </svg>
+      <strong id="stocks-alerte-msg"></strong>
     </div>
+    <button type="button" id="stocks-reessayer" class="bouton-2" hidden>Réessayer</button>
+
+    <section id="stocks-articles" class="stocks-articles" aria-label="Articles en stock" aria-live="polite"></section>
+
+    <section id="stocks-pertes" class="carte" aria-labelledby="pertes-titre" hidden>
+      <h2 id="pertes-titre">Pertes déclarées</h2>
+      <p id="pertes-vide" class="aide" hidden>Aucune perte déclarée.</p>
+      <ul id="pertes-liste" class="liste"></ul>
+    </section>
   </main>
 </div>
 </body>

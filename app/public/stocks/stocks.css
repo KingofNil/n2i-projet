@@ -1,1 +1,73 @@
 /* Styles propres à l'écran « Mes stocks ». propriétaire : Sasha, tâche R4-05 */
+
+[hidden] {
+  display: none !important;
+}
+
+.icone-etat {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stocks-articles {
+  display: grid;
+  gap: var(--e3);
+}
+
+.stock-carte {
+  display: grid;
+  gap: var(--e2);
+}
+
+.stock-carte p {
+  margin: 0;
+}
+
+.stock-nom {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  margin: 0;
+  font-size: 20px;
+}
+
+.stock-quantite {
+  display: flex;
+  align-items: baseline;
+  gap: var(--e2);
+  font-family: var(--font-titre);
+  font-weight: 800;
+}
+
+.stock-nombre {
+  font-size: 48px;
+  line-height: 1;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stock-unite {
+  font-size: 22px;
+}
+
+.stock-jours {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  font-weight: 700;
+}
+
+.perte-ligne {
+  align-items: flex-start;
+}
+
+.perte-texte {
+  display: grid;
+  gap: var(--e1);
+}
