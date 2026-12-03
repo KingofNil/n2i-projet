@@ -1,1 +1,3 @@
-/* Styles propres à l'écran « Réglages ». propriétaire : Arthur C., tâche R2-03 */
+/* Styles propres à l'écran « Réglages ». propriétaire : Jules, rôle R2
+   Le sélecteur de biome a ses styles dans biomes.css. */
+#biomes { margin-top: var(--e3); }
