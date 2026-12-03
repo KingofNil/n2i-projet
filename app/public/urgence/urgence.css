@@ -17,3 +17,8 @@
 
 .situations { display: grid; gap: var(--e2); }
 .situations .bouton-2 { justify-content: flex-start; min-height: 56px; }
+/* Situation choisie : aplat plein + le mot reste dans la carte du résultat. */
+.situations .bouton-2[aria-pressed="true"] { background: var(--encre); color: var(--surface); }
+
+#resultat:empty { display: none; }
+#resultat .carte h3 { margin-bottom: var(--e2); }
