@@ -1,5 +1,47 @@
 [
   {
+    "id": "2026-12-03-23-36-mesures-de-memoire-l-appli-reste-bien-en-dessous-d",
+    "date": "2026-12-03T23:36:33.818Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Mesures de mémoire : l'appli reste bien en dessous de la limite",
+    "summary": "Les mesures récentes montrent que notre appli utilise moins de 63 Mo de mémoire, bien en deçà de la limite de 300 Mo.",
+    "body": [
+      "Suite à un engagement de l'équipe, nous avons testé la mémoire utilisée par notre application sur différents écrans. Le résultat est plutôt encourageant : le maximum mesuré est de 62,3 Mo sur l'écran des Réglages, restant sous la barre des 300 Mo fixée. Cela prouve que nos optimisations portent leurs fruits.",
+      "Chaque écran a été mesuré méthodiquement sur un simulateur, et nous avons fait le point sur les techniques utilisées pour atteindre cet excellent résultat. Par exemple, nous n'utilisons aucun framework, et notre approche s'articule uniquement autour de HTML, CSS et JavaScript natifs. Cela minimise le poids de l'application.",
+      "Les détails fournis dans notre nouveau document 'Prends tes ailes' montrent que tous les écrans sont optimisés et que nous avons par ailleurs évité le recours à des images lourdes grâce à l'utilisation de SVG. Cela nous permet de rester agiles et réactifs, tout en offrant une expérience fluide aux utilisateurs."
+    ],
+    "highlights": [
+      "Mémoire maximale mesurée : 62,3 Mo",
+      "Aucun écran n'atteint la limite de 300 Mo",
+      "Optimisations techniques rendues possibles par l'absence de frameworks"
+    ],
+    "next": "Poursuivre les optimisations et préparer la mise en production des dernières améliorations",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 1,
+      "insertions": 66,
+      "deletions": 0
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "d975186b81fcd81ca02a5a9f9a8ee60e834fb9a5",
+        "short": "d975186",
+        "subject": "[R2-08.2] Doc Prends tes ailes : 62 Mo au plus face aux 300 Mo, et nos techniques vérifiées",
+        "author": "KingofNil",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/d975186b81fcd81ca02a5a9f9a8ee60e834fb9a5"
+      },
+      {
+        "sha": "6db1e470e1385436c35aabad9a3e98f05112431e",
+        "short": "6db1e47",
+        "subject": "[R2-08.1] Mémoire mesurée sur les 14 écrans : 62 Mo au plus, sous les 300 Mo",
+        "author": "KingofNil",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/6db1e470e1385436c35aabad9a3e98f05112431e"
+      }
+    ]
+  },
+  {
     "id": "2026-12-03-23-31-ameliorations-des-previsions-meteo-et-alertes",
     "date": "2026-12-03T23:31:45.160Z",
     "branch": "main",

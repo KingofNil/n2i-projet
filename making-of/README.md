@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-03** · Avancée · [Mesures de mémoire : l'appli reste bien en dessous de la limite](news/2026-12-03-23-36-mesures-de-memoire-l-appli-reste-bien-en-dessous-d.md)
 - **2026-12-03** · Avancée · [Améliorations des prévisions météo et alertes](news/2026-12-03-23-31-ameliorations-des-previsions-meteo-et-alertes.md)
 - **2026-12-03** · Avancée · [Des polices allégées et auto-hébergées pour l'appli](news/2026-12-03-23-30-des-polices-allegees-et-auto-hebergees-pour-l-appl.md)
 - **2026-12-03** · Avancée · [Mise à jour de la page À propos : infos enrichies et styles améliorés](news/2026-12-03-23-24-mise-a-jour-de-la-page-a-propos-infos-enrichies-et.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-03** · Avancée · [Un nouveau test de mémoire fait son apparition](news/2026-12-03-23-01-un-nouveau-test-de-memoire-fait-son-apparition.md)
 - **2026-12-03** · Avancée · [Les inscriptions prennent forme : mot de passe en direct](news/2026-12-03-22-58-les-inscriptions-prennent-forme-mot-de-passe-en-di.md)
 - **2026-12-03** · Avancée · [Améliorations du GreenSkill : Checklist et rapport détaillé](news/2026-12-03-22-57-ameliorations-du-greenskill-checklist-et-rapport-d.md)
-- **2026-12-03** · Avancée · [Nouvelles alertes d'immobilité pour le centre d'urgence](news/2026-12-03-22-56-nouvelles-alertes-d-immobilite-pour-le-centre-d-ur.md)
 <!-- NEWS:END -->
