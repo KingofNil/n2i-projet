@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fr" data-biome="desert">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charte graphique explorateur, par biome</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
+<style>
+/* Même charte que charte-graphique.html (v2), mais les 4 couleurs suivent le biome.
+   Rôles fixes : Encre (ex-Olive), Surface (ex-Sable), Fond, Alerte (ex-Rouille).
+   Chaque biome donne ses 4 valeurs ; formes, typo, proportions et ton ne changent jamais. */
+:root,[data-biome=desert]{--encre:#383100;--surface:#FFD0AA;--fond:#F5F5F5;--alerte:#8C3F00}
+[data-biome=montagne]{--encre:#1E2B38;--surface:#D2DEE8;--fond:#F5F6F7;--alerte:#A12A1C}
+[data-biome=jungle]{--encre:#0E3A24;--surface:#CDE8B5;--fond:#F4F6F1;--alerte:#8E1F4A}
+[data-biome=banquise]{--encre:#0B2545;--surface:#CFE6F7;--fond:#F7FAFC;--alerte:#B3261E}
+[data-biome=ocean]{--encre:#00363F;--surface:#BFE6DE;--fond:#F3F7F6;--alerte:#A33A12}
+[data-biome=savane]{--encre:#3A2410;--surface:#F3DC8C;--fond:#F7F5EE;--alerte:#9A1F1F}
+:root{color-scheme:light dark;
+ --filet-c:color-mix(in srgb,var(--encre) 20%,transparent);
+ --bg:light-dark(var(--fond),color-mix(in srgb,var(--encre) 50%,#000));
+ --ink:light-dark(var(--encre),var(--surface));
+ --surf:light-dark(var(--surface),color-mix(in srgb,var(--encre) 80%,#000));
+ --line:light-dark(color-mix(in srgb,var(--encre) 20%,transparent),color-mix(in srgb,var(--surface) 20%,transparent));
+ --acc:light-dark(var(--alerte),color-mix(in srgb,var(--alerte) 50%,#fff))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;transition:background-color .3s}
+h1,h2,h3,.big{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,40px)}h3{font-size:21px}p{margin:0}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+.sec{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,64px);border-top:1px solid var(--line)}
+.sec>header p{font-size:15px;margin-top:12px;max-width:34ch}
+.rows>div{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:132px}
+:focus-visible{outline:4px solid var(--acc);outline-offset:3px}
+@media(max-width:820px){.sec{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.cover{background:var(--encre);color:var(--surface);position:relative;overflow:hidden;min-height:min(78vh,620px);display:flex;align-items:flex-end;transition:background-color .3s}
+.cover svg{position:absolute;inset:0;width:100%;height:100%}
+.cover .in{position:relative;width:100%}
+.cover h1{font-size:clamp(52px,9vw,112px);max-width:12ch}
+.cover p{max-width:38ch;font-size:clamp(18px,2vw,21px);margin-top:20px}
+.cover small{display:block;margin-top:40px;font-size:14px;opacity:.85}
+.cover .bn{color:var(--surface);opacity:.9}
+</style>
+<section class="cover band" aria-label="Couverture">
+  <svg viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="topo" fill="none" stroke="var(--surface)" stroke-opacity=".22" stroke-width="1.3"></g></svg>
+  <div class="in">
+    <h1>Assistant de l'explorateur</h1>
+    <p>Une seule charte, six terrains. Les couleurs suivent le biome : ici, <b class="bn" data-f="nom">Désert</b>.</p>
+    <small>Équipe 120F · EPSI Lille · Nuit de l'Info 2026 · version 3, couleurs par biome</small>
+  </div>
+</section>
+
+<style>
+.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);transition:background-color .3s}
+.toc .scroll{display:flex;gap:6px;padding:8px max(5vw,16px);max-width:calc(1240px + 10vw);margin:0 auto;align-items:center}
+.toc a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:10px 14px;border-radius:999px}
+.toc a:hover{background:var(--surf)}
+.bsel{border-bottom:1px solid var(--line)}
+.bsel .lbl{flex:none;font-weight:700;font-size:15px;margin-right:6px}
+.bbtn{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 8px;border-radius:999px;border:1.5px solid transparent;background:transparent;color:var(--ink);font:700 15px "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.bbtn:hover{background:var(--surf)}
+.bbtn[aria-pressed=true]{border-color:var(--ink)}
+.dots{display:flex;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.dots i{width:10px;height:22px}
+@media(max-width:900px){.toc{position:static}}
+</style>
+<nav class="toc" aria-label="Biome et sections">
+  <div class="scroll bsel" role="group" aria-label="Choisir le biome"><span class="lbl">Biome :</span><span id="bsel" style="display:flex;gap:4px"></span></div>
+  <div class="scroll">
+    <a href="#biomes">Biomes</a><a href="#principes">Principes</a><a href="#couleurs">Couleurs</a><a href="#typo">Typographie</a><a href="#ecran">L'écran annoté</a><a href="#composants">Composants</a><a href="#ton">Ton</a><a href="#acces">Accessibilité</a><a href="#structure">Structure</a><a href="#tokens">Tokens CSS</a>
+  </div>
+</nav>
+
+<style>
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.bcard{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:10px;padding:14px;border-radius:12px;border:1.5px solid var(--line)}
+.bcard:hover{background:var(--surf)}
+.bcard[aria-pressed=true]{border-color:var(--ink)}
+.bcard:focus-visible{outline:4px solid var(--acc);outline-offset:3px}
+.bcard .strip{display:flex;height:56px;border-radius:8px;overflow:hidden}
+.bcard .strip i{display:block}
+.bcard b{font:800 21px/1.1 "Bricolage Grotesque",sans-serif}
+.bcard span{font-size:14px}
+</style>
+<div class="band"><section class="sec in" id="biomes">
+  <header><h2>Biomes</h2><p>L'appli prend le biome du camp (position GPS). L'explorateur peut le changer dans Réglages. Seules les quatre couleurs changent : rôles, proportions, formes, typo et ton restent les mêmes.</p></header>
+  <div class="colwrap" style="display:grid;gap:28px">
+    <div class="bgrid" id="bgrid"></div>
+    <ul class="rules">
+      <li><b>Encre :</b> toujours la couleur la plus sombre du biome. Texte, en-têtes, bouton principal.</li>
+      <li><b>Surface :</b> une teinte claire tirée du terrain (sable, glace, mousse…). Cartes et onglets.</li>
+      <li><b>Fond :</b> presque blanc, à peine teinté. Il domine toujours.</li>
+      <li><b>Alerte :</b> une couleur chaude et sombre, même au pôle ou en mer. Le danger reste reconnaissable d'un biome à l'autre.</li>
+    </ul>
+  </div>
+</section></div>
+
+<style>
+.prin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.prin div{border-top:1px solid var(--line);padding:20px 0 28px}
+.prin p{margin-top:6px}
+@media(max-width:600px){.prin{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="band"><section class="sec in" id="principes">
+  <header><h2>Principes</h2><p>Quatre règles, valables dans tous les biomes. Quand on hésite sur un écran, on revient ici.</p></header>
+  <div class="prin">
+    <div><h3>Lisible d'abord</h3><p>Gros textes, fort contraste, gros boutons. Si on hésite, on grossit.</p></div>
+    <div><h3>Une idée par écran</h3><p>Peu d'éléments, pas de décor. Ce qui n'aide pas l'explorateur part.</p></div>
+    <div><h3>Des mots simples</h3><p>Phrases courtes, pas de jargon, aucune promesse qu'on ne peut pas tenir.</p></div>
+    <div><h3>Jamais la couleur seule</h3><p>Chaque état a aussi une icône et un mot. L'écran doit marcher en noir et blanc, et dans n'importe quel biome.</p></div>
+  </div>
+</section></div>
+
+<style>
+.bar{display:flex;height:140px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.bar div{display:flex;align-items:flex-end;padding:12px 14px;font-size:14px;font-weight:700;white-space:nowrap}
+.sw{width:48px;height:48px;border-radius:8px;flex:none;border:1px solid var(--line)}
+.nm{width:150px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:21px}
+.nm small{display:block;font:400 13px "Atkinson Hyperlegible",sans-serif;opacity:.8}
+.hx{width:90px;font-variant-numeric:tabular-nums;font-size:15px}
+.chip{width:220px;padding:8px 14px;border-radius:8px;font-weight:700;border:1px solid var(--line)}
+.pr{width:190px;font-weight:700}.ra{width:90px;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.no{color:var(--acc);font-weight:700}
+.colwrap{display:grid;gap:36px}
+</style>
+<div class="band"><section class="sec in" id="couleurs">
+  <header><h2>Couleurs</h2><p>Quatre couleurs par biome, pas une de plus. Elles ne pèsent pas pareil : le Fond domine, l'Alerte ne sert qu'en cas d'urgence. Les contrastes ci-dessous sont calculés en direct pour le biome choisi.</p></header>
+  <div class="colwrap">
+    <div class="bar" role="img" id="bar"></div>
+    <div class="rows" id="nuancier"></div>
+    <div><h3>Couples texte et fond</h3><div class="rows" id="couples"></div></div>
+  </div>
+</section></div>
+
+<style>
+.spec{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center}
+.spec .big{font-size:clamp(110px,16vw,180px);line-height:.95}
+.spec>div{flex:1 1 280px;display:grid;gap:8px}
+.spec .l{font-size:20px;line-height:1.4}
+.sc{width:230px;font-size:14px}
+</style>
+<div class="band"><section class="sec in" id="typo">
+  <header><h2>Typographie</h2><p>Identique dans tous les biomes. Bricolage Grotesque pour les titres et les chiffres. Atkinson Hyperlegible pour tout le reste : elle a été dessinée pour les personnes malvoyantes, chaque lettre se distingue.</p></header>
+  <div class="colwrap">
+    <div class="spec"><span class="big" data-f="big">47°</span><div><h2 data-f="msg1">Il fait très chaud.</h2><p class="l" data-f="msg2">Pensez à boire.</p><p style="font-size:15px">Il1 O0 rn m : aucune confusion possible.</p></div></div>
+    <div class="rows" id="echelle"></div>
+  </div>
+</section></div>
+
+<style>
+.ann{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.ph-w{position:relative;padding-right:52px}
+.ph{width:min(390px,78vw);aspect-ratio:390/844;border:8px solid var(--encre);border-radius:52px;overflow:hidden;background:var(--fond);color:var(--encre);position:relative;display:flex;flex-direction:column;font-size:16px}
+.ph-h{background:var(--encre);color:var(--surface);padding:44px 22px 20px;position:relative;overflow:hidden}
+.ph-h svg{position:absolute;inset:0;width:100%;height:100%}
+.ph-h *{position:relative}
+.ph-h small{font-size:13px;opacity:.9}
+.ph-h .big{font-size:clamp(64px,22vw,104px);line-height:1}
+.ph-b{padding:16px;display:grid;gap:12px}
+.ph-n{margin-top:auto;background:var(--surface);border-top:1px solid color-mix(in srgb,var(--encre) 25%,transparent);display:flex;justify-content:space-between;padding:6px 8px 16px}
+.pin{position:absolute;right:0;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--fond);font:700 14px/28px "Atkinson Hyperlegible",sans-serif;text-align:center}
+.pin::before{content:"";position:absolute;right:28px;top:13px;width:24px;height:1.5px;background:var(--acc)}
+.leg{list-style:none;margin:0;padding:0;counter-reset:l}
+.leg li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.leg li::before{counter-increment:l;content:counter(l);grid-row:span 2;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--fond);font-weight:700;font-size:14px;display:grid;place-items:center}
+@media(max-width:820px){.ann{grid-template-columns:minmax(0,1fr)}.ph-w{justify-self:center}}
+</style>
+<div class="band"><section class="sec in" id="ecran">
+  <header><h2>L'écran annoté</h2><p>Les règles se jugent sur un vrai écran. Voici l'accueil dans le biome choisi, construit uniquement avec les composants de la charte. Changez de biome : seules les couleurs et les données bougent.</p></header>
+  <div class="ann">
+    <div class="ph-w">
+      <div class="ph" aria-label="Maquette de l'écran d'accueil">
+        <div class="ph-h">
+          <svg viewBox="0 0 390 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="topo2" fill="none" stroke="var(--surface)" stroke-opacity=".22"></g></svg>
+          <small data-f="lieu">Jour 12 · camp Namib · 14:20</small>
+          <div class="big" data-f="big">47°</div>
+          <p data-f="msg">Il fait très chaud. Pensez à boire.</p>
+        </div>
+        <div class="ph-b">
+          <div class="c-alert" id="alert1"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px" id="cards1"></div>
+          <button class="c-btn" type="button">Appeler le QG</button>
+          <button class="c-btn2" type="button">Voir la météo de demain</button>
+        </div>
+        <div class="ph-n" id="nav1"></div>
+      </div>
+      <span class="pin" style="top:8%">1</span><span class="pin" style="top:17%">2</span><span class="pin" style="top:33%">3</span><span class="pin" style="top:45%">4</span><span class="pin" style="top:58%">5</span><span class="pin" style="top:66%">6</span><span class="pin" style="top:93%">7</span>
+    </div>
+    <ol class="leg">
+      <li><h3>En-tête droit</h3><p>Encre jusqu'au bord, sans arrondi. Courbes de niveau en Surface à 22 %, discrètes. Leur dessin change avec le terrain.</p></li>
+      <li><h3>Le chiffre d'abord</h3><p>La donnée vitale du biome en 112 px : chaleur, froid, houle… Le reste se lit après.</p></li>
+      <li><h3>Alerte</h3><p>Bande Alerte, liseré Encre de 6 px à gauche, icône et phrase courte. Pas d'ombre.</p></li>
+      <li><h3>Cartes</h3><p>Fond Surface plat, rayon 12 px. Ni contour ni ombre : le fond suffit à les détacher.</p></li>
+      <li><h3>Bouton principal</h3><p>Encre plein, 64 px de haut, toute la largeur. Un seul par écran.</p></li>
+      <li><h3>Bouton secondaire</h3><p>Filet Encre de 1,5 px : le seul contour de l'écran.</p></li>
+      <li><h3>Onglets</h3><p>Barre Surface, filet à 25 % en haut. L'onglet actif est Encre, toujours avec icône et mot.</p></li>
+    </ol>
+  </div>
+</section></div>
+
+<style>
+.c-card{background:var(--surface);color:var(--encre);border-radius:12px;padding:14px 16px}
+.c-card h3{font-size:18px}.c-card .v{font:800 30px/1.1 "Bricolage Grotesque",sans-serif;margin:4px 0}.c-card p{font-size:14px}
+.c-alert{background:var(--alerte);color:var(--fond);border-left:6px solid var(--encre);border-radius:12px;padding:12px 14px;display:flex;gap:6px;align-items:flex-start;line-height:1.35}
+.c-btn{width:100%;min-height:64px;border:0;border-radius:12px;background:var(--encre);color:var(--surface);font:800 21px "Bricolage Grotesque",sans-serif;cursor:pointer}
+.c-btn2{width:100%;min-height:52px;border:1.5px solid var(--encre);border-radius:12px;background:transparent;color:var(--encre);font:800 18px "Bricolage Grotesque",sans-serif;cursor:pointer}
+.c-btn:active{background:color-mix(in srgb,var(--encre) 70%,#000)}
+.c-pill{display:inline-block;background:var(--surface);color:var(--encre);border-radius:999px;padding:4px 12px;font-weight:700;font-size:15px}
+.c-item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--filet-c);color:var(--encre)}
+.c-box{width:32px;height:32px;border:1.5px solid var(--encre);border-radius:8px;flex:none;display:grid;place-items:center}
+.c-item.fait .c-box{background:var(--encre)}
+.c-item>span:not(.c-box){flex:1}.c-item b{font-size:15px}.c-item:not(.fait) b{color:var(--alerte)}
+.tab{width:64px;height:58px;border-radius:12px;display:grid;place-items:center;align-content:center;gap:2px;font-weight:700;font-size:13px;color:var(--encre)}
+.tab.on{background:var(--encre);color:var(--surface)}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px}
+.gal>div{display:grid;gap:10px;align-content:start}
+.gal .cap{font-size:14px}
+.demo{background:var(--fond);border-radius:12px;padding:16px;border:1px solid var(--line)}
+.rules{list-style:none;padding:0;margin:0}.rules li{padding:10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:600px){.gal{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="band"><section class="sec in" id="composants">
+  <header><h2>Formes et composants</h2><p>Comme sur une carte papier : des aplats et des filets fins. Pas de contour épais, pas d'ombre décalée. Les composants ne connaissent que les rôles, jamais un code couleur.</p></header>
+  <div class="colwrap">
+    <ul class="rules">
+      <li><b>Surfaces :</b> fond Surface plat, sans contour.</li>
+      <li><b>Ombres :</b> aucune. La hiérarchie vient de la taille et de la couleur.</li>
+      <li><b>Filet Encre de 1,5 px :</b> seulement pour le bouton secondaire et les cases à cocher.</li>
+      <li><b>Séparateurs :</b> filet Encre à 20 %, comme les lignes d'une carte topographique.</li>
+      <li><b>Rayons :</b> 12 px pour les cartes et les boutons, 8 px pour les cases, 999 px pour les pastilles, 0 pour l'en-tête.</li>
+      <li><b>Zones tactiles :</b> 48 px minimum, 64 px pour les actions importantes. Espaces en multiples de 4 px, marge de page 20 px.</li>
+      <li><b>Icônes :</b> traits arrondis de 2,4 px, toujours accompagnés d'un mot.</li>
+    </ul>
+    <div class="gal">
+      <div><p class="cap">Bouton principal : Encre plein, plus foncé quand on appuie.</p><div class="demo"><button class="c-btn" type="button">Appeler le QG</button></div></div>
+      <div><p class="cap">Bouton secondaire : filet de 1,5 px.</p><div class="demo"><button class="c-btn2" type="button">Voir la carte</button></div></div>
+      <div><p class="cap">Carte : fond Surface plat.</p><div class="demo"><div class="c-card"><h3>Température</h3><div class="v" data-f="temp">47 °C</div><p data-f="msg">Il fait très chaud. Pensez à boire.</p></div></div></div>
+      <div><p class="cap">Alerte : bande Alerte, liseré Encre à gauche.</p><div class="demo"><div class="c-alert">⚠&nbsp;<span><b>Orage dans 1 h</b><br>Rentrez au camp.</span></div></div></div>
+      <div><p class="cap">Liste : case de 32 px et un mot, jamais la couleur seule.</p><div class="demo" id="liste1"></div></div>
+      <div><p class="cap">Pastille et onglets.</p><div class="demo" style="display:grid;gap:14px"><span><span class="c-pill">Batterie 82 %</span></span><div style="display:flex;gap:8px" id="tabs1"></div></div></div>
+    </div>
+  </div>
+</section></div>
+
+<style>
+.ton{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
+.ton .h{font-weight:700;font-size:15px;padding-bottom:4px}
+.ton .bad{opacity:.55;text-decoration:line-through;text-decoration-thickness:1.5px}
+@media(max-width:600px){.ton{grid-template-columns:minmax(0,1fr)}.ton .h.yes{display:none}}
+</style>
+<div class="band"><section class="sec in" id="ton">
+  <header><h2>Ton des textes</h2><p>On vouvoie partout. Une phrase fait 10 mots maximum. On dit ce qui se passe, puis quoi faire, avec un verbe d'action : « Voir », « Rentrer au camp », « Appeler le QG ».</p></header>
+  <div class="ton" id="ton1"></div>
+</section></div>
+
+<div class="band"><section class="sec in" id="acces">
+  <header><h2>Accessibilité</h2><p>À vérifier sur chaque écran, dans chaque biome, avant de le fusionner.</p></header>
+  <div class="demo" id="acc1" style="background:transparent;border:0;padding:0"></div>
+</section></div>
+
+<style>
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.flow .c-pill{font-size:16px}
+</style>
+<div class="band"><section class="sec in" id="structure">
+  <header><h2>Structure</h2><p>Navigation en bas avec 5 onglets. Le bouton « Appeler le QG » est toujours sur l'accueil.</p></header>
+  <div class="colwrap">
+    <div class="ph-n" id="nav2" style="max-width:390px;border-radius:12px;padding:8px"></div>
+    <div><h3 style="margin-bottom:12px">Les écrans</h3><div class="flow" id="flow"></div></div>
+  </div>
+</section></div>
+
+<style>
+.code{background:var(--encre);color:var(--surface);border-radius:12px;padding:20px 22px;position:relative}
+.code pre{margin:0;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.copy{position:absolute;top:12px;right:12px;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--surface);background:transparent;color:var(--surface);font:700 15px "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+</style>
+<div class="band"><section class="sec in" id="tokens">
+  <header><h2>Tokens CSS</h2><p>À coller dans <code>css/charte.css</code>. On pose <code>data-biome</code> sur la balise <code>&lt;html&gt;</code> et tout suit. Personne ne retape un code couleur, et aucun composant ne cite un biome.</p></header>
+  <div class="code"><button class="copy" id="copy" type="button">Copier</button><pre id="css"></pre></div>
+</section></div>
+
+<footer class="band" style="border-top:1px solid var(--line);font-size:14px"><div class="in">Charte faite pendant la nuit du 3 au 4 décembre 2026, équipe 120F. Version par biome dérivée de la v2 (Désert = palette d'origine). Contrastes calculés selon la formule WCAG 2.</div></footer>
+
+<script>
+{
+const B={
+ desert:{nom:"Désert",usage:"Dunes, regs, zones arides.",c:[["Olive","#383100"],["Sable","#FFD0AA"],["Fond","#F5F5F5"],["Rouille","#8C3F00"]],
+  lieu:"Jour 12 · camp Namib · 14:20",big:"47°",temp:"47 °C",msg1:"Il fait très chaud.",msg2:"Pensez à boire et restez à l'ombre jusqu'à 17 h.",msg:"Il fait très chaud. Pensez à boire.",
+  alerte:["Un serpent près du camp","Restez dans la tente."],cartes:[["Eau","3,5 L","Assez pour aujourd'hui."],["Vent","22 km/h","Sable ce soir."]],
+  jargon:"« Anomalie thermique détectée »",topo:[1060,250,16,48,1.3,.62]},
+ montagne:{nom:"Montagne",usage:"Au-dessus de 1 500 m, cols, glaciers.",c:[["Ardoise","#1E2B38"],["Glacier","#D2DEE8"],["Neige","#F5F6F7"],["Brique","#A12A1C"]],
+  lieu:"Jour 5 · refuge 3 200 m · 07:40",big:"−8°",temp:"−8 °C",msg1:"Il fait très froid.",msg2:"Couvrez-vous et partez avant 9 h.",msg:"Il fait très froid. Couvrez-vous.",
+  alerte:["Risque d'avalanche fort","Restez sur le sentier."],cartes:[["Altitude","3 200 m","Montez lentement."],["Vent","45 km/h","Rafales au col."]],
+  jargon:"« Instabilité nivologique critique »",topo:[980,330,26,20,2.4,.9]},
+ jungle:{nom:"Jungle",usage:"Forêts tropicales, mangroves.",c:[["Canopée","#0E3A24"],["Mousse","#CDE8B5"],["Brume","#F4F6F1"],["Orchidée","#8E1F4A"]],
+  lieu:"Jour 8 · camp Amazonie · 16:10",big:"31°",temp:"31 °C",msg1:"L'air est très humide.",msg2:"Buvez souvent, même sans soif.",msg:"L'air est très humide. Buvez souvent.",
+  alerte:["La rivière monte","Ne traversez pas."],cartes:[["Eau","2 L","Filtrez avant de boire."],["Pluie","40 mm","Orage vers 18 h."]],
+  jargon:"« Hygrométrie excessive détectée »",topo:[1120,200,14,56,3.7,.7]},
+ banquise:{nom:"Banquise",usage:"Pôles, glace de mer, toundra.",c:[["Nuit polaire","#0B2545"],["Glace","#CFE6F7"],["Givre","#F7FAFC"],["Balise","#B3261E"]],
+  lieu:"Jour 20 · base Arctique · 11:00",big:"−32°",temp:"−32 °C",msg1:"Froid extrême.",msg2:"Couvrez votre visage avant de sortir.",msg:"Froid extrême. Couvrez votre visage.",
+  alerte:["Ours polaire à 2 km","Restez dans la base."],cartes:[["Soleil","4 h","Nuit dès 15 h."],["Vent","60 km/h","Blizzard ce soir."]],
+  jargon:"« Hypothermie potentielle imminente »",topo:[1000,300,12,70,.6,.35]},
+ ocean:{nom:"Océan",usage:"Côtes, îles, navigation.",c:[["Abysse","#00363F"],["Écume","#BFE6DE"],["Embrun","#F3F7F6"],["Corail","#A33A12"]],
+  lieu:"Jour 3 · voilier, Atlantique · 09:15",big:"4 m",temp:"Houle 4 m",msg1:"Mer agitée.",msg2:"Gardez le gilet sur le pont.",msg:"Mer agitée. Gardez le gilet.",
+  alerte:["Tempête dans 3 h","Réduisez la voile."],cartes:[["Eau douce","40 L","Assez pour 6 jours."],["Vent","35 nœuds","Force 7 ce soir."]],
+  jargon:"« Conditions météo-marines dégradées »",topo:[1300,120,18,52,4.9,.5]},
+ savane:{nom:"Savane",usage:"Plaines herbeuses, brousse.",c:[["Écorce","#3A2410"],["Paille","#F3DC8C"],["Craie","#F7F5EE"],["Braise","#9A1F1F"]],
+  lieu:"Jour 6 · camp Serengeti · 12:30",big:"38°",temp:"38 °C",msg1:"Le soleil tape fort.",msg2:"Couvrez votre tête jusqu'à 16 h.",msg:"Le soleil tape fort. Couvrez votre tête.",
+  alerte:["Éléphants au point d'eau","Gardez vos distances."],cartes:[["Eau","5 L","Point d'eau à 3 km."],["Poussière","Forte","Protégez vos yeux."]],
+  jargon:"« Exposition UV non optimale »",topo:[900,280,15,60,5.6,.55]}
+};
+const ROLES=["Encre","Surface","Fond","Alerte"];
+const ICO={Accueil:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',"Météo":'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',Carte:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',Sac:'<path d="M6 8h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2zM9 8V6a3 3 0 0 1 6 0v2M8 14h8"/>',"Tâches":'<path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>'};
+const svg=k=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
+const tabs=(on,list=Object.keys(ICO))=>list.map(k=>`<div class="tab${k===on?' on':''}">${svg(k)}${k}</div>`).join('');
+const $=id=>document.getElementById(id);
+
+// contraste WCAG 2
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+
+// courbes de niveau : contours imbriqués, même forme agrandie à chaque niveau -> ils ne se croisent jamais
+const topo=(g,cx,cy,n,step,seed,flat=.62)=>{
+  const ph=[seed*1.7,seed*2.9,seed*4.3,seed*.8];
+  const f=a=>1+.13*Math.sin(2*a+ph[0])+.07*Math.sin(3*a+ph[1])+.04*Math.sin(5*a+ph[2]);
+  const gg=a=>Math.sin(a+ph[3]);
+  let s='';
+  for(let i=1;i<=n;i++){
+    const pts=[];
+    for(let k=0;k<72;k++){const a=k/72*Math.PI*2;const r=i*step*f(a)+i*step*.08*gg(a);pts.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r*flat])}
+    let d=`M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+    for(let k=0;k<pts.length;k++){const p0=pts[(k-1+72)%72],p1=pts[k],p2=pts[(k+1)%72],p3=pts[(k+2)%72];
+      d+=`C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)},${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)},${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`}
+    s+=`<path d="${d}Z"${i%5===0?' stroke-opacity=".38"':''}/>`;
+  }
+  g.innerHTML=s;
+};
+
+const dots=b=>`<span class="dots" aria-hidden="true">${b.c.map(([,h])=>`<i style="background:${h}"></i>`).join('')}</span>`;
+$('bsel').innerHTML=Object.entries(B).map(([k,b])=>`<button class="bbtn" type="button" data-b="${k}" aria-pressed="false">${dots(b)}${b.nom}</button>`).join('');
+$('bgrid').innerHTML=Object.entries(B).map(([k,b])=>`<button class="bcard" type="button" data-b="${k}" aria-pressed="false"><span class="strip" aria-hidden="true">${b.c.map(([,h],i)=>`<i style="background:${h};flex:${[15,25,55,5][i]}"></i>`).join('')}</span><b>${b.nom}</b><span>${b.usage}<br>${b.c.map(([n])=>n).join(' · ')}</span></button>`).join('');
+
+// statique
+$('nav1').innerHTML=tabs('Accueil');$('nav2').innerHTML=tabs('Accueil');$('tabs1').innerHTML=tabs('Météo',['Accueil','Météo']);
+const check='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--surface)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const item=(t,f)=>`<div class="c-item${f?' fait':''}"><span class="c-box">${f?check:''}</span><span>${t}</span><b>${f?'Fait':'À faire'}</b></div>`;
+$('liste1').innerHTML=item('Nettoyer les panneaux solaires',1)+item('Recharger la radio',0);
+$('acc1').innerHTML='<div style="background:var(--fond);border-radius:12px;padding:4px 16px;border:1px solid var(--line)">'+[
+ "Texte courant en 16 px minimum (17 px conseillé), petit texte en 14 px minimum.",
+ "Contraste 4,5:1 minimum pour le texte, dans les six biomes. Un nouveau biome ne passe que s'il respecte les couples ci-dessus.",
+ "Focus clavier visible : anneau Alerte de 4 px, décalé de 3 px.",
+ "Chaque icône a un mot à côté ou un aria-label.",
+ "Animations courtes, coupées avec prefers-reduced-motion.",
+ "Alerte importante : icône, mot, et si possible vibration ou son.",
+ "Tout se fait d'une main : actions principales en bas de l'écran."].map(t=>item(t,1)).join('')+'</div>';
+$('flow').innerHTML=["Accueil","Météo et alertes","Carte","Mon sac (contrôle de sortie)","Mes tâches","« Tout va bien ? » (vigilance)","Réglages (biome)"].map(e=>`<span class="c-pill">${e}</span>`).join('');
+
+const css=`/* Couleurs : 4 rôles, valeurs par biome.
+   <html data-biome="montagne"> ; sans attribut = désert. */
+${Object.entries(B).map(([k,b],i)=>`${i?'':':root, '}[data-biome="${k}"] {${b.c.map(([n,h],j)=>`\n  --${ROLES[j].toLowerCase()}: ${h}; /* ${n} */`).join('')}\n}`).join('\n')}
+
+:root {
+  /* Typographie */
+  --font-titre: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-texte: "Atkinson Hyperlegible", system-ui, sans-serif;
+
+  /* Formes : aplats et filets, jamais d'ombre */
+  --filet: 1.5px solid var(--encre);
+  --filet-leger: 1px solid color-mix(in srgb, var(--encre) 20%, transparent);
+  --rayon: 12px;
+  --rayon-case: 8px;
+
+  /* Espaces */
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 20px; --e6: 32px;
+}
+
+body { background: var(--fond); color: var(--encre); font: 400 17px/1.5 var(--font-texte); }
+h1, h2, h3 { font-family: var(--font-titre); font-weight: 800; }
+.entete  { background: var(--encre); color: var(--surface); }
+.carte   { background: var(--surface); border-radius: var(--rayon); padding: 18px 20px; }
+.alerte  { background: var(--alerte); color: var(--fond); border-left: 6px solid var(--encre); border-radius: var(--rayon); padding: 12px 14px; }
+.bouton  { background: var(--encre); color: var(--surface); min-height: 64px; border: 0; border-radius: var(--rayon); font: 800 21px var(--font-titre); }
+.bouton-2 { background: none; color: var(--encre); min-height: 52px; border: var(--filet); border-radius: var(--rayon); }
+.pastille { background: var(--surface); border-radius: 999px; padding: 4px 12px; font-weight: 700; }
+.liste li { border-bottom: var(--filet-leger); }
+:focus-visible { outline: 4px solid var(--alerte); outline-offset: 3px; }`;
+$('css').textContent=css;
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(css);$('copy').textContent='Copié'}catch(e){$('copy').textContent='Sélectionnez le code'}setTimeout(()=>$('copy').textContent='Copier',2000)});
+
+const set=k=>{
+  if(!B[k])k='desert';
+  const b=B[k],[E,S,F,A]=b.c.map(([,h])=>h),[nE,nS,nF,nA]=b.c.map(([n])=>n);
+  document.documentElement.dataset.biome=k;
+  document.querySelectorAll('[data-b]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.b===k));
+  document.querySelectorAll('[data-f]').forEach(el=>el.textContent=b[el.dataset.f]);
+  topo($('topo'),...b.topo);
+  const t=b.topo;topo($('topo2'),300,95,Math.ceil(t[2]/2),t[3]*.54,t[4]+.8,t[5]);
+
+  const bar=$('bar');
+  bar.setAttribute('aria-label',`Proportions : ${nF} 55 %, ${nS} 25 %, ${nE} 15 %, ${nA} 5 %`);
+  bar.innerHTML=`<div style="flex:55;background:${F};color:${E}">${nF} 55 %</div><div style="flex:25;background:${S};color:${E}">${nS} 25 %</div><div style="flex:15;background:${E};color:${S}">${nE} 15 %</div><div style="flex:5;background:${A};color:${F};padding-inline:6px">5 %</div>`;
+
+  const use=["Texte, en-têtes, bouton principal.","Cartes, tuiles, barre d'onglets.","Fond de toutes les pages.","Alertes et éléments à traiter. Rien d'autre."];
+  $('nuancier').innerHTML=b.c.map(([n,h],i)=>`<div><span class="sw" style="background:${h}"></span><span class="nm">${n}<small>rôle ${ROLES[i]}</small></span><span class="hx">${h}</span><span style="flex:1 1 200px">${use[i]}</span></div>`).join('');
+
+  const r=(a,c)=>cr(a,c).toFixed(1).replace('.',',')+':1';
+  $('couples').innerHTML=[[E,F,`${nE} sur ${nF}`,"Texte courant"],[E,S,`${nE} sur ${nS}`,"Cartes"],[S,E,`${nS} sur ${nE}`,"En-têtes"],[F,A,`${nF} sur ${nA}`,"Alertes"],[S,A,`${nS} sur ${nA}`,"Seulement en 18 px et plus"],[A,E,`${nA} sur ${nE}`,"Interdit",1]]
+   .map(([t,c,l,u,x])=>{const v=cr(t,c);return `<div><span class="chip" style="color:${t};background:${c}">${b.msg.split('.')[0]}.</span><span class="pr">${l}</span><span class="ra">${r(t,c)}</span><span class="${x||v<4.5?'no':''}" style="flex:1 1 160px">${x?u+' (contraste trop faible)':u}</span></div>`}).join('');
+
+  $('echelle').innerHTML=[["112 / 112 · Bricolage 800","font:800 64px/1 'Bricolage Grotesque'",b.big],["36 / 40 · Bricolage 800","font:800 36px/40px 'Bricolage Grotesque'","Météo et alertes"],["20 / 24 · Bricolage 800","font:800 20px/24px 'Bricolage Grotesque'",b.cartes[0][0]],["17 / 24 · Atkinson 400","font:400 17px/24px 'Atkinson Hyperlegible'",b.cartes[1][2]],["17 / 22 · Atkinson 700","font:700 17px/22px 'Atkinson Hyperlegible'",b.alerte[1]],["14 / 20 · Atkinson 400, minimum","font:400 14px/20px 'Atkinson Hyperlegible'","Mis à jour il y a 2 min"]]
+   .map(([s,f,e])=>`<div style="align-items:baseline"><span class="sc">${s}</span><span style="${f}">${e}</span></div>`).join('');
+
+  $('alert1').innerHTML=`⚠&nbsp;<span><b>${b.alerte[0]}</b><br>${b.alerte[1]}</span>`;
+  $('cards1').innerHTML=b.cartes.map(([h,v,p])=>`<div class="c-card"><h3>${h}</h3><div class="v">${v}</div><p>${p}</p></div>`).join('');
+
+  const pairs=[[b.jargon,`« ${b.msg} »`],["« Optimisez votre sécurité vitale »",`« ${b.alerte[0]} »`],["« Système 100 % fiable »","« Données mises à jour il y a 2 min »"]];
+  $('ton1').innerHTML='<div class="h no">Non</div><div class="h yes">Oui</div>'+pairs.map(([a,c])=>`<div class="c-alert bad">⚠&nbsp;<span>${a}</span></div><div class="c-alert">⚠&nbsp;<span>${c}</span></div>`).join('');
+
+  try{localStorage.setItem('biome',k)}catch(e){}
+  const u=new URL(location.href);u.searchParams.set('biome',k);history.replaceState(null,'',u);
+};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-b]');if(el)set(el.dataset.b)});
+let start=new URLSearchParams(location.search).get('biome');
+if(!start)try{start=localStorage.getItem('biome')}catch(e){}
+set(start||'desert');
+}
+</script>
+</body>
+</html>
