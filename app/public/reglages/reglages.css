@@ -1,3 +1,9 @@
 /* Styles propres à l'écran « Réglages ». propriétaire : Jules, rôle R2
    Le sélecteur de biome a ses styles dans biomes.css. */
 #biomes { margin-top: var(--e3); }
+
+/* Biome selon la position : bouton, puis résultat (icône + phrase). */
+.position { display: grid; gap: var(--e3); margin-top: var(--e3); }
+#position-resultat { display: grid; gap: var(--e3); }
+#position-resultat:empty { display: none; }
+.position-message { display: flex; gap: var(--e2); align-items: center; margin: 0; }
