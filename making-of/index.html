@@ -45,9 +45,24 @@ code{font-size:.9em;overflow-wrap:anywhere}
 <header class="cover"><div class="in">
   <h1>Making-of</h1>
   <p>Le carnet de bord du projet, écrit par une IA à chaque changement poussé sur GitHub : avancées, échecs, correctifs et virages.</p>
-  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>21</span></button></div>
+  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>21</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
 </div></header>
 <main><div class="in">
+
+<article class="news t-correctif" data-type="correctif" id="2026-12-03-22-51-correction-du-calcul-pour-le-centre-d-urgence-le-p">
+  <div class="meta"><span class="tag">Correctif</span><time datetime="2026-12-03T22:51:56.330Z">3 décembre 2026 à 23:51</time><span>branche <code>main</code></span></div>
+  <h2><a href="#2026-12-03-22-51-correction-du-calcul-pour-le-centre-d-urgence-le-p">Correction du calcul pour le centre d&#39;urgence le plus proche</a></h2>
+  <p class="chapo">Une importante correction a été apportée au critère de recherche du centre d&#39;urgence, garantissant des retours précis selon la situation.</p>
+  <p>Aujourd&#39;hui, une correction a été réalisée dans le calcul de la distance vers le centre d&#39;urgence le plus proche. Auparavant, la requête pouvait parfois renvoyer un centre spécialisé plutôt que le plus proche, ce qui n&#39;était pas souhaitable. Cette mise à jour permet désormais de filtrer correctement et de renvoyer le centre pertinent en fonction de la situation de l&#39;utilisateur.</p>
+  <p>Concrètement, le message de réponse a été ajusté pour préciser le centre le plus proche, et des exemples de requête ont été actualisés dans la documentation. Cela améliore la clarté pour l&#39;utilisateur final, tout en garantissant que l&#39;application reste fidèle à son objectif de fournir une assistance rapide et efficace en cas d&#39;urgence.</p>
+  <p>Sur le plan du développement, cette modification a nécessité une révision des fichiers touchés, mais nous n&#39;avons pas eu d&#39;échec majeur dans les workflows. Nous continuons d&#39;apprendre des ajustements nécessaires pour optimiser notre application.</p>
+  <ul class="hl"><li>Correction d&#39;un critère de réponse essentiel</li><li>Meilleure pertinence des centres d&#39;urgence renvoyés</li><li>Documentation mise à jour pour refléter les changements</li></ul>
+  <p class="next"><strong>Et ensuite ?</strong> Continuer les tests sur l&#39;interaction de l&#39;utilisateur avec le système.</p>
+  
+  <details><summary>1 commit(s) · +9 / −9</summary>
+    <ul><li><a href="https://github.com/KingofNil/n2i-projet/commit/e7cd7c9c421c9f5b7d1811f6bb2bce9bfc1c2d07"><code>e7cd7c9</code></a> [R0-09] corrige le critère de R5-02 (serpent → Walvis Bay) (#15) <small>— KingofNil</small></li></ul>
+  </details>
+</article>
 
 <article class="news t-avancee" data-type="avancee" id="2026-12-03-22-50-nouvelle-etape-dans-le-parcours-d-inscription-5-et">
   <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-03T22:50:26.282Z">3 décembre 2026 à 23:50</time><span>branche <code>main</code></span></div>
