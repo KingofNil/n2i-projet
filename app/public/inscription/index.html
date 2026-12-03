@@ -57,6 +57,19 @@
     </section>
     <section class="etape" data-etape="4" aria-labelledby="titre-4" hidden>
       <h2 id="titre-4" tabindex="-1">Votre mot de passe</h2>
+      <div class="champ">
+        <label for="mot_de_passe">Mot de passe</label>
+        <div class="mdp-ligne">
+          <input id="mot_de_passe" name="mot_de_passe" type="password" autocomplete="new-password" aria-describedby="mdp-regles" required>
+          <button type="button" class="bouton-2" id="mdp-voir" aria-controls="mot_de_passe" aria-pressed="false">Afficher</button>
+        </div>
+      </div>
+      <ul class="liste mdp-regles" id="mdp-regles" aria-label="Règles du mot de passe">
+        <li data-regle="longueur"><span class="mdp-icone" aria-hidden="true">✗</span><span>8 caractères au moins :</span> <strong>Manque</strong></li>
+        <li data-regle="majuscule"><span class="mdp-icone" aria-hidden="true">✗</span><span>Une majuscule :</span> <strong>Manque</strong></li>
+        <li data-regle="chiffre"><span class="mdp-icone" aria-hidden="true">✗</span><span>Un chiffre :</span> <strong>Manque</strong></li>
+        <li data-regle="special"><span class="mdp-icone" aria-hidden="true">✗</span><span>Un caractère spécial :</span> <strong>Manque</strong></li>
+      </ul>
     </section>
     <section class="etape" data-etape="5" aria-labelledby="titre-5" hidden>
       <h2 id="titre-5" tabindex="-1">Votre biome</h2>

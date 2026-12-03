@@ -1,6 +1,7 @@
 // Écran « Inscription » : stepper en 5 étapes. propriétaire : Jules, rôle R2
 // Étapes : 1 Vous joindre, 2 Qui êtes-vous ?, 3 Votre corps, 4 Mot de passe, 5 Biome.
 // Les valeurs saisies restent dans l'objet profil (l'envoi à POST /api/profil viendra en R2-02).
+// Le mot de passe reste en mémoire seulement : jamais dans localStorage ni dans les logs.
 // Toujours N2I.esc() avant d'insérer du texte dans innerHTML.
 'use strict';
 
@@ -16,6 +17,40 @@
   var retour = document.getElementById('retour');
   var erreur = document.getElementById('erreur');
   var erreurTexte = document.getElementById('erreur-texte');
+  var ETAPE_MDP = 4;
+  var mdp = document.getElementById('mot_de_passe');
+  var mdpVoir = document.getElementById('mdp-voir');
+  var mdpLignes = document.querySelectorAll('#mdp-regles li');
+
+  // Les 4 règles du contrat : 8 caractères, une majuscule, un chiffre, un caractère spécial.
+  var REGLES_MDP = {
+    longueur: function (v) { return Array.from(v).length >= 8; },
+    majuscule: function (v) { return /\p{Lu}/u.test(v); },
+    chiffre: function (v) { return /\d/.test(v); },
+    special: function (v) { return /[^\p{L}\p{N}\s]/u.test(v); }
+  };
+
+  // Met à jour chaque règle (icône + mot) ; renvoie true si toutes sont OK.
+  function verifierMdp() {
+    var tout = true;
+    for (var i = 0; i < mdpLignes.length; i++) {
+      var ok = REGLES_MDP[mdpLignes[i].getAttribute('data-regle')](mdp.value);
+      mdpLignes[i].classList.toggle('ok', ok);
+      mdpLignes[i].querySelector('.mdp-icone').textContent = ok ? '✓' : '✗';
+      mdpLignes[i].querySelector('strong').textContent = ok ? 'OK' : 'Manque';
+      if (!ok) tout = false;
+    }
+    if (etape === ETAPE_MDP) continuer.disabled = !tout;
+    return tout;
+  }
+
+  mdp.addEventListener('input', verifierMdp);
+  mdpVoir.addEventListener('click', function () {
+    var cache = mdp.type === 'password';
+    mdp.type = cache ? 'text' : 'password';
+    mdpVoir.textContent = cache ? 'Masquer' : 'Afficher';
+    mdpVoir.setAttribute('aria-pressed', String(cache));
+  });
 
   // Règles par champ : renvoie un message (10 mots max.) si la valeur est fausse.
   function entre(min, max, message) {
@@ -68,7 +103,7 @@
   // Garde dans profil les champs nommés de l'étape affichée.
   function memoriser() {
     var champs = sections[etape - 1].querySelectorAll('[name]');
-    for (var i = 0; i < champs.length; i++) profil[champs[i].name] = champs[i].value.trim();
+    for (var i = 0; i < champs.length; i++) profil[champs[i].name] = champs[i].name === 'mot_de_passe' ? champs[i].value : champs[i].value.trim();
   }
 
   function afficher(n, focus) {
@@ -78,6 +113,7 @@
     retour.hidden = (n === 1);
     continuer.textContent = n === TOTAL ? 'Terminer' : 'Continuer';
     continuer.disabled = (n === TOTAL); // l'envoi arrive en R2-02
+    if (n === ETAPE_MDP) verifierMdp(); // désactivé tant qu'une règle manque
     if (focus) sections[n - 1].querySelector('h2').focus();
   }
 
@@ -85,6 +121,7 @@
     e.preventDefault();
     memoriser();
     if (!valider()) return; // « Continuer » ne passe pas
+    if (etape === ETAPE_MDP && !verifierMdp()) return;
     if (etape < TOTAL) afficher(etape + 1, true);
   });
 
