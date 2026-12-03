@@ -1,5 +1,47 @@
 [
   {
+    "id": "2026-12-03-23-04-integration-des-biomes-un-selecteur-qui-change-la-",
+    "date": "2026-12-03T23:04:04.520Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Intégration des biomes : un sélecteur qui change la donne",
+    "summary": "Nous avons ajouté un sélecteur de biomes pour enrichir l'inscription et les réglages, rendant l'interaction plus dynamique.",
+    "body": [
+      "Après l'ajout de nouvelles fonctionnalités d'inscription hier, nous avons intégré un sélecteur de biomes dans l'étape 5 du processus d'inscription, ainsi que sur la page des réglages. Ce sélecteur permet aux utilisateurs de choisir visuellement leur biome, avec des changements de couleur instantanés dans l'application.",
+      "Le code a été significativement enrichi avec de nouveaux fichiers CSS et JavaScript, notamment 'biomes.css' et 'biomes.js', facilitant le rendu et l'affichage dynamique des biomes. Ce système partagé entre l'inscription et les réglages garantit cohérence et réutilisabilité.",
+      "Les ajustements dans le code HTML et CSS ont également amélioré l'accès et la présentation visuelle, rendant l'expérience utilisateur plus fluide et intuitive."
+    ],
+    "highlights": [
+      "Ajout d'un sélecteur de biomes partagé pour l'inscription et les réglages.",
+      "Changements immédiats de couleur pour une expérience utilisateur interactive.",
+      "Structure du code améliorée pour faciliter la maintenance."
+    ],
+    "next": "Poursuivre les tests d'expérience utilisateur et peaufiner le design.",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 7,
+      "insertions": 100,
+      "deletions": 12
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "d1de4fdd66149bc6719d58df77269f368060aa8e",
+        "short": "d1de4fd",
+        "subject": "[R2-03.2] Biomes : sélecteur dans Réglages et à l'étape 5 « Votre terrain » de l'inscription",
+        "author": "KingofNil",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/d1de4fdd66149bc6719d58df77269f368060aa8e"
+      },
+      {
+        "sha": "934b05462bd71841c3231d8ff2b2345a38f1dc62",
+        "short": "934b054",
+        "subject": "[R2-03.1] Biomes : sélecteur partagé afficherBiomes() avec 6 cartes et changement de couleur immédiat",
+        "author": "KingofNil",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/934b05462bd71841c3231d8ff2b2345a38f1dc62"
+      }
+    ]
+  },
+  {
     "id": "2026-12-03-23-02-controle-des-fichiers-une-nouvelle-securite-pour-l",
     "date": "2026-12-03T23:02:47.242Z",
     "branch": "main",

@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-03** · Avancée · [Intégration des biomes : un sélecteur qui change la donne](news/2026-12-03-23-04-integration-des-biomes-un-selecteur-qui-change-la-.md)
 - **2026-12-03** · Avancée · [Contrôle des fichiers : une nouvelle sécurité pour les PR](news/2026-12-03-23-02-controle-des-fichiers-une-nouvelle-securite-pour-l.md)
 - **2026-12-03** · Avancée · [Des améliorations bien ressenties sur l'écran d'accueil !](news/2026-12-03-23-02-des-ameliorations-bien-ressenties-sur-l-ecran-d-ac.md)
 - **2026-12-03** · Avancée · [Un nouveau test de mémoire fait son apparition](news/2026-12-03-23-01-un-nouveau-test-de-memoire-fait-son-apparition.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-03** · Avancée · [Introduction des tests de réflexe : une étape clé franchie](news/2026-12-03-22-49-introduction-des-tests-de-reflexe-une-etape-cle-fr.md)
 - **2026-12-03** · Avancée · [Sécurisation des données et journalisation améliorée](news/2026-12-03-22-48-securisation-des-donnees-et-journalisation-amelior.md)
 - **2026-12-03** · Avancée · [Calcul du centre d'urgence le plus proche enfin opérationnel](news/2026-12-03-22-46-calcul-du-centre-d-urgence-le-plus-proche-enfin-op.md)
-- **2026-12-03** · Avancée · [Timothé rejoint la danse avec sa présentation](news/2026-12-03-22-46-timothe-rejoint-la-danse-avec-sa-presentation.md)
 <!-- NEWS:END -->
