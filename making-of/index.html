@@ -45,9 +45,24 @@ code{font-size:.9em;overflow-wrap:anywhere}
 <header class="cover"><div class="in">
   <h1>Making-of</h1>
   <p>Le carnet de bord du projet, écrit par une IA à chaque changement poussé sur GitHub : avancées, échecs, correctifs et virages.</p>
-  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>7</span></button></div>
+  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>8</span></button></div>
 </div></header>
 <main><div class="in">
+
+<article class="news t-avancee" data-type="avancee" id="2026-12-03-22-05-modification-de-la-gestion-des-ids-dans-les-commit">
+  <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-03T22:05:20.554Z">3 décembre 2026 à 23:05</time><span>branche <code>main</code></span></div>
+  <h2><a href="#2026-12-03-22-05-modification-de-la-gestion-des-ids-dans-les-commit">Modification de la gestion des IDs dans les commits</a></h2>
+  <p class="chapo">Les méthodes de lecture des IDs dans les commits de la matrice ont été clarifiées.</p>
+  <p>Dans un souci de clarté et pour éviter les erreurs, la gestion des IDs dans les commits a été modifiée. Désormais, seuls les IDs présents dans le titre du commit seront pris en compte, rendant caduques les références dans le corps des messages, sauf pour les commits de merge.</p>
+  <p>Cette mise à jour s&#39;accompagne de modifications dans la documentation, notamment dans le fichier README.md, qui explique clairement cette nouvelle convention. L&#39;objectif est de simplifier le suivi des tâches et d&#39;améliorer la lisibilité des commits pour tous les membres de l&#39;équipe.</p>
+  <p>On espère que cette clarification aidera à éviter les confusions qui ont pu survenir par le passé lorsque des exemples d&#39;IDs étaient mentionnés dans les corps de messages.</p>
+  <ul class="hl"><li>Les IDs ne se lisent plus que dans les titres de commit</li><li>Les corps de commit n’impactent plus la validation des tâches</li></ul>
+  <p class="next"><strong>Et ensuite ?</strong> Poursuivre avec des tests pour s&#39;assurer que cette modification ne cause pas d&#39;autres problèmes.</p>
+  
+  <details><summary>1 commit(s) · +6 / −2</summary>
+    <ul><li><a href="https://github.com/KingofNil/n2i-projet/commit/0242c928f864d44310a007c6bcbf45fb71f43b84"><code>0242c92</code></a> [R0-08] Matrice : les IDs se lisent seulement dans le titre du commit <small>— KingofNil</small></li></ul>
+  </details>
+</article>
 
 <article class="news t-avancee" data-type="avancee" id="2026-12-03-22-02-nouveaux-roles-et-prompts-ia-pour-la-matrice-des-t">
   <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-03T22:02:50.355Z">3 décembre 2026 à 23:02</time><span>branche <code>main</code></span></div>

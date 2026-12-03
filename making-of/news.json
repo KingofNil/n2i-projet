@@ -1,5 +1,39 @@
 [
   {
+    "id": "2026-12-03-22-05-modification-de-la-gestion-des-ids-dans-les-commit",
+    "date": "2026-12-03T22:05:20.554Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Modification de la gestion des IDs dans les commits",
+    "summary": "Les méthodes de lecture des IDs dans les commits de la matrice ont été clarifiées.",
+    "body": [
+      "Dans un souci de clarté et pour éviter les erreurs, la gestion des IDs dans les commits a été modifiée. Désormais, seuls les IDs présents dans le titre du commit seront pris en compte, rendant caduques les références dans le corps des messages, sauf pour les commits de merge.",
+      "Cette mise à jour s'accompagne de modifications dans la documentation, notamment dans le fichier README.md, qui explique clairement cette nouvelle convention. L'objectif est de simplifier le suivi des tâches et d'améliorer la lisibilité des commits pour tous les membres de l'équipe.",
+      "On espère que cette clarification aidera à éviter les confusions qui ont pu survenir par le passé lorsque des exemples d'IDs étaient mentionnés dans les corps de messages."
+    ],
+    "highlights": [
+      "Les IDs ne se lisent plus que dans les titres de commit",
+      "Les corps de commit n’impactent plus la validation des tâches"
+    ],
+    "next": "Poursuivre avec des tests pour s'assurer que cette modification ne cause pas d'autres problèmes.",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 2,
+      "insertions": 6,
+      "deletions": 2
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "0242c928f864d44310a007c6bcbf45fb71f43b84",
+        "short": "0242c92",
+        "subject": "[R0-08] Matrice : les IDs se lisent seulement dans le titre du commit",
+        "author": "KingofNil",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/0242c928f864d44310a007c6bcbf45fb71f43b84"
+      }
+    ]
+  },
+  {
     "id": "2026-12-03-22-02-nouveaux-roles-et-prompts-ia-pour-la-matrice-des-t",
     "date": "2026-12-03T22:02:50.355Z",
     "branch": "main",
