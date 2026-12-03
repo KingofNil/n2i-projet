@@ -12,6 +12,7 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 
 const MOCK = path.join(__dirname, '..', '..', 'data', 'mock');
 const STATE = path.join(__dirname, '..', '..', 'data', 'state');
@@ -26,12 +27,16 @@ const MAX_PERTES = 500;
 
 const etat = new Map();
 
+// Ressources sans mock : état de départ vide (comptes = identifiants, jamais servis en GET).
+const DEPART = { comptes: { comptes: {} } };
+
 function charger(nom) {
   const fichierEtat = path.join(STATE, nom + '.json');
   if (fs.existsSync(fichierEtat)) {
     try { return JSON.parse(fs.readFileSync(fichierEtat, 'utf8')); }
     catch { console.error(`État illisible (${nom}.json) : retour au mock.`); }
   }
+  if (DEPART[nom]) return structuredClone(DEPART[nom]);
   return JSON.parse(fs.readFileSync(path.join(MOCK, nom + '.json'), 'utf8'));
 }
 
@@ -52,7 +57,7 @@ function sauver(nom) {
     await fs.promises.mkdir(STATE, { recursive: true });
     const cible = path.join(STATE, nom + '.json');
     const tmp = cible + '.tmp';
-    await fs.promises.writeFile(tmp, JSON.stringify(lireEtat(nom)));
+    await fs.promises.writeFile(tmp, JSON.stringify(lireEtat(nom)), { mode: 0o600 });
     await fs.promises.rename(tmp, cible);
   });
   files.set(nom, suite.catch(() => {}));
@@ -101,6 +106,33 @@ function garderDerniers(liste, max) {
 
 const TYPES_TEST = ['reflexe', 'memoire', 'logique'];
 const TYPES_ALERTE = ['immobilite', 'vigilance', 'manuelle', 'sos'];
+const BIOMES = ['desert', 'montagne', 'jungle', 'banquise', 'ocean', 'savane'];
+
+// Hash scrypt avec sel aléatoire (asynchrone : ne bloque pas le serveur).
+function hacher(motDePasse) {
+  return new Promise((ok, ko) => {
+    const sel = crypto.randomBytes(16);
+    crypto.scrypt(motDePasse, sel, 64, (err, cle) => err ? ko(err) : ok({ algo: 'scrypt', sel: sel.toString('hex'), hash: cle.toString('hex') }));
+  });
+}
+
+// Valide l'inscription. Renvoie une phrase d'erreur, ou null si tout est bon.
+function erreurProfil(c) {
+  if (!estTexte(c.email, 120) || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.email.trim())) return "L'adresse mail est invalide.";
+  if (!estTexte(c.telephone, 25) || !/^\+?[\d\s.-]+$/.test(c.telephone) || c.telephone.replace(/\D/g, '').length < 10) return 'Le téléphone doit avoir 10 chiffres au moins.';
+  if (!estTexte(c.nom, 60)) return 'Le nom est obligatoire.';
+  if (!estTexte(c.prenom, 60)) return 'Le prénom est obligatoire.';
+  if (!Number.isInteger(c.age) || c.age < 16 || c.age > 99) return "L'âge doit être entre 16 et 99 ans.";
+  if (!estNombre(c.poids_kg) || c.poids_kg < 30 || c.poids_kg > 250) return 'Le poids doit être entre 30 et 250 kg.';
+  if (!estNombre(c.taille_cm) || c.taille_cm < 100 || c.taille_cm > 230) return 'La taille doit être entre 100 et 230 cm.';
+  if (!BIOMES.includes(c.biome)) return 'Le biome est inconnu.';
+  const m = c.mot_de_passe;
+  if (typeof m !== 'string' || m.length < 8 || m.length > 128) return 'Le mot de passe doit avoir 8 caractères au moins.';
+  if (!/[A-Z]/.test(m)) return 'Le mot de passe doit avoir une majuscule.';
+  if (!/\d/.test(m)) return 'Le mot de passe doit avoir un chiffre.';
+  if (!/[^A-Za-z0-9]/.test(m)) return 'Le mot de passe doit avoir un caractère spécial.';
+  return null;
+}
 
 // ---------- Routes ----------
 
@@ -204,12 +236,25 @@ module.exports = async function api(req, res, url) {
       return json(res, code, reponse);
     }
 
-    // Pas encore persistants : réponses au bon format, sans rien garder.
+    if (route === 'profil') {
+      const err = erreurProfil(corps);
+      if (err) return erreur(res, 400, err);
+      const email = corps.email.trim().toLowerCase();
+      lireEtat('comptes').comptes[email] = await hacher(corps.mot_de_passe);
+      // Le profil ne reprend que les champs du contrat : ni mot de passe, ni hash.
+      const ancien = lireEtat('profil');
+      const profil = {
+        id: ancien.id, email, telephone: corps.telephone.trim(), nom: corps.nom.trim(), prenom: corps.prenom.trim(),
+        age: corps.age, poids_kg: corps.poids_kg, taille_cm: corps.taille_cm, biome: corps.biome,
+        inscrit_le: maintenant, mission: ancien.mission,
+      };
+      etat.set('profil', profil);
+      await Promise.all([sauver('comptes'), sauver('profil')]);
+      return json(res, 201, profil);
+    }
+
+    // Pas encore persistant : réponse au bon format, sans rien garder.
     switch (route) {
-      case 'profil': {
-        const { mot_de_passe, ...profil } = corps; // le mot de passe n'est jamais renvoyé
-        return json(res, 201, { ...lireEtat('profil'), ...profil });
-      }
       case 'parcours':
         return json(res, 201, { ...lireEtat('parcours'), ...(corps.description ? { description: corps.description } : {}) });
       default:
