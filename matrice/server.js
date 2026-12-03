@@ -4,7 +4,8 @@
 // Variables d'environnement (ou fichier ENV_FILE, par défaut ~/n2i/.env) :
 //   MATRICE_USER, MATRICE_PASS  obligatoires (authentification basique)
 //   PORT=8420  REPO_URL  REPO_DIR=~/n2i/repo  FETCH_EVERY=30 (s)
-//   GITHUB_TOKEN (dépôt privé, lecture seule)  HOOK_SECRET (webhook GitHub, optionnel)
+//   SSH_KEY (clé de déploiement lecture seule, avec REPO_URL=git@github.com:…)  ou GITHUB_TOKEN (https)
+//   HOOK_SECRET (webhook GitHub, optionnel)
 
 'use strict';
 const http = require('node:http');
@@ -29,6 +30,7 @@ const C = {
   repoDir: process.env.REPO_DIR || path.join(os.homedir(), 'n2i', 'repo'),
   every: Math.max(10, Number(process.env.FETCH_EVERY) || 30) * 1000,
   token: process.env.GITHUB_TOKEN || '',
+  sshKey: process.env.SSH_KEY ? process.env.SSH_KEY.replace(/^~(?=\/)/, os.homedir()) : '',
   hookSecret: process.env.HOOK_SECRET || '',
   user: process.env.MATRICE_USER || '',
   pass: process.env.MATRICE_PASS || '',
@@ -46,6 +48,7 @@ const masquer = (s) => (C.token ? String(s).split(C.token).join('***') : String(
 // Le jeton passe par GIT_CONFIG_* (en-tête HTTP) : jamais dans l'URL, la ligne de commande ni .git/config.
 function gitEnv() {
   const env = { ...process.env, GIT_TERMINAL_PROMPT: '0', LC_ALL: 'C' };
+  if (C.sshKey) env.GIT_SSH_COMMAND = 'ssh -i "' + C.sshKey + '" -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o BatchMode=yes';
   if (C.token) {
     env.GIT_CONFIG_COUNT = '1';
     env.GIT_CONFIG_KEY_0 = 'http.https://github.com/.extraheader';
@@ -62,7 +65,7 @@ function git(args, opts = {}) {
   });
 }
 async function preparerDepot() {
-  if (fs.existsSync(path.join(C.repoDir, '.git'))) return;
+  if (fs.existsSync(path.join(C.repoDir, '.git'))) { await git(['remote', 'set-url', 'origin', C.repoUrl]); return; }
   fs.mkdirSync(C.repoDir, { recursive: true });
   await git(['init', '-q']);
   await git(['remote', 'add', 'origin', C.repoUrl]);
@@ -243,7 +246,7 @@ const serveur = http.createServer((req, res) => {
 
 (async () => {
   try { await preparerDepot(); } catch (e) { log('Préparation du dépôt impossible :', masquer(e.message)); }
-  serveur.listen(C.port, () => log('Matrice prête sur le port ' + C.port + ', dépôt ' + C.repoDir + (C.token ? ' (avec jeton)' : '')));
+  serveur.listen(C.port, () => log('Matrice prête sur le port ' + C.port + ', dépôt ' + C.repoDir + (C.sshKey ? ' (clé SSH)' : C.token ? ' (avec jeton)' : '')));
   await rafraichir('démarrage');
   setInterval(() => rafraichir('polling'), C.every).unref();
 })();

@@ -53,7 +53,8 @@ Sans `MATRICE_USER` et `MATRICE_PASS`, le serveur **refuse de démarrer**.
 | `REPO_URL` | `https://github.com/KingofNil/n2i-projet.git` | dépôt suivi |
 | `REPO_DIR` | `~/n2i/repo` | clone local (créé s'il manque) |
 | `FETCH_EVERY` | `30` | secondes entre deux fetch |
-| `GITHUB_TOKEN` | — | jeton lecture seule (dépôt privé), passé en en-tête HTTP, jamais écrit ni affiché |
+| `SSH_KEY` | — | clé de déploiement **lecture seule** (dépôt privé) ; à utiliser avec `REPO_URL=git@github.com:KingofNil/n2i-projet.git` |
+| `GITHUB_TOKEN` | — | alternative en https : jeton lecture seule, passé en en-tête HTTP, jamais écrit ni affiché |
 | `HOOK_SECRET` | — | active `POST /hook` |
 | `ENV_FILE` | `~/n2i/.env` | fichier `CLE=valeur` lu au démarrage (l'environnement a priorité) |
 
@@ -70,7 +71,9 @@ ssh half 'pm2 start ~/n2i/matrice/server.js --name matrice --cwd ~/n2i -o ~/n2i/
 ssh half 'sudo ufw allow 8420/tcp'
 ```
 
-`~/n2i/.env` (créé à la main, `chmod 600`) contient `GITHUB_TOKEN`, `MATRICE_USER`, `MATRICE_PASS` et éventuellement `HOOK_SECRET`.
+Accès au dépôt privé : clé de déploiement lecture seule `~/.ssh/n2i_deploy` sur le VPS, déclarée dans GitHub › Settings › Deploy keys (« matrice VPS »).
+
+`~/n2i/.env` (`chmod 600`, jamais dans le dépôt) contient `MATRICE_USER`, `MATRICE_PASS`, `REPO_URL=git@github.com:KingofNil/n2i-projet.git`, `SSH_KEY=~/.ssh/n2i_deploy` et éventuellement `HOOK_SECRET`.
 
 - **Redémarrer** : `ssh half 'pm2 restart matrice'`
 - **Logs** : `ssh half 'pm2 logs matrice --lines 50'` (ou `~/n2i/logs/`)
