@@ -22,14 +22,16 @@ Le carnet de bord du projet, **écrit automatiquement par une IA** à chaque cha
 ## Mise en place
 
 1. Sur GitHub : **Settings › Secrets and variables › Actions › New repository secret**
-   - `OPENAI_API_KEY` : votre clé OpenAI.
-2. (Optionnel) onglet **Variables** : `OPENAI_MODEL` (défaut `gpt-4o-mini`).
-3. **Settings › Actions › General › Workflow permissions** : cocher *Read and write permissions*.
-4. Pousser sur `main`. La news apparaît quelques secondes plus tard.
+   - `API_OPENAI_KEY` : votre clé OpenAI ;
+   - `API_OPENAI_MODEL` : le modèle à utiliser, ex. `gpt-4o-mini` (optionnel, c'est la valeur par défaut).
+2. **Settings › Actions › General › Workflow permissions** : cocher *Read and write permissions*.
+3. Pousser sur `main`. La news apparaît quelques secondes plus tard.
 
 Lancement manuel : onglet **Actions › Making-of (news IA) › Run workflow** (avec une plage git optionnelle, ex. `2ee1845..HEAD` pour raconter tout l'historique).
 
-## En local
+## En local (optionnel)
+
+La clé vit dans les secrets GitHub ; pour un test ponctuel en local, passez-la en ligne de commande :
 
 ```bash
 node making-of/scripts/generate-news.mjs --dry-run              # voir ce qui serait envoyé à l'IA

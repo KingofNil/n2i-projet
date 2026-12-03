@@ -37,8 +37,8 @@ jobs:
 
       - name: Rédiger la news avec OpenAI
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-4o-mini' }}
+          OPENAI_API_KEY: ${{ secrets.API_OPENAI_KEY }}
+          OPENAI_MODEL: ${{ secrets.API_OPENAI_MODEL || 'gpt-4o-mini' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RANGE: ${{ inputs.range }}
         run: node making-of/scripts/generate-news.mjs

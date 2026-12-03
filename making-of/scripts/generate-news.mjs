@@ -9,8 +9,8 @@
  *   node making-of/scripts/generate-news.mjs --render   # régénère seulement index.html + README.md
  *
  * Variables d'environnement :
- *   OPENAI_API_KEY  clé API OpenAI (secret GitHub)
- *   OPENAI_MODEL    modèle (défaut : gpt-4o-mini)
+ *   OPENAI_API_KEY  clé API OpenAI (fournie par le secret GitHub API_OPENAI_KEY)
+ *   OPENAI_MODEL    modèle (fourni par le secret GitHub API_OPENAI_MODEL, défaut : gpt-4o-mini)
  *   RANGE           plage git explicite, ex. "abc123..def456" (sinon déduite de l'événement GitHub)
  *   GITHUB_TOKEN    (optionnel) pour lire les workflows en échec
  */
@@ -170,7 +170,7 @@ ${ctx.diff}`;
 
 async function askOpenAI(userPrompt) {
   const key = process.env.OPENAI_API_KEY;
-  if (!key) fail('OPENAI_API_KEY manquant : ajoutez-le dans Settings > Secrets and variables > Actions.');
+  if (!key) fail('Clé OpenAI manquante : ajoutez le secret API_OPENAI_KEY dans Settings > Secrets and variables > Actions.');
   const model = process.env.OPENAI_MODEL || 'gpt-4o-mini';
   const res = await fetch('https://api.openai.com/v1/chat/completions', {
     method: 'POST',
