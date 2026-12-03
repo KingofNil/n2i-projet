@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-03** · Avancée · [Nouveaux outils ajoutés pour les situations d'urgence et la météo](news/2026-12-03-22-39-nouveaux-outils-ajoutes-pour-les-situations-d-urge.md)
 - **2026-12-03** · Avancée · [Sasha se présente : entre vigilance et tests de réflexe](news/2026-12-03-22-35-sasha-se-presente-entre-vigilance-et-tests-de-refl.md)
 - **2026-12-03** · Avancée · [Présentation de Jules : dev web fan d'automatisation](news/2026-12-03-22-33-presentation-de-jules-dev-web-fan-d-automatisation.md)
 - **2026-12-03** · Avancée · [Nouvelle présentation de Maixent pour mieux le connaître](news/2026-12-03-22-28-nouvelle-presentation-de-maixent-pour-mieux-le-con.md)

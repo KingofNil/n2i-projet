@@ -1,5 +1,56 @@
 [
   {
+    "id": "2026-12-03-22-39-nouveaux-outils-ajoutes-pour-les-situations-d-urge",
+    "date": "2026-12-03T22:39:13.302Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Nouveaux outils ajoutés pour les situations d'urgence et la météo",
+    "summary": "L'équipe a ajouté des outils précieux pour gérer les urgences et les conditions météo, améliorant la réactivité et l'accès aux informations critiques.",
+    "body": [
+      "Aujourd'hui, deux outils majeurs ont été intégrés dans le projet : 'centre_urgence_proche' et 'meteo_et_alertes'. Le premier permet d'identifier le centre d'urgence le plus proche en fonction de la situation et de la position géographique, tandis que le second fournit des informations sur la météo actuelle et les alertes en cours.",
+      "Ces ajouts sont cruciaux pour garantir une réponse rapide et appropriée lors de situations critiques, en s'assurant que les utilisateurs disposent des informations nécessaires pour réagir efficacement. De plus, un outil nommé 'etat_explorateur' a été ajouté pour surveiller l'état d'un explorateur, ajoutant une dimension de sécurité pendant les missions.",
+      "Il est à noter que la mise à jour de ces outils n'a pas été sans défis : un workflow GitHub a échoué lors d'un précédent commit. Heureusement, ces ajouts semblent être au point et devraient répondre aux besoins en matière d'urgence."
+    ],
+    "highlights": [
+      "Ajout de l'outil centre_urgence_proche pour la gestion des urgences.",
+      "Outil meteo_et_alertes pour suivre les conditions météo et alertes.",
+      "Outil etat_explorateur pour surveiller la sécurité des explorateurs."
+    ],
+    "next": "",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 2,
+      "insertions": 144,
+      "deletions": 3
+    },
+    "failedRuns": [
+      {
+        "name": "Making-of (news IA)",
+        "branch": "main",
+        "commit": "0d3f0fa",
+        "title": "Merge pull request #6 from KingofNil/maixent/R6-01-mcp-http",
+        "url": "https://github.com/KingofNil/n2i-projet/actions/runs/47218893198",
+        "date": "2026-12-03T22:35:07Z"
+      }
+    ],
+    "commits": [
+      {
+        "sha": "aa2cc606828e1361b8c51322f2739c3dd52dea95",
+        "short": "aa2cc60",
+        "subject": "[R6-02.2] MCP : outils etapes_du_parcours (filtre par type) et centre_urgence_proche (position bornée, situations lues dans /api/urgences)",
+        "author": "Maixent59",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/aa2cc606828e1361b8c51322f2739c3dd52dea95"
+      },
+      {
+        "sha": "822d0dd670374c89295c45ef77340ddc1e16d496",
+        "short": "822d0dd",
+        "subject": "[R6-02.1] MCP : outils etat_explorateur (profil, suivi, vigilance) et meteo_et_alertes (alertes triées par gravité)",
+        "author": "Maixent59",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/822d0dd670374c89295c45ef77340ddc1e16d496"
+      }
+    ]
+  },
+  {
     "id": "2026-12-03-22-35-sasha-se-presente-entre-vigilance-et-tests-de-refl",
     "date": "2026-12-03T22:35:06.366Z",
     "branch": "main",
