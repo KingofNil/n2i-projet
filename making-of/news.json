@@ -1,5 +1,40 @@
 [
   {
+    "id": "2026-12-03-20-26-ajout-de-fonctionnalites-cles-pour-l-application",
+    "date": "2026-12-03T20:26:34.709Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Ajout de fonctionnalités clés pour l'application",
+    "summary": "Une série de nouvelles fonctionnalités a été ajoutée, visant à enrichir l'expérience utilisateur.",
+    "body": [
+      "Timothé a ajouté un nouveau fichier listant les fonctionnalités prévues pour l'application. Ce fichier détaille des éléments cruciaux, tels que le processus d'inscription et la gestion des urgences.",
+      "Parmi les fonctionnalités notables, l'utilisateur pourra choisir un 'biome' lors de l'inscription, ce qui déclenchera un changement de direction artistique. Des notifications en cas d'inactivité et un test de réflexe sont également prévus.",
+      "Ces ajouts visent à améliorer l'engagement des utilisateurs et à garantir leur sécurité, notamment avec la possibilité d'alerter les services d'urgence en cas de besoin."
+    ],
+    "highlights": [
+      "Nouveau fichier avec des fonctionnalités essentielles",
+      "Inscriptions adaptées avec choix de biomes",
+      "Systèmes d'alerte et suivi de sécurité intégrés"
+    ],
+    "next": "Poursuivre la rédaction et l'implémentation des fonctionnalités mentionnées",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 1,
+      "insertions": 9,
+      "deletions": 0
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "42c51e49123fde9966d9658dd9ecef30c40bd05b",
+        "short": "42c51e4",
+        "subject": "fonctionnalités",
+        "author": "Timothé Desprez",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/42c51e49123fde9966d9658dd9ecef30c40bd05b"
+      }
+    ]
+  },
+  {
     "id": "2026-12-03-20-08-configuration-des-secrets-openai-pour-le-making-of",
     "date": "2026-12-03T20:08:02.331Z",
     "branch": "main",
