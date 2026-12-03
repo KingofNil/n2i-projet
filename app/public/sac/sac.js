@@ -9,7 +9,25 @@
   var liste = document.getElementById('sac');
   var sortie = document.getElementById('sortie');
   var info = document.getElementById('info');
+  var actions = document.getElementById('actions');
+  var manque = document.getElementById('manque');
+  var manqueTexte = document.getElementById('manque-texte');
+  var pret = document.getElementById('pret');
+  var sortir = document.getElementById('sortir');
+  var sortieNotee = document.getElementById('sortie-notee');
   var sac = { sortie: '', elements: [] };
+
+  // « Je peux sortir » reste désactivé tant qu'un objet obligatoire manque.
+  function verifierSac() {
+    var n = sac.elements.filter(function (o) { return o.obligatoire && !o.coche; }).length;
+    manque.hidden = n === 0;
+    pret.hidden = n !== 0;
+    manqueTexte.textContent = n === 1
+      ? 'Il manque 1 objet obligatoire. Vérifiez votre sac.'
+      : 'Il manque ' + n + ' objets obligatoires. Vérifiez votre sac.';
+    sortir.disabled = n !== 0;
+    if (n !== 0) sortieNotee.hidden = true;
+  }
 
   function lireLocal() {
     try { var d = JSON.parse(localStorage.getItem(CLE)); return d && Array.isArray(d.elements) ? d : null; }
@@ -50,7 +68,24 @@
     liste.innerHTML = sac.elements.map(ligne).join('');
     var lis = liste.children;
     for (var i = 0; i < lis.length; i++) majLigne(lis[i], sac.elements[i]);
+    actions.hidden = false;
+    verifierSac();
   }
+
+  sortir.addEventListener('click', function () {
+    if (sortir.disabled) return;
+    sortieNotee.hidden = false;
+  });
+
+  // Pour la sortie suivante : tout décocher.
+  document.getElementById('decocher').addEventListener('click', function () {
+    sac.elements.forEach(function (o) { o.coche = false; });
+    var lis = liste.children;
+    for (var i = 0; i < lis.length; i++) majLigne(lis[i], sac.elements[i]);
+    sortieNotee.hidden = true;
+    verifierSac();
+    sauver();
+  });
 
   liste.addEventListener('click', function (e) {
     var bouton = e.target.closest('.case-zone');
@@ -61,6 +96,7 @@
     if (!o) return;
     o.coche = !o.coche;
     majLigne(li, o);
+    verifierSac();
     sauver();
   });
 
