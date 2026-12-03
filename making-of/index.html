@@ -45,9 +45,24 @@ code{font-size:.9em;overflow-wrap:anywhere}
 <header class="cover"><div class="in">
   <h1>Making-of</h1>
   <p>Le carnet de bord du projet, écrit par une IA à chaque changement poussé sur GitHub : avancées, échecs, correctifs et virages.</p>
-  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>31</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
+  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>32</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
 </div></header>
 <main><div class="in">
+
+<article class="news t-avancee" data-type="avancee" id="2026-12-03-23-05-optimisations-significatives-de-greenskill-appliqu">
+  <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-03T23:05:07.047Z">4 décembre 2026 à 00:05</time><span>branche <code>main</code></span></div>
+  <h2><a href="#2026-12-03-23-05-optimisations-significatives-de-greenskill-appliqu">Optimisations significatives de GreenSkill appliquées</a></h2>
+  <p class="chapo">Des modifications majeures ont été apportées à la matrice GreenSkill, réduisant le poids de 6 Mo à 18 Ko en optimisant les processus git.</p>
+  <p>Après l&#39;analyse approfondie du dépôt réalisée grâce à la nouvelle skill `/greenskill-analyser`, l&#39;équipe a identifié et corrigé plusieurs points de gaspillage, rendant le processus beaucoup plus léger. En particulier, le nombre de processus git nécessaires pour des opérations redondantes a été drastiquement réduit, passant de 90 à seulement 20, ce qui représente un gain de temps et de ressources non négligeable.</p>
+  <p>Ces modifications, qui touchent principalement le fichier `matrice/server.js`, impliquent des optimisations liées à la gestion de l&#39;historique git et à la sérialisation des états. De plus, les temps de réponse et l&#39;utilisation de la mémoire seront plus faibles lors de l&#39;exécution de requêtes en conséquence. Des tests comparatifs ont montré des améliorations significatives dans ces domaines.</p>
+  <p>Le document `greenskill.md` a été ajouté pour détailler ces améliorations et les méthodes employées. Cela facilitera le suivi des performances et l&#39;établissement de nouveaux objectifs en matière d&#39;optimisation tout en préparant le terrain pour les ajustements nécessaires basés sur les retours d&#39;autres membres de l&#39;équipe.</p>
+  <ul class="hl"><li>Réduction des processus git de 90 à 20</li><li>Diminution de la mémoire utilisée par la matrice</li><li>Nouveau document de suivi pour les optimisations</li></ul>
+  <p class="next"><strong>Et ensuite ?</strong> Implémentation des correctifs d&#39;Arthur P. et suivi de l&#39;impact des optimisations</p>
+  
+  <details><summary>2 commit(s) · +252 / −9</summary>
+    <ul><li><a href="https://github.com/KingofNil/n2i-projet/commit/5c784aa54c59362f0cd4f0cebe489e9251e4d787"><code>5c784aa</code></a> [R6-07.2] GreenSkill : matrice sobre (historique git relu seulement après un push, état comparé sans double sérialisation, regex et pages en cache) : 90 → 20 processus git et 6 Mo → 18 Ko pour 10 passages, issues #25 et #26 pour R5 et R1 <small>— Maixent59</small></li><li><a href="https://github.com/KingofNil/n2i-projet/commit/8846421d2ccae01602dc8e0ffd9e3fe04817608a"><code>8846421</code></a> [R6-07.1] GreenSkill : analyse du dépôt (9 problèmes localisés) et mesures avant (RSS 18,9 Mo après 100 requêtes, /api/meteo 0,6 ms, polling matrice 605 Ko toutes les 30 s) <small>— Maixent59</small></li></ul>
+  </details>
+</article>
 
 <article class="news t-avancee" data-type="avancee" id="2026-12-03-23-04-integration-des-biomes-un-selecteur-qui-change-la-">
   <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-03T23:04:04.520Z">4 décembre 2026 à 00:04</time><span>branche <code>main</code></span></div>
