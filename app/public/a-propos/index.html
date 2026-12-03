@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- propriétaire : Maixent, tâche R1-03 — seul Maixent modifie ce dossier (app/public/a-propos/) -->
+<!-- propriétaire : Timothé (R1), tâche R1-03 — seul R1 modifie ce dossier (app/public/a-propos/) -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -13,13 +13,55 @@
 </head>
 <body>
 <div class="app">
-  <header class="entete"><h1>À propos</h1></header>
+  <header class="entete">
+    <h1>À propos</h1>
+    <p>Qui a fait cette appli, et avec quoi.</p>
+  </header>
   <main class="contenu" id="contenu">
-    <div class="page-vide">
-      <p><strong>Écran à construire.</strong></p>
-      <p>Équipe, licence, crédits des ressources libres.</p>
-      <p class="aide">Propriétaire : Maixent · tâche R1-03</p>
-    </div>
+
+    <section class="carte" aria-labelledby="t-equipe">
+      <h2 id="t-equipe">L'équipe 120F</h2>
+      <p>Six étudiants en B1 à l'EPSI Lille.</p>
+      <ul class="liste">
+        <li>Maixent</li>
+        <li>Arthur C.</li>
+        <li>Timothé</li>
+        <li>Jules</li>
+        <li>Arthur P.</li>
+        <li>Sasha</li>
+      </ul>
+    </section>
+
+    <section class="carte" aria-labelledby="t-projet">
+      <h2 id="t-projet">Le projet</h2>
+      <p>Une appli mobile pour un explorateur seul dans le Namib.</p>
+      <p>Elle l'aide à rester vigilant et en sécurité.</p>
+      <p class="aide">Nuit de l'Info 2026.</p>
+    </section>
+
+    <section class="carte" aria-labelledby="t-licence">
+      <h2 id="t-licence">Licence</h2>
+      <p>Le code est libre, sous licence MIT.</p>
+      <a class="lien-carte" href="https://github.com/KingofNil/n2i-projet" rel="noopener">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+        Voir le dépôt sur GitHub
+      </a>
+    </section>
+
+    <section class="carte" aria-labelledby="t-credits">
+      <h2 id="t-credits">Crédits</h2>
+      <ul class="liste">
+        <li><strong>Polices :</strong> Bricolage Grotesque et Atkinson Hyperlegible, licence OFL.</li>
+        <li><strong>Données de test :</strong> inventées par l'équipe.</li>
+        <li><strong>Icônes :</strong> dessinées en SVG par l'équipe.</li>
+      </ul>
+    </section>
+
+    <a class="bouton-2" href="https://github.com/KingofNil/n2i-projet/tree/main/making-of" rel="noopener">
+      <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM9 9h6M9 13h6M9 17h4"/></svg>
+      Voir le making-of
+    </a>
+
   </main>
 </div>
 </body>
