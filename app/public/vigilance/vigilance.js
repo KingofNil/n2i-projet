@@ -18,6 +18,7 @@
       sec.hidden = true;
     });
     menu.hidden = false;
+    document.dispatchEvent(new CustomEvent('vigilance:fermer'));
     if (dernierBouton) dernierBouton.focus();
   }
 
@@ -32,6 +33,9 @@
         if (titre) titre.focus();
       }
     });
+    document.dispatchEvent(new CustomEvent('vigilance:ouvrir', {
+      detail: { test: nom }
+    }));
   }
 
   boutonsTest.forEach(function (btn) {

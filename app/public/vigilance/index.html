@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="vigilance.css">
 <script src="/js/app.js"></script>
 <script src="vigilance.js" defer></script>
+<script src="reflexe.js" defer></script>
 </head>
 <body>
 <div class="app">
@@ -57,8 +58,35 @@
     <section id="section-reflexe" class="section-test" data-section-test="reflexe" hidden>
       <div class="carte">
         <h2 tabindex="-1">Test de réflexe</h2>
-        <p>Touchez vite dès que le signal paraît.</p>
+        <p id="reflexe-progression" aria-live="polite">Essai 1 sur 3.</p>
       </div>
+
+      <div id="reflexe-alerte" class="alerte" role="alert" hidden>
+        <svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3L2 20h20L12 3z"/>
+          <path d="M12 10v4"/>
+          <path d="M12 17h.01"/>
+        </svg>
+        <strong id="reflexe-alerte-msg"></strong>
+      </div>
+
+      <button type="button" id="reflexe-zone" class="reflexe-zone" aria-live="assertive">
+        <svg id="reflexe-zone-icone" class="reflexe-zone-icone" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 7v5l3 2"/>
+        </svg>
+        <span id="reflexe-zone-texte" class="reflexe-zone-texte">Attendez…</span>
+      </button>
+
+      <div id="reflexe-resultat" class="carte resultat-test" role="status" hidden>
+        <svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M8.5 12.5l2.5 2.5 4.5-5"/>
+        </svg>
+        <p id="reflexe-resultat-msg"></p>
+      </div>
+
+      <button type="button" id="reflexe-refaire" class="bouton-2" hidden>Refaire le test</button>
       <button type="button" class="bouton-2" data-retour>Retour aux tests</button>
     </section>
 
