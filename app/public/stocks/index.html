@@ -19,6 +19,21 @@
   </header>
 
   <main class="contenu" id="contenu">
+    <div id="stocks-bas" class="alerte stocks-bas" role="alert" hidden>
+      <svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3L2 20h20L12 3z"/>
+        <path d="M12 10v4"/>
+        <path d="M12 17h.01"/>
+      </svg>
+      <div class="stocks-bas-texte">
+        <strong id="stocks-bas-msg"></strong>
+        <a href="/rations/" class="stocks-lien">
+          Voir les rations
+          <svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+
     <div id="stocks-alerte" class="alerte" role="alert" hidden>
       <svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 3L2 20h20L12 3z"/>

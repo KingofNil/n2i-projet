@@ -13,6 +13,7 @@
   };
   var ICONE_JOURS = '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
   var ICONE_PERTE = '<path d="M12 5v14M6 13l6 6 6-6"/>';
+  var ICONE_DANGER = '<path d="M12 3L2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17h.01"/>';
 
   var majEl = document.getElementById('stocks-maj');
   var alerteEl = document.getElementById('stocks-alerte');
@@ -35,6 +36,8 @@
   var perteEnregistrerEl = document.getElementById('perte-enregistrer');
   var perteAnnulerEl = document.getElementById('perte-annuler');
   var perteSuccesEl = document.getElementById('perte-succes');
+  var basEl = document.getElementById('stocks-bas');
+  var basMsgEl = document.getElementById('stocks-bas-msg');
 
   // État de l'écran : rempli par /api/stocks, réutilisé par la déclaration de perte.
   var etat = { articles: [], pertes: [] };
@@ -76,14 +79,27 @@
     return null;
   }
 
+  // Stock bas : jours restants < seuil_alerte_jours (jamais si aucune consommation prévue).
+  function estBas(a) {
+    var jours = joursRestants(a);
+    var seuil = Number(a.seuil_alerte_jours);
+    return jours !== null && isFinite(seuil) && jours < seuil;
+  }
+
   function carteArticle(a) {
     var icone = ICONES[a.categorie] || ICONES.autre;
     var jours = joursRestants(a);
-    return '<article class="carte stock-carte" id="stock-' + N2I.esc(a.id) + '">' +
-      '<h2 class="stock-nom">' +
-        '<svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">' + icone + '</svg>' +
-        N2I.esc(a.nom) +
-      '</h2>' +
+    var bas = estBas(a);
+    return '<article class="carte stock-carte' + (bas ? ' stock-carte-bas' : '') + '" id="stock-' + N2I.esc(a.id) + '">' +
+      '<div class="stock-tete">' +
+        '<h2 class="stock-nom">' +
+          '<svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">' + icone + '</svg>' +
+          N2I.esc(a.nom) +
+        '</h2>' +
+        (bas
+          ? '<span class="pastille stock-pastille-bas"><svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">' + ICONE_DANGER + '</svg>Stock bas</span>'
+          : '') +
+      '</div>' +
       '<p class="stock-quantite">' +
         '<span class="stock-nombre">' + N2I.esc(nombre(a.quantite)) + '</span> ' +
         '<span class="stock-unite">' + N2I.esc(a.unite) + '</span>' +
@@ -98,9 +114,23 @@
   function afficherArticles() {
     if (etat.articles.length === 0) {
       articlesEl.innerHTML = '<p class="carte">Aucun article en stock.</p>';
+      basEl.hidden = true;
       return;
     }
-    articlesEl.innerHTML = etat.articles.map(carteArticle).join('');
+    // Stocks bas en tête ; sinon l'ordre de l'API est gardé.
+    var bas = etat.articles.filter(estBas);
+    var autres = etat.articles.filter(function (a) { return !estBas(a); });
+    articlesEl.innerHTML = bas.concat(autres).map(carteArticle).join('');
+    afficherAlerteBas(bas.length);
+  }
+
+  function afficherAlerteBas(n) {
+    if (n === 0) {
+      basEl.hidden = true;
+      return;
+    }
+    basMsgEl.textContent = n + (n > 1 ? ' stocks bas.' : ' stock bas.') + ' Rationnez dès aujourd\'hui.';
+    basEl.hidden = false;
   }
 
   function lignePerte(p) {
@@ -152,6 +182,7 @@
       majEl.textContent = 'Stocks indisponibles.';
       articlesEl.innerHTML = '';
       pertesEl.hidden = true;
+      basEl.hidden = true;
       perteZoneEl.hidden = true;
       afficherErreur((err && err.message ? err.message + ' ' : '') + 'Stocks non chargés.');
     });

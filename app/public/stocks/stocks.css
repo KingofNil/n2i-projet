@@ -37,6 +37,52 @@
   font-size: 20px;
 }
 
+/* Stocks bas (R4-07) */
+.stock-tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--e2);
+}
+
+.stock-pastille-bas {
+  background: var(--alerte);
+  color: var(--fond);
+}
+
+.stock-pastille-bas .icone-etat {
+  width: 18px;
+  height: 18px;
+}
+
+.stock-carte-bas {
+  border-left: 6px solid var(--alerte);
+}
+
+.stocks-bas-texte {
+  display: grid;
+  gap: var(--e1);
+}
+
+.stocks-lien {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  min-height: 48px;
+  color: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Le focus de la charte (couleur Alerte) serait invisible sur le fond de l'alerte. */
+.stocks-lien:focus-visible {
+  outline: 3px solid var(--fond);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
 .stock-quantite {
   display: flex;
   align-items: baseline;
