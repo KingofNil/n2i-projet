@@ -1,5 +1,47 @@
 [
   {
+    "id": "2026-12-03-22-52-mise-a-jour-de-l-ecran-urgence-fonctionnalites-ess",
+    "date": "2026-12-03T22:52:26.349Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Mise à jour de l'écran Urgence : fonctionnalités essentielles ajoutées",
+    "summary": "L'écran Urgence a été enrichi avec de nouvelles interactions et informations cruciales pour les utilisateurs en situation de crise.",
+    "body": [
+      "Nous avons fait un pas significatif dans l'amélioration de l'écran Urgence. Le nouvel ajout inclut un système pour appeler le QG et le 112, ainsi qu'une interface utilisateur afin de sélectionner différentes situations d'urgence. Cela permet aux utilisateurs d'agir rapidement et de se faire aider en fonction de leur situation spécifique.",
+      "Les boutons de situation, comme 'Chaleur' ou 'Blessure', sont maintenant intégrés avec du visuel et des fonctionnalités interactives. Lorsqu'un utilisateur sélectionne une situation, la recherche du centre d'urgence le plus proche commence automatiquement, optimisant ainsi l'efficacité de la réponse.",
+      "En plus des nouvelles interactions, nous avons veillé à offrir une visibilité constante des appels en haut de l'écran, ce qui améliore l'accès rapide aux numéros d'urgence même lors du défilement."
+    ],
+    "highlights": [
+      "Ajout de fonctions d'appel direct au QG et au 112.",
+      "Intégration de boutons de situation d'urgence interactifs.",
+      "Affichage dynamique du centre d'urgence le plus proche selon la situation."
+    ],
+    "next": "Tests sur les nouvelles fonctionnalités et ajustements selon les retours utilisateurs.",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 3,
+      "insertions": 172,
+      "deletions": 8
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "7590d530fa65fbb04517664478467c68b7e8c38f",
+        "short": "7590d53",
+        "subject": "[R5-03.2] Écran Urgence : centre le plus proche selon la situation, bouton Appeler et état du suivi",
+        "author": "b4l0z",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/7590d530fa65fbb04517664478467c68b7e8c38f"
+      },
+      {
+        "sha": "72c5182289e34d28917bbd7458ffe30d18a8c537",
+        "short": "72c5182",
+        "subject": "[R5-03.1] Écran Urgence : appels QG et 112 en haut, cinq boutons de situation",
+        "author": "b4l0z",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/72c5182289e34d28917bbd7458ffe30d18a8c537"
+      }
+    ]
+  },
+  {
     "id": "2026-12-03-22-51-correction-du-calcul-pour-le-centre-d-urgence-le-p",
     "date": "2026-12-03T22:51:56.330Z",
     "branch": "main",
