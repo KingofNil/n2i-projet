@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- propriétaire : Arthur C., tâche R2-04 — seul Arthur C. modifie ce dossier (app/public/taches/) -->
+<!-- propriétaire : Jules, rôle R2 (tâche R2-04) — seul R2 modifie ce dossier (app/public/taches/) -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -13,13 +13,12 @@
 </head>
 <body>
 <div class="app">
-  <header class="entete"><h1>Mes tâches</h1></header>
+  <header class="entete">
+    <h1>Mes tâches</h1>
+    <p id="resume" aria-live="polite">Chargement des tâches…</p>
+  </header>
   <main class="contenu" id="contenu">
-    <div class="page-vide">
-      <p><strong>Écran à construire.</strong></p>
-      <p>Les tâches du jour, à cocher.</p>
-      <p class="aide">Propriétaire : Arthur C. · tâche R2-04</p>
-    </div>
+    <ul class="liste" id="taches" aria-label="Tâches du jour"></ul>
   </main>
 </div>
 </body>
