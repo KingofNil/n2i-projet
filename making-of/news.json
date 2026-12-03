@@ -1,5 +1,40 @@
 [
   {
+    "id": "2026-12-03-22-02-nouveaux-roles-et-prompts-ia-pour-la-matrice-des-t",
+    "date": "2026-12-03T22:02:50.355Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Nouveaux rôles et prompts IA pour la matrice des tâches",
+    "summary": "Chaque membre peut désormais choisir un rôle et suivre des étapes par prompts IA, simplifiant la gestion des tâches.",
+    "body": [
+      "Une mise à jour significative permet à chaque membre de l'équipe de choisir un rôle parmi R1 à R6 directement sur sa page personnelle. Ce choix est fait sur la base du principe du premier arrivé, premier servi. Cela introduit une dynamique de collaboration plus fluide, avec des rôles clairement définis pour chaque participant.",
+      "Chaque tâche est maintenant décomposée en 150 étapes, chacune étant accompagnée d'un prompt complet pour une IA. Cela offre une structure précise et actionnable, facilitant le travail d’équipe tout en permettant de suivre l'avancement de manière détaillée. Lorsqu'une étape est accomplie, son état change automatiquement en \"Faite\" grâce à l'ajout de sous-identifiants dans les commits.",
+      "En parallèle, un système d'alerte a été mis en place pour notifier les membres lorsqu'un commit touche un fichier en dehors de sa tâche assignée. Cela vise à éviter toute confusion et à maintenir la rigueur dans le suivi des tâches."
+    ],
+    "highlights": [
+      "Choix de rôles sur page personnelle",
+      "150 étapes avec prompts IA pour chaque tâche",
+      "Alerte pour commits hors tâches"
+    ],
+    "next": "Intégration des retours des utilisateurs et ajustements nécessaires",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 10,
+      "insertions": 3594,
+      "deletions": 436
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "0e423293a7914629b3c371f3ee9ae69b478066d6",
+        "short": "0e42329",
+        "subject": "[R0-07] Matrice : chacun choisit son rôle et suit des prompts IA étape par étape",
+        "author": "KingofNil",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/0e423293a7914629b3c371f3ee9ae69b478066d6"
+      }
+    ]
+  },
+  {
     "id": "2026-12-03-21-47-nouveau-tableau-de-bord-plein-ecran-pour-la-matric",
     "date": "2026-12-03T21:47:10.221Z",
     "branch": "main",
