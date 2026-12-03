@@ -45,9 +45,24 @@ code{font-size:.9em;overflow-wrap:anywhere}
 <header class="cover"><div class="in">
   <h1>Making-of</h1>
   <p>Le carnet de bord du projet, écrit par une IA à chaque changement poussé sur GitHub : avancées, échecs, correctifs et virages.</p>
-  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>29</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
+  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>30</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
 </div></header>
 <main><div class="in">
+
+<article class="news t-avancee" data-type="avancee" id="2026-12-03-23-02-controle-des-fichiers-une-nouvelle-securite-pour-l">
+  <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-03T23:02:47.242Z">4 décembre 2026 à 00:02</time><span>branche <code>main</code></span></div>
+  <h2><a href="#2026-12-03-23-02-controle-des-fichiers-une-nouvelle-securite-pour-l">Contrôle des fichiers : une nouvelle sécurité pour les PR</a></h2>
+  <p class="chapo">Nous avons mis en place un workflow GitHub pour s&#39;assurer que seuls les fichiers autorisés sont modifiés dans chaque tâche.</p>
+  <p>Dans un effort d&#39;amélioration continue, nous avons ajouté un nouveau workflow dans notre dépôt GitHub. Ce workflow vérifie que les fichiers modifiés lors des pull requests correspondent bien à ceux autorisés par tâche. Cela vise à renforcer la qualité du code et à éviter les changements non désirés.</p>
+  <p>Concrètement, un script de vérification a été intégré, s&#39;assurant que chaque branche possède un identifiant de tâche valide et que les fichiers modifiés figurent bien sur la liste des fichiers autorisés. Si un fichier inapproprié est détecté, le processus informe immédiatement le développeur.</p>
+  <p>Ce changement devrait réduire les erreurs humaines lors des contributions et permettre une meilleure visibilité sur les modifications apportées par chaque tâche, tout en assurant une conformité stricte avec les directives établies.</p>
+  <ul class="hl"><li>Nouveau workflow GitHub pour le contrôle des fichiers</li><li>Vérification des fichiers autorisés par tâche</li><li>Meilleure qualité de code attendue</li></ul>
+  <p class="next"><strong>Et ensuite ?</strong> Se préparer à ajuster le script en fonction des retours de l&#39;équipe</p>
+  
+  <details><summary>3 commit(s) · +87 / −0</summary>
+    <ul><li><a href="https://github.com/KingofNil/n2i-projet/commit/7a5258eb2e649fca92f191b98d2d9a696aa3d0d2"><code>7a5258e</code></a> [R1-02.2] récupère origin/main avant le diff dans la PR <small>— Timothé Desprez</small></li><li><a href="https://github.com/KingofNil/n2i-projet/commit/75b25d488852d71f0aebe23d305a3f21fedf633d"><code>75b25d4</code></a> [R1-02.2] workflow GitHub Actions de contrôle des fichiers sur PR <small>— Timothé Desprez</small></li><li><a href="https://github.com/KingofNil/n2i-projet/commit/d9c387481de84281e839d16bff993cfccd53ddad"><code>d9c3874</code></a> [R1-02.1] script de contrôle des fichiers autorisés par tâche <small>— Timothé Desprez</small></li></ul>
+  </details>
+</article>
 
 <article class="news t-avancee" data-type="avancee" id="2026-12-03-23-02-des-ameliorations-bien-ressenties-sur-l-ecran-d-ac">
   <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-03T23:02:06.865Z">4 décembre 2026 à 00:02</time><span>branche <code>main</code></span></div>

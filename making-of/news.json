@@ -1,5 +1,54 @@
 [
   {
+    "id": "2026-12-03-23-02-controle-des-fichiers-une-nouvelle-securite-pour-l",
+    "date": "2026-12-03T23:02:47.242Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Contrôle des fichiers : une nouvelle sécurité pour les PR",
+    "summary": "Nous avons mis en place un workflow GitHub pour s'assurer que seuls les fichiers autorisés sont modifiés dans chaque tâche.",
+    "body": [
+      "Dans un effort d'amélioration continue, nous avons ajouté un nouveau workflow dans notre dépôt GitHub. Ce workflow vérifie que les fichiers modifiés lors des pull requests correspondent bien à ceux autorisés par tâche. Cela vise à renforcer la qualité du code et à éviter les changements non désirés.",
+      "Concrètement, un script de vérification a été intégré, s'assurant que chaque branche possède un identifiant de tâche valide et que les fichiers modifiés figurent bien sur la liste des fichiers autorisés. Si un fichier inapproprié est détecté, le processus informe immédiatement le développeur.",
+      "Ce changement devrait réduire les erreurs humaines lors des contributions et permettre une meilleure visibilité sur les modifications apportées par chaque tâche, tout en assurant une conformité stricte avec les directives établies."
+    ],
+    "highlights": [
+      "Nouveau workflow GitHub pour le contrôle des fichiers",
+      "Vérification des fichiers autorisés par tâche",
+      "Meilleure qualité de code attendue"
+    ],
+    "next": "Se préparer à ajuster le script en fonction des retours de l'équipe",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 2,
+      "insertions": 87,
+      "deletions": 0
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "7a5258eb2e649fca92f191b98d2d9a696aa3d0d2",
+        "short": "7a5258e",
+        "subject": "[R1-02.2] récupère origin/main avant le diff dans la PR",
+        "author": "Timothé Desprez",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/7a5258eb2e649fca92f191b98d2d9a696aa3d0d2"
+      },
+      {
+        "sha": "75b25d488852d71f0aebe23d305a3f21fedf633d",
+        "short": "75b25d4",
+        "subject": "[R1-02.2] workflow GitHub Actions de contrôle des fichiers sur PR",
+        "author": "Timothé Desprez",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/75b25d488852d71f0aebe23d305a3f21fedf633d"
+      },
+      {
+        "sha": "d9c387481de84281e839d16bff993cfccd53ddad",
+        "short": "d9c3874",
+        "subject": "[R1-02.1] script de contrôle des fichiers autorisés par tâche",
+        "author": "Timothé Desprez",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/d9c387481de84281e839d16bff993cfccd53ddad"
+      }
+    ]
+  },
+  {
     "id": "2026-12-03-23-02-des-ameliorations-bien-ressenties-sur-l-ecran-d-ac",
     "date": "2026-12-03T23:02:06.865Z",
     "branch": "main",
