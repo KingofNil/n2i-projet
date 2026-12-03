@@ -1,5 +1,4 @@
-// Écran « À propos ». propriétaire : Maixent, tâche R1-03
-// Données : voir contracts/api.md. Exemple :
-//   N2I.api('/api/meteo').then(function (meteo) { ... }).catch(function (e) { ... e.message ... });
-// Toujours N2I.esc() avant d'insérer du texte dans innerHTML.
+// Écran « À propos ». propriétaire : Timothé (R1), tâche R1-03
+// Page statique : tout le contenu est dans index.html, aucun appel API.
+// Défi « Prends tes ailes » : pas de JS inutile, ce fichier reste vide exprès.
 'use strict';

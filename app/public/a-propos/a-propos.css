@@ -1,1 +1,19 @@
-/* Styles propres à l'écran « À propos ». propriétaire : Maixent, tâche R1-03 */
+/* Styles propres à l'écran « À propos ». propriétaire : Timothé (R1), tâche R1-03
+   Aucune couleur en dur : uniquement les tokens de la charte. */
+
+.carte h2 { margin-bottom: var(--e2); }
+.carte .liste { margin-top: var(--e2); }
+.carte .liste li:last-child { border-bottom: 0; }
+.carte .liste li { display: block; }
+
+/* Lien dans une carte : cible tactile de 48 px, souligné (pas la couleur seule). */
+.lien-carte {
+  display: inline-flex; align-items: center; gap: var(--e2);
+  min-height: 48px; font-weight: 700; text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.icone {
+  width: 24px; height: 24px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}

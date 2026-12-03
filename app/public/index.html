@@ -1,19 +1,30 @@
 <!doctype html>
-<!-- propriétaire : Maixent, tâche R1-03 — point d'entrée : inscription si pas de profil, sinon accueil -->
+<!-- propriétaire : Timothé (R1), tâche R1-03 — point d'entrée : inscription si pas de profil, sinon accueil -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Assistant de l'explorateur</title>
+<meta name="description" content="Assistant mobile d'un explorateur seul dans le désert du Namib.">
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/charte.css">
 <script src="/js/app.js"></script>
 <script>location.replace(N2I.profil() ? '/accueil/' : '/inscription/');</script>
 </head>
 <body>
-<div class="app sans-nav"><main class="contenu">
-  <p>Chargement…</p>
-  <p><a class="bouton" href="/accueil/">Ouvrir l'accueil</a></p>
-</main></div>
+<div class="app sans-nav">
+  <header class="entete"><h1>Assistant de l'explorateur</h1></header>
+  <main class="contenu">
+    <noscript>
+      <div class="alerte" role="alert">
+        <span aria-hidden="true">⚠</span>
+        <p><strong>Attention :</strong> JavaScript est désactivé. Activez-le pour utiliser l'appli.</p>
+      </div>
+    </noscript>
+    <p>Ouverture de l'appli en cours.</p>
+    <a class="bouton" href="/inscription/">Créer mon profil</a>
+    <a class="bouton-2" href="/accueil/">J'ai déjà un profil</a>
+  </main>
+</div>
 </body>
 </html>
