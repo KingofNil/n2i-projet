@@ -165,6 +165,48 @@ Les lignes ont été revérifiées sur `main` vers minuit.
 - Matrice (navigateur) : écouteurs posés une seule fois, par délégation.
 - Navigateur : aucun `setInterval` de polling dans l'appli. Le test de réflexe arrête son minuteur.
 
-## 4. Mesures après
+## 4. Correctifs appliqués (R6-07.2)
 
-À compléter à l'étape R6-07.2, une fois M1 à M4 corrigés.
+M1, M2, M3 et M4 sont corrigés dans `matrice/server.js`, en suivant les diffs ci-dessus, avec deux précisions :
+- **M2** : en cas d'erreur de mise à jour, la signature est vidée. Le prochain bon état est donc republié, et le message d'erreur ne reste pas affiché.
+- **M4** : un `stat` vérifie que le fichier n'a pas changé sur le disque. Un déploiement sans redémarrage est donc pris en compte.
+
+Rien à corriger dans `app/mcp/` : l'analyse n'y a rien trouvé.
+
+Fichiers des autres rôles : correctifs envoyés par issue, à appliquer en bonus B-04.
+- R5 (Arthur P.), A1 à A4 : https://github.com/KingofNil/n2i-projet/issues/25
+- R1 (Timothé), A5 : https://github.com/KingofNil/n2i-projet/issues/26
+
+## 5. Mesures avant / après
+
+### Matrice : même scénario, ancienne et nouvelle version
+
+Banc d'essai : un miroir du dépôt GitHub (19 branches, 97 commits dans `main`) sert d'« origin » local.
+Un petit script compte les processus `git`, les octets lus, les lectures de fichiers et la mémoire, sans modifier le serveur.
+Les deux versions de `matrice/server.js` jouent exactement le même scénario. Les passages sont déclenchés par le webhook signé, comme GitHub.
+
+| Scénario | Mesure | Avant | Après | Gain |
+|---|---|---|---|---|
+| 10 passages **sans aucun push** | processus git | 90 | **20** | − 78 % |
+| | données lues | 6 066 Ko | **18 Ko** | − 99,7 % |
+| | temps passé dans git | 819 ms | **326 ms** | − 60 % (le reste est le `fetch`) |
+| | mémoire (RSS) à la fin | 68,8 Mo | **26,2 Mo** | − 42,6 Mo |
+| 20 pages `app.js` servies | lectures disque | 20 | **1** | − 95 % |
+| 1 passage **après un push** | processus git | 10 | 10 | identique : l'historique est bien relu |
+| Démarrage | processus git | 29 | 29 | identique |
+
+Contrôles :
+- **L'état publié est identique** entre les deux versions : 104 542 octets, comparés sans le champ `maj`.
+- Après le push simulé, la nouvelle branche apparaît bien dans l'état, avec les deux versions.
+
+Sur une nuit (1 200 passages, presque tous sans push) : 9 processus git par passage avant, 2 après.
+Cela fait environ 8 400 processus git et 700 Mo de lecture évités.
+
+### Appli : mémoire et temps de réponse
+
+| Mesure | Avant | Après |
+|---|---|---|
+| RSS après 100 requêtes | 18,9 Mo | non remesuré : code de l'appli non modifié |
+| `/api/meteo`, médiane | 0,6 ms | non remesuré : code de l'appli non modifié |
+
+Les gains côté appli dépendent des issues #25 et #26 (bonus B-04).

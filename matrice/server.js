@@ -103,14 +103,20 @@ async function lireFichierMain(chemin) {
 
 const avanceCache = new Map(); // sha de branche -> commits d'avance sur main (clé : sha + sha de main)
 let G = null; // dernières données git lues
+let refsVues = null; // refs du dernier passage (GreenSkill M1)
 
 async function lireGit() {
   await git(['fetch', '--prune', '--quiet', 'origin', '+refs/heads/*:refs/remotes/origin/*']);
+  // GreenSkill M1 : si aucune branche n'a bougé depuis le dernier passage, l'historique est le même.
+  // On garde les données déjà lues au lieu de relancer 6 commandes git (environ 600 Ko relus).
+  // construire() tourne quand même ensuite : les retards dépendent de l'heure.
+  const brutRefs = await git(['for-each-ref', '--format=%(refname:short)%09%(objectname)%09%(committerdate:iso-strict)', 'refs/remotes/origin']);
+  if (G && brutRefs === refsVues && !process.env.TASKS_LOCAL) return G;
   const def = await lireFichierMain('matrice/tasks.json');
   let prompts = { etapes: {}, demarrage: {} };
   try { prompts = await lireFichierMain('matrice/prompts/prompts.json'); } catch { /* pas encore de prompts */ }
   const mainSha = (await git(['rev-parse', 'origin/main'])).trim();
-  const refs = (await git(['for-each-ref', '--format=%(refname:short)%09%(objectname)%09%(committerdate:iso-strict)', 'refs/remotes/origin']))
+  const refs = brutRefs
     .split('\n').map((l) => l.split('\t')).filter((x) => x[0] && x[0] !== 'origin/HEAD' && x[0] !== 'origin')
     .map(([r, sha, date]) => ({ nom: r.replace(/^origin\//, ''), sha, date }));
   for (const b of refs) {
@@ -124,6 +130,7 @@ async function lireGit() {
     .concat(lireLog(await git(['log', '--source', '--merges', 'origin/main', FMT])));
   const autres = lireLog(await git(['log', '--source', '--no-merges', '--name-only', '--remotes=origin', '--not', 'origin/main', '-n', '3000', FMT]));
   const recents = lireLog(await git(['log', '--source', '--remotes=origin', '-n', '25', FMT]));
+  refsVues = brutRefs; // seulement une fois tout lu : un passage en erreur sera refait en entier
   return { def, prompts, refs, main, autres, recents };
 }
 
@@ -168,12 +175,18 @@ function construire(g) {
   }
   const branches = g.refs.filter((b) => b.nom !== 'main');
 
+  // GreenSkill M3 : une regex par tâche, compilée une fois par construction (et non une par commit).
+  const idRes = new Map((def.taches || []).map((t) => {
+    const id = String(t.id).toUpperCase();
+    return [id, new RegExp('(^|[/_-])' + id + '($|[/_.-])', 'i')];
+  }));
+
   const maintenant = Date.now();
   const taches = (def.taches || []).map((t0) => {
     const tit = t0.owner ? titulaire(t0.owner) : null;
     const t = remplacer(t0, tit && tit.slug, tit && tit.prenom);
     const id = String(t.id).toUpperCase();
-    const idRe = new RegExp('(^|[/_-])' + id + '($|[/_.-])', 'i');
+    const idRe = idRes.get(id) || new RegExp('(^|[/_-])' + id + '($|[/_.-])', 'i');
     const br = branches.find((b) => (t.branch && b.nom.toLowerCase() === String(t.branch).toLowerCase()) || idRe.test(b.nom)) || null;
     const v = dansMain.get(id);
     const ec = ailleurs.get(id);
@@ -222,7 +235,7 @@ function construire(g) {
   for (const c of g.main.concat(g.autres)) {
     if (!c.fichiers.length || /\[bot\]/i.test(c.auteur)) continue;
     let tachesC = [...c.ids].map((i) => parId[base(i)]).filter(Boolean);
-    if (!tachesC.length && c.ref && c.ref !== 'main') tachesC = taches.filter((t) => new RegExp('(^|[/_-])' + t.id + '($|[/_.-])', 'i').test(c.ref));
+    if (!tachesC.length && c.ref && c.ref !== 'main') tachesC = taches.filter((t) => idRes.has(t.id) && idRes.get(t.id).test(c.ref));
     tachesC = tachesC.filter((t) => t.owner && t.owner !== 'R0' && !(t.files || []).some((f) => / /.test(f)));
     if (!tachesC.length) continue;
     const prefixe = c.ref && c.ref.includes('/') ? c.ref.split('/')[0] : null;
@@ -252,9 +265,13 @@ function construire(g) {
 
 let etat = { pret: false, maj: null, erreur: 'Premier chargement en cours…' };
 let etatJson = JSON.stringify(etat);
+// GreenSkill M2 : l'état publié est gardé sérialisé (sans « maj ») pour la comparaison suivante.
+// Avant, on resérialisait l'ancien ET le nouveau état à chaque passage.
+let signature = '';
 function publier(n, raison) {
-  const avant = JSON.stringify({ ...etat, maj: undefined });
-  if (JSON.stringify(n) !== avant) {
+  const sig = JSON.stringify(n);
+  if (sig !== signature) {
+    signature = sig;
     etat = n; etat.maj = new Date().toISOString(); etatJson = JSON.stringify(etat);
     diffuser();
     log('État mis à jour (' + raison + ') : global ' + n.global.pct + ' %');
@@ -272,6 +289,7 @@ async function rafraichir(raison) {
       log('Erreur de mise à jour :', masquer(e.message));
       etat = { ...etat, erreur: 'Mise à jour impossible : ' + masquer(e.message) };
       etatJson = JSON.stringify(etat);
+      signature = ''; // l'état affiché n'est plus le dernier publié : le prochain bon état sera republié
       diffuser();
     } finally {
       enCoursDeCalcul = null;
@@ -312,11 +330,24 @@ function authOk(req) {
   return eq(u, C.user) & eq(p.join(':'), C.pass);
 }
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml' };
+// GreenSkill M4 : contenu des pages gardé en mémoire (5 fichiers, 46 Ko). Un simple stat vérifie
+// qu'il n'a pas changé sur le disque (déploiement sans redémarrage) : on ne relit que dans ce cas.
+const statiques = new Map(); // nom -> { mtime, buf }
+function envoyerStatique(res, nom, buf) {
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(nom)] || 'application/octet-stream', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' });
+  res.end(buf);
+}
 function fichier(res, nom) {
-  fs.readFile(path.join(PUBLIC, nom), (err, buf) => {
-    if (err) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Introuvable'); return; }
-    res.writeHead(200, { 'Content-Type': TYPES[path.extname(nom)] || 'application/octet-stream', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' });
-    res.end(buf);
+  const chemin = path.join(PUBLIC, nom);
+  fs.stat(chemin, (errStat, st) => {
+    if (errStat) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Introuvable'); return; }
+    const c = statiques.get(nom);
+    if (c && c.mtime === st.mtimeMs) return envoyerStatique(res, nom, c.buf);
+    fs.readFile(chemin, (err, buf) => {
+      if (err) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Introuvable'); return; }
+      statiques.set(nom, { mtime: st.mtimeMs, buf });
+      envoyerStatique(res, nom, buf);
+    });
   });
 }
 function json(res, code, data) {
