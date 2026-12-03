@@ -1,5 +1,47 @@
 [
   {
+    "id": "2026-12-03-22-56-nouvelles-alertes-d-immobilite-pour-le-centre-d-ur",
+    "date": "2026-12-03T22:56:22.250Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Nouvelles alertes d'immobilité pour le centre d'urgence",
+    "summary": "Des notifications automatiques sont désormais envoyées lors de l'immobilité.",
+    "body": [
+      "Dans la dernière mise à jour, nous avons introduit une logique pour notifier automatiquement le centre d'urgence lorsque l'immobilité est détectée. Cette fonctionnalité est cruciale pour garantir une réponse rapide en cas de situation d'urgence.",
+      "Nous avons également affiné le calcul de l'immobilité, qui vérifie désormais si une position a été immobile pendant moins de 50 mètres sur une période définie par une nouvelle constante, SEUIL_MIN. Cela permet une évaluation plus précise du statut de la personne suivie.",
+      "Ces améliorations renforcent notre système de suivi et contribuent à une meilleure gestion des alertes. L'équipe se concentre sur la validation et les tests pour assurer la fiabilité du système avant le lancement."
+    ],
+    "highlights": [
+      "Implémentation des notifications automatiques au centre lors de l'immobilité.",
+      "Affinement du calcul d'immobilité avec un seuil configurable.",
+      "Renforcement de la gestion des alertes pour le suivi des utilisateurs."
+    ],
+    "next": "",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 1,
+      "insertions": 73,
+      "deletions": 9
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "23fe3cbd5677fcdf419d3cc655d38dfd36ef4b16",
+        "short": "23fe3cb",
+        "subject": "[R5-04.2] Suivi : notification automatique au centre lors du passage à l'immobilité et limite 280 car. sur /centre/alerte",
+        "author": "b4l0z",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/23fe3cbd5677fcdf419d3cc655d38dfd36ef4b16"
+      },
+      {
+        "sha": "f08b9b80e03f259d81e9dca7e21f6afec9bab0b6",
+        "short": "f08b9b8",
+        "subject": "[R5-04.1] Suivi : calcul de l'immobilité (< 50 m sur SEUIL_MIN minutes) à chaque POST /api/positions",
+        "author": "b4l0z",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/f08b9b80e03f259d81e9dca7e21f6afec9bab0b6"
+      }
+    ]
+  },
+  {
     "id": "2026-12-03-22-54-le-readme-un-guide-complet-pour-l-application-expl",
     "date": "2026-12-03T22:54:36.429Z",
     "branch": "main",

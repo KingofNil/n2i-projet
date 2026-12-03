@@ -45,9 +45,24 @@ code{font-size:.9em;overflow-wrap:anywhere}
 <header class="cover"><div class="in">
   <h1>Making-of</h1>
   <p>Le carnet de bord du projet, écrit par une IA à chaque changement poussé sur GitHub : avancées, échecs, correctifs et virages.</p>
-  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>24</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
+  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>25</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
 </div></header>
 <main><div class="in">
+
+<article class="news t-avancee" data-type="avancee" id="2026-12-03-22-56-nouvelles-alertes-d-immobilite-pour-le-centre-d-ur">
+  <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-03T22:56:22.250Z">3 décembre 2026 à 23:56</time><span>branche <code>main</code></span></div>
+  <h2><a href="#2026-12-03-22-56-nouvelles-alertes-d-immobilite-pour-le-centre-d-ur">Nouvelles alertes d&#39;immobilité pour le centre d&#39;urgence</a></h2>
+  <p class="chapo">Des notifications automatiques sont désormais envoyées lors de l&#39;immobilité.</p>
+  <p>Dans la dernière mise à jour, nous avons introduit une logique pour notifier automatiquement le centre d&#39;urgence lorsque l&#39;immobilité est détectée. Cette fonctionnalité est cruciale pour garantir une réponse rapide en cas de situation d&#39;urgence.</p>
+  <p>Nous avons également affiné le calcul de l&#39;immobilité, qui vérifie désormais si une position a été immobile pendant moins de 50 mètres sur une période définie par une nouvelle constante, SEUIL_MIN. Cela permet une évaluation plus précise du statut de la personne suivie.</p>
+  <p>Ces améliorations renforcent notre système de suivi et contribuent à une meilleure gestion des alertes. L&#39;équipe se concentre sur la validation et les tests pour assurer la fiabilité du système avant le lancement.</p>
+  <ul class="hl"><li>Implémentation des notifications automatiques au centre lors de l&#39;immobilité.</li><li>Affinement du calcul d&#39;immobilité avec un seuil configurable.</li><li>Renforcement de la gestion des alertes pour le suivi des utilisateurs.</li></ul>
+  
+  
+  <details><summary>2 commit(s) · +73 / −9</summary>
+    <ul><li><a href="https://github.com/KingofNil/n2i-projet/commit/23fe3cbd5677fcdf419d3cc655d38dfd36ef4b16"><code>23fe3cb</code></a> [R5-04.2] Suivi : notification automatique au centre lors du passage à l&#39;immobilité et limite 280 car. sur /centre/alerte <small>— b4l0z</small></li><li><a href="https://github.com/KingofNil/n2i-projet/commit/f08b9b80e03f259d81e9dca7e21f6afec9bab0b6"><code>f08b9b8</code></a> [R5-04.1] Suivi : calcul de l&#39;immobilité (&lt; 50 m sur SEUIL_MIN minutes) à chaque POST /api/positions <small>— b4l0z</small></li></ul>
+  </details>
+</article>
 
 <article class="news t-avancee" data-type="avancee" id="2026-12-03-22-54-le-readme-un-guide-complet-pour-l-application-expl">
   <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-03T22:54:36.429Z">3 décembre 2026 à 23:54</time><span>branche <code>main</code></span></div>
