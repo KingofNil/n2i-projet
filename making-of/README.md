@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-03** · Avancée · [Mise à jour de la page À propos : infos enrichies et styles améliorés](news/2026-12-03-23-24-mise-a-jour-de-la-page-a-propos-infos-enrichies-et.md)
 - **2026-12-03** · Avancée · [Ajout de la localisation pour choisir son biome](news/2026-12-03-23-24-ajout-de-la-localisation-pour-choisir-son-biome.md)
 - **2026-12-03** · Avancée · [Amélioration du contrôle du sac avant sortie](news/2026-12-03-23-20-amelioration-du-controle-du-sac-avant-sortie.md)
 - **2026-12-03** · Avancée · [Mise à jour des tâches : gestion hors connexion et résumé intégré](news/2026-12-03-23-13-mise-a-jour-des-taches-gestion-hors-connexion-et-r.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-03** · Avancée · [Nouvelles alertes d'immobilité pour le centre d'urgence](news/2026-12-03-22-56-nouvelles-alertes-d-immobilite-pour-le-centre-d-ur.md)
 - **2026-12-03** · Avancée · [Le README : un guide complet pour l'application explorateur](news/2026-12-03-22-54-le-readme-un-guide-complet-pour-l-application-expl.md)
 - **2026-12-03** · Avancée · [Documentation enrichie pour le serveur MCP](news/2026-12-03-22-53-documentation-enrichie-pour-le-serveur-mcp.md)
-- **2026-12-03** · Avancée · [Mise à jour de l'écran Urgence : fonctionnalités essentielles ajoutées](news/2026-12-03-22-52-mise-a-jour-de-l-ecran-urgence-fonctionnalites-ess.md)
 <!-- NEWS:END -->
