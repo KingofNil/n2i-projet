@@ -22,12 +22,19 @@ function blocEntete(profil) {
   ].join('\n');
 }
 
-function blocMeteo(meteo) {
+function blocMeteo(meteo, avecHeures = false) {
   const a = meteo.actuel;
   const resume = cadre(`MÉTÉO · ${meteo.lieu}`, [
     `${a.temperature_c} °C (ressenti ${a.ressenti_c} °C) · ${a.resume}`,
     `Vent ${a.vent_kmh} km/h · Humidité ${a.humidite_pct}% · UV ${a.uv}`,
   ]);
+  const parties = [resume];
+  if (avecHeures && meteo.heures && meteo.heures.length) {
+    parties.push(tableau(
+      [{ titre: 'Heure', largeur: 7 }, { titre: 'Temp.', largeur: 7, align: 'droite' }, 'Tendance'],
+      meteo.heures.map((h) => [h.heure, `${h.temperature_c} °C`, h.resume])
+    ));
+  }
   const cols = [
     { titre: 'Date', largeur: 10 },
     { titre: 'Min', largeur: 5, align: 'droite' },
@@ -38,7 +45,8 @@ function blocMeteo(meteo) {
   const lignes = (meteo.jours || []).slice(0, 5).map((j) => [
     j.date, `${j.min_c}°`, `${j.max_c}°`, `${j.risque_orage_pct}%`, j.resume,
   ]);
-  return [resume, tableau(cols, lignes)].join('\n');
+  parties.push(tableau(cols, lignes));
+  return parties.join('\n');
 }
 
 function blocAlertes(alertes) {
@@ -49,18 +57,27 @@ function blocAlertes(alertes) {
   return cadre('ALERTES', lignes.length ? lignes : ['Aucune alerte en cours.']);
 }
 
-function blocEtapes(parcours, jour) {
+function blocEtapes(parcours, jour, toutesEtapes = false) {
   const toutes = parcours.etapes || [];
-  const aVenir = toutes.filter((e) => e.jour >= (jour || 1));
-  const liste = (aVenir.length ? aVenir : toutes).slice(0, 5);
-  const lignes = liste.map((e) => {
+  const liste = toutesEtapes
+    ? toutes
+    : (toutes.filter((e) => e.jour >= (jour || 1)).length ? toutes.filter((e) => e.jour >= (jour || 1)) : toutes).slice(0, 5);
+  const lignes = [];
+  if (toutesEtapes && parcours.description) {
+    lignes.push(parcours.description);
+    if (parcours.depart && parcours.arrivee) {
+      lignes.push(`Départ : ${parcours.depart.nom} → Arrivée : ${parcours.arrivee.nom}`);
+    }
+    lignes.push('');
+  }
+  for (const e of liste) {
     const marque = e.type === 'dangereuse' ? '[!]' : '[•]';
-    return `${marque} J${e.jour} ${e.nom} : ${e.raison} ${e.consigne}`;
-  });
-  return cadre('PROCHAINES ÉTAPES', lignes.length ? lignes : ['Aucune étape prévue.']);
+    lignes.push(`${marque} J${e.jour} ${e.nom} : ${e.raison} ${e.consigne}`);
+  }
+  return cadre(toutesEtapes ? 'PARCOURS COMPLET' : 'PROCHAINES ÉTAPES', lignes.length ? lignes : ['Aucune étape prévue.']);
 }
 
-function blocStocks(stocks) {
+function blocStocks(stocks, avecPertes = false) {
   const cols = [
     { titre: 'Stock', largeur: 24 },
     { titre: 'Qté', largeur: 11, align: 'droite' },
@@ -77,7 +94,12 @@ function blocStocks(stocks) {
       bas ? '[!] Bas' : 'OK',
     ];
   });
-  return [tronquer('  STOCKS', LARGEUR), tableau(cols, lignes)].join('\n');
+  const parties = [tronquer('  STOCKS', LARGEUR), tableau(cols, lignes)];
+  if (avecPertes) {
+    const pertes = (stocks.pertes || []).slice(-5).map((p) => `${p.article_id} : -${p.quantite} (${p.raison})`);
+    parties.push(cadre('DERNIÈRES PERTES', pertes.length ? pertes : ['Aucune perte déclarée.']));
+  }
+  return parties.join('\n');
 }
 
 function blocSuivi(suivi) {
@@ -100,20 +122,47 @@ function blocUrgences(urgences) {
   return cadre('URGENCES', lignes);
 }
 
-module.exports = async function curl(req, res) {
-  const profil = lire('profil');
-  const jour = profil.mission && profil.mission.jour;
-  const sortie = [
-    blocEntete(profil),
+function blocAide(routeInconnue) {
+  const lignes = [];
+  if (routeInconnue) lignes.push(`Route inconnue : ${routeInconnue}`, '');
+  lignes.push(
+    'Routes disponibles :',
+    '  /          Vue complète (météo, alertes, étapes, stocks, suivi, urgences)',
+    '  /meteo     Météo actuelle, par heure, sur 5 jours et alertes',
+    '  /parcours  Itinéraire complet et consignes des étapes',
+    '  /stocks    Stocks restants en jours et dernières pertes',
+    '  /urgence   État du suivi et numéros d\'urgence',
+    '  /aide      Cette liste des routes',
+    '',
+    'Exemple : curl -sL localhost:8080/meteo'
+  );
+  return cadre('AIDE TERMINAL', lignes);
+}
+
+const ROUTES = {
+  '/': (profil) => [
     blocMeteo(lire('meteo')),
     blocAlertes(lire('alertes')),
-    blocEtapes(lire('parcours'), jour),
+    blocEtapes(lire('parcours'), profil.mission && profil.mission.jour),
     blocStocks(lire('stocks')),
     blocSuivi(lire('suivi')),
     blocUrgences(lire('urgences')),
-    '',
-  ].join('\n\n');
+    tronquer('  Aide et routes : curl -sL localhost:8080/aide', LARGEUR),
+  ],
+  '/meteo': () => [blocMeteo(lire('meteo'), true), blocAlertes(lire('alertes'))],
+  '/parcours': (profil) => [blocEtapes(lire('parcours'), profil.mission && profil.mission.jour, true)],
+  '/stocks': () => [blocStocks(lire('stocks'), true)],
+  '/urgence': () => [blocSuivi(lire('suivi')), blocUrgences(lire('urgences'))],
+  '/aide': () => [blocAide(null)],
+};
 
-  res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+module.exports = async function curl(req, res, url) {
+  const route = url.pathname.replace(/\/+$/, '') || '/';
+  const profil = lire('profil');
+  const handler = ROUTES[route];
+  const corps = handler ? handler(profil) : [blocAide(route)];
+  const sortie = [blocEntete(profil), ...corps, ''].join('\n\n');
+
+  res.writeHead(handler ? 200 : 404, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
   res.end(req.method === 'HEAD' ? undefined : sortie);
 };
