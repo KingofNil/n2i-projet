@@ -22,6 +22,19 @@
   var pertesEl = document.getElementById('stocks-pertes');
   var pertesListeEl = document.getElementById('pertes-liste');
   var pertesVideEl = document.getElementById('pertes-vide');
+  var perteZoneEl = document.getElementById('perte-zone');
+  var perteOuvrirEl = document.getElementById('perte-ouvrir');
+  var perteFormEl = document.getElementById('perte-form');
+  var perteTitreEl = document.getElementById('perte-form-titre');
+  var perteArticleEl = document.getElementById('perte-article');
+  var perteQuantiteEl = document.getElementById('perte-quantite');
+  var perteUniteEl = document.getElementById('perte-unite');
+  var perteRaisonEl = document.getElementById('perte-raison');
+  var perteErreurEl = document.getElementById('perte-erreur');
+  var perteErreurMsgEl = document.getElementById('perte-erreur-msg');
+  var perteEnregistrerEl = document.getElementById('perte-enregistrer');
+  var perteAnnulerEl = document.getElementById('perte-annuler');
+  var perteSuccesEl = document.getElementById('perte-succes');
 
   // État de l'écran : rempli par /api/stocks, réutilisé par la déclaration de perte.
   var etat = { articles: [], pertes: [] };
@@ -133,15 +146,130 @@
         : 'Vos réserves pour la mission.';
       afficherArticles();
       afficherPertes();
+      remplirSelect();
+      perteZoneEl.hidden = etat.articles.length === 0;
     }).catch(function (err) {
       majEl.textContent = 'Stocks indisponibles.';
       articlesEl.innerHTML = '';
       pertesEl.hidden = true;
+      perteZoneEl.hidden = true;
       afficherErreur((err && err.message ? err.message + ' ' : '') + 'Stocks non chargés.');
     });
   }
 
   reessayerEl.addEventListener('click', charger);
+
+  // ---- Déclarer une perte (R4-05.2) ----
+
+  function remplirSelect() {
+    var choisi = perteArticleEl.value;
+    perteArticleEl.innerHTML = etat.articles.map(function (a) {
+      return '<option value="' + N2I.esc(a.id) + '">' + N2I.esc(a.nom) + '</option>';
+    }).join('');
+    if (choisi && trouverArticle(choisi)) perteArticleEl.value = choisi;
+    majUnite();
+  }
+
+  function majUnite() {
+    var a = trouverArticle(perteArticleEl.value);
+    perteUniteEl.textContent = a ? 'En ' + a.unite + '. Il en reste ' + nombre(a.quantite) + '.' : '';
+  }
+
+  function erreurPerte(message) {
+    perteErreurMsgEl.textContent = message;
+    perteErreurEl.hidden = false;
+  }
+
+  function ouvrirFormulaire() {
+    perteSuccesEl.hidden = true;
+    perteErreurEl.hidden = true;
+    perteFormEl.hidden = false;
+    perteOuvrirEl.hidden = true;
+    perteOuvrirEl.setAttribute('aria-expanded', 'true');
+    perteTitreEl.focus();
+  }
+
+  function fermerFormulaire() {
+    perteFormEl.hidden = true;
+    perteOuvrirEl.hidden = false;
+    perteOuvrirEl.setAttribute('aria-expanded', 'false');
+  }
+
+  function lireQuantite() {
+    var brut = String(perteQuantiteEl.value || '').replace(',', '.').trim();
+    if (brut === '') return null;
+    var q = Number(brut);
+    return isFinite(q) && q > 0 ? q : null;
+  }
+
+  function enregistrerPerte(e) {
+    e.preventDefault();
+    if (perteEnregistrerEl.disabled) return;
+    perteErreurEl.hidden = true;
+
+    var articleId = perteArticleEl.value;
+    var quantite = lireQuantite();
+    var raison = perteRaisonEl.value.trim();
+
+    if (!trouverArticle(articleId)) {
+      erreurPerte('Article introuvable. Choisissez un article.');
+      perteArticleEl.focus();
+      return;
+    }
+    if (quantite === null) {
+      erreurPerte('Quantité invalide. Indiquez un nombre positif.');
+      perteQuantiteEl.focus();
+      return;
+    }
+
+    var corps = { article_id: articleId, quantite: quantite };
+    if (raison) corps.raison = raison;
+
+    perteEnregistrerEl.disabled = true;
+    perteEnregistrerEl.textContent = 'Envoi en cours…';
+
+    N2I.api('/api/stocks/pertes', { body: corps }).then(function (data) {
+      var maj = data && data.article;
+      var article = trouverArticle(articleId);
+      if (article && maj) {
+        for (var cle in maj) {
+          if (Object.prototype.hasOwnProperty.call(maj, cle)) article[cle] = maj[cle];
+        }
+      }
+      var maintenant = new Date().toISOString();
+      etat.pertes.push({
+        id: 'local-' + Date.now(),
+        article_id: articleId,
+        quantite: quantite,
+        raison: raison || 'Non précisée',
+        date: maintenant
+      });
+      majEl.textContent = 'Mis à jour le ' + formaterDate(maintenant, true) + '.';
+      afficherArticles();
+      afficherPertes();
+      majUnite();
+
+      perteQuantiteEl.value = '';
+      perteRaisonEl.value = '';
+      fermerFormulaire();
+      perteSuccesEl.hidden = false;
+      perteSuccesEl.focus();
+    }).catch(function (err) {
+      erreurPerte((err && err.message ? err.message + ' ' : '') + 'Perte non enregistrée.');
+    }).then(function () {
+      perteEnregistrerEl.disabled = false;
+      perteEnregistrerEl.textContent = 'Enregistrer la perte';
+    });
+  }
+
+  perteOuvrirEl.addEventListener('click', ouvrirFormulaire);
+  perteAnnulerEl.addEventListener('click', function () {
+    perteErreurEl.hidden = true;
+    fermerFormulaire();
+    perteOuvrirEl.focus();
+  });
+  perteArticleEl.addEventListener('change', majUnite);
+  perteFormEl.addEventListener('submit', enregistrerPerte);
 
   // Partagé avec la déclaration de perte (R4-05.2).
   window.stocks = {

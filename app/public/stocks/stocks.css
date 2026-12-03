@@ -71,3 +71,25 @@
   display: grid;
   gap: var(--e1);
 }
+
+/* Déclarer une perte (R4-05.2) */
+.perte-zone {
+  display: grid;
+  gap: var(--e3);
+}
+
+.perte-form {
+  display: grid;
+  gap: var(--e4);
+}
+
+.perte-form h2 {
+  margin: 0;
+}
+
+.perte-etat {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  font-size: 18px;
+}
