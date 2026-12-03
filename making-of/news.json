@@ -1,5 +1,54 @@
 [
   {
+    "id": "2026-12-03-23-31-ameliorations-des-previsions-meteo-et-alertes",
+    "date": "2026-12-03T23:31:45.160Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Améliorations des prévisions météo et alertes",
+    "summary": "Le module météo a été enrichi avec plus de fonctionnalités et de styles.",
+    "body": [
+      "Aujourd'hui, le développement a avancé avec plusieurs mises à jour significatives sur le module météo. Nous avons désormais des prévisions détaillées à l'heure et sur cinq jours, ainsi que des alertes triées par niveau. Cela permet à l'utilisateur d'obtenir des informations plus précises et pertinentes.",
+      "Les changements incluent la conservation des dernières données lors de la perte de connexion, ainsi qu'un bandeau informatif lorsque les données météo ne sont pas disponibles. Ce mécanisme est crucial pour assurer une expérience utilisateur fluide même en cas de défaillance du réseau.",
+      "Les styles ont également été améliorés pour offrir une présentation plus agréable et user-friendly. Les sections pour les alertes et les prévisions sont maintenant mieux organisées."
+    ],
+    "highlights": [
+      "Prévisions détaillées par heure et sur 5 jours.",
+      "Affichage des alertes triées par niveau d'importance.",
+      "Gestion des données hors connexion."
+    ],
+    "next": "",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 3,
+      "insertions": 165,
+      "deletions": 11
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "dc285ee775a5f2788a3154889d397f6783aaf2a8",
+        "short": "dc285ee",
+        "subject": "[R3-02.3] météo : garde les dernières données et affiche un bandeau hors connexion",
+        "author": "carthxr",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/dc285ee775a5f2788a3154889d397f6783aaf2a8"
+      },
+      {
+        "sha": "107235d827fffc0f0986e3bf90dc7e5e0dab0af8",
+        "short": "107235d",
+        "subject": "[R3-02.2] météo : prévisions par heure et sur 5 jours avec risque d'orage",
+        "author": "carthxr",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/107235d827fffc0f0986e3bf90dc7e5e0dab0af8"
+      },
+      {
+        "sha": "15bbf7415497795af9be90d71c963116028e93b8",
+        "short": "15bbf74",
+        "subject": "[R3-02.1] météo : affiche les alertes triées avec icône et niveau",
+        "author": "carthxr",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/15bbf7415497795af9be90d71c963116028e93b8"
+      }
+    ]
+  },
+  {
     "id": "2026-12-03-23-30-des-polices-allegees-et-auto-hebergees-pour-l-appl",
     "date": "2026-12-03T23:30:12.100Z",
     "branch": "main",
