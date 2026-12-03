@@ -1,5 +1,40 @@
 [
   {
+    "id": "2026-12-03-22-53-documentation-enrichie-pour-le-serveur-mcp",
+    "date": "2026-12-03T22:53:00.388Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Documentation enrichie pour le serveur MCP",
+    "summary": "Un nouveau README détaillé a été intégré pour le serveur MCP, essentiel à la compréhension et à l'utilisation par l'équipe.",
+    "body": [
+      "Nous avons ajouté un fichier README.md complet pour le serveur MCP, qui est maintenant accessible aux développeurs et utilisateurs impliqués dans le projet. Ce document fournit des explications sur la fonctionnalité du serveur, les méthodes disponibles et les procédures d'installation.",
+      "Ces ajouts sont cruciaux car ils permettent à quiconque de comprendre rapidement comment interagir avec le serveur et d'accéder aux outils offerts par l'IA. La transparence et la documentation claire encouragent l'adoption et réduisent les erreurs potentielles lors de l'utilisation.",
+      "Notons que ce README inclut également des détails sur la sécurité, les limites d'appels et des exemples d'utilisation, facilitant ainsi la mise en route pour tous les membres de l'équipe."
+    ],
+    "highlights": [
+      "Nouvelle documentation claire et détaillée pour le serveur MCP",
+      "Amélioration de la compréhension des fonctionnalités du serveur",
+      "Exemples pratiques inclus pour guider les utilisateurs"
+    ],
+    "next": "Poursuivre l'amélioration des tests unitaires pour le serveur",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 1,
+      "insertions": 145,
+      "deletions": 0
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "650a1156dbc046453fd7919e90475614b050729c",
+        "short": "650a115",
+        "subject": "[R6-05.1] MCP : README (outils avec exemples, brancher Claude Code, Claude Desktop et Inspector, sécurité, usage inattendu)",
+        "author": "Maixent59",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/650a1156dbc046453fd7919e90475614b050729c"
+      }
+    ]
+  },
+  {
     "id": "2026-12-03-22-52-mise-a-jour-de-l-ecran-urgence-fonctionnalites-ess",
     "date": "2026-12-03T22:52:26.349Z",
     "branch": "main",
