@@ -1,0 +1,86 @@
+/* Matrice 120F — à la charte du projet (docs/design/charte-graphique-biomes.html). */
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap");
+:root, [data-biome="desert"] { --encre: #383100; --surface: #FFD0AA; --fond: #F5F5F5; --alerte: #8C3F00; }
+[data-biome="montagne"] { --encre: #1E2B38; --surface: #D2DEE8; --fond: #F5F6F7; --alerte: #A12A1C; }
+[data-biome="jungle"]   { --encre: #0E3A24; --surface: #CDE8B5; --fond: #F4F6F1; --alerte: #8E1F4A; }
+[data-biome="banquise"] { --encre: #0B2545; --surface: #CFE6F7; --fond: #F7FAFC; --alerte: #B3261E; }
+[data-biome="ocean"]    { --encre: #00363F; --surface: #BFE6DE; --fond: #F3F7F6; --alerte: #A33A12; }
+[data-biome="savane"]   { --encre: #3A2410; --surface: #F3DC8C; --fond: #F7F5EE; --alerte: #9A1F1F; }
+:root {
+  --titre: "Bricolage Grotesque", system-ui, sans-serif;
+  --texte: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --filet: 1.5px solid var(--encre);
+  --filet-leger: 1px solid color-mix(in srgb, var(--encre) 20%, transparent);
+  --rayon: 12px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--fond); color: var(--encre); font: 400 17px/1.5 var(--texte); transition: background-color .3s; }
+h1, h2, h3 { font-family: var(--titre); font-weight: 800; line-height: 1.1; margin: 0 0 12px; }
+h1 { font-size: 30px; } h2 { font-size: 23px; margin-top: 8px; } h3 { font-size: 19px; }
+p { margin: 0 0 10px; }
+a { color: inherit; }
+code { font: 15px/1.4 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+:focus-visible { outline: 4px solid var(--alerte); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.app { max-width: 420px; margin: 0 auto; min-height: 100dvh; }
+.entete { background: var(--encre); color: var(--surface); padding: 22px 20px 20px; }
+.entete h1 { margin: 0 0 4px; }
+.entete .sous { opacity: .9; margin: 0; }
+.entete a { color: var(--surface); }
+.chiffre { font: 800 88px/0.95 var(--titre); letter-spacing: -2px; margin: 14px 0 2px; }
+.chiffre small { font-size: 28px; letter-spacing: 0; }
+.contenu { padding: 16px; display: grid; gap: 16px; }
+.carte { background: var(--surface); color: var(--encre); border-radius: var(--rayon); padding: 16px 18px; }
+.carte > :last-child { margin-bottom: 0; }
+.alerte { background: var(--alerte); color: var(--fond); border-left: 6px solid var(--encre); border-radius: var(--rayon); padding: 12px 14px; display: flex; gap: 8px; align-items: flex-start; }
+.alerte svg { flex: none; margin-top: 2px; }
+.bouton { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 64px; background: var(--encre); color: var(--surface); border: 0; border-radius: var(--rayon); font: 800 20px var(--titre); text-decoration: none; cursor: pointer; padding: 0 16px; }
+.bouton-2 { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; background: none; color: var(--encre); border: var(--filet); border-radius: var(--rayon); font: 800 17px var(--titre); text-decoration: none; cursor: pointer; padding: 0 16px; }
+.pastille { display: inline-flex; align-items: center; gap: 5px; background: var(--fond); color: var(--encre); border-radius: 999px; padding: 3px 11px; font-weight: 700; font-size: 16px; white-space: nowrap; }
+.pastille.plein { background: var(--encre); color: var(--surface); }
+.pastille.alerte-p { background: var(--alerte); color: var(--fond); }
+.pastilles { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.liste { list-style: none; margin: 0; padding: 0; }
+.liste > li { padding: 12px 0; border-bottom: var(--filet-leger); }
+.liste > li:last-child { border-bottom: 0; }
+.aide { font-size: 16px; opacity: .85; }
+.ligne { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+
+/* Barre de complétion : le pourcentage est toujours écrit en clair à côté. */
+.barre { height: 12px; border-radius: 999px; background: color-mix(in srgb, var(--encre) 14%, transparent); overflow: hidden; margin: 8px 0 4px; }
+.barre > span { display: block; height: 100%; background: var(--encre); border-radius: 999px; transition: width .5s; }
+.entete .barre { background: color-mix(in srgb, var(--surface) 25%, transparent); }
+.entete .barre > span { background: var(--surface); }
+
+/* Personnes */
+.personne { display: block; text-decoration: none; min-height: 48px; }
+.personne .nom { font: 800 22px var(--titre); }
+.personne .pct { font: 800 26px var(--titre); }
+.personne .cour { margin-top: 6px; display: flex; gap: 8px; align-items: flex-start; font-size: 16px; }
+
+/* Jalons et commits */
+.jalon { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: baseline; }
+.jalon .h { font: 800 20px var(--titre); }
+.jalon.passe { opacity: .6; }
+.jalon.prochain .h { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.commit .sujet { font-weight: 700; overflow-wrap: anywhere; }
+.commit .meta { font-size: 16px; opacity: .85; }
+
+/* Tâches (page perso) */
+details.tache { background: var(--surface); border-radius: var(--rayon); }
+details.tache > summary { list-style: none; cursor: pointer; padding: 14px 16px; min-height: 48px; display: grid; gap: 6px; }
+details.tache > summary::-webkit-details-marker { display: none; }
+details.tache > summary .t { font-weight: 700; }
+details.tache > summary .plus { font-size: 16px; text-decoration: underline; }
+details.tache[open] > summary .plus { display: none; }
+.corps { padding: 0 16px 16px; display: grid; gap: 12px; }
+.corps h3 { font-size: 17px; margin: 0 0 4px; }
+.corps ol { margin: 0; padding-left: 22px; }
+.corps ol li { margin-bottom: 6px; }
+.maintenant { border: var(--filet); }
+.code { background: var(--encre); color: var(--surface); border-radius: var(--rayon); padding: 14px; position: relative; }
+.code pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; padding-top: 44px; }
+.code .copier { position: absolute; top: 8px; right: 8px; min-height: 44px; padding: 0 16px; border-radius: var(--rayon); border: 1.5px solid var(--surface); background: transparent; color: var(--surface); font: 700 16px var(--texte); cursor: pointer; }
+.direct { display: inline-flex; gap: 6px; align-items: center; }
+.pied { padding: 8px 16px 32px; font-size: 16px; }

@@ -1,0 +1,623 @@
+{
+  "projet": "Assistant de l'explorateur · équipe 120F · Nuit de l'Info 2026",
+  "fin": "2026-12-04T08:01:00+01:00",
+  "equipe": [
+    { "slug": "maixent",  "prenom": "Maixent",  "nom": "Cauwet",      "role": "R1", "role_nom": "Intégration et rendus",   "github": "Maixent59",       "biome": "desert" },
+    { "slug": "arthur-c", "prenom": "Arthur C.", "nom": "Carpentier", "role": "R2", "role_nom": "Inscription et biomes",   "github": "",                "biome": "montagne" },
+    { "slug": "timothe",  "prenom": "Timothé",  "nom": "Desprez",     "role": "R3", "role_nom": "Cockpit et carte",        "github": "Timothé Desprez", "biome": "savane" },
+    { "slug": "sasha",    "prenom": "Sasha",    "nom": "Vlamynck",    "role": "R4", "role_nom": "Vigilance et ressources", "github": "",                "biome": "jungle" },
+    { "slug": "arthur-p", "prenom": "Arthur P.", "nom": "Prévot",     "role": "R5", "role_nom": "Back et urgence",         "github": "",                "biome": "ocean" },
+    { "slug": "jules",    "prenom": "Jules",    "nom": "Larzillière", "role": "R6", "role_nom": "IA (MCP, GreenSkill)",    "github": "KingofNil",       "biome": "banquise" },
+    { "slug": "claude",   "prenom": "Claude",   "nom": "(IA)",        "role": "R0", "role_nom": "Fondations et matrice",   "github": "",                "biome": "desert" }
+  ],
+  "defis": {
+    "national":  "Sujet national",
+    "curl":      "curl-moi ça",
+    "greenskill":"GreenSkill",
+    "mcp":       "IA qu'à demander",
+    "making-of": "Making-of",
+    "ailes":     "Prends tes ailes"
+  },
+  "jalons": [
+    { "heure": "2026-12-03T22:30:00+01:00", "titre": "Fondations dans main, matrice en ligne" },
+    { "heure": "2026-12-04T00:30:00+01:00", "titre": "Merge 1 : chaque écran s'affiche avec les mocks" },
+    { "heure": "2026-12-04T03:30:00+01:00", "titre": "Merge 2 : branché sur l'API + défis" },
+    { "heure": "2026-12-04T05:30:00+01:00", "titre": "Gel des fonctionnalités : corrections seulement" },
+    { "heure": "2026-12-04T06:30:00+01:00", "titre": "Appli en ligne, testée sur téléphones et au curl" },
+    { "heure": "2026-12-04T07:30:00+01:00", "titre": "Rendus des défis déposés par Maixent" },
+    { "heure": "2026-12-04T08:01:00+01:00", "titre": "Fin du dépôt des rendus" }
+  ],
+  "taches": [
+    { "id": "R0-01", "owner": "claude", "order": 1, "weight": 2, "defis": ["national", "ailes"],
+      "title": "Poser le squelette de l'appli",
+      "details": ["Serveur Node sans dépendance (app/server.js), pages vides par écran, charte.css, js/app.js, navigation."],
+      "files": ["app/"], "branch": "main", "merge_by": "2026-12-03T22:30:00+01:00",
+      "done_when": "node app/server.js sert chaque écran et l'API factice." },
+    { "id": "R0-02", "owner": "claude", "order": 2, "weight": 2, "defis": ["national", "curl", "mcp"],
+      "title": "Écrire le contrat d'API et les données de test",
+      "details": ["contracts/api.md, data/mock/*.json, endpoints factices dans app/api/."],
+      "files": ["contracts/", "data/"], "branch": "main", "merge_by": "2026-12-03T22:30:00+01:00",
+      "done_when": "Chaque endpoint du contrat répond avec son mock." },
+    { "id": "R0-03", "owner": "claude", "order": 3, "weight": 3, "defis": ["making-of"],
+      "title": "Construire la matrice",
+      "details": ["matrice/server.js, matrice/public/, matrice/tasks.json, validation automatique par git."],
+      "files": ["matrice/"], "branch": "main", "merge_by": "2026-12-03T23:00:00+01:00",
+      "done_when": "La matrice calcule les états depuis git et s'affiche sur téléphone." },
+    { "id": "R0-04", "owner": "claude", "order": 4, "weight": 1, "defis": [],
+      "title": "Écrire CONTRIBUTING.md et la licence",
+      "details": ["Règles de branches et de commits, licence MIT."],
+      "files": ["CONTRIBUTING.md", "LICENSE"], "branch": "main", "merge_by": "2026-12-03T22:30:00+01:00",
+      "done_when": "CONTRIBUTING.md et LICENSE sont dans main." },
+    { "id": "R0-05", "owner": "claude", "order": 5, "weight": 1, "defis": [],
+      "title": "Déployer la matrice sur le VPS",
+      "details": ["pm2, port 8420, authentification basique."],
+      "files": ["matrice/README.md"], "branch": "main", "merge_by": "2026-12-03T23:30:00+01:00",
+      "done_when": "http://83.228.210.76:8420 répond (avec mot de passe)." },
+
+    { "id": "R1-00", "owner": "maixent", "order": 0, "weight": 1, "defis": ["making-of"],
+      "title": "Se présenter dans docs/equipe/maixent.md",
+      "details": [
+        "Premier commit de la nuit, 10 minutes : il apprend le circuit branche → commit → merge.",
+        "Créez docs/equipe/maixent.md avec 3 lignes : qui vous êtes, votre rôle cette nuit, votre pronostic pour 8 h.",
+        "Ce texte nourrit le making-of : soyez drôle et sincère.",
+        "Committez avec [R1-00] dans le message, poussez la branche, ouvrez la Pull Request et mergez-la vous-même."
+      ],
+      "files": ["docs/equipe/maixent.md"], "branch": "maixent/R1-00-presentation", "merge_by": "2026-12-03T23:30:00+01:00",
+      "done_when": "docs/equipe/maixent.md est dans main, avec un commit [R1-00]." },
+    { "id": "R1-01", "owner": "maixent", "order": 1, "weight": 2, "defis": ["national"],
+      "title": "Écrire le README du projet",
+      "details": [
+        "Créez README.md à la racine (il n'existe pas encore).",
+        "Sections : le sujet en 3 phrases, captures (plus tard), lancer en local (node app/server.js puis http://localhost:8080), les écrans, les 5 défis avec un lien vers chaque dossier, l'équipe, la licence MIT.",
+        "Ton de la charte : phrases courtes, vouvoiement.",
+        "Lisez contracts/api.md et CONTRIBUTING.md pour décrire l'architecture sans rien inventer."
+      ],
+      "files": ["README.md"], "branch": "maixent/R1-01-readme", "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "README.md est dans main et explique comment lancer l'appli en une commande." },
+    { "id": "R1-02", "owner": "maixent", "order": 2, "weight": 2, "defis": ["national"],
+      "title": "Ajouter un contrôle automatique « on ne touche qu'à ses fichiers »",
+      "details": [
+        "Créez .github/workflows/proprietaires.yml, déclenché seulement sur pull_request (jamais sur push : il ne doit pas réveiller le making-of).",
+        "Créez tools/verifier-fichiers.mjs (Node, zéro dépendance) : il lit l'ID dans le nom de branche (ex. timothe/R3-02-meteo → R3-02), lit matrice/tasks.json, liste les fichiers modifiés (git diff --name-only origin/main...HEAD) et échoue si un fichier n'est pas couvert par files de la tâche.",
+        "Un dossier dans files (finit par /) autorise tout ce qu'il contient.",
+        "Le message d'échec liste les fichiers interdits, en français simple.",
+        "Testez en local : node tools/verifier-fichiers.mjs maixent/R1-02-proprietaires."
+      ],
+      "files": [".github/workflows/proprietaires.yml", "tools/"], "branch": "maixent/R1-02-proprietaires", "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "Une PR qui modifie un fichier hors de sa tâche affiche une coche rouge sur GitHub." },
+    { "id": "R1-03", "owner": "maixent", "order": 3, "weight": 1, "defis": ["national"],
+      "title": "Construire la page À propos et l'entrée de l'appli",
+      "details": [
+        "app/public/a-propos/ : l'équipe (les 6 prénoms), la licence MIT, les crédits (polices Bricolage Grotesque et Atkinson Hyperlegible sous licence OFL, données de test inventées), un lien vers le making-of.",
+        "Utilisez .entete, .carte et .liste de css/charte.css. Aucune couleur en dur.",
+        "app/public/index.html existe déjà (redirection vers /inscription/ ou /accueil/) : vérifiez juste qu'il marche."
+      ],
+      "files": ["app/public/a-propos/", "app/public/index.html"], "branch": "maixent/R1-03-a-propos", "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "/a-propos/ affiche équipe, licence et crédits sur 390 px de large." },
+    { "id": "R1-04", "owner": "maixent", "order": 4, "weight": 1, "defis": ["national"],
+      "title": "Passer la recette du Merge 1",
+      "details": [
+        "À 00:30, faites git pull sur main, lancez node app/server.js et ouvrez chaque écran à 390 px (outils de développement, mode téléphone).",
+        "Notez dans docs/recette.md un tableau écran / état / remarque (OK, cassé, vide).",
+        "Si un écran est cassé, prévenez son propriétaire. Vous ne corrigez pas son code vous-même.",
+        "Committez avec [R1-04]."
+      ],
+      "files": ["docs/recette.md"], "branch": "maixent/R1-04-recette-1", "merge_by": "2026-12-04T01:15:00+01:00",
+      "done_when": "docs/recette.md contient l'état de chaque écran au Merge 1." },
+    { "id": "R1-05", "owner": "maixent", "order": 5, "weight": 2, "defis": ["national", "curl", "mcp"],
+      "title": "Préparer le déploiement automatique de l'appli",
+      "details": [
+        "Créez deploy/auto-deploy.sh : une boucle qui fait git pull dans ~/n2i/app toutes les 60 s et relance l'appli (pm2 restart n2i-app) quand main a changé.",
+        "Créez deploy/README.md : les 3 commandes à lancer une fois sur le VPS (clone, pm2 start app/server.js --name n2i-app avec PORT=8080, pm2 start deploy/auto-deploy.sh --name n2i-deploy).",
+        "Testez le script en local (sous Git Bash) sur votre propre clone.",
+        "Le lancement sur le VPS se fait avec Jules (il a l'accès SSH) : c'est 5 minutes, mais ce n'est pas votre critère de fin."
+      ],
+      "files": ["deploy/"], "branch": "maixent/R1-05-deploiement", "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "deploy/auto-deploy.sh et deploy/README.md sont dans main, le script tourne en local sans erreur." },
+    { "id": "R1-06", "owner": "maixent", "order": 6, "weight": 2, "defis": ["national", "curl", "greenskill", "mcp", "making-of", "ailes"],
+      "title": "Rédiger les textes de rendu de chaque défi",
+      "details": [
+        "Créez docs/rendus/ avec un fichier par défi : national.md, curl.md, greenskill.md, mcp.md, making-of.md, ailes.md.",
+        "Pour chacun : ce que le défi demande (lien nuitdelinfo.com), ce qu'on a fait, où le voir (URL, dossier), comment le tester en une commande.",
+        "Laissez des TODO là où il manque une URL ou une mesure ; vous les remplirez à 07:00.",
+        "C'est ce que vous collerez sur nuitdelinfo.com au moment des dépôts."
+      ],
+      "files": ["docs/rendus/"], "branch": "maixent/R1-06-rendus", "merge_by": "2026-12-04T05:30:00+01:00",
+      "done_when": "docs/rendus/ contient 6 fichiers, un par défi, sans section vide." },
+    { "id": "R1-07", "owner": "maixent", "order": 7, "weight": 1, "defis": ["national", "curl"],
+      "title": "Passer la recette finale sur téléphone et au curl",
+      "details": [
+        "À 06:30 : ouvrez l'appli en ligne sur au moins 2 vrais téléphones, dans 2 biomes différents.",
+        "Lancez curl -sL --max-time 10 http://IP:8080 et vérifiez : text/plain, 80 colonnes, moins de 10 s.",
+        "Écrivez docs/recette-finale.md : téléphones, biomes, écrans OK ou cassés, résultat du curl. Committez avec [R1-07]."
+      ],
+      "files": ["docs/recette-finale.md"], "branch": "maixent/R1-07-recette-finale", "merge_by": "2026-12-04T06:45:00+01:00",
+      "done_when": "docs/recette-finale.md liste les téléphones testés et le résultat du curl." },
+    { "id": "R1-08", "owner": "maixent", "order": 8, "weight": 1, "defis": ["national"],
+      "title": "Poser la version finale v1.0",
+      "details": [
+        "À 07:15 : créez CHANGELOG.md (ce qui marche, ce qui ne marche pas, honnêtement), committez avec [R1-08], mergez.",
+        "Puis git tag v1.0 && git push origin v1.0.",
+        "Déposez ensuite les rendus sur nuitdelinfo.com avec docs/rendus/."
+      ],
+      "files": ["CHANGELOG.md"], "branch": "maixent/R1-08-v1", "merge_by": "2026-12-04T07:30:00+01:00",
+      "done_when": "CHANGELOG.md est dans main et le tag v1.0 existe sur GitHub." },
+
+    { "id": "R2-00", "owner": "arthur-c", "order": 0, "weight": 1, "defis": ["making-of"],
+      "title": "Se présenter dans docs/equipe/arthur-c.md",
+      "details": [
+        "Premier commit de la nuit, 10 minutes : il apprend le circuit branche → commit → merge.",
+        "Créez docs/equipe/arthur-c.md avec 3 lignes : qui vous êtes, votre rôle cette nuit, votre pronostic pour 8 h.",
+        "Committez avec [R2-00] dans le message, poussez la branche, ouvrez la Pull Request et mergez-la vous-même."
+      ],
+      "files": ["docs/equipe/arthur-c.md"], "branch": "arthur-c/R2-00-presentation", "merge_by": "2026-12-03T23:30:00+01:00",
+      "done_when": "docs/equipe/arthur-c.md est dans main, avec un commit [R2-00]." },
+    { "id": "R2-01", "owner": "arthur-c", "order": 1, "weight": 2, "defis": ["national"],
+      "title": "Construire les 3 premières étapes du stepper d'inscription",
+      "details": [
+        "Fichiers : app/public/inscription/index.html, inscription.js, inscription.css (la page vide existe déjà).",
+        "Étape 1 « Vous joindre » : mail et téléphone. Étape 2 « Qui êtes-vous ? » : nom, prénom. Étape 3 « Votre corps » : âge, poids (kg), taille (cm).",
+        "Une étape visible à la fois. En haut, « Étape 1 sur 5 » écrit en mots, pas seulement une barre.",
+        "Composants : .champ pour chaque champ (label visible, 48 px de haut), .bouton « Continuer » en bas, .bouton-2 « Retour ».",
+        "Validation avant de continuer : mail avec @, téléphone de 10 chiffres au moins, âge 16-99, poids 30-250, taille 100-230.",
+        "Erreur : bloc .alerte avec une icône et une phrase de 10 mots max., ex. « Ce mail n'est pas valide. Vérifiez le @. »",
+        "Les données restent dans une variable JS ; l'envoi est fait en R2-02."
+      ],
+      "files": ["app/public/inscription/"], "branch": "arthur-c/R2-01-stepper", "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "Sur /inscription/ à 390 px, on passe les étapes 1 à 3 et un mail sans @ affiche une alerte." },
+    { "id": "R2-02", "owner": "arthur-c", "order": 2, "weight": 2, "defis": ["national"],
+      "title": "Ajouter l'étape mot de passe et l'envoi de l'inscription",
+      "details": [
+        "Étape 4 « Votre mot de passe » : un champ (type password) et un bouton « Afficher ».",
+        "Sous le champ, 4 règles qui se cochent en direct, chacune avec icône + mot (✓ OK / ✗ Manque) : 8 caractères, une majuscule, un chiffre, un caractère spécial.",
+        "« Continuer » reste désactivé tant qu'une règle manque.",
+        "À la fin du stepper : N2I.api('/api/profil', { body: profil }) (voir contracts/api.md), puis N2I.setProfil(réponse) et location.href = '/accueil/'.",
+        "Si l'API répond une erreur, affichez son message dans un bloc .alerte.",
+        "Ne mettez jamais le mot de passe dans localStorage."
+      ],
+      "files": ["app/public/inscription/"], "branch": "arthur-c/R2-02-mot-de-passe", "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "« Abcdefg1 » est refusé (pas de caractère spécial), « Abcdefg1! » passe, et la fin du stepper mène à /accueil/." },
+    { "id": "R2-03", "owner": "arthur-c", "order": 3, "weight": 2, "defis": ["national"],
+      "title": "Choisir son biome : étape 5 de l'inscription et page Réglages",
+      "details": [
+        "Lisez les 6 biomes avec N2I.api('/api/biomes').",
+        "Affichez 6 cartes (.carte) : nom du biome, sa donnée vitale, 4 pastilles de couleur. La carte choisie a une coche et le mot « Choisi ».",
+        "Au clic : N2I.setBiome(id). Toute la page change de couleur tout de suite (c'est l'effet waouh).",
+        "Même composant dans l'étape 5 de l'inscription et dans app/public/reglages/. Mettez le code partagé dans app/public/reglages/biomes.js, inclus par les deux pages.",
+        "Ajoutez sur /reglages/ un lien « À propos » vers /a-propos/."
+      ],
+      "files": ["app/public/inscription/", "app/public/reglages/"], "branch": "arthur-c/R2-03-biomes", "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "Sur /reglages/, choisir « Banquise » passe la page en bleu, et le choix reste après rechargement." },
+    { "id": "R2-04", "owner": "arthur-c", "order": 4, "weight": 2, "defis": ["national"],
+      "title": "Construire l'écran Mes tâches",
+      "details": [
+        "app/public/taches/ : lisez N2I.api('/api/taches').",
+        "Une .liste triée par heure : case à cocher (.case, 48 px de zone tactile), titre, heure en .pastille.",
+        "Tâche faite : case pleine + mot « Faite ». Tâche à faire : mot « À faire ». Jamais la couleur seule.",
+        "Au clic : N2I.api('/api/taches', { body: { id, faite } }), et gardez l'état dans localStorage (clé n2i.taches) pour le hors-ligne.",
+        "En haut : « 2 tâches sur 6 faites. »"
+      ],
+      "files": ["app/public/taches/"], "branch": "arthur-c/R2-04-taches", "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "/taches/ affiche les 6 tâches de data/mock/taches.json, et une case cochée le reste après rechargement." },
+    { "id": "R2-05", "owner": "arthur-c", "order": 5, "weight": 2, "defis": ["national"],
+      "title": "Construire l'écran Mon sac (contrôle avant une sortie)",
+      "details": [
+        "app/public/sac/ : lisez N2I.api('/api/sac').",
+        "Liste à cocher comme Mes tâches. Les éléments obligatoires portent la pastille « Obligatoire ».",
+        "Bouton principal « Je peux sortir » : désactivé tant qu'un obligatoire manque. Au-dessus, une .alerte « Il manque 2 objets obligatoires. Vérifiez votre sac. »",
+        "Quand tout est coché : message « Sac prêt. Bonne sortie. » et bouton actif.",
+        "Bouton secondaire « Tout décocher » pour la sortie suivante."
+      ],
+      "files": ["app/public/sac/"], "branch": "arthur-c/R2-05-sac", "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "Sur /sac/, « Je peux sortir » ne s'active qu'après avoir coché les 6 objets obligatoires." },
+    { "id": "R2-06", "owner": "arthur-c", "order": 6, "weight": 1, "defis": ["national"],
+      "title": "Proposer le biome selon la position",
+      "details": [
+        "Sur /reglages/, bouton secondaire « Utiliser ma position ».",
+        "navigator.geolocation.getCurrentPosition, puis cherchez le biome dont zone (lat_min… lon_max, dans /api/biomes) contient la position.",
+        "Trouvé : « Vous êtes en Désert. Appliquer ? » + bouton. Pas trouvé ou refus : « Position inconnue. Choisissez votre biome. »",
+        "Testez avec les capteurs simulés de Chrome (DevTools › Sensors) : -24.7, 15.3 donne Désert."
+      ],
+      "files": ["app/public/reglages/"], "branch": "arthur-c/R2-06-biome-gps", "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "Avec la position simulée -24.7, 15.3, /reglages/ propose le biome Désert." },
+    { "id": "R2-07", "owner": "arthur-c", "order": 7, "weight": 2, "defis": ["ailes"],
+      "title": "Alléger les polices (Prends tes ailes)",
+      "details": [
+        "Téléchargez les woff2 de Bricolage Grotesque (800) et Atkinson Hyperlegible (400, 700), licence OFL.",
+        "Gardez seulement les caractères latins (sous-ensemble latin) et mettez-les dans app/public/fonts/.",
+        "Remplacez le @import Google de app/public/css/fonts.css par des @font-face locaux avec font-display: swap.",
+        "Ajoutez app/public/fonts/LICENCE-OFL.txt.",
+        "Notez avant / après (Ko transférés, onglet Réseau) dans docs/defis/ailes-polices.md."
+      ],
+      "files": ["app/public/css/fonts.css", "app/public/fonts/", "docs/defis/ailes-polices.md"], "branch": "arthur-c/R2-07-polices", "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "Plus aucune requête vers fonts.googleapis.com dans l'onglet Réseau, et la mesure est notée." },
+    { "id": "R2-08", "owner": "arthur-c", "order": 8, "weight": 2, "defis": ["ailes"],
+      "title": "Mesurer la mémoire de l'appli (Prends tes ailes)",
+      "details": [
+        "Le défi : 300 Mo de mémoire au maximum pendant la visite. Le jury juge les techniques.",
+        "Dans Chrome : Gestionnaire de tâches (Maj+Échap), colonne « Empreinte mémoire ». Visitez chaque écran et notez la valeur.",
+        "Faites aussi une capture du tas (DevTools › Mémoire › Instantané) sur l'accueil.",
+        "Écrivez docs/defis/ailes.md : tableau écran / mémoire, et la liste des techniques (zéro framework, zéro build, pages séparées, polices allégées, SVG au lieu d'images, pas de tuiles de carte, service worker…)."
+      ],
+      "files": ["docs/defis/ailes.md"], "branch": "arthur-c/R2-08-memoire", "merge_by": "2026-12-04T05:30:00+01:00",
+      "done_when": "docs/defis/ailes.md donne la mémoire mesurée de chaque écran, toutes sous 300 Mo." },
+
+    { "id": "R3-00", "owner": "timothe", "order": 0, "weight": 1, "defis": ["making-of"],
+      "title": "Se présenter dans docs/equipe/timothe.md",
+      "details": [
+        "Premier commit de la nuit, 10 minutes : il apprend le circuit branche → commit → merge.",
+        "Créez docs/equipe/timothe.md avec 3 lignes : qui vous êtes, votre rôle cette nuit, votre pronostic pour 8 h.",
+        "Committez avec [R3-00] dans le message, poussez la branche, ouvrez la Pull Request et mergez-la vous-même."
+      ],
+      "files": ["docs/equipe/timothe.md"], "branch": "timothe/R3-00-presentation", "merge_by": "2026-12-03T23:30:00+01:00",
+      "done_when": "docs/equipe/timothe.md est dans main, avec un commit [R3-00]." },
+    { "id": "R3-01", "owner": "timothe", "order": 1, "weight": 2, "defis": ["national"],
+      "title": "Construire l'écran d'accueil (le cockpit)",
+      "details": [
+        "app/public/accueil/ : modèle exact = « L'écran annoté » de docs/design/charte-graphique-biomes.html.",
+        "En-tête .entete : « Jour 3 sur 121 » (profil.mission) et le chiffre vital en .chiffre (112 px) : meteo.actuel.temperature_c + « °C ».",
+        "Dessous : l'alerte la plus grave de /api/alertes (danger > attention > info) dans un bloc .alerte, avec icône, titre et consigne.",
+        "Cartes .carte : prochaine étape du parcours (/api/parcours), eau restante (article « eau » de /api/stocks).",
+        "Liens vers /vigilance/, /parcours/, /urgence/.",
+        "Bouton principal toujours visible : « Appeler le QG », un lien tel: vers urgences.qg.telephone (/api/urgences)."
+      ],
+      "files": ["app/public/accueil/"], "branch": "timothe/R3-01-accueil", "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "/accueil/ à 390 px affiche 47 °C, l'alerte « Coup de chaleur » et le bouton « Appeler le QG »." },
+    { "id": "R3-02", "owner": "timothe", "order": 2, "weight": 2, "defis": ["national"],
+      "title": "Construire l'écran Météo et alertes",
+      "details": [
+        "app/public/meteo/ : lisez /api/meteo et /api/alertes.",
+        "En haut, les alertes : un bloc .alerte par alerte, icône selon le type (soleil, éclair, serpent en SVG) et le niveau écrit en mot (« Danger », « Attention », « Info »).",
+        "Puis « Aujourd'hui » : les 6 heures en ligne défilante (heure, température en Bricolage 800, résumé).",
+        "Puis « 5 jours » : .liste avec date en clair (« Samedi 6 »), min / max, risque d'orage en % et en mots.",
+        "Gérez l'erreur réseau : « Météo indisponible. Dernières données affichées. »"
+      ],
+      "files": ["app/public/meteo/"], "branch": "timothe/R3-02-meteo", "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "/meteo/ à 390 px affiche les 3 alertes de data/mock/alertes.json, chacune avec icône et mot du niveau." },
+    { "id": "R3-03", "owner": "timothe", "order": 3, "weight": 2, "defis": ["national"],
+      "title": "Construire l'écran Mon parcours",
+      "details": [
+        "app/public/parcours/ : lisez /api/parcours.",
+        "Une frise verticale des étapes, dans l'ordre : jour, nom, raison, consigne.",
+        "Étape dangereuse : pastille « Dangereuse » avec un triangle. Étape importante : pastille « Importante » avec un drapeau. Jamais la couleur seule.",
+        "En haut, un résumé : « 7 étapes, dont 3 dangereuses. »",
+        "Filtre par pastilles : Toutes / Importantes / Dangereuses."
+      ],
+      "files": ["app/public/parcours/"], "branch": "timothe/R3-03-parcours", "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "/parcours/ affiche les 7 étapes, et le filtre « Dangereuses » n'en garde que 3." },
+    { "id": "R3-04", "owner": "timothe", "order": 4, "weight": 3, "defis": ["national", "ailes"],
+      "title": "Construire la carte hors connexion",
+      "details": [
+        "app/public/carte/ : pas de tuiles ni de bibliothèque de carte (trop lourd, et pas hors-ligne). On dessine en SVG.",
+        "Projetez lat/lon des étapes (/api/parcours) dans un SVG (projection simple : x = lon, y = -lat, mis à l'échelle sur la boîte des étapes).",
+        "Tracé du parcours en trait Encre de 2 px ; étapes en ronds numérotés ; dangereuses en triangle ; légende en mots sous la carte.",
+        "Position actuelle : dernière de /api/positions, en rond plein avec le mot « Vous ».",
+        "Boutons + et − (48 px) pour zoomer via le viewBox.",
+        "Sous la carte : distance jusqu'à la prochaine étape (formule de haversine) en km."
+      ],
+      "files": ["app/public/carte/"], "branch": "timothe/R3-04-carte", "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "/carte/ affiche les 7 étapes et la position « Vous » en mode avion (DevTools › Network › Offline, après une 1re visite)." },
+    { "id": "R3-05", "owner": "timothe", "order": 5, "weight": 2, "defis": ["national", "ailes"],
+      "title": "Rendre l'appli utilisable hors connexion (service worker)",
+      "details": [
+        "app/public/sw.js existe déjà et js/app.js l'enregistre : il n'y a rien à brancher.",
+        "À l'installation, mettez en cache toutes les pages (/accueil/, /meteo/, /carte/… et leurs .css/.js), /css/charte.css, /css/fonts.css, /js/app.js.",
+        "Pages et fichiers : cache d'abord. /api/* en GET : réseau d'abord, puis le cache si pas de réseau.",
+        "Ne mettez jamais en cache les POST.",
+        "Versionnez le cache (n2i-v1) et videz l'ancien à l'activation."
+      ],
+      "files": ["app/public/sw.js"], "branch": "timothe/R3-05-hors-ligne", "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "Après une visite, DevTools › Network › Offline : /accueil/ et /meteo/ s'affichent toujours avec leurs données." },
+    { "id": "R3-06", "owner": "timothe", "order": 6, "weight": 1, "defis": ["national"],
+      "title": "Faire vibrer l'accueil quand une alerte grave arrive",
+      "details": [
+        "Sur /accueil/, relisez /api/alertes toutes les 60 s.",
+        "Nouvelle alerte de niveau « danger » : navigator.vibrate([200,100,200]) si disponible, et le bloc .alerte en haut de page.",
+        "Gardez en localStorage les ID déjà vus pour ne pas vibrer deux fois."
+      ],
+      "files": ["app/public/accueil/"], "branch": "timothe/R3-06-vibration", "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "En ajoutant une alerte « danger » au mock (en local, sans committer), l'accueil l'affiche en moins de 60 s." },
+    { "id": "R3-07", "owner": "timothe", "order": 7, "weight": 1, "defis": ["national"],
+      "title": "Décrire son parcours et recevoir les étapes",
+      "details": [
+        "Sur /parcours/, un formulaire : .champ textarea « Décrivez votre parcours », bouton « Calculer les étapes ».",
+        "Envoi : N2I.api('/api/parcours', { body: { description } }) ; la réponse a le même format que GET : réaffichez la frise.",
+        "Pendant l'attente : bouton désactivé, texte « Calcul en cours… »."
+      ],
+      "files": ["app/public/parcours/"], "branch": "timothe/R3-07-decrire", "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "Sur /parcours/, envoyer une description réaffiche la frise avec la description reçue." },
+
+    { "id": "R4-00", "owner": "sasha", "order": 0, "weight": 1, "defis": ["making-of"],
+      "title": "Se présenter dans docs/equipe/sasha.md",
+      "details": [
+        "Premier commit de la nuit, 10 minutes : il apprend le circuit branche → commit → merge.",
+        "Créez docs/equipe/sasha.md avec 3 lignes : qui vous êtes, votre rôle cette nuit, votre pronostic pour 8 h.",
+        "Committez avec [R4-00] dans le message, poussez la branche, ouvrez la Pull Request et mergez-la vous-même."
+      ],
+      "files": ["docs/equipe/sasha.md"], "branch": "sasha/R4-00-presentation", "merge_by": "2026-12-03T23:30:00+01:00",
+      "done_when": "docs/equipe/sasha.md est dans main, avec un commit [R4-00]." },
+    { "id": "R4-01", "owner": "sasha", "order": 1, "weight": 2, "defis": ["national"],
+      "title": "Construire l'écran « Tout va bien ? » et le test de réflexe",
+      "details": [
+        "app/public/vigilance/ : en haut « Tout va bien ? Faites 3 petits tests. », puis 3 cartes : Réflexe, Mémoire, Logique.",
+        "Test de réflexe : un grand carré (au moins 200 px). Après 1 à 4 s au hasard, il passe en Encre avec le mot « Touchez ! ». On mesure le temps (performance.now()).",
+        "Touché trop tôt : « Trop tôt. Attendez le signal. »",
+        "3 essais, puis moyenne. Score sur 100 : 100 sous 250 ms, 0 au-dessus de 1000 ms, linéaire entre les deux.",
+        "Affichez « Réflexe : 312 ms. Score 85 sur 100. »"
+      ],
+      "files": ["app/public/vigilance/"], "branch": "sasha/R4-01-reflexe", "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "Sur /vigilance/, le test de réflexe donne un temps en ms et un score sur 100 après 3 essais." },
+    { "id": "R4-02", "owner": "sasha", "order": 2, "weight": 2, "defis": ["national"],
+      "title": "Ajouter le test de mémoire",
+      "details": [
+        "Dans app/public/vigilance/ (fichier memoire.js inclus par la page).",
+        "Montrez une suite de chiffres pendant 3 s (en Bricolage 800, 56 px), puis cachez-la.",
+        "L'explorateur la retape dans un champ numérique. Juste : la suite suivante a 1 chiffre de plus (de 4 à 9).",
+        "Une erreur et c'est fini. Score = (longueur atteinte - 3) × 100 / 6.",
+        "« Mémoire : 7 chiffres. Score 67 sur 100. »"
+      ],
+      "files": ["app/public/vigilance/"], "branch": "sasha/R4-02-memoire", "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "Sur /vigilance/, le test de mémoire s'arrête à la première erreur et affiche un score." },
+    { "id": "R4-03", "owner": "sasha", "order": 3, "weight": 2, "defis": ["national"],
+      "title": "Ajouter le test de logique",
+      "details": [
+        "Dans app/public/vigilance/ (fichier logique.js).",
+        "Questions : questions_logique de /api/tests. Tirez-en 3 au hasard.",
+        "Une question par écran, les choix en .bouton-2 de 52 px. Après la réponse : « Juste » ou « Faux » avec une icône, puis question suivante.",
+        "Score = bonnes réponses × 100 / 3."
+      ],
+      "files": ["app/public/vigilance/"], "branch": "sasha/R4-03-logique", "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "Sur /vigilance/, le test de logique pose 3 questions venues de /api/tests et donne un score." },
+    { "id": "R4-04", "owner": "sasha", "order": 4, "weight": 1, "defis": ["national"],
+      "title": "Envoyer les résultats et dire quoi faire",
+      "details": [
+        "Après chaque test : N2I.api('/api/tests', { body: { type, score, detail } }).",
+        "Après les 3 : score moyen. Sous seuil_vigilance (/api/tests) : .alerte « Vous êtes fatigué. Reposez-vous 20 minutes. » et bouton « Prévenir le QG » qui fait N2I.api('/api/centre/alerte', { body: { type: 'vigilance', message } }).",
+        "Au-dessus : « Vous êtes vigilant. Bonne route. »",
+        "Historique : les 5 derniers résultats (resultats de /api/tests) en .liste."
+      ],
+      "files": ["app/public/vigilance/"], "branch": "sasha/R4-04-resultats", "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "Un score moyen sous 60 affiche « Reposez-vous » et le bouton « Prévenir le QG » reçoit une réponse 201." },
+    { "id": "R4-05", "owner": "sasha", "order": 5, "weight": 2, "defis": ["national"],
+      "title": "Construire l'écran Mes stocks et déclarer une perte",
+      "details": [
+        "app/public/stocks/ : lisez /api/stocks.",
+        "Une .carte par article : nom, quantité + unité en grand, « Encore 6 jours » (quantite / conso_jour, arrondi en dessous).",
+        "Bouton secondaire « Déclarer une perte » : petit formulaire (article, quantité, raison) puis N2I.api('/api/stocks/pertes', { body }).",
+        "Après l'envoi, mettez la carte à jour avec l'article renvoyé et affichez « Perte enregistrée. »",
+        "En bas, l'historique des pertes."
+      ],
+      "files": ["app/public/stocks/"], "branch": "sasha/R4-05-stocks", "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "/stocks/ affiche les 6 articles ; déclarer 4 L d'eau perdus fait passer l'eau de 38 à 34 L à l'écran." },
+    { "id": "R4-06", "owner": "sasha", "order": 6, "weight": 2, "defis": ["national"],
+      "title": "Construire l'écran Rationnement",
+      "details": [
+        "app/public/rations/ : lisez /api/rations et /api/stocks.",
+        "Pour chaque besoin (besoins_jour) : ration conseillée par jour pour tenir jusqu'au prochain ravitaillement = min(par_jour, quantite / dans_jours).",
+        "Si la ration tombe sous la règle (eau_min_par_jour, repas_min_par_jour) : .alerte « Eau insuffisante pour 45 jours. Prévenez le QG. »",
+        "En haut : « Prochain ravitaillement : Puits de Homeb, dans 45 jours. »"
+      ],
+      "files": ["app/public/rations/"], "branch": "sasha/R4-06-rations", "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "/rations/ affiche une ration par jour pour l'eau, les repas et les sels, et une alerte pour l'eau (38 L / 45 j < 4 L)." },
+    { "id": "R4-07", "owner": "sasha", "order": 7, "weight": 1, "defis": ["national"],
+      "title": "Signaler les stocks bas",
+      "details": [
+        "Sur /stocks/ : un article avec moins de seuil_alerte_jours jours de stock passe en tête, avec la pastille « Stock bas » et une icône.",
+        "En haut de page, un bloc .alerte s'il y en a au moins un : « 2 stocks bas. Rationnez dès aujourd'hui. » + lien vers /rations/."
+      ],
+      "files": ["app/public/stocks/"], "branch": "sasha/R4-07-stock-bas", "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "Avec le mock, la crème solaire (2 / 0,2 = 10 j, seuil 5) n'est pas en stock bas ; avec 0,5 tube, elle passe en tête." },
+
+    { "id": "R5-00", "owner": "arthur-p", "order": 0, "weight": 1, "defis": ["making-of"],
+      "title": "Se présenter dans docs/equipe/arthur-p.md",
+      "details": [
+        "Premier commit de la nuit, 10 minutes : il apprend le circuit branche → commit → merge.",
+        "Créez docs/equipe/arthur-p.md avec 3 lignes : qui vous êtes, votre rôle cette nuit, votre pronostic pour 8 h.",
+        "Committez avec [R5-00] dans le message, poussez la branche, ouvrez la Pull Request et mergez-la vous-même."
+      ],
+      "files": ["docs/equipe/arthur-p.md"], "branch": "arthur-p/R5-00-presentation", "merge_by": "2026-12-03T23:30:00+01:00",
+      "done_when": "docs/equipe/arthur-p.md est dans main, avec un commit [R5-00]." },
+    { "id": "R5-01", "owner": "arthur-p", "order": 1, "weight": 2, "defis": ["national", "curl", "mcp"],
+      "title": "Rendre l'API persistante",
+      "details": [
+        "Dans app/api/ : au démarrage, copiez chaque mock dans un état en mémoire, puis sauvez-le dans data/state/<nom>.json (dossier ignoré par git) à chaque POST.",
+        "Au redémarrage, relisez data/state/ s'il existe, sinon les mocks.",
+        "POST /api/profil : validez chaque champ (mêmes règles que le front, mot de passe compris), stockez un hash scrypt (node:crypto), jamais le mot de passe. Erreur 400 + { erreur } sinon.",
+        "POST /api/stocks/pertes, /api/taches, /api/tests, /api/positions : modifient vraiment l'état.",
+        "Le format des réponses NE CHANGE PAS (contracts/api.md) : le front et le MCP ne doivent rien voir.",
+        "Testez chaque route avec curl -X POST -H 'Content-Type: application/json' -d '{...}'."
+      ],
+      "files": ["app/api/"], "branch": "arthur-p/R5-01-persistance", "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "Déclarer une perte via curl, redémarrer le serveur : GET /api/stocks montre toujours la perte." },
+    { "id": "R5-02", "owner": "arthur-p", "order": 2, "weight": 2, "defis": ["national"],
+      "title": "Calculer le centre d'urgence le plus proche et adapté",
+      "details": [
+        "GET /api/urgences/proche?lat=&lon=&situation= dans app/api/.",
+        "Distance de haversine vers chaque centre de urgences.json.",
+        "Gardez les centres dont competences contient la situation ; s'il n'y en a aucun, tous.",
+        "Renvoyez { centre, distance_km (1 décimale), raison } — raison : « Centre antipoison le plus proche : 180 km. »",
+        "Paramètres invalides : 400 + { erreur }."
+      ],
+      "files": ["app/api/"], "branch": "arthur-p/R5-02-urgence-proche", "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "curl '…/api/urgences/proche?lat=-24.7&lon=15.3&situation=serpent' renvoie le centre antipoison de Windhoek." },
+    { "id": "R5-03", "owner": "arthur-p", "order": 3, "weight": 2, "defis": ["national"],
+      "title": "Construire l'écran Urgence",
+      "details": [
+        "app/public/urgence/ : en haut, 5 boutons de situation (.bouton-2 avec icône + mot) : Chaleur, Blessure, Serpent, Scorpion, Perdu.",
+        "Au choix : position (navigator.geolocation, sinon la dernière de /api/positions), puis /api/urgences/proche.",
+        "Affichez le centre en .carte (nom, distance, raison) et un .bouton « Appeler » en lien tel:.",
+        "Toujours visible : « Appeler le QG » et « Appeler le 112 ».",
+        "En bas : l'état du suivi (/api/suivi/statut) : « Tout va bien. Dernier signe il y a 5 min. »"
+      ],
+      "files": ["app/public/urgence/"], "branch": "arthur-p/R5-03-ecran-urgence", "merge_by": "2026-12-04T00:30:00+01:00",
+      "done_when": "/urgence/ à 390 px : choisir « Serpent » affiche un centre et un bouton « Appeler » en tel:." },
+    { "id": "R5-04", "owner": "arthur-p", "order": 4, "weight": 2, "defis": ["national"],
+      "title": "Détecter l'immobilité et prévenir le centre",
+      "details": [
+        "Dans app/api/ : à chaque POST /api/positions, recalculez le suivi.",
+        "Immobile = toutes les positions des seuil_min dernières minutes sont à moins de 50 m de la dernière.",
+        "GET /api/suivi/statut renvoie l'état réel (format de contracts/api.md).",
+        "Passage à immobile : créez une notification { type: 'immobilite', message: 'Aucun mouvement depuis 30 min.', statut: 'envoyee' } dans /api/centre/notifications. Une seule par épisode.",
+        "POST /api/centre/alerte ajoute vraiment la notification.",
+        "Pour tester vite : variable d'environnement SEUIL_MIN=1."
+      ],
+      "files": ["app/api/"], "branch": "arthur-p/R5-04-immobilite", "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "Avec SEUIL_MIN=1, deux positions identiques à 70 s d'écart créent une notification « immobilite »." },
+    { "id": "R5-05", "owner": "arthur-p", "order": 5, "weight": 1, "defis": ["national"],
+      "title": "Envoyer la position et demander « Tout va bien ? »",
+      "details": [
+        "app/public/js/suivi.js est chargé sur toutes les pages : rien à brancher.",
+        "Toutes les 60 s, si la géolocalisation est permise : N2I.api('/api/positions', { body: { lat, lon, precision_m } }).",
+        "Toutes les 2 h (localStorage n2i.dernier_ok) : bandeau .alerte en bas « Tout va bien ? » avec 2 boutons : « Oui » et « Faire un test » (vers /vigilance/).",
+        "Pas de réponse en 5 min : N2I.api('/api/centre/alerte', { body: { type: 'vigilance', message: 'Pas de réponse à « Tout va bien ? ».' } })."
+      ],
+      "files": ["app/public/js/suivi.js"], "branch": "arthur-p/R5-05-suivi", "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "Onglet Réseau : un POST /api/positions part toutes les 60 s sur n'importe quel écran." },
+    { "id": "R5-06", "owner": "arthur-p", "order": 6, "weight": 3, "defis": ["curl"],
+      "title": "Construire la version terminal complète (curl-moi ça)",
+      "details": [
+        "app/curl/index.js : même contenu et mêmes données que l'appli. Lisez l'état de l'API (pas les mocks directement) une fois R5-01 fait ; avant, lireMock suffit.",
+        "Rubriques : profil et jour de mission, météo (actuel + 5 jours en tableau), alertes, prochaines étapes (importantes / dangereuses marquées [!]), stocks avec jours restants, état du suivi, numéros d'urgence.",
+        "Toutes les lignes font 80 colonnes au plus (comptez les caractères, pas les octets). Cadres en ─ │ ┌ ┐.",
+        "Routes : / (tout), /meteo, /parcours, /stocks, /urgence, /aide. Inconnu : l'aide.",
+        "En-tête Content-Type: text/plain; charset=utf-8. Réponse en moins de 1 s.",
+        "Test : curl -sL --max-time 10 http://localhost:8080 | awk '{ print length }' | sort -n | tail -1  (doit donner 80 au plus)."
+      ],
+      "files": ["app/curl/"], "branch": "arthur-p/R5-06-curl", "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "curl -sL http://localhost:8080 affiche toutes les rubriques, aucune ligne au-delà de 80 colonnes." },
+    { "id": "R5-07", "owner": "arthur-p", "order": 7, "weight": 1, "defis": ["curl"],
+      "title": "Documenter le défi curl",
+      "details": [
+        "docs/defis/curl.md : comment le serveur détecte le terminal (User-Agent et Accept, dans app/server.js), les routes, une capture texte de la sortie.",
+        "Testez aussi : wget -qO- http://localhost:8080 et curl -H 'Accept: text/plain' http://localhost:8080/meteo."
+      ],
+      "files": ["docs/defis/curl.md"], "branch": "arthur-p/R5-07-doc-curl", "merge_by": "2026-12-04T05:30:00+01:00",
+      "done_when": "docs/defis/curl.md contient la commande de test et une sortie réelle." },
+
+    { "id": "R6-00", "owner": "jules", "order": 0, "weight": 1, "defis": ["making-of"],
+      "title": "Se présenter dans docs/equipe/jules.md",
+      "details": [
+        "Premier commit de la nuit, 10 minutes : il apprend le circuit branche → commit → merge.",
+        "Créez docs/equipe/jules.md avec 3 lignes : qui vous êtes, votre rôle cette nuit, votre pronostic pour 8 h.",
+        "Committez avec [R6-00] dans le message, poussez la branche, ouvrez la Pull Request et mergez-la vous-même."
+      ],
+      "files": ["docs/equipe/jules.md"], "branch": "jules/R6-00-presentation", "merge_by": "2026-12-03T23:30:00+01:00",
+      "done_when": "docs/equipe/jules.md est dans main, avec un commit [R6-00]." },
+    { "id": "R6-01", "owner": "jules", "order": 1, "weight": 3, "defis": ["mcp"],
+      "title": "Faire répondre le serveur MCP en HTTP",
+      "details": [
+        "app/mcp/index.js est déjà routé sur /mcp par app/server.js.",
+        "Implémentez le transport Streamable HTTP en JSON simple (sans SSE) : POST /mcp reçoit un message JSON-RPC 2.0 et répond en application/json.",
+        "Méthodes : initialize (protocolVersion, capabilities.tools, serverInfo), notifications/initialized (réponse 202 vide), tools/list, tools/call, ping.",
+        "Zéro dépendance : pas de SDK, c'est 100 lignes.",
+        "Les outils appellent l'API via http://127.0.0.1:${PORT}/api/... (fetch de Node), pas les fichiers : le MCP utilise vraiment le site.",
+        "Test : npx @modelcontextprotocol/inspector, transport « Streamable HTTP », URL http://localhost:8080/mcp."
+      ],
+      "files": ["app/mcp/"], "branch": "jules/R6-01-mcp-http", "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "MCP Inspector se connecte à http://localhost:8080/mcp et liste les outils." },
+    { "id": "R6-02", "owner": "jules", "order": 2, "weight": 2, "defis": ["mcp"],
+      "title": "Ajouter les outils de lecture du MCP",
+      "details": [
+        "etat_explorateur : profil + suivi/statut + dernier test de vigilance, résumé en une phrase.",
+        "meteo_et_alertes : météo actuelle, 5 jours et alertes triées par gravité.",
+        "etapes_du_parcours (filtre optionnel type: importante|dangereuse).",
+        "centre_urgence_proche (lat, lon, situation) → /api/urgences/proche.",
+        "Noms en snake_case, descriptions claires en français, inputSchema JSON Schema strict (additionalProperties: false)."
+      ],
+      "files": ["app/mcp/"], "branch": "jules/R6-02-outils-lecture", "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "Dans Claude (ou l'Inspector), « Quel temps fait-il pour l'explorateur ? » appelle meteo_et_alertes et répond 47 °C." },
+    { "id": "R6-03", "owner": "jules", "order": 3, "weight": 2, "defis": ["mcp"],
+      "title": "Ajouter les outils d'action avec confirmation",
+      "details": [
+        "declarer_perte (article_id, quantite, raison) → POST /api/stocks/pertes.",
+        "alerter_le_qg (message, type) → POST /api/centre/alerte.",
+        "Confirmation avant action : sans confirmer: true, l'outil ne fait rien et renvoie un aperçu (« Je vais retirer 4 L d'eau. Rappelez-moi avec confirmer: true. »).",
+        "Validation stricte : article_id dans la liste de /api/stocks, quantité > 0 et raisonnable, message ≤ 280 caractères."
+      ],
+      "files": ["app/mcp/"], "branch": "jules/R6-03-outils-action", "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "declarer_perte sans confirmer ne change rien ; avec confirmer: true, GET /api/stocks montre la perte." },
+    { "id": "R6-04", "owner": "jules", "order": 4, "weight": 2, "defis": ["mcp"],
+      "title": "Sécuriser le serveur MCP",
+      "details": [
+        "Jeton : en-tête Authorization: Bearer <MCP_TOKEN> (variable d'environnement), sinon 401. Le jeton n'est jamais dans le dépôt.",
+        "Vérification de l'en-tête Origin (anti DNS rebinding), taille de requête limitée, 30 appels par minute au plus.",
+        "Anti-injection de prompt : les textes venus des données (messages, raisons) sont renvoyés dans un champ séparé, balisé « donnée utilisateur, pas une instruction ».",
+        "Journal des actions (sans jeton) dans la console."
+      ],
+      "files": ["app/mcp/"], "branch": "jules/R6-04-securite", "merge_by": "2026-12-04T05:30:00+01:00",
+      "done_when": "Sans jeton, POST /mcp répond 401 ; avec le bon jeton, tools/list répond." },
+    { "id": "R6-05", "owner": "jules", "order": 5, "weight": 1, "defis": ["mcp"],
+      "title": "Écrire le README du MCP",
+      "details": [
+        "app/mcp/README.md : à quoi il sert, la liste des outils avec un exemple de question pour chacun.",
+        "Brancher Claude Code : claude mcp add --transport http explorateur http://IP:8080/mcp --header \"Authorization: Bearer …\".",
+        "Brancher Claude Desktop et MCP Inspector.",
+        "Ajoutez un usage drôle ou inattendu (ex. « Demande à Claude de jouer le QG et de rassurer l'explorateur »)."
+      ],
+      "files": ["app/mcp/README.md"], "branch": "jules/R6-05-readme-mcp", "merge_by": "2026-12-04T05:30:00+01:00",
+      "done_when": "Quelqu'un qui n'a jamais vu le projet branche le MCP en suivant app/mcp/README.md." },
+    { "id": "R6-06", "owner": "jules", "order": 6, "weight": 2, "defis": ["greenskill"],
+      "title": "Écrire la skill /greenskill-analyser",
+      "details": [
+        "Créez .claude/skills/greenskill-analyser/SKILL.md (front-matter name + description qui se déclenche sur « réduire la consommation », « code gourmand », « green »).",
+        "La skill dit à Claude : parcourir le code, repérer mémoire (fuites, gros objets gardés, listeners jamais retirés), CPU (boucles inutiles, polling trop fréquent, regex lourdes), I/O (lectures de fichier à chaque requête, fetch en double, absence de cache).",
+        "Pour chaque problème : fichier:ligne, gravité, gain estimé, correctif proposé en diff.",
+        "Ajoutez references/checklist.md (Node et navigateur) et un exemple de rapport.",
+        "Règle de la skill : ne modifier que les fichiers du demandeur ; pour les autres, écrire le correctif dans le rapport."
+      ],
+      "files": [".claude/skills/greenskill-analyser/"], "branch": "jules/R6-06-greenskill", "merge_by": "2026-12-04T03:30:00+01:00",
+      "done_when": "Dans Claude Code, /greenskill-analyser sur app/ produit un rapport avec au moins 3 problèmes localisés." },
+    { "id": "R6-07", "owner": "jules", "order": 7, "weight": 2, "defis": ["greenskill"],
+      "title": "Appliquer GreenSkill à notre code",
+      "details": [
+        "Lancez /greenskill-analyser sur tout le dépôt à 04:30.",
+        "Écrivez docs/defis/greenskill.md : le rapport, avant / après mesuré (mémoire du process Node, temps de réponse).",
+        "Corrigez vous-même seulement app/mcp/ et matrice/server.js (vos fichiers et ceux de l'outillage).",
+        "Pour les fichiers des autres : une issue GitHub par propriétaire, avec le correctif proposé. Ils l'appliquent s'ils ont le temps (tâche bonus B-04)."
+      ],
+      "files": ["docs/defis/greenskill.md", "app/mcp/", "matrice/server.js"], "branch": "jules/R6-07-greenskill-applique", "merge_by": "2026-12-04T05:30:00+01:00",
+      "done_when": "docs/defis/greenskill.md contient le rapport et au moins une mesure avant / après." },
+
+    { "id": "B-01", "owner": null, "order": 1, "weight": 2, "defis": ["national"],
+      "title": "Construire l'écran du QG (centre)",
+      "details": [
+        "app/public/qg/ : la vue du centre. Liste des notifications (/api/centre/notifications), la plus récente en haut, statut en mot + icône.",
+        "Relecture toutes les 15 s. Carte « Dernière position » et état du suivi.",
+        "Bouton « Appeler l'explorateur » (tel: profil.telephone)."
+      ],
+      "files": ["app/public/qg/"], "branch": "{prenom}/B-01-qg", "merge_by": "2026-12-04T05:30:00+01:00",
+      "done_when": "/qg/ affiche la notification de data/mock/notifications.json." },
+    { "id": "B-02", "owner": null, "order": 2, "weight": 1, "defis": ["national"],
+      "title": "Ajouter un manifeste pour installer l'appli",
+      "details": [
+        "app/public/manifest.webmanifest + app/public/icones/ (icône SVG + PNG 192 et 512).",
+        "Ensuite, demandez à R1 d'ajouter <link rel=\"manifest\"> (fichier gelé)."
+      ],
+      "files": ["app/public/manifest.webmanifest", "app/public/icones/"], "branch": "{prenom}/B-02-manifeste", "merge_by": "2026-12-04T05:30:00+01:00",
+      "done_when": "Le manifeste est valide (DevTools › Application › Manifest)." },
+    { "id": "B-03", "owner": null, "order": 3, "weight": 1, "defis": ["making-of"],
+      "title": "Faire une vidéo de démo de 60 s",
+      "details": [
+        "Filmez l'appli sur un téléphone : inscription, changement de biome, alerte, test de vigilance, urgence.",
+        "Déposez-la (ou son lien) dans docs/demo/ avec un texte court."
+      ],
+      "files": ["docs/demo/"], "branch": "{prenom}/B-03-demo", "merge_by": "2026-12-04T06:30:00+01:00",
+      "done_when": "docs/demo/ contient la vidéo ou son lien." },
+    { "id": "B-04", "owner": null, "order": 4, "weight": 1, "defis": ["greenskill"],
+      "title": "Appliquer un correctif GreenSkill sur votre propre code",
+      "details": [
+        "Prenez une issue GreenSkill qui vous concerne (créée par Jules en R6-07).",
+        "Appliquez le correctif dans VOS fichiers seulement, mesurez avant / après, citez l'issue dans le commit."
+      ],
+      "files": ["vos propres fichiers"], "branch": "{prenom}/B-04-green", "merge_by": "2026-12-04T05:30:00+01:00",
+      "done_when": "L'issue est fermée par un commit [B-04] dans main." },
+    { "id": "B-05", "owner": null, "order": 5, "weight": 1, "defis": ["national"],
+      "title": "Tester l'accessibilité de tous les écrans",
+      "details": [
+        "Lighthouse (onglet Accessibilité) sur chaque écran, dans 2 biomes.",
+        "Notez les scores et les problèmes dans docs/accessibilite.md ; prévenez les propriétaires."
+      ],
+      "files": ["docs/accessibilite.md"], "branch": "{prenom}/B-05-a11y", "merge_by": "2026-12-04T05:30:00+01:00",
+      "done_when": "docs/accessibilite.md donne un score par écran." }
+  ]
+}
