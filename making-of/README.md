@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-03** · Avancée · [Des améliorations bien ressenties sur l'écran d'accueil !](news/2026-12-03-23-02-des-ameliorations-bien-ressenties-sur-l-ecran-d-ac.md)
 - **2026-12-03** · Avancée · [Un nouveau test de mémoire fait son apparition](news/2026-12-03-23-01-un-nouveau-test-de-memoire-fait-son-apparition.md)
 - **2026-12-03** · Avancée · [Les inscriptions prennent forme : mot de passe en direct](news/2026-12-03-22-58-les-inscriptions-prennent-forme-mot-de-passe-en-di.md)
 - **2026-12-03** · Avancée · [Améliorations du GreenSkill : Checklist et rapport détaillé](news/2026-12-03-22-57-ameliorations-du-greenskill-checklist-et-rapport-d.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-03** · Avancée · [Calcul du centre d'urgence le plus proche enfin opérationnel](news/2026-12-03-22-46-calcul-du-centre-d-urgence-le-plus-proche-enfin-op.md)
 - **2026-12-03** · Avancée · [Timothé rejoint la danse avec sa présentation](news/2026-12-03-22-46-timothe-rejoint-la-danse-avec-sa-presentation.md)
 - **2026-12-03** · Avancée · [Présentation d'Arthur C. : un nouveau membre en vue](news/2026-12-03-22-44-presentation-d-arthur-c-un-nouveau-membre-en-vue.md)
-- **2026-12-03** · Avancée · [Ajout de nouveaux outils d'action pour l'équipe sur le terrain](news/2026-12-03-22-42-ajout-de-nouveaux-outils-d-action-pour-l-equipe-su.md)
 <!-- NEWS:END -->
