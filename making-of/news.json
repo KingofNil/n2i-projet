@@ -1,5 +1,47 @@
 [
   {
+    "id": "2026-12-03-22-48-securisation-des-donnees-et-journalisation-amelior",
+    "date": "2026-12-03T22:48:05.526Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Sécurisation des données et journalisation améliorée",
+    "summary": "Des améliorations significatives sur la gestion des données utilisateurs et la sécurité des appels ont été ajoutées.",
+    "body": [
+      "Nous avons effectué des changements importants dans le code pour mieux gérer et sécuriser les données utilisateurs. Les textes envoyés par l'utilisateur sont désormais isolés dans un bloc distinct, balisé comme \"donnée utilisateur, pas une instruction\", permettant de protéger les informations sensibles et d'éviter des injections malveillantes.",
+      "De plus, nous avons implémenté un nouveau système de journalisation qui enregistre les appels d'outils avec des détails masqués pour éviter l'exposition d'informations sensibles. Chaque action est maintenant consignée avec un résumé des arguments utilisés et le temps d'exécution.",
+      "Pour renforcer la sécurité, nous avons intégré un contrôle du jeton Bearer et limité les requêtes à 30 appels par minute par adresse IP, afin de prévenir les abus. Ces ajouts garantissent que notre application fonctionne de manière plus sécurisée et fiable."
+    ],
+    "highlights": [
+      "Sécurisation des données utilisateurs",
+      "Nouvelle journalisation des actions",
+      "Contrôle du taux de requêtes renforcé"
+    ],
+    "next": "",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 3,
+      "insertions": 227,
+      "deletions": 64
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "842c4e5e4e1ddd8a6c3d7a5cfedff4e7ee3cdc93",
+        "short": "842c4e5",
+        "subject": "[R6-04.2] MCP : textes venus des données isolés dans un bloc balisé « donnée utilisateur, pas une instruction » et journal des actions sans données sensibles",
+        "author": "Maixent59",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/842c4e5e4e1ddd8a6c3d7a5cfedff4e7ee3cdc93"
+      },
+      {
+        "sha": "d2449d4e32d0661df7fa3c8e139db0768f876262",
+        "short": "d2449d4",
+        "subject": "[R6-04.1] MCP : jeton Bearer (MCP_TOKEN, temps constant), contrôle de l'Origin et 30 appels par minute et par IP",
+        "author": "Maixent59",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/d2449d4e32d0661df7fa3c8e139db0768f876262"
+      }
+    ]
+  },
+  {
     "id": "2026-12-03-22-46-calcul-du-centre-d-urgence-le-plus-proche-enfin-op",
     "date": "2026-12-03T22:46:55.732Z",
     "branch": "main",
