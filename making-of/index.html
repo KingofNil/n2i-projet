@@ -45,9 +45,24 @@ code{font-size:.9em;overflow-wrap:anywhere}
 <header class="cover"><div class="in">
   <h1>Making-of</h1>
   <p>Le carnet de bord du projet, écrit par une IA à chaque changement poussé sur GitHub : avancées, échecs, correctifs et virages.</p>
-  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>42</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
+  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>43</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
 </div></header>
 <main><div class="in">
+
+<article class="news t-avancee" data-type="avancee" id="2026-12-03-23-42-deploiement-automatise-une-nouvelle-ere-pour-notre">
+  <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-03T23:42:34.910Z">4 décembre 2026 à 00:42</time><span>branche <code>main</code></span></div>
+  <h2><a href="#2026-12-03-23-42-deploiement-automatise-une-nouvelle-ere-pour-notre">Déploiement automatisé : une nouvelle ère pour notre appli</a></h2>
+  <p class="chapo">Nous avons ajouté un système de déploiement automatique, facilitant les mises à jour de l&#39;application sur le VPS.</p>
+  <p>Aujourd&#39;hui, nous avons mis en place un script de déploiement automatique qui vérifie toutes les 60 secondes si des modifications ont été apportées à la branche principale de notre dépôt. En cas de changement, il met à jour le serveur et redémarre l&#39;application, rendant ainsi les déploiements plus fluides et moins sujet aux erreurs humaines.</p>
+  <p>Nous avons également documenté cette procédure dans un nouveau fichier `README.md`, précisant les étapes à suivre, y compris la configuration SSH nécessaire pour le déploiement. Cela devrait permettre à toute personne ayant accès au VPS d&#39;effectuer des déploiements rapidement, sans intervention technique lourde.</p>
+  <p>Ces ajouts visent à réduire le temps et l&#39;effort nécessaires pour maintenir notre application à jour, tout en assurant un suivi clair des déploiements grâce à un fichier de log.</p>
+  <ul class="hl"><li>Nouveau système de déploiement automatique mis en place.</li><li>Documentation complète pour déployer l&#39;appli sur le VPS.</li><li>Réduction de l&#39;intervention manuelle lors des mises à jour.</li></ul>
+  <p class="next"><strong>Et ensuite ?</strong> Tests du script de déploiement sur le serveur pour assurer sa fiabilité.</p>
+  
+  <details><summary>2 commit(s) · +169 / −0</summary>
+    <ul><li><a href="https://github.com/KingofNil/n2i-projet/commit/90c0f8bf783c17e3044b0de8cad99ae3143f4969"><code>90c0f8b</code></a> [R1-05.2] notice de déploiement sur le VPS : clé, clone, pm2, port 8080 et vérification <small>— Timothé Desprez</small></li><li><a href="https://github.com/KingofNil/n2i-projet/commit/a3ac164baff095b2b7f20cdf28eaead88042b334"><code>a3ac164</code></a> [R1-05.1] script de déploiement automatique : fetch toutes les 60 s, reset et pm2 restart si main a bougé <small>— Timothé Desprez</small></li></ul>
+  </details>
+</article>
 
 <article class="news t-avancee" data-type="avancee" id="2026-12-03-23-38-routes-du-terminal-nouveau-contenu-et-mises-en-pag">
   <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-03T23:38:13.461Z">4 décembre 2026 à 00:38</time><span>branche <code>main</code></span></div>

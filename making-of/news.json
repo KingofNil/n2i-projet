@@ -1,5 +1,47 @@
 [
   {
+    "id": "2026-12-03-23-42-deploiement-automatise-une-nouvelle-ere-pour-notre",
+    "date": "2026-12-03T23:42:34.910Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Déploiement automatisé : une nouvelle ère pour notre appli",
+    "summary": "Nous avons ajouté un système de déploiement automatique, facilitant les mises à jour de l'application sur le VPS.",
+    "body": [
+      "Aujourd'hui, nous avons mis en place un script de déploiement automatique qui vérifie toutes les 60 secondes si des modifications ont été apportées à la branche principale de notre dépôt. En cas de changement, il met à jour le serveur et redémarre l'application, rendant ainsi les déploiements plus fluides et moins sujet aux erreurs humaines.",
+      "Nous avons également documenté cette procédure dans un nouveau fichier `README.md`, précisant les étapes à suivre, y compris la configuration SSH nécessaire pour le déploiement. Cela devrait permettre à toute personne ayant accès au VPS d'effectuer des déploiements rapidement, sans intervention technique lourde.",
+      "Ces ajouts visent à réduire le temps et l'effort nécessaires pour maintenir notre application à jour, tout en assurant un suivi clair des déploiements grâce à un fichier de log."
+    ],
+    "highlights": [
+      "Nouveau système de déploiement automatique mis en place.",
+      "Documentation complète pour déployer l'appli sur le VPS.",
+      "Réduction de l'intervention manuelle lors des mises à jour."
+    ],
+    "next": "Tests du script de déploiement sur le serveur pour assurer sa fiabilité.",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 2,
+      "insertions": 169,
+      "deletions": 0
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "90c0f8bf783c17e3044b0de8cad99ae3143f4969",
+        "short": "90c0f8b",
+        "subject": "[R1-05.2] notice de déploiement sur le VPS : clé, clone, pm2, port 8080 et vérification",
+        "author": "Timothé Desprez",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/90c0f8bf783c17e3044b0de8cad99ae3143f4969"
+      },
+      {
+        "sha": "a3ac164baff095b2b7f20cdf28eaead88042b334",
+        "short": "a3ac164",
+        "subject": "[R1-05.1] script de déploiement automatique : fetch toutes les 60 s, reset et pm2 restart si main a bougé",
+        "author": "Timothé Desprez",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/a3ac164baff095b2b7f20cdf28eaead88042b334"
+      }
+    ]
+  },
+  {
     "id": "2026-12-03-23-38-routes-du-terminal-nouveau-contenu-et-mises-en-pag",
     "date": "2026-12-03T23:38:13.461Z",
     "branch": "main",
