@@ -45,9 +45,24 @@ code{font-size:.9em;overflow-wrap:anywhere}
 <header class="cover"><div class="in">
   <h1>Making-of</h1>
   <p>Le carnet de bord du projet, écrit par une IA à chaque changement poussé sur GitHub : avancées, échecs, correctifs et virages.</p>
-  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>17</span></button></div>
+  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>18</span></button></div>
 </div></header>
 <main><div class="in">
+
+<article class="news t-avancee" data-type="avancee" id="2026-12-03-22-46-calcul-du-centre-d-urgence-le-plus-proche-enfin-op">
+  <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-03T22:46:55.732Z">3 décembre 2026 à 23:46</time><span>branche <code>main</code></span></div>
+  <h2><a href="#2026-12-03-22-46-calcul-du-centre-d-urgence-le-plus-proche-enfin-op">Calcul du centre d&#39;urgence le plus proche enfin opérationnel</a></h2>
+  <p class="chapo">Mise en place urgente d&#39;un calcul précis des centres d&#39;urgence basé sur la distance haversine, filtrant selon la situation.</p>
+  <p>Aujourd&#39;hui, l&#39;équipe a apporté une modification essentielle au fichier API, ajoutant une fonctionnalité de localisation des centres d&#39;urgence. Grâce à un calcul basé sur la formule de haversine, le système va désormais pouvoir identifier le centre le plus proche en fonction des coordonnées fournies.</p>
+  <p>Cette mise à jour est cruciale car elle permet d&#39;offrir une solution rapide et efficace lors des situations d&#39;urgence, améliorant ainsi la réactivité des équipes sur le terrain. En filtrant les centres par situation, nous nous assurons que les utilisateurs sont envoyés vers le bon type de traitement.</p>
+  <p>Bien que cette amélioration ait été réalisée en urgence, aucune défaillance ou incident sur les workflows n&#39;a été rapporté depuis la dernière mise à jour.</p>
+  <ul class="hl"><li>Calcul de distance par la méthode haversine</li><li>Filtrage des centres par situation spécifique</li><li>Amélioration de la réactivité en situations d&#39;urgence</li></ul>
+  
+  
+  <details><summary>1 commit(s) · +55 / −2</summary>
+    <ul><li><a href="https://github.com/KingofNil/n2i-projet/commit/18329460e67517b3fc3b0c0adc0451485530edd1"><code>1832946</code></a> [R5-02.1] Urgence : centre le plus proche calculé par haversine, filtré par situation <small>— b4l0z</small></li></ul>
+  </details>
+</article>
 
 <article class="news t-avancee" data-type="avancee" id="2026-12-03-22-46-timothe-rejoint-la-danse-avec-sa-presentation">
   <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-03T22:46:08.487Z">3 décembre 2026 à 23:46</time><span>branche <code>main</code></span></div>
