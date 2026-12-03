@@ -1,0 +1,23 @@
+name: Contrôle des fichiers propriétaires
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verifier-fichiers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Vérifier les fichiers autorisés
+        run: node tools/verifier-fichiers.mjs "${{ github.head_ref }}"
