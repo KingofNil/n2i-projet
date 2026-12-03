@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- propriétaire : Arthur C., tâche R2-01 — seul Arthur C. modifie ce dossier (app/public/inscription/) -->
+<!-- propriétaire : Jules, rôle R2 (tâches R2-01 à R2-03) — seul R2 modifie ce dossier (app/public/inscription/) -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -13,14 +13,63 @@
 </head>
 <body>
 <div class="app sans-nav">
-  <header class="entete"><h1>Inscription</h1></header>
-  <main class="contenu" id="contenu">
-    <div class="page-vide">
-      <p><strong>Écran à construire.</strong></p>
-      <p>Stepper : contact, identité, corps, mot de passe, biome.</p>
-      <p class="aide">Propriétaire : Arthur C. · tâche R2-01</p>
+  <header class="entete">
+    <h1>Inscription</h1>
+    <p id="progression" aria-live="polite">Étape 1 sur 5</p>
+  </header>
+  <form class="contenu stepper" id="stepper" novalidate>
+    <section class="etape" data-etape="1" aria-labelledby="titre-1">
+      <h2 id="titre-1" tabindex="-1">Vous joindre</h2>
+      <div class="champ">
+        <label for="email">Mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+      </div>
+      <div class="champ">
+        <label for="telephone">Téléphone</label>
+        <input id="telephone" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required>
+      </div>
+    </section>
+    <section class="etape" data-etape="2" aria-labelledby="titre-2" hidden>
+      <h2 id="titre-2" tabindex="-1">Qui êtes-vous ?</h2>
+      <div class="champ">
+        <label for="nom">Nom</label>
+        <input id="nom" name="nom" type="text" autocomplete="family-name" required>
+      </div>
+      <div class="champ">
+        <label for="prenom">Prénom</label>
+        <input id="prenom" name="prenom" type="text" autocomplete="given-name" required>
+      </div>
+    </section>
+    <section class="etape" data-etape="3" aria-labelledby="titre-3" hidden>
+      <h2 id="titre-3" tabindex="-1">Votre corps</h2>
+      <div class="champ">
+        <label for="age">Âge (ans)</label>
+        <input id="age" name="age" type="number" inputmode="numeric" min="16" max="99" step="1" autocomplete="off" required>
+      </div>
+      <div class="champ">
+        <label for="poids_kg">Poids (kg)</label>
+        <input id="poids_kg" name="poids_kg" type="number" inputmode="numeric" min="30" max="250" step="1" autocomplete="off" required>
+      </div>
+      <div class="champ">
+        <label for="taille_cm">Taille (cm)</label>
+        <input id="taille_cm" name="taille_cm" type="number" inputmode="numeric" min="100" max="230" step="1" autocomplete="off" required>
+      </div>
+    </section>
+    <section class="etape" data-etape="4" aria-labelledby="titre-4" hidden>
+      <h2 id="titre-4" tabindex="-1">Votre mot de passe</h2>
+    </section>
+    <section class="etape" data-etape="5" aria-labelledby="titre-5" hidden>
+      <h2 id="titre-5" tabindex="-1">Votre biome</h2>
+    </section>
+    <div class="actions">
+      <div class="alerte" id="erreur" role="alert" hidden>
+        <svg class="alerte-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>
+        <p><strong>Erreur :</strong> <span id="erreur-texte"></span></p>
+      </div>
+      <button type="submit" class="bouton" id="continuer">Continuer</button>
+      <button type="button" class="bouton-2" id="retour" hidden>Retour</button>
     </div>
-  </main>
+  </form>
 </div>
 </body>
 </html>
