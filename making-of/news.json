@@ -1,5 +1,40 @@
 [
   {
+    "id": "2026-12-03-23-45-documentation-enrichie-pour-le-defi-curl-moi-ca",
+    "date": "2026-12-03T23:45:07.351Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Documentation enrichie pour le défi 'curl-moi ça'",
+    "summary": "Une nouvelle documentation détaillant l'utilisation de l'interface terminal est désormais disponible.",
+    "body": [
+      "Nous avons ajouté une documentation complète pour le défi 'curl-moi ça', qui permet de faire fonctionner notre application directement dans un terminal. Ce changement est crucial pour faciliter l'utilisation de l'application sans navigateur et de garantir un accès à la connaissance nécessaire pour les utilisateurs avancés.",
+      "La documentation explique comment le serveur reconnaît une requête terminal et présente les différentes routes disponibles. De plus, elle donne des exemples de commandes de test, ce qui permet à nos utilisateurs de tester facilement leurs intégrations.",
+      "Cette étape suit l'ajout du système de déploiement automatisé, renforçant ainsi nos efforts en matière de documentation et de support pour le projet."
+    ],
+    "highlights": [
+      "Ajout d'une documentation pour le fonctionnement en terminal",
+      "Explication des routes et des commandes de test",
+      "Facilite l'accès aux utilisateurs sans interface graphique"
+    ],
+    "next": "Explorer les améliorations possibles dans le contenu affiché en terminal",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 1,
+      "insertions": 111,
+      "deletions": 0
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "0b15c30505f4488370f266778aaebe6087f30b1f",
+        "short": "0b15c30",
+        "subject": "[R5-07.1] Doc : documentation du défi curl-moi ça (détection, routes, tests, sortie réelle)",
+        "author": "b4l0z",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/0b15c30505f4488370f266778aaebe6087f30b1f"
+      }
+    ]
+  },
+  {
     "id": "2026-12-03-23-42-deploiement-automatise-une-nouvelle-ere-pour-notre",
     "date": "2026-12-03T23:42:34.910Z",
     "branch": "main",
