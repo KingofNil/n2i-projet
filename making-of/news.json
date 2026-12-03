@@ -1,5 +1,47 @@
 [
   {
+    "id": "2026-12-03-21-30-chaque-tache-avance-de-maniere-autonome-grace-a-gi",
+    "date": "2026-12-03T21:30:23.710Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Chaque tâche avance de manière autonome grâce à Git",
+    "summary": "Introduction d'une matrice pour gérer les tâches et leur état d'avancement en temps réel.",
+    "body": [
+      "Aujourd'hui, une avancée majeure a été réalisée avec l'ajout de la matrice. Chaque tâche est désormais gérée indépendamment, permettant ainsi une meilleure coordination entre les membres de l'équipe. Le fichier 'matrice/tasks.json' organise les informations de manière à refléter l'état d'avancement de chaque tâche pour chacun des six membres conformément aux commits effectués dans la branche principale.",
+      "Le serveur a également été configuré pour vérifier l'état des tâches toutes les 30 secondes. Cela permettre aux membres de suivre leurs progrès en temps réel : une branche ouverte indique que la tâche est en cours, et un commit sur la branche principale indique qu'elle a été validée.",
+      "Cette fonctionnalité est essentielle pour assurer une synchronisation optimale de l'équipe et permet de visualiser facilement qui travaille sur quoi, réduisant ainsi le risque de chevauchement dans les tâches."
+    ],
+    "highlights": [
+      "Matrice introduite pour un suivi autonome des tâches",
+      "Vérification de l'état toutes les 30 secondes",
+      "Amélioration de la coordination entre les membres"
+    ],
+    "next": "Continuer à intégrer les fonctionnalités manquantes et à tester la matrice",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 77,
+      "insertions": 2493,
+      "deletions": 0
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "4421d5018e8faefd97d79aec93095d6666489580",
+        "short": "4421d50",
+        "subject": "[R0-03] Matrice : chaque tâche avance toute seule grâce à git",
+        "author": "KingofNil",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/4421d5018e8faefd97d79aec93095d6666489580"
+      },
+      {
+        "sha": "71b12e7e7a9811ef140334ba144ca4f71d07f90f",
+        "short": "71b12e7",
+        "subject": "[R0-01][R0-02][R0-04] Fondations : squelette de l'appli, contrat d'API et données de test",
+        "author": "KingofNil",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/71b12e7e7a9811ef140334ba144ca4f71d07f90f"
+      }
+    ]
+  },
+  {
     "id": "2026-12-03-20-30-nouvelle-charte-graphique-par-biome-ajoutee",
     "date": "2026-12-03T20:30:09.142Z",
     "branch": "main",

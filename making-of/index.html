@@ -45,9 +45,24 @@ code{font-size:.9em;overflow-wrap:anywhere}
 <header class="cover"><div class="in">
   <h1>Making-of</h1>
   <p>Le carnet de bord du projet, écrit par une IA à chaque changement poussé sur GitHub : avancées, échecs, correctifs et virages.</p>
-  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>3</span></button></div>
+  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>4</span></button></div>
 </div></header>
 <main><div class="in">
+
+<article class="news t-avancee" data-type="avancee" id="2026-12-03-21-30-chaque-tache-avance-de-maniere-autonome-grace-a-gi">
+  <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-03T21:30:23.710Z">3 décembre 2026 à 22:30</time><span>branche <code>main</code></span></div>
+  <h2><a href="#2026-12-03-21-30-chaque-tache-avance-de-maniere-autonome-grace-a-gi">Chaque tâche avance de manière autonome grâce à Git</a></h2>
+  <p class="chapo">Introduction d&#39;une matrice pour gérer les tâches et leur état d&#39;avancement en temps réel.</p>
+  <p>Aujourd&#39;hui, une avancée majeure a été réalisée avec l&#39;ajout de la matrice. Chaque tâche est désormais gérée indépendamment, permettant ainsi une meilleure coordination entre les membres de l&#39;équipe. Le fichier &#39;matrice/tasks.json&#39; organise les informations de manière à refléter l&#39;état d&#39;avancement de chaque tâche pour chacun des six membres conformément aux commits effectués dans la branche principale.</p>
+  <p>Le serveur a également été configuré pour vérifier l&#39;état des tâches toutes les 30 secondes. Cela permettre aux membres de suivre leurs progrès en temps réel : une branche ouverte indique que la tâche est en cours, et un commit sur la branche principale indique qu&#39;elle a été validée.</p>
+  <p>Cette fonctionnalité est essentielle pour assurer une synchronisation optimale de l&#39;équipe et permet de visualiser facilement qui travaille sur quoi, réduisant ainsi le risque de chevauchement dans les tâches.</p>
+  <ul class="hl"><li>Matrice introduite pour un suivi autonome des tâches</li><li>Vérification de l&#39;état toutes les 30 secondes</li><li>Amélioration de la coordination entre les membres</li></ul>
+  <p class="next"><strong>Et ensuite ?</strong> Continuer à intégrer les fonctionnalités manquantes et à tester la matrice</p>
+  
+  <details><summary>2 commit(s) · +2493 / −0</summary>
+    <ul><li><a href="https://github.com/KingofNil/n2i-projet/commit/4421d5018e8faefd97d79aec93095d6666489580"><code>4421d50</code></a> [R0-03] Matrice : chaque tâche avance toute seule grâce à git <small>— KingofNil</small></li><li><a href="https://github.com/KingofNil/n2i-projet/commit/71b12e7e7a9811ef140334ba144ca4f71d07f90f"><code>71b12e7</code></a> [R0-01][R0-02][R0-04] Fondations : squelette de l&#39;appli, contrat d&#39;API et données de test <small>— KingofNil</small></li></ul>
+  </details>
+</article>
 
 <article class="news t-avancee" data-type="avancee" id="2026-12-03-20-30-nouvelle-charte-graphique-par-biome-ajoutee">
   <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-03T20:30:09.142Z">3 décembre 2026 à 21:30</time><span>branche <code>main</code></span></div>
