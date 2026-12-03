@@ -23,6 +23,9 @@
   var raviEl = document.getElementById('rations-ravitaillement');
   var raviTexteEl = document.getElementById('rations-ravitaillement-texte');
   var besoinsEl = document.getElementById('rations-besoins');
+  var insuffisantEl = document.getElementById('rations-insuffisant');
+  var insuffisantMsgEl = document.getElementById('rations-insuffisant-msg');
+  var ICONE_DANGER = '<path d="M12 3L2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17h.01"/>';
 
   if (!besoinsEl) return;
 
@@ -55,12 +58,41 @@
     return { ration: ration, limitee: possible < parJour, article: article };
   }
 
+  // Minimum vital pour ce besoin (eau ou repas), ou null s'il n'y a pas de règle.
+  function regleVitale(besoin, regles) {
+    regles = regles || {};
+    if (besoin.article_id === 'eau') {
+      var eau = Number(regles.eau_min_par_jour);
+      return isFinite(eau) && eau > 0 ? { min: eau, libelle: 'Eau insuffisante' } : null;
+    }
+    if (besoin.article_id === 'rations' || besoin.unite === 'repas') {
+      var repas = Number(regles.repas_min_par_jour);
+      return isFinite(repas) && repas > 0 ? { min: repas, libelle: 'Repas insuffisants' } : null;
+    }
+    return null;
+  }
+
+  function afficherInsuffisants(calculs, dansJours) {
+    var manques = calculs.filter(function (c) { return c.calcul.insuffisant; });
+    if (manques.length === 0) {
+      insuffisantEl.hidden = true;
+      return;
+    }
+    var duree = dansJours > 0 ? ' pour ' + texteJours(dansJours) : '';
+    insuffisantMsgEl.innerHTML = manques.map(function (c) {
+      return '<strong>' + N2I.esc(c.calcul.regle.libelle + duree + '.') + '</strong>';
+    }).join(' ') + ' <strong>Prévenez le QG.</strong>';
+    insuffisantEl.hidden = false;
+  }
+
   function carteBesoin(besoin, calcul, dansJours) {
     var a = calcul.article;
     var nom = a ? a.nom : besoin.article_id;
     var icone = ICONES[a && a.categorie] || ICONES.autre;
     var unite = besoin.unite || (a && a.unite) || '';
-    var etat = calcul.limitee
+    var etat = calcul.insuffisant
+      ? '<span class="pastille ration-etat"><svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">' + ICONE_DANGER + '</svg>Insuffisant</span>'
+      : calcul.limitee
       ? '<span class="pastille ration-etat"><svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">' + ICONE_BAISSE + '</svg>Rationné</span>'
       : '<span class="pastille ration-etat"><svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">' + ICONE_OK + '</svg>Ration normale</span>';
     var stock = a
@@ -68,6 +100,10 @@
       : 'Stock introuvable. Ration normale affichée.';
     var conseil = calcul.limitee
       ? 'Normalement ' + nombre(besoin.par_jour) + ' ' + unite + ' par jour.'
+      : '';
+    var minimum = calcul.insuffisant
+      ? '<p class="ration-ligne"><svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">' + ICONE_DANGER + '</svg>' +
+        N2I.esc('Minimum vital : ' + nombre(calcul.regle.min) + ' ' + unite + ' par jour.') + '</p>'
       : '';
 
     return '<article class="carte ration-carte" id="ration-' + N2I.esc(besoin.article_id) + '">' +
@@ -80,6 +116,7 @@
         '<span class="ration-unite">' + N2I.esc(unite) + ' par jour</span>' +
       '</p>' +
       (conseil ? '<p class="ration-ligne">' + N2I.esc(conseil) + '</p>' : '') +
+      minimum +
       '<p class="ration-ligne"><svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">' + ICONE_STOCK + '</svg>' + N2I.esc(stock) + '</p>' +
       '<p class="ration-ligne"><svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">' + ICONE_INFO + '</svg>' + N2I.esc(besoin.pourquoi || '') + '</p>' +
     '</article>';
@@ -104,8 +141,12 @@
     }
 
     var calculs = besoins.map(function (b) {
-      return { besoin: b, calcul: calculerRation(b, articles, dansJours) };
+      var calcul = calculerRation(b, articles, dansJours);
+      calcul.regle = regleVitale(b, rations && rations.regles);
+      calcul.insuffisant = !!calcul.regle && calcul.ration < calcul.regle.min;
+      return { besoin: b, calcul: calcul };
     });
+    afficherInsuffisants(calculs, dansJours);
     besoinsEl.innerHTML = calculs.map(function (c) {
       return carteBesoin(c.besoin, c.calcul, dansJours);
     }).join('');
@@ -125,6 +166,7 @@
     }).catch(function (err) {
       chargementEl.hidden = true;
       raviEl.hidden = true;
+      insuffisantEl.hidden = true;
       besoinsEl.innerHTML = '';
       alerteMsgEl.textContent = (err && err.message ? err.message + ' ' : '') + 'Rations non calculées.';
       alerteEl.hidden = false;

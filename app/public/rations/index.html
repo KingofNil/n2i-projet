@@ -31,6 +31,21 @@
     </div>
     <button type="button" id="rations-reessayer" class="bouton-2" hidden>Réessayer</button>
 
+    <div id="rations-insuffisant" class="alerte rations-insuffisant" role="alert" hidden>
+      <svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3L2 20h20L12 3z"/>
+        <path d="M12 10v4"/>
+        <path d="M12 17h.01"/>
+      </svg>
+      <div class="rations-insuffisant-texte">
+        <p id="rations-insuffisant-msg"></p>
+        <a href="/urgence/" class="rations-lien-qg">
+          Aller à l'écran Urgence
+          <svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+
     <div id="rations-ravitaillement" class="carte rations-ravitaillement" hidden>
       <svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M5 21V4M5 4h11l-2 4 2 4H5"/>

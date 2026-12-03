@@ -82,6 +82,34 @@
   font-size: 22px;
 }
 
+/* Alerte « insuffisant » et lien vers l'écran Urgence (R4-06.2) */
+.rations-insuffisant-texte {
+  display: grid;
+  gap: var(--e1);
+}
+
+.rations-insuffisant-texte p {
+  margin: 0;
+}
+
+.rations-lien-qg {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  min-height: 48px;
+  color: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Le focus de la charte (couleur Alerte) serait invisible sur le fond de l'alerte. */
+.rations-lien-qg:focus-visible {
+  outline: 3px solid var(--fond);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
 .ration-ligne {
   display: flex;
   align-items: flex-start;
