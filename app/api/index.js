@@ -183,17 +183,27 @@ function centreLePlusProche(centres, lat, lon, situation) {
   };
 }
 
-function recalculerSuivi() {
+function ajouterNotification(type, message, date) {
+  const notification = { id: nouvelId('notif'), date, type, message, statut: 'envoyee' };
+  const notifs = lireEtat('notifications');
+  notifs.notifications.push(notification);
+  garderDerniers(notifs.notifications, MAX_NOTIFICATIONS);
+  console.log(`[centre] notification ${notification.id} (${type}) : ${message}`);
+  return notification;
+}
+
+function recalculerSuivi(maintenant) {
   const liste = lireEtat('positions').positions;
   const suivi = lireEtat('suivi');
+  const etaitImmobile = Boolean(suivi.immobile);
   suivi.seuil_min = SEUIL_MIN;
-  if (!liste.length) return suivi;
+  if (!liste.length) return { suivi, alerteImmobilite: false };
 
   const triees = liste
     .map((p) => ({ p, t: Date.parse(p.date) }))
     .filter((x) => !Number.isNaN(x.t))
     .sort((a, b) => a.t - b.t);
-  if (!triees.length) return suivi;
+  if (!triees.length) return { suivi, alerteImmobilite: false };
 
   const derniere = triees[triees.length - 1];
   const plusAncienne = triees[0];
@@ -219,7 +229,12 @@ function recalculerSuivi() {
   suivi.message = immobile
     ? `Aucun mouvement depuis ${immobileMin} min. Confirmez que tout va bien.`
     : 'Position reçue. Tout va bien.';
-  return suivi;
+
+  const alerteImmobilite = !etaitImmobile && immobile;
+  if (alerteImmobilite) {
+    ajouterNotification('immobilite', `Aucun mouvement depuis ${immobileMin} min.`, maintenant);
+  }
+  return { suivi, alerteImmobilite };
 }
 
 // ---------- Routes ----------
@@ -281,21 +296,21 @@ const ACTIONS = {
     const positions = lireEtat('positions');
     positions.positions.push(recu);
     garderDerniers(positions.positions, MAX_POSITIONS);
-    recalculerSuivi();
-    await Promise.all([sauver('positions'), sauver('suivi')]);
+    const { alerteImmobilite } = recalculerSuivi(maintenant);
+    const sauvegardes = [sauver('positions'), sauver('suivi')];
+    if (alerteImmobilite) sauvegardes.push(sauver('notifications'));
+    await Promise.all(sauvegardes);
     return [201, { ok: true, recu }];
   },
 
   'centre/alerte': async (corps, maintenant) => {
     if (corps.type !== undefined && !TYPES_ALERTE.includes(corps.type)) return [400, { erreur: "Le type d'alerte est invalide." }];
-    if (corps.message !== undefined && !estTexte(corps.message, 300)) return [400, { erreur: 'Le message est invalide.' }];
-    const notification = {
-      id: nouvelId('notif'), date: maintenant, type: corps.type || 'manuelle',
-      message: corps.message || 'Alerte envoyée au centre.', statut: 'envoyee',
-    };
-    const notifs = lireEtat('notifications');
-    notifs.notifications.push(notification);
-    garderDerniers(notifs.notifications, MAX_NOTIFICATIONS);
+    if (corps.message !== undefined && !estTexte(corps.message, 280)) return [400, { erreur: 'Le message doit faire 280 caractères maximum.' }];
+    const notification = ajouterNotification(
+      corps.type || 'manuelle',
+      corps.message || 'Alerte envoyée au centre.',
+      maintenant
+    );
     await sauver('notifications');
     return [201, { ok: true, notification }];
   },
