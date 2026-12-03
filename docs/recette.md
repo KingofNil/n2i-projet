@@ -1,44 +1,37 @@
-# Recette
+# Recette du Merge 1
 
-Propriétaire : Timothé (R1). Une section par recette.
+Propriétaire : Timothé (R1), tâche R1-04.
+Date : 4 décembre 2026, 00:30, sur `main` à jour.
 
-## Recette du Merge 1 (R1-04)
+## Comment
 
-Faite le 4 décembre 2026 vers 00:50, sur `main` à jour (commit `e265acb`).
-
-### Comment
-
-- Serveur lancé avec `node app/server.js`, puis `http://localhost:8080/<ecran>/`.
-- Navigateur Edge piloté par script, écran de 390 × 844 px, mode mobile.
+- Serveur : `node app/server.js`, puis `http://localhost:8080/<ecran>/`.
+- Edge piloté par script, écran de 390 × 844 px, mode mobile.
 - Un profil de test posé dans le localStorage (`n2i.profil`).
-- Pour chaque écran : contenu affiché, erreurs JavaScript, requêtes en échec, débordement horizontal.
+- Relevé par écran : contenu, erreurs JavaScript, requêtes en échec, débordement.
 
-### Résultat global
+Bilan : 13 écrans, **8 ✓ OK, 5 ○ vides, 0 ✗ cassé**.
+Aucune erreur JavaScript, aucune requête en échec, aucun débordement à 390 px.
 
-- 13 écrans testés : **8 OK, 5 vides, 0 cassé**.
-- Aucune erreur JavaScript. Aucune requête en échec.
-- Aucun débordement horizontal à 390 px.
+## Écran par écran
 
-### Écran par écran
-
-| Écran | URL | Constat | Remarque |
+| Écran | Propriétaire (rôle) | État | Remarque |
 |---|---|---|---|
-| Accueil | `/accueil/` | OK | Jour 3 sur 121, 47 °C, alerte coup de chaleur, étape, eau, bouton QG. Pas de titre `h1`. |
-| Météo | `/meteo/` | Vide | « Écran à construire » (R3-02). Branche `arthur-c/R3-02-meteo` pas encore mergée. |
-| Parcours | `/parcours/` | Vide | « Écran à construire » (R3-03). |
-| Carte | `/carte/` | Vide | « Écran à construire » (R3-04, prévu avant 03:30). |
-| Inscription | `/inscription/` | OK | Étape 1 sur 5 : mail, téléphone, bouton Continuer. |
-| Réglages | `/reglages/` | OK | 6 biomes, choix actuel marqué « ✓ Choisi », bouton position. |
-| Tâches | `/taches/` | OK | 6 tâches avec heure, état « ✓ Faite » ou « ○ À faire ». |
-| Sac | `/sac/` | OK | 8 objets, pastilles « ! Obligatoire », alerte « Il manque 6 objets ». |
-| Vigilance | `/vigilance/` | OK | « Tout va bien ? » : 3 tests de 30 s (réflexe, mémoire, logique). |
-| Stocks | `/stocks/` | Vide | « Écran à construire » (R4-05). |
-| Rations | `/rations/` | Vide | « Écran à construire » (R4-06, prévu avant 03:30). |
-| Urgence | `/urgence/` | OK | Appeler le QG, appeler le 112, 5 situations, suivi « OK ». |
-| À propos | `/a-propos/` | OK | Équipe, projet, licence MIT, crédits, lien making-of. |
+| Accueil `/accueil/` | Arthur C. (R3) | ✓ OK | Jour 3 sur 121, 47 °C, alerte chaleur, étape, eau, bouton QG. Pas de titre `h1`. |
+| Météo `/meteo/` | Arthur C. (R3) | ○ vide | « Écran à construire ». R3-02 en retard, branche pas mergée. |
+| Parcours `/parcours/` | Arthur C. (R3) | ○ vide | « Écran à construire ». R3-03 en retard. |
+| Carte `/carte/` | Arthur C. (R3) | ○ vide | « Écran à construire ». R3-04 prévue avant 03:30. |
+| Inscription `/inscription/` | Jules (R2) | ✓ OK | Étape 1 sur 5 : mail, téléphone, Continuer. |
+| Réglages `/reglages/` | Jules (R2) | ✓ OK | 6 biomes, choix marqué « ✓ Choisi », bouton position. |
+| Tâches `/taches/` | Jules (R2) | ✓ OK | 6 tâches avec heure, « ✓ Faite » ou « ○ À faire ». |
+| Sac `/sac/` | Jules (R2) | ✓ OK | 8 objets, « ! Obligatoire », alerte « Il manque 6 objets ». |
+| Vigilance `/vigilance/` | Sasha (R4) | ✓ OK | « Tout va bien ? » : réflexe, mémoire, logique. |
+| Stocks `/stocks/` | Sasha (R4) | ○ vide | « Écran à construire ». R4-05 en retard. |
+| Rations `/rations/` | Sasha (R4) | ○ vide | « Écran à construire ». R4-06 prévue avant 03:30. |
+| Urgence `/urgence/` | Arthur P. (R5) | ✓ OK | QG, 112, 5 situations, suivi « OK ». |
+| À propos `/a-propos/` | Timothé (R1) | ✓ OK | Équipe, projet, licence MIT, crédits, lien making-of. |
 
-### À signaler
+## À corriger avant 03:30
 
-- **En retard (prévus avant 00:30) :** Météo (R3-02), Parcours (R3-03), Stocks (R4-05).
-- Les écrans vides de R3 affichent « Propriétaire : Timothé ». Ce texte est périmé : R3 n'est pas mon rôle.
-- Accueil : ajouter un titre `h1`, même caché, pour les lecteurs d'écran.
+- **R3 (Arthur C.)** : merger Météo et Parcours, construire la Carte. Ajouter un `h1` à l'Accueil. Retirer « Propriétaire : Timothé » des écrans vides.
+- **R4 (Sasha)** : merger Stocks, construire Rations.
