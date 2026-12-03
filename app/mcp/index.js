@@ -13,7 +13,7 @@ const SERVEUR = { name: 'explorateur', version: '1.0.0' };
 const TAILLE_MAX = 64 * 1024; // un message MCP tient largement dans 64 Ko
 
 // Registre d'outils : nom -> { name, description, inputSchema, handler(args) } (voir outils.js).
-const { OUTILS, DESCRIPTIONS, valider } = require('./outils');
+const { OUTILS, DESCRIPTIONS, valider, pret } = require('./outils');
 
 const JSON_TYPE = { 'Content-Type': 'application/json; charset=utf-8' };
 
@@ -54,8 +54,9 @@ const METHODES = {
     };
   },
   ping() { return {}; },
-  'tools/list'() { return { tools: DESCRIPTIONS }; },
+  async 'tools/list'() { await pret(); return { tools: DESCRIPTIONS }; },
   async 'tools/call'(params) {
+    await pret();
     if (typeof params.name !== 'string') throw { code: -32602, message: 'Paramètre « name » manquant.' };
     const outil = OUTILS.get(params.name);
     if (!outil) throw { code: -32602, message: `Outil inconnu : ${params.name.slice(0, 64)}.` };

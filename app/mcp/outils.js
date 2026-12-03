@@ -62,6 +62,31 @@ const SANS_ARGUMENT = { type: 'object', properties: {}, additionalProperties: fa
 const GRAVITE = { danger: 0, attention: 1, info: 2 };
 const ETATS = { ok: 'va bien', attention: 'demande de l’attention', alerte: 'est en alerte' };
 
+// Situations d'urgence : l'enum vient de /api/urgences, lue une seule fois puis gardée en mémoire.
+// Valeur de départ = celle du contrat, utilisée si l'API ne répond pas (on retentera au prochain appel).
+const SCHEMA_URGENCE = {
+  type: 'object',
+  properties: {
+    lat: { type: 'number', minimum: -90, maximum: 90, description: 'Latitude en degrés décimaux (ex. -24.7).' },
+    lon: { type: 'number', minimum: -180, maximum: 180, description: 'Longitude en degrés décimaux (ex. 15.3).' },
+    situation: { type: 'string', enum: ['chaleur', 'blessure', 'serpent', 'scorpion', 'perdu'], description: "Nature de l'urgence." },
+  },
+  required: ['lat', 'lon', 'situation'],
+  additionalProperties: false,
+};
+let urgences = null; // promesse partagée : un seul appel à /api/urgences même si plusieurs requêtes arrivent
+function chargerUrgences() {
+  if (!urgences) {
+    urgences = api('/urgences').then((u) => {
+      if (Array.isArray(u.situations) && u.situations.length && u.situations.every((s) => typeof s === 'string')) {
+        SCHEMA_URGENCE.properties.situation.enum = u.situations;
+      }
+      return u;
+    }).catch(() => { urgences = null; return null; });
+  }
+  return urgences;
+}
+
 // « 2026-12-03T20:30:00+01:00 » -> « 03/12 à 20:30 » (sans Date : l'heure locale de la mission est gardée).
 const quand = (iso) => (typeof iso === 'string' && iso.length >= 16 ? `${iso.slice(8, 10)}/${iso.slice(5, 7)} à ${iso.slice(11, 16)}` : 'date inconnue');
 
@@ -138,6 +163,51 @@ const LISTE = [
       });
     },
   },
+  {
+    name: 'etapes_du_parcours',
+    description:
+      "À utiliser pour « Quelles sont les prochaines étapes ? », « Où sont les passages dangereux ? ». " +
+      'Renvoie le départ, l’arrivée et les étapes dans l’ordre (jour, nom, raison, consigne, position). ' +
+      'Filtre optionnel « type » : importante ou dangereuse.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        type: { type: 'string', enum: ['importante', 'dangereuse'], description: 'Ne garder que ce type d’étape.' },
+      },
+      additionalProperties: false,
+    },
+    async handler({ type }) {
+      const p = await api('/parcours');
+      const etapes = (p.etapes || []).filter((e) => !type || e.type === type);
+      const titre = type ? `${etapes.length} étape(s) ${type}(s)` : `${etapes.length} étape(s)`;
+      const lignes = [
+        `${p.depart?.nom} → ${p.arrivee?.nom} : ${titre}.`,
+        ...etapes.map((e) => `- Jour ${e.jour}, ${e.nom}${e.type === 'dangereuse' ? ' (DANGER)' : ''} : ${e.raison} Consigne : ${e.consigne}`),
+      ];
+      return texte(lignes.join('\n'), { id: p.id, depart: p.depart, arrivee: p.arrivee, filtre: type || null, etapes });
+    },
+  },
+  {
+    name: 'centre_urgence_proche',
+    description:
+      "À utiliser en cas d'urgence pour savoir qui appeler : « Il a été mordu par un serpent, où aller ? ». " +
+      'Prend la position (lat, lon) et la situation, renvoie le centre adapté le plus proche, ' +
+      'son téléphone, la distance en km et la raison du choix, plus le numéro universel.',
+    inputSchema: SCHEMA_URGENCE,
+    async handler({ lat, lon, situation }) {
+      const u = await chargerUrgences();
+      const q = new URLSearchParams({ lat: String(lat), lon: String(lon), situation });
+      const r = await api('/urgences/proche?' + q);
+      const c = r.centre || {};
+      const universel = (u && u.numero_universel) || '112';
+      const lignes = [
+        `${c.nom} (${c.type}), à ${r.distance_km} km : appelez le ${c.telephone}.`,
+        r.raison || '',
+        `Si personne ne répond : ${universel}.`,
+      ].filter(Boolean);
+      return texte(lignes.join('\n'), { ...r, numero_universel: universel });
+    },
+  },
 ];
 
 const OUTILS = new Map(LISTE.map((o) => [o.name, o]));
@@ -145,4 +215,7 @@ const OUTILS = new Map(LISTE.map((o) => [o.name, o]));
 // Ce que tools/list renvoie : calculé une seule fois au chargement.
 const DESCRIPTIONS = LISTE.map(({ name, description, inputSchema }) => ({ name, description, inputSchema }));
 
-module.exports = { OUTILS, DESCRIPTIONS, valider };
+// À attendre avant tools/list et tools/call : charge une fois les enums venant de l'API.
+const pret = () => chargerUrgences();
+
+module.exports = { OUTILS, DESCRIPTIONS, valider, pret };
