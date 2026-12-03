@@ -50,6 +50,7 @@ function valider(schema, args) {
     if (type !== p.type) return `Argument « ${nom} » : ${p.type} attendu.`;
     if (p.enum && !p.enum.includes(valeur)) return `Argument « ${nom} » : valeur non autorisée.`;
     if (p.minimum !== undefined && valeur < p.minimum) return `Argument « ${nom} » trop petit.`;
+    if (p.exclusiveMinimum !== undefined && valeur <= p.exclusiveMinimum) return `Argument « ${nom} » trop petit.`;
     if (p.maximum !== undefined && valeur > p.maximum) return `Argument « ${nom} » trop grand.`;
     if (p.maxLength !== undefined && valeur.length > p.maxLength) return `Argument « ${nom} » trop long.`;
   }
@@ -86,6 +87,14 @@ function chargerUrgences() {
   }
   return urgences;
 }
+
+// Nombre lisible : 34, 0.5, 12.25 (jamais 33.999999).
+const nombre = (n) => String(Math.round(n * 100) / 100);
+// « d'eau », « de rations lyophilisées »
+const de = (nom) => {
+  const n = String(nom || '').toLowerCase();
+  return (/^[aeiouyhàâéèêîôû]/.test(n) ? "d'" : 'de ') + n;
+};
 
 // « 2026-12-03T20:30:00+01:00 » -> « 03/12 à 20:30 » (sans Date : l'heure locale de la mission est gardée).
 const quand = (iso) => (typeof iso === 'string' && iso.length >= 16 ? `${iso.slice(8, 10)}/${iso.slice(5, 7)} à ${iso.slice(11, 16)}` : 'date inconnue');
@@ -206,6 +215,49 @@ const LISTE = [
         `Si personne ne répond : ${universel}.`,
       ].filter(Boolean);
       return texte(lignes.join('\n'), { ...r, numero_universel: universel });
+    },
+  },
+
+  // ---- Outils d'action : ils ne font RIEN sans confirmer: true (aperçu d'abord). ----
+  {
+    name: 'declarer_perte',
+    description:
+      'À utiliser quand l’explorateur a perdu une partie d’un stock (« J’ai renversé 4 L d’eau »). ' +
+      'ACTION EN DEUX TEMPS : appelez d’abord sans « confirmer » pour obtenir un aperçu (rien n’est modifié), ' +
+      'montrez-le, puis rappelez avec confirmer: true seulement après accord. ' +
+      'article_id parmi ceux du stock (eau, rations…), quantité positive et au plus égale au stock.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        article_id: { type: 'string', maxLength: 60, description: 'Identifiant de l’article (ex. « eau »).' },
+        quantite: { type: 'number', exclusiveMinimum: 0, description: 'Quantité perdue, dans l’unité de l’article.' },
+        raison: { type: 'string', maxLength: 140, description: 'Cause de la perte, 140 caractères max.' },
+        confirmer: { type: 'boolean', description: 'true pour enregistrer vraiment. Absent ou false : aperçu seulement.' },
+      },
+      required: ['article_id', 'quantite', 'raison'],
+      additionalProperties: false,
+    },
+    async handler({ article_id, quantite, raison, confirmer }) {
+      // Toujours relire le stock : la validation se fait contre l'état réel, même au moment de confirmer.
+      const stocks = await api('/stocks');
+      const articles = stocks.articles || [];
+      const art = articles.find((a) => a.id === article_id);
+      if (!art) throw { outil: `Article inconnu. Choix possibles : ${articles.map((a) => a.id).join(', ')}.` };
+      if (!raison.trim()) throw { outil: 'Indiquez la raison de la perte.' };
+      if (quantite > art.quantite) {
+        throw { outil: `Impossible : il ne reste que ${nombre(art.quantite)} ${art.unite} ${de(art.nom)}.` };
+      }
+      const apres = art.quantite - quantite;
+      const resume = `${nombre(quantite)} ${art.unite} ${de(art.nom)} (${nombre(art.quantite)} → ${nombre(apres)} ${art.unite})`;
+
+      if (confirmer !== true) {
+        return texte(`Je vais retirer ${resume}, raison : « ${raison} ». Rappelez-moi avec confirmer: true.`, {
+          apercu: true, article_id, quantite, raison, avant: art.quantite, apres,
+        });
+      }
+      const r = await api('/stocks/pertes', { method: 'POST', corps: { article_id, quantite, raison } });
+      const a = r.article || {};
+      return texte(`Perte enregistrée : ${resume}. Il reste ${nombre(a.quantite)} ${a.unite}.`, { apercu: false, ...r });
     },
   },
 ];
