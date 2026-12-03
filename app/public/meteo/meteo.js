@@ -43,7 +43,47 @@
       '<p class="alerte">⚠ Données indisponibles. ' + N2I.esc((e && e.message) || 'Réessayez plus tard.') + '</p>';
   }
 
-  N2I.api('/api/alertes').then(afficherAlertes).catch(erreurAlertes);
+  // Hors connexion : on garde la dernière réponse (localStorage) et on la réaffiche.
+  var CLE_METEO = 'n2i.meteo', CLE_ALERTES = 'n2i.alertes';
+  var depuisCache = {}; // quelle source vient du cache, avec son heure
+
+  function lireCache(cle) {
+    try { var c = JSON.parse(localStorage.getItem(cle)); return c && c.data ? c : null; } catch (e) { return null; }
+  }
+  function ecrireCache(cle, data) {
+    try { localStorage.setItem(cle, JSON.stringify({ date: new Date().toISOString(), data: data })); } catch (e) { /* stockage plein ou refusé : on continue */ }
+  }
+
+  // Réseau d'abord ; si erreur, dernières données gardées ; sinon l'erreur remonte.
+  function charger(chemin, cle) {
+    return N2I.api(chemin).then(function (data) {
+      ecrireCache(cle, data);
+      return data;
+    }, function (e) {
+      var c = lireCache(cle);
+      if (!c) throw e;
+      depuisCache[cle] = (c.data && c.data.mis_a_jour) || c.date;
+      return c.data;
+    });
+  }
+
+  function heureClaire(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return d.toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+  }
+
+  function bandeau() {
+    var iso = depuisCache[CLE_METEO] || depuisCache[CLE_ALERTES];
+    if (!iso) return;
+    var quand = heureClaire(iso);
+    var b = $('bandeau');
+    b.innerHTML = '<span aria-hidden="true">⚠</span><span><strong>Météo indisponible. Dernières données affichées.</strong>' +
+      (quand ? '<br>Mise à jour : ' + N2I.esc(quand) + '.' : '') + '</span>';
+    b.hidden = false;
+  }
+
+  var pAlertes = charger('/api/alertes', CLE_ALERTES).then(afficherAlertes, erreurAlertes);
 
   // Prévisions : heures du jour, puis 5 jours.
   function dateClaire(iso) {
@@ -81,5 +121,6 @@
     $('jours').innerHTML = '<h2 id="t-jours">5 jours</h2>' + msg;
   }
 
-  N2I.api('/api/meteo').then(afficherPrevisions).catch(erreurPrevisions);
+  var pMeteo = charger('/api/meteo', CLE_METEO).then(afficherPrevisions, erreurPrevisions);
+  Promise.all([pAlertes, pMeteo]).then(bandeau);
 })();

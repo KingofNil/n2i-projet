@@ -21,3 +21,6 @@
 /* Empêche la ligne des heures d'élargir la colonne (la page ne défile pas de côté) */
 .contenu > * { min-width: 0; }
 .heures { max-width: 100%; }
+
+/* Bandeau hors connexion */
+.alerte[hidden] { display: none; }
