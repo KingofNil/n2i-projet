@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-03** · Avancée · [Le README : un guide complet pour l'application explorateur](news/2026-12-03-22-54-le-readme-un-guide-complet-pour-l-application-expl.md)
 - **2026-12-03** · Avancée · [Documentation enrichie pour le serveur MCP](news/2026-12-03-22-53-documentation-enrichie-pour-le-serveur-mcp.md)
 - **2026-12-03** · Avancée · [Mise à jour de l'écran Urgence : fonctionnalités essentielles ajoutées](news/2026-12-03-22-52-mise-a-jour-de-l-ecran-urgence-fonctionnalites-ess.md)
 - **2026-12-03** · Correctif · [Correction du calcul pour le centre d'urgence le plus proche](news/2026-12-03-22-51-correction-du-calcul-pour-le-centre-d-urgence-le-p.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-03** · Avancée · [Sasha se présente : entre vigilance et tests de réflexe](news/2026-12-03-22-35-sasha-se-presente-entre-vigilance-et-tests-de-refl.md)
 - **2026-12-03** · Avancée · [Présentation de Jules : dev web fan d'automatisation](news/2026-12-03-22-33-presentation-de-jules-dev-web-fan-d-automatisation.md)
 - **2026-12-03** · Avancée · [Nouvelle présentation de Maixent pour mieux le connaître](news/2026-12-03-22-28-nouvelle-presentation-de-maixent-pour-mieux-le-con.md)
-- **2026-12-03** · Avancée · [Validation des inscriptions et sauvegarde des états en mémoire](news/2026-12-03-22-26-validation-des-inscriptions-et-sauvegarde-des-etat.md)
 <!-- NEWS:END -->
