@@ -260,6 +260,42 @@ const LISTE = [
       return texte(`Perte enregistrée : ${resume}. Il reste ${nombre(a.quantite)} ${a.unite}.`, { apercu: false, ...r });
     },
   },
+  {
+    name: 'alerter_le_qg',
+    description:
+      'ACTION RÉELLE : envoie une alerte au centre (QG) de l’expédition, qui la reçoit et peut appeler l’explorateur ' +
+      'ou les secours. À utiliser si l’explorateur demande de prévenir le QG, ne répond plus, ou est en danger. ' +
+      'Types : sos (danger immédiat), vigilance (fatigue, tests ratés), manuelle (autre). ' +
+      'EN DEUX TEMPS : appelez d’abord sans « confirmer » pour un aperçu (rien n’est envoyé), ' +
+      'puis avec confirmer: true seulement après accord explicite.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        type: { type: 'string', enum: ['vigilance', 'manuelle', 'sos'], description: 'sos, vigilance ou manuelle.' },
+        message: { type: 'string', maxLength: 280, description: 'Ce que le QG doit savoir, 280 caractères max.' },
+        confirmer: { type: 'boolean', description: 'true pour envoyer vraiment. Absent ou false : aperçu seulement.' },
+      },
+      required: ['type', 'message'],
+      additionalProperties: false,
+    },
+    async handler({ type, message, confirmer }) {
+      const msg = message.trim();
+      if (!msg) throw { outil: 'Écrivez le message pour le QG.' };
+      const u = await chargerUrgences(); // déjà en mémoire : pas d'appel en plus
+      const qg = (u && u.qg && u.qg.nom) || 'le QG';
+
+      if (confirmer !== true) {
+        return texte(
+          `Je vais envoyer une alerte ${type.toUpperCase()} à ${qg} : « ${msg} ». ` +
+            "C'est une vraie alerte, le centre sera prévenu. Rappelez-moi avec confirmer: true.",
+          { apercu: true, type, message: msg },
+        );
+      }
+      const r = await api('/centre/alerte', { method: 'POST', corps: { type, message: msg } });
+      const n = r.notification || {};
+      return texte(`Alerte ${String(n.type).toUpperCase()} envoyée à ${qg} (${n.id}, statut : ${n.statut}).`, { apercu: false, ...r });
+    },
+  },
 ];
 
 const OUTILS = new Map(LISTE.map((o) => [o.name, o]));
