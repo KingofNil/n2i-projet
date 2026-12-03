@@ -13,7 +13,7 @@ const SERVEUR = { name: 'explorateur', version: '1.0.0' };
 const TAILLE_MAX = 64 * 1024; // un message MCP tient largement dans 64 Ko
 
 // Registre d'outils : nom -> { name, description, inputSchema, handler(args) } (voir outils.js).
-const { OUTILS, DESCRIPTIONS, valider, pret } = require('./outils');
+const { OUTILS, DESCRIPTIONS, valider, pret, erreurOutil } = require('./outils');
 const { controler } = require('./securite'); // jeton, Origin, 30 appels/min (R6-04)
 
 const JSON_TYPE = { 'Content-Type': 'application/json; charset=utf-8' };
@@ -45,6 +45,24 @@ function lireCorps(req) {
 
 const estObjet = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
+// Journal des actions, une ligne par tools/call, dans la console. Rien de sensible : les textes libres
+// sont réduits à leur longueur, la position est masquée, seuls les nombres, booléens, enums et
+// article_id apparaissent (JSON.stringify échappe les retours à la ligne : pas de fausse ligne de log).
+const VISIBLES = new Set(['article_id']);
+const MASQUES = new Set(['lat', 'lon']);
+function journal(nom, args, schema, issue, debut) {
+  const props = (schema && schema.properties) || {};
+  const resume = {};
+  for (const [cle, v] of Object.entries(estObjet(args) ? args : {})) {
+    const p = props[cle];
+    if (!p) { resume[String(cle).slice(0, 32)] = '[inconnu]'; continue; }
+    if (MASQUES.has(cle)) resume[cle] = '[masqué]';
+    else if (typeof v === 'string' && !(p.enum || VISIBLES.has(cle))) resume[cle] = `[${v.length} car.]`;
+    else resume[cle] = typeof v === 'string' ? v.slice(0, 60) : v;
+  }
+  console.log(`${new Date().toISOString()} mcp ${nom} ${JSON.stringify(resume)} -> ${issue} (${Date.now() - debut} ms)`);
+}
+
 const METHODES = {
   initialize(params) {
     const demandee = params.protocolVersion;
@@ -61,15 +79,29 @@ const METHODES = {
     if (typeof params.name !== 'string') throw { code: -32602, message: 'Paramètre « name » manquant.' };
     const outil = OUTILS.get(params.name);
     if (!outil) throw { code: -32602, message: `Outil inconnu : ${params.name.slice(0, 64)}.` };
+    const debut = Date.now();
     const args = params.arguments === undefined ? {} : params.arguments;
-    if (!estObjet(args)) throw { code: -32602, message: 'Les « arguments » doivent être un objet.' };
+    if (!estObjet(args)) {
+      journal(outil.name, {}, outil.inputSchema, 'refusé (arguments pas objet)', debut);
+      throw { code: -32602, message: 'Les « arguments » doivent être un objet.' };
+    }
     const probleme = valider(outil.inputSchema, args);
-    if (probleme) throw { code: -32602, message: probleme };
+    if (probleme) {
+      journal(outil.name, args, outil.inputSchema, 'refusé (arguments invalides)', debut);
+      throw { code: -32602, message: probleme };
+    }
     try {
-      return await outil.handler(args);
+      const r = await outil.handler(args);
+      const s = r.structuredContent || {};
+      journal(outil.name, args, outil.inputSchema, s.apercu === true ? 'aperçu' : s.apercu === false ? 'ACTION FAITE' : 'ok', debut);
+      return r;
     } catch (e) {
       // Erreur métier (API en panne, article inconnu…) : c'est un résultat d'outil, lisible par l'IA.
-      if (e && typeof e.outil === 'string') return { content: [{ type: 'text', text: e.outil }], isError: true };
+      if (e && typeof e.outil === 'string') {
+        journal(outil.name, args, outil.inputSchema, 'erreur outil', debut);
+        return erreurOutil(e);
+      }
+      journal(outil.name, args, outil.inputSchema, 'erreur interne', debut);
       throw e;
     }
   },
