@@ -88,7 +88,10 @@ function lireLog(txt) {
     const [tete, queue] = b.split(S3);
     const [sha, ref, auteur, date, sujet, corps] = tete.split(S2);
     const fichiers = (queue || '').split('\n').map((s) => s.trim()).filter(Boolean);
-    return { sha, ref: (ref || '').replace(/^(refs\/remotes\/)?origin\//, ''), auteur, date, sujet: sujet || '', corps: corps || '', fichiers, ids: idsDuMessage((sujet || '') + '\n' + (corps || '')) };
+    // Les IDs se lisent dans le titre du commit. Le corps ne compte que pour un commit de merge
+    // (GitHub y met le titre de la PR) : un exemple cité dans un message ne valide rien.
+    const ids = idsDuMessage((sujet || '') + (/^Merge /.test(sujet || '') ? '\n' + (corps || '') : ''));
+    return { sha, ref: (ref || '').replace(/^(refs\/remotes\/)?origin\//, ''), auteur, date, sujet: sujet || '', corps: corps || '', fichiers, ids };
   });
 }
 async function lireFichierMain(chemin) {

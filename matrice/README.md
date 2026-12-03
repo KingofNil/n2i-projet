@@ -37,7 +37,8 @@ Les prompts sont générés : modifiez `matrice/prompts/etapes.mjs`, puis `node 
 
 ## Convention de commit
 
-`[R3-02] météo : affiche les alertes`. Plusieurs IDs : `[R3-02][R3-06] …` ou `[R3-02, R3-06] …`.
+`[R3-02] météo : affiche les alertes`, l'ID **dans le titre** du commit (la première ligne). Plusieurs IDs : `[R3-02][R3-06] …`.
+Le corps du message n'est lu que pour un commit de merge (GitHub y met le titre de la PR) : un exemple cité dans un message ne valide rien.
 IDs reconnus : `R<n>-<nn>` et `B-<nn>`.
 
 ## Ajouter ou corriger une tâche
