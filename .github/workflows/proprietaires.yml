@@ -20,4 +20,6 @@ jobs:
           node-version: 20
 
       - name: Vérifier les fichiers autorisés
-        run: node tools/verifier-fichiers.mjs "${{ github.head_ref }}"
+        run: |
+          git fetch origin +refs/heads/main:refs/remotes/origin/main
+          node tools/verifier-fichiers.mjs "${{ github.head_ref }}"
