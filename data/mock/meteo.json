@@ -1,0 +1,20 @@
+{
+  "lieu": "Sossusvlei, Namibie",
+  "mis_a_jour": "2026-12-03T21:00:00+01:00",
+  "actuel": { "temperature_c": 47, "ressenti_c": 51, "humidite_pct": 8, "vent_kmh": 22, "uv": 11, "resume": "Très chaud et sec" },
+  "heures": [
+    { "heure": "06:00", "temperature_c": 24, "resume": "Dégagé" },
+    { "heure": "09:00", "temperature_c": 34, "resume": "Dégagé" },
+    { "heure": "12:00", "temperature_c": 45, "resume": "Très chaud" },
+    { "heure": "15:00", "temperature_c": 47, "resume": "Très chaud" },
+    { "heure": "18:00", "temperature_c": 38, "resume": "Vent de sable" },
+    { "heure": "21:00", "temperature_c": 27, "resume": "Dégagé" }
+  ],
+  "jours": [
+    { "date": "2026-12-04", "min_c": 21, "max_c": 46, "resume": "Très chaud", "risque_orage_pct": 5 },
+    { "date": "2026-12-05", "min_c": 22, "max_c": 47, "resume": "Très chaud", "risque_orage_pct": 10 },
+    { "date": "2026-12-06", "min_c": 20, "max_c": 41, "resume": "Orage possible le soir", "risque_orage_pct": 60 },
+    { "date": "2026-12-07", "min_c": 19, "max_c": 39, "resume": "Nuageux", "risque_orage_pct": 30 },
+    { "date": "2026-12-08", "min_c": 21, "max_c": 44, "resume": "Chaud", "risque_orage_pct": 5 }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "jours_restants_mission": 118,
+  "prochain_ravitaillement": { "nom": "Puits de Homeb", "dans_jours": 45 },
+  "besoins_jour": [
+    { "article_id": "eau",     "par_jour": 6, "unite": "L",     "pourquoi": "Chaleur extrême : 6 L minimum." },
+    { "article_id": "rations", "par_jour": 3, "unite": "repas", "pourquoi": "3 repas pour tenir l'effort." },
+    { "article_id": "sels",    "par_jour": 2, "unite": "sachets", "pourquoi": "Compenser la sueur." }
+  ],
+  "regles": { "eau_min_par_jour": 4, "repas_min_par_jour": 2 }
+}

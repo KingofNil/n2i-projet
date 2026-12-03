@@ -1,0 +1,13 @@
+{
+  "sortie": "Sortie de reconnaissance, 4 h",
+  "elements": [
+    { "id": "s1", "nom": "Eau (3 L minimum)",    "obligatoire": true,  "coche": false },
+    { "id": "s2", "nom": "Balise de détresse",   "obligatoire": true,  "coche": false },
+    { "id": "s3", "nom": "Téléphone chargé",     "obligatoire": true,  "coche": false },
+    { "id": "s4", "nom": "Chapeau et lunettes",  "obligatoire": true,  "coche": false },
+    { "id": "s5", "nom": "Boussole",             "obligatoire": true,  "coche": false },
+    { "id": "s6", "nom": "Trousse de secours",   "obligatoire": true,  "coche": false },
+    { "id": "s7", "nom": "Barres énergétiques",  "obligatoire": false, "coche": false },
+    { "id": "s8", "nom": "Carnet et crayon",     "obligatoire": false, "coche": false }
+  ]
+}

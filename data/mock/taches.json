@@ -1,0 +1,10 @@
+{
+  "taches": [
+    { "id": "t1", "titre": "Boire 50 cl",             "moment": "08:00", "categorie": "sante",    "faite": true },
+    { "id": "t2", "titre": "Vérifier le cap",          "moment": "09:00", "categorie": "parcours", "faite": false },
+    { "id": "t3", "titre": "Pause à l'ombre",          "moment": "12:00", "categorie": "sante",    "faite": false },
+    { "id": "t4", "titre": "Test de vigilance",        "moment": "14:00", "categorie": "vigilance","faite": false },
+    { "id": "t5", "titre": "Appel au QG",              "moment": "19:00", "categorie": "contact",  "faite": false },
+    { "id": "t6", "titre": "Noter les stocks du jour", "moment": "20:00", "categorie": "stocks",   "faite": false }
+  ]
+}

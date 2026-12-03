@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- propriétaire : Maixent, tâche R1-03 — point d'entrée : inscription si pas de profil, sinon accueil -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistant de l'explorateur</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/charte.css">
+<script src="/js/app.js"></script>
+<script>location.replace(N2I.profil() ? '/accueil/' : '/inscription/');</script>
+</head>
+<body>
+<div class="app sans-nav"><main class="contenu">
+  <p>Chargement…</p>
+  <p><a class="bouton" href="/accueil/">Ouvrir l'accueil</a></p>
+</main></div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "qg": { "nom": "QG de l'expédition", "telephone": "+33100000000" },
+  "centres": [
+    { "id": "c1", "nom": "Hôpital de Walvis Bay", "type": "hopital", "telephone": "+264642183111", "lat": -22.9480, "lon": 14.5110, "competences": ["chaleur", "blessure", "serpent"] },
+    { "id": "c2", "nom": "Clinique de Swakopmund", "type": "clinique", "telephone": "+264644124200", "lat": -22.6780, "lon": 14.5270, "competences": ["chaleur", "blessure"] },
+    { "id": "c3", "nom": "Poste de secours de Sesriem", "type": "secours", "telephone": "+264636830000", "lat": -24.4870, "lon": 15.8000, "competences": ["chaleur", "blessure", "perdu"] },
+    { "id": "c4", "nom": "Centre antipoison de Windhoek", "type": "antipoison", "telephone": "+264612032000", "lat": -22.5700, "lon": 17.0830, "competences": ["serpent", "scorpion"] },
+    { "id": "c5", "nom": "Hélicoptère de secours (MRCC)", "type": "evacuation", "telephone": "+264642050000", "lat": -22.9500, "lon": 14.4800, "competences": ["perdu", "blessure", "chaleur"] }
+  ],
+  "situations": ["chaleur", "blessure", "serpent", "scorpion", "perdu"],
+  "numero_universel": "112"
+}

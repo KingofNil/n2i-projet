@@ -1,0 +1,5 @@
+{
+  "notifications": [
+    { "id": "notif-1", "date": "2026-12-03T14:12:00+01:00", "type": "immobilite", "message": "Aucun mouvement depuis 35 min.", "statut": "traitee", "action": "Le QG a appelé. Tout va bien." }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "alertes": [
+    { "id": "a1", "type": "chaleur", "niveau": "danger",    "titre": "Coup de chaleur", "message": "Il fera 47 °C à 15 h.", "consigne": "Restez à l'ombre de 12 h à 16 h.", "debut": "2026-12-04T12:00:00+01:00", "fin": "2026-12-04T16:00:00+01:00" },
+    { "id": "a2", "type": "orage",   "niveau": "attention", "titre": "Orage possible",  "message": "Orage samedi soir.",     "consigne": "Évitez le canyon de Sesriem.",       "debut": "2026-12-06T18:00:00+01:00", "fin": "2026-12-06T23:00:00+01:00" },
+    { "id": "a3", "type": "serpent", "niveau": "info",      "titre": "Vipères signalées", "message": "Vipères vues près du camp.", "consigne": "Secouez vos chaussures le matin.", "debut": "2026-12-03T00:00:00+01:00", "fin": null }
+  ],
+  "niveaux": ["info", "attention", "danger"]
+}

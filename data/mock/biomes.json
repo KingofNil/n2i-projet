@@ -1,0 +1,11 @@
+{
+  "biomes": [
+    { "id": "desert",   "nom": "Désert",   "donnee_vitale": "Chaleur", "couleurs": { "encre": "#383100", "surface": "#FFD0AA", "fond": "#F5F5F5", "alerte": "#8C3F00" }, "zone": { "lat_min": -30, "lat_max": -15, "lon_min": 11, "lon_max": 20 } },
+    { "id": "montagne", "nom": "Montagne", "donnee_vitale": "Altitude", "couleurs": { "encre": "#1E2B38", "surface": "#D2DEE8", "fond": "#F5F6F7", "alerte": "#A12A1C" }, "zone": { "lat_min": 45, "lat_max": 47, "lon_min": 5, "lon_max": 11 } },
+    { "id": "jungle",   "nom": "Jungle",   "donnee_vitale": "Humidité", "couleurs": { "encre": "#0E3A24", "surface": "#CDE8B5", "fond": "#F4F6F1", "alerte": "#8E1F4A" }, "zone": { "lat_min": -10, "lat_max": 5, "lon_min": -75, "lon_max": -50 } },
+    { "id": "banquise", "nom": "Banquise", "donnee_vitale": "Froid",    "couleurs": { "encre": "#0B2545", "surface": "#CFE6F7", "fond": "#F7FAFC", "alerte": "#B3261E" }, "zone": { "lat_min": 66, "lat_max": 90, "lon_min": -180, "lon_max": 180 } },
+    { "id": "ocean",    "nom": "Océan",    "donnee_vitale": "Houle",    "couleurs": { "encre": "#00363F", "surface": "#BFE6DE", "fond": "#F3F7F6", "alerte": "#A33A12" }, "zone": { "lat_min": -60, "lat_max": 60, "lon_min": -40, "lon_max": -10 } },
+    { "id": "savane",   "nom": "Savane",   "donnee_vitale": "Chaleur",  "couleurs": { "encre": "#3A2410", "surface": "#F3DC8C", "fond": "#F7F5EE", "alerte": "#9A1F1F" }, "zone": { "lat_min": -5, "lat_max": 5, "lon_min": 30, "lon_max": 40 } }
+  ],
+  "par_defaut": "desert"
+}

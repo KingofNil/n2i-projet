@@ -1,0 +1,15 @@
+{
+  "id": "parcours-1",
+  "description": "De Sossusvlei à Walvis Bay par les dunes, 121 jours.",
+  "depart": { "nom": "Camp de Sossusvlei", "lat": -24.7275, "lon": 15.3420 },
+  "arrivee": { "nom": "Walvis Bay", "lat": -22.9576, "lon": 14.5053 },
+  "etapes": [
+    { "id": "e1", "ordre": 1, "nom": "Camp de base", "lat": -24.7275, "lon": 15.3420, "jour": 1,  "type": "importante", "raison": "Point d'eau et ravitaillement.", "consigne": "Remplissez toutes les gourdes." },
+    { "id": "e2", "ordre": 2, "nom": "Dune 45",      "lat": -24.7340, "lon": 15.4710, "jour": 3,  "type": "dangereuse", "raison": "Pente forte, sable mou, 45 °C à midi.", "consigne": "Montez avant 9 h. Pas après." },
+    { "id": "e3", "ordre": 3, "nom": "Deadvlei",     "lat": -24.7590, "lon": 15.2950, "jour": 6,  "type": "importante", "raison": "Repère visible de loin.", "consigne": "Vérifiez votre cap ici." },
+    { "id": "e4", "ordre": 4, "nom": "Canyon de Sesriem", "lat": -24.4900, "lon": 15.8000, "jour": 14, "type": "dangereuse", "raison": "Crue soudaine possible en cas d'orage.", "consigne": "Sortez du canyon si le ciel gronde." },
+    { "id": "e5", "ordre": 5, "nom": "Puits de Homeb", "lat": -23.6400, "lon": 15.1800, "jour": 48, "type": "importante", "raison": "Dernière eau sûre avant la côte.", "consigne": "Faites le plein. Notez votre stock." },
+    { "id": "e6", "ordre": 6, "nom": "Mer de dunes", "lat": -23.3000, "lon": 14.8000, "jour": 80, "type": "dangereuse", "raison": "Aucun repère, risque de se perdre.", "consigne": "Suivez la boussole. Signalez-vous au QG." },
+    { "id": "e7", "ordre": 7, "nom": "Walvis Bay",   "lat": -22.9576, "lon": 14.5053, "jour": 121, "type": "importante", "raison": "Arrivée.", "consigne": "Prévenez le QG de votre arrivée." }
+  ]
+}

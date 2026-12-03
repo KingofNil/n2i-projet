@@ -1,0 +1,15 @@
+{
+  "seuil_vigilance": 60,
+  "resultats": [
+    { "id": "res-1", "type": "reflexe", "score": 85, "detail": { "temps_ms": 310 }, "date": "2026-12-03T08:00:00+01:00" },
+    { "id": "res-2", "type": "memoire", "score": 70, "detail": { "longueur": 6 },   "date": "2026-12-03T08:02:00+01:00" },
+    { "id": "res-3", "type": "logique", "score": 66, "detail": { "bonnes": 2, "total": 3 }, "date": "2026-12-03T08:05:00+01:00" }
+  ],
+  "questions_logique": [
+    { "id": "q1", "question": "Quel nombre suit : 2, 4, 8, 16 ?", "choix": ["18", "24", "32"], "reponse": 2 },
+    { "id": "q2", "question": "Vous buvez 2 L par jour. Il reste 6 L. Combien de jours ?", "choix": ["2", "3", "4"], "reponse": 1 },
+    { "id": "q3", "question": "Le soleil se lève à l'est. Vous l'avez dans le dos le matin. Vous allez vers :", "choix": ["l'ouest", "le nord", "l'est"], "reponse": 0 },
+    { "id": "q4", "question": "Quel mot est l'intrus ?", "choix": ["dune", "oasis", "glacier"], "reponse": 2 },
+    { "id": "q5", "question": "Il est 10 h. Vous marchez 3 h. Quelle heure sera-t-il ?", "choix": ["12 h", "13 h", "14 h"], "reponse": 1 }
+  ]
+}

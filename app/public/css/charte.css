@@ -1,0 +1,74 @@
+/* Charte graphique de l'appli — tokens + composants de base.
+   Source : docs/design/charte-graphique-biomes.html (bloc « Tokens CSS »).
+   propriétaire : Maixent, rôle R1 — FICHIER GELÉ (demander à R1 pour toute modification).
+   Chaque écran ajoute ses propres styles dans son dossier (ex. app/public/meteo/meteo.css).
+
+   Biome : <html data-biome="montagne"> ; sans attribut = désert. Posé par js/app.js. */
+
+:root, [data-biome="desert"] { --encre: #383100; --surface: #FFD0AA; --fond: #F5F5F5; --alerte: #8C3F00; }
+[data-biome="montagne"] { --encre: #1E2B38; --surface: #D2DEE8; --fond: #F5F6F7; --alerte: #A12A1C; }
+[data-biome="jungle"]   { --encre: #0E3A24; --surface: #CDE8B5; --fond: #F4F6F1; --alerte: #8E1F4A; }
+[data-biome="banquise"] { --encre: #0B2545; --surface: #CFE6F7; --fond: #F7FAFC; --alerte: #B3261E; }
+[data-biome="ocean"]    { --encre: #00363F; --surface: #BFE6DE; --fond: #F3F7F6; --alerte: #A33A12; }
+[data-biome="savane"]   { --encre: #3A2410; --surface: #F3DC8C; --fond: #F7F5EE; --alerte: #9A1F1F; }
+
+:root {
+  --font-titre: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-texte: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --filet: 1.5px solid var(--encre);
+  --filet-leger: 1px solid color-mix(in srgb, var(--encre) 20%, transparent);
+  --rayon: 12px;
+  --rayon-case: 8px;
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 20px; --e6: 32px;
+  --largeur-max: 420px;
+  --hauteur-nav: 76px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fond); color: var(--encre); font: 400 17px/1.5 var(--font-texte); }
+h1, h2, h3 { font-family: var(--font-titre); font-weight: 800; line-height: 1.1; margin: 0 0 var(--e3); }
+h1 { font-size: 34px; } h2 { font-size: 24px; } h3 { font-size: 20px; }
+p { margin: 0 0 var(--e3); }
+a { color: inherit; }
+img, svg { max-width: 100%; }
+:focus-visible { outline: 4px solid var(--alerte); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Mise en page mobile : une colonne de 420 px max., nav en bas */
+.app { max-width: var(--largeur-max); margin: 0 auto; min-height: 100dvh; padding-bottom: calc(var(--hauteur-nav) + var(--e4)); }
+.app.sans-nav { padding-bottom: var(--e4); }
+.contenu { padding: var(--e4); display: grid; gap: var(--e4); }
+
+/* Composants de la charte */
+.entete  { background: var(--encre); color: var(--surface); padding: 28px var(--e5) var(--e5); }
+.entete h1 { color: var(--surface); margin: 0; }
+.entete p { margin: var(--e2) 0 0; }
+.chiffre { font: 800 112px/0.9 var(--font-titre); letter-spacing: -2px; }
+.carte   { background: var(--surface); color: var(--encre); border-radius: var(--rayon); padding: 18px 20px; }
+.carte > :last-child { margin-bottom: 0; }
+.alerte  { background: var(--alerte); color: var(--fond); border-left: 6px solid var(--encre); border-radius: var(--rayon); padding: 12px 14px; display: flex; gap: var(--e2); align-items: flex-start; }
+.alerte strong { font-weight: 700; }
+.bouton  { display: flex; align-items: center; justify-content: center; gap: var(--e2); width: 100%; background: var(--encre); color: var(--surface); min-height: 64px; border: 0; border-radius: var(--rayon); font: 800 21px var(--font-titre); text-decoration: none; cursor: pointer; padding: 0 var(--e4); }
+.bouton:active { background: color-mix(in srgb, var(--encre) 70%, #000); }
+.bouton:disabled { opacity: .45; cursor: not-allowed; }
+.bouton-2 { display: flex; align-items: center; justify-content: center; gap: var(--e2); width: 100%; background: none; color: var(--encre); min-height: 52px; border: var(--filet); border-radius: var(--rayon); font: 800 18px var(--font-titre); text-decoration: none; cursor: pointer; padding: 0 var(--e4); }
+.pastille { display: inline-flex; align-items: center; gap: var(--e1); background: var(--surface); color: var(--encre); border-radius: 999px; padding: 4px 12px; font-weight: 700; font-size: 16px; }
+.liste { list-style: none; margin: 0; padding: 0; }
+.liste li { display: flex; gap: var(--e3); align-items: center; min-height: 48px; padding: var(--e3) 0; border-bottom: var(--filet-leger); }
+.case { width: 32px; height: 32px; border: var(--filet); border-radius: var(--rayon-case); flex: none; display: grid; place-items: center; background: none; color: var(--surface); }
+.case[aria-checked="true"], .fait .case { background: var(--encre); }
+.champ { display: grid; gap: var(--e1); }
+.champ label { font-weight: 700; }
+.champ input, .champ select, .champ textarea { min-height: 48px; font: inherit; color: var(--encre); background: var(--fond); border: var(--filet); border-radius: var(--rayon); padding: 0 var(--e3); }
+.champ textarea { padding: var(--e3); min-height: 120px; }
+.aide { font-size: 16px; opacity: .85; }
+.page-vide { border: 1.5px dashed var(--encre); border-radius: var(--rayon); padding: var(--e4); }
+.visuellement-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Navigation du bas : 5 onglets, icône + mot (injectée par js/app.js) */
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: var(--surface); border-top: 1px solid color-mix(in srgb, var(--encre) 25%, transparent); }
+.nav ul { list-style: none; margin: 0 auto; padding: 6px 8px calc(8px + env(safe-area-inset-bottom)); max-width: var(--largeur-max); display: flex; justify-content: space-between; }
+.nav a { width: 64px; min-height: 58px; border-radius: var(--rayon); display: grid; place-items: center; align-content: center; gap: 2px; font-weight: 700; font-size: 13px; text-decoration: none; color: var(--encre); }
+.nav a[aria-current="page"] { background: var(--encre); color: var(--surface); }
+.nav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

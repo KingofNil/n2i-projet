@@ -1,0 +1,14 @@
+{
+  "mis_a_jour": "2026-12-03T21:00:00+01:00",
+  "articles": [
+    { "id": "eau",       "nom": "Eau",              "categorie": "eau",        "quantite": 38, "unite": "L",      "conso_jour": 6,   "seuil_alerte_jours": 3 },
+    { "id": "rations",   "nom": "Rations lyophilisées", "categorie": "nourriture", "quantite": 22, "unite": "repas", "conso_jour": 3, "seuil_alerte_jours": 3 },
+    { "id": "barres",    "nom": "Barres énergétiques", "categorie": "nourriture", "quantite": 15, "unite": "barres", "conso_jour": 2, "seuil_alerte_jours": 2 },
+    { "id": "sels",      "nom": "Sels de réhydratation", "categorie": "sante",  "quantite": 10, "unite": "sachets", "conso_jour": 2, "seuil_alerte_jours": 2 },
+    { "id": "piles",     "nom": "Piles",            "categorie": "materiel",   "quantite": 8,  "unite": "piles",  "conso_jour": 0.5, "seuil_alerte_jours": 4 },
+    { "id": "creme",     "nom": "Crème solaire",    "categorie": "sante",      "quantite": 2,  "unite": "tubes",  "conso_jour": 0.2, "seuil_alerte_jours": 5 }
+  ],
+  "pertes": [
+    { "id": "p1", "article_id": "eau", "quantite": 4, "raison": "Gourde percée", "date": "2026-12-02T15:10:00+01:00" }
+  ]
+}

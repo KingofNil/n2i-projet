@@ -1,0 +1,9 @@
+{
+  "immobile": false,
+  "immobile_depuis_min": 0,
+  "seuil_min": 30,
+  "derniere_position": { "lat": -24.7311, "lon": 15.3901, "date": "2026-12-03T21:00:00+01:00" },
+  "dernier_test_vigilance": { "date": "2026-12-03T20:30:00+01:00", "score": 82 },
+  "etat": "ok",
+  "message": "Tout va bien. Dernier signe il y a 5 min."
+}

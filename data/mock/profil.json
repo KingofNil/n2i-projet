@@ -1,0 +1,13 @@
+{
+  "id": "explo-1",
+  "email": "explorateur@exemple.org",
+  "telephone": "+33600000000",
+  "nom": "Lévin",
+  "prenom": "Stéphane",
+  "age": 52,
+  "poids_kg": 74,
+  "taille_cm": 178,
+  "biome": "desert",
+  "inscrit_le": "2026-12-03T21:00:00+01:00",
+  "mission": { "nom": "Traversée du Namib", "debut": "2026-12-01", "duree_jours": 121, "jour": 3 }
+}
