@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-03** · Avancée · [Mise à jour des tâches : gestion hors connexion et résumé intégré](news/2026-12-03-23-13-mise-a-jour-des-taches-gestion-hors-connexion-et-r.md)
 - **2026-12-03** · Avancée · [Trois questions de logique ajoutées à l'application !](news/2026-12-03-23-07-trois-questions-de-logique-ajoutees-a-l-applicatio.md)
 - **2026-12-03** · Avancée · [Optimisations significatives de GreenSkill appliquées](news/2026-12-03-23-05-optimisations-significatives-de-greenskill-appliqu.md)
 - **2026-12-03** · Avancée · [Intégration des biomes : un sélecteur qui change la donne](news/2026-12-03-23-04-integration-des-biomes-un-selecteur-qui-change-la-.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-03** · Avancée · [Mise à jour de l'écran Urgence : fonctionnalités essentielles ajoutées](news/2026-12-03-22-52-mise-a-jour-de-l-ecran-urgence-fonctionnalites-ess.md)
 - **2026-12-03** · Correctif · [Correction du calcul pour le centre d'urgence le plus proche](news/2026-12-03-22-51-correction-du-calcul-pour-le-centre-d-urgence-le-p.md)
 - **2026-12-03** · Avancée · [Nouvelle étape dans le parcours d'inscription : 5 étapes ajoutées](news/2026-12-03-22-50-nouvelle-etape-dans-le-parcours-d-inscription-5-et.md)
-- **2026-12-03** · Avancée · [Introduction des tests de réflexe : une étape clé franchie](news/2026-12-03-22-49-introduction-des-tests-de-reflexe-une-etape-cle-fr.md)
 <!-- NEWS:END -->
