@@ -1,5 +1,47 @@
 [
   {
+    "id": "2026-12-03-23-37-recette-du-merge-1-un-bilan-prometteur",
+    "date": "2026-12-03T23:37:14.274Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Recette du Merge 1 : un bilan prometteur !",
+    "summary": "Le bilan de la recette du Merge 1 dévoile 8 écrans fonctionnels sur 13, mais 5 nécessitent encore du travail.",
+    "body": [
+      "Aujourd'hui, la recette du Merge 1 a été réalisée avec succès. Sur les 13 écrans vérifiés, nous avons 8 écrans opérationnels, tandis que 5 d'entre eux sont encore vides. Il est encourageant de constater qu'aucune erreur JavaScript ou requête échouée n'a été signalée, laissant entrevoir une base solide pour l’application.",
+      "Les écrans qui restent à construire, tels que celui de la météo et de la carte, sont déjà inscrits dans notre liste de priorités avec des tâches attribuées à chaque membre de l'équipe. Pour les écrans ne présentant pas de contenu, des améliorations sont attendues avant la prochaine échéance à 03:30. ",
+      "Cela dit, le chemin est encore long pour finaliser le projet, mais ce retour d'expérience constitue une étape cruciale. Nous restons concentrés sur la correction des écrans vides et sur l'amélioration des contenus."
+    ],
+    "highlights": [
+      "Bilan : 8 écrans opérationnels, 5 à construire.",
+      "Aucune erreur détectée, un bon point pour la stabilité.",
+      "Délais serrés : corrections à réaliser avant 03:30."
+    ],
+    "next": "Terminer les écrans vides et les constructions manquantes.",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 1,
+      "insertions": 37,
+      "deletions": 0
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "59582f36e8d778fddc6da579a899e0e9123b0f87",
+        "short": "59582f3",
+        "subject": "[R1-04.2] recette du Merge 1 : tableau écran, propriétaire, état, et corrections par rôle",
+        "author": "Timothé Desprez",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/59582f36e8d778fddc6da579a899e0e9123b0f87"
+      },
+      {
+        "sha": "225e46a451fe273ef1a60af621a80173af633e15",
+        "short": "225e46a",
+        "subject": "[R1-04.1] recette du Merge 1 : constat des 13 écrans à 390 px",
+        "author": "Timothé Desprez",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/225e46a451fe273ef1a60af621a80173af633e15"
+      }
+    ]
+  },
+  {
     "id": "2026-12-03-23-36-mesures-de-memoire-l-appli-reste-bien-en-dessous-d",
     "date": "2026-12-03T23:36:33.818Z",
     "branch": "main",
