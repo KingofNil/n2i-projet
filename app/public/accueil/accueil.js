@@ -43,4 +43,53 @@
 
   // Le numéro du QG est indépendant : une panne météo ne le bloque pas.
   N2I.api('/api/urgences').then(afficherQG).catch(afficherIndisponible);
+
+  // Alerte la plus grave : danger > attention > info.
+  var NIVEAUX = {
+    danger: { rang: 3, mot: 'Danger', icone: '⚠' },
+    attention: { rang: 2, mot: 'Attention', icone: '!' },
+    info: { rang: 1, mot: 'Info', icone: 'ℹ' }
+  };
+  var INDISPO = '<p>⚠ Données indisponibles. Réessayez plus tard.</p>';
+
+  function afficherAlerte(data) {
+    var liste = (data && data.alertes) || [];
+    var pire = null;
+    liste.forEach(function (a) {
+      var r = (NIVEAUX[a.niveau] || { rang: 0 }).rang;
+      if (!pire || r > pire.rang) pire = { rang: r, alerte: a };
+    });
+    var zone = $('alerte');
+    if (!pire) { zone.innerHTML = '<p class="carte">✔ Aucune alerte. Continuez prudemment.</p>'; return; }
+    var a = pire.alerte, n = NIVEAUX[a.niveau] || { mot: 'Alerte', icone: '!' };
+    zone.innerHTML = '<div class="alerte" role="alert"><span aria-hidden="true">' + n.icone + '</span>' +
+      '<div class="alerte-corps"><strong>' + N2I.esc(n.mot) + ' : ' + N2I.esc(a.titre) + '</strong>' +
+      '<p>' + N2I.esc(a.consigne) + '</p></div></div>';
+  }
+
+  // Prochaine étape : première étape du parcours.
+  function afficherEtape(data) {
+    var e = ((data && data.etapes) || [])[0];
+    if (!e) throw new Error('Pas d\'étape.');
+    $('etape').innerHTML = '<h2 id="t-etape">Prochaine étape</h2>' +
+      '<p class="grand">' + N2I.esc(e.nom) + '</p>' +
+      '<p>Jour ' + N2I.esc(e.jour) + '. ' + N2I.esc(e.consigne) + '</p>';
+  }
+
+  // Eau : article « eau » des stocks.
+  function afficherEau(data) {
+    var a = ((data && data.articles) || []).filter(function (x) { return x.id === 'eau'; })[0];
+    if (!a) throw new Error('Pas d\'eau.');
+    $('eau').innerHTML = '<h2 id="t-eau">Eau</h2>' +
+      '<p class="grand">' + N2I.esc(a.quantite) + ' ' + N2I.esc(a.unite) + '</p>' +
+      '<p>En stock.</p>';
+  }
+
+  function enPanne(id, titre) {
+    return function () { $(id).innerHTML = '<h2>' + titre + '</h2>' + INDISPO; };
+  }
+
+  N2I.api('/api/alertes').then(afficherAlerte).catch(function () { $('alerte').innerHTML = '<p class="alerte">⚠ Alertes indisponibles. Réessayez plus tard.</p>'; });
+  N2I.api('/api/parcours').then(afficherEtape).catch(enPanne('etape', 'Prochaine étape'));
+  N2I.api('/api/stocks').then(afficherEau).catch(enPanne('eau', 'Eau'));
 })();

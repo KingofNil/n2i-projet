@@ -12,3 +12,10 @@
 .appel { position: fixed; left: 0; right: 0; bottom: var(--hauteur-nav); z-index: 9; max-width: var(--largeur-max); margin: 0 auto; padding: var(--e2) var(--e4); background: var(--fond); }
 .appel .bouton[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
 .alerte[hidden] { display: none; }
+
+/* Alerte, cartes et raccourcis */
+.alerte p { margin: 0; }
+.alerte .alerte-corps { display: grid; gap: var(--e1); }
+.carte h2 { font-size: 20px; margin: 0 0 var(--e2); }
+.carte .grand { font: 800 30px/1.1 var(--font-titre); margin: 0 0 var(--e1); }
+.liens { display: grid; gap: var(--e3); }
