@@ -1,1 +1,66 @@
 /* Styles propres à l'écran « Tout va bien ? ». propriétaire : Sasha, tâche R4-01 */
+
+[hidden] {
+  display: none !important;
+}
+
+.menu-tests {
+  display: grid;
+  gap: var(--e3);
+}
+
+.carte-bouton {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  width: 100%;
+  min-height: 72px;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.carte-bouton:active {
+  opacity: 0.85;
+}
+
+.carte-bouton-icone {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--rayon);
+  background: var(--fond);
+  color: var(--encre);
+}
+
+.carte-bouton-icone svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.carte-bouton-titre {
+  flex: 1;
+  font-family: var(--font-titre);
+  font-weight: 800;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.carte-bouton .pastille {
+  flex: none;
+  background: var(--fond);
+  color: var(--encre);
+}
+
+.section-test {
+  display: grid;
+  gap: var(--e4);
+}

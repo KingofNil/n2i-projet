@@ -13,13 +13,70 @@
 </head>
 <body>
 <div class="app">
-  <header class="entete"><h1>Tout va bien ?</h1></header>
+  <header class="entete">
+    <h1>Tout va bien ?</h1>
+    <p>Faites 3 petits tests.</p>
+  </header>
+
   <main class="contenu" id="contenu">
-    <div class="page-vide">
-      <p><strong>Écran à construire.</strong></p>
-      <p>Tests de réflexe, de mémoire et de logique.</p>
-      <p class="aide">Propriétaire : Sasha · tâche R4-01</p>
-    </div>
+    <section id="menu-tests" class="menu-tests" aria-label="Choix du test">
+      <button type="button" class="carte carte-bouton" data-test="reflexe">
+        <span class="carte-bouton-icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+        </span>
+        <span class="carte-bouton-titre">Réflexe</span>
+        <span class="pastille">30 s</span>
+      </button>
+
+      <button type="button" class="carte carte-bouton" data-test="memoire">
+        <span class="carte-bouton-icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <rect x="4" y="4" width="6" height="6" rx="1"/>
+            <rect x="14" y="4" width="6" height="6" rx="1"/>
+            <rect x="4" y="14" width="6" height="6" rx="1"/>
+            <rect x="14" y="14" width="6" height="6" rx="1"/>
+          </svg>
+        </span>
+        <span class="carte-bouton-titre">Mémoire</span>
+        <span class="pastille">30 s</span>
+      </button>
+
+      <button type="button" class="carte carte-bouton" data-test="logique">
+        <span class="carte-bouton-icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"/>
+            <path d="M12 17h.01"/>
+          </svg>
+        </span>
+        <span class="carte-bouton-titre">Logique</span>
+        <span class="pastille">30 s</span>
+      </button>
+    </section>
+
+    <section id="section-reflexe" class="section-test" data-section-test="reflexe" hidden>
+      <div class="carte">
+        <h2 tabindex="-1">Test de réflexe</h2>
+        <p>Touchez vite dès que le signal paraît.</p>
+      </div>
+      <button type="button" class="bouton-2" data-retour>Retour aux tests</button>
+    </section>
+
+    <section id="section-memoire" class="section-test" data-section-test="memoire" hidden>
+      <div class="carte">
+        <h2 tabindex="-1">Test de mémoire</h2>
+        <p>Bientôt disponible.</p>
+      </div>
+      <button type="button" class="bouton-2" data-retour>Retour aux tests</button>
+    </section>
+
+    <section id="section-logique" class="section-test" data-section-test="logique" hidden>
+      <div class="carte">
+        <h2 tabindex="-1">Test de logique</h2>
+        <p>Bientôt disponible.</p>
+      </div>
+      <button type="button" class="bouton-2" data-retour>Retour aux tests</button>
+    </section>
   </main>
 </div>
 </body>
