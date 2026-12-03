@@ -38,6 +38,15 @@ main{padding:24px max(5vw,16px) 80px}
 details{font-size:14px;margin-top:8px}summary{cursor:pointer}details ul{padding-left:20px}
 code{font-size:.9em;overflow-wrap:anywhere}
 .empty{padding:48px 0;font-size:19px}
+.reels{background:var(--surf);padding:32px max(5vw,16px)}.reels>.in>h2{font-size:clamp(28px,4vw,40px)}
+.reel{display:grid;grid-template-columns:minmax(0,240px) 1fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.reel video{width:100%;aspect-ratio:9/16;background:var(--olive);border-radius:12px}
+.reel h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:24px;margin:8px 0 12px}
+.reel label{display:block;font-size:14px;font-weight:700}
+.reel textarea{display:block;width:100%;margin-top:6px;font:15px/1.5 inherit;font-family:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.ract{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:12px}
+.ract button{font:inherit;font-weight:700;background:var(--olive);color:var(--sable);border:0;border-radius:999px;padding:8px 18px;cursor:pointer}
+@media (max-width:600px){.reel{grid-template-columns:1fr}.reel video{max-width:280px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -47,6 +56,7 @@ code{font-size:.9em;overflow-wrap:anywhere}
   <p>Le carnet de bord du projet, écrit par une IA à chaque changement poussé sur GitHub : avancées, échecs, correctifs et virages.</p>
   <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>3</span></button></div>
 </div></header>
+
 <main><div class="in">
 
 <article class="news t-avancee" data-type="avancee" id="2026-12-03-20-30-nouvelle-charte-graphique-par-biome-ajoutee">
@@ -99,6 +109,11 @@ document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('clic
   document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed','false'));
   b.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.news').forEach(n=>n.hidden=on&&n.dataset.type!==b.dataset.filter);
+}));
+document.querySelectorAll('.reel .copy').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.closest('.reel').querySelector('textarea');
+  try{await navigator.clipboard.writeText(t.value)}catch{t.select();document.execCommand('copy')}
+  b.textContent='Copié !';setTimeout(()=>b.textContent='Copier la légende',1500);
 }));
 </script>
 </body>

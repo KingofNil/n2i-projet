@@ -17,13 +17,14 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const MAKING_OF = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const NEWS_DIR = path.join(MAKING_OF, 'news');
 const NEWS_JSON = path.join(MAKING_OF, 'news.json');
 const INDEX_HTML = path.join(MAKING_OF, 'index.html');
 const README = path.join(MAKING_OF, 'README.md');
+const REELS_JSON = path.join(MAKING_OF, 'reels.json');
 
 const EMPTY_TREE = '4b825dc642cb6eb9a060e54bf8d69288fbee4904';
 const ZERO_SHA = /^0+$/;
@@ -48,11 +49,11 @@ const RENDER_ONLY = args.has('--render');
 
 const git = (...a) => execFileSync('git', a, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).trim();
 const gitOk = (...a) => { try { git(...a); return true; } catch { return false; } };
-const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const slugify = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'news';
 const fail = (msg) => { console.error(`::error::${msg}`); process.exit(1); };
 
-function loadNews() {
+export function loadNews() {
   try { return JSON.parse(fs.readFileSync(NEWS_JSON, 'utf8')); } catch { return []; }
 }
 
@@ -224,7 +225,26 @@ function newsToMarkdown(n) {
   return lines.join('\n');
 }
 
-function renderIndex(news) {
+function renderReels(reels) {
+  if (!reels.length) return '';
+  const fmt = (d) => new Date(d).toLocaleString('fr-FR', { timeZone: 'Europe/Paris', dateStyle: 'short', timeStyle: 'short' });
+  const cards = reels.map((r) => `
+  <article class="reel" id="${esc(r.id)}">
+    <video src="reels/${esc(r.id)}/reel.mp4" poster="reels/${esc(r.id)}/cover.png" controls preload="none" playsinline></video>
+    <div class="rinfo">
+      <p class="meta"><span class="tag">Épisode ${r.episode}</span><time datetime="${r.date}">${fmt(r.date)}</time><span>${r.duration ? `${Math.round(r.duration)} s` : ''}</span></p>
+      <h3>${esc(r.title)}</h3>
+      <label>Légende TikTok / Insta<textarea readonly rows="6">${esc(r.caption)}</textarea></label>
+      <p class="ract"><button type="button" class="copy">Copier la légende</button> <a href="reels/${esc(r.id)}/reel.mp4" download>Télécharger la vidéo</a> <a href="reels/${esc(r.id)}/cover.png" download>Couverture</a></p>
+    </div>
+  </article>`).join('');
+  return `<section class="reels" aria-labelledby="reels-h"><div class="in">
+  <h2 id="reels-h">Réels à publier</h2>
+  <p>Un réel est monté automatiquement chaque heure à partir des dernières news. Téléchargez, copiez la légende, publiez sur TikTok et Instagram.</p>${cards}
+</div></section>`;
+}
+
+function renderIndex(news, reels = []) {
   const fmt = (d) => new Date(d).toLocaleString('fr-FR', { timeZone: 'Europe/Paris', dateStyle: 'long', timeStyle: 'short' });
   const counts = Object.keys(TYPES).map((t) => [t, news.filter((n) => n.type === t).length]).filter(([, c]) => c);
   const filters = counts.map(([t, c]) => `<button type="button" data-filter="${t}" aria-pressed="false">${TYPES[t]} <span>${c}</span></button>`).join('');
@@ -282,6 +302,15 @@ main{padding:24px max(5vw,16px) 80px}
 details{font-size:14px;margin-top:8px}summary{cursor:pointer}details ul{padding-left:20px}
 code{font-size:.9em;overflow-wrap:anywhere}
 .empty{padding:48px 0;font-size:19px}
+.reels{background:var(--surf);padding:32px max(5vw,16px)}.reels>.in>h2{font-size:clamp(28px,4vw,40px)}
+.reel{display:grid;grid-template-columns:minmax(0,240px) 1fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.reel video{width:100%;aspect-ratio:9/16;background:var(--olive);border-radius:12px}
+.reel h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:24px;margin:8px 0 12px}
+.reel label{display:block;font-size:14px;font-weight:700}
+.reel textarea{display:block;width:100%;margin-top:6px;font:15px/1.5 inherit;font-family:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.ract{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:12px}
+.ract button{font:inherit;font-weight:700;background:var(--olive);color:var(--sable);border:0;border-radius:999px;padding:8px 18px;cursor:pointer}
+@media (max-width:600px){.reel{grid-template-columns:1fr}.reel video{max-width:280px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -291,6 +320,7 @@ code{font-size:.9em;overflow-wrap:anywhere}
   <p>Le carnet de bord du projet, écrit par une IA à chaque changement poussé sur GitHub : avancées, échecs, correctifs et virages.</p>
   ${filters ? `<div class="filters" role="group" aria-label="Filtrer par type">${filters}</div>` : ''}
 </div></header>
+${renderReels(reels)}
 <main><div class="in">
 ${items || '<p class="empty">Aucune news pour l\'instant. La première arrivera au prochain push.</p>'}
 </div></main>
@@ -300,6 +330,11 @@ document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('clic
   document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed','false'));
   b.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.news').forEach(n=>n.hidden=on&&n.dataset.type!==b.dataset.filter);
+}));
+document.querySelectorAll('.reel .copy').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.closest('.reel').querySelector('textarea');
+  try{await navigator.clipboard.writeText(t.value)}catch{t.select();document.execCommand('copy')}
+  b.textContent='Copié !';setTimeout(()=>b.textContent='Copier la légende',1500);
 }));
 </script>
 </body>
@@ -315,8 +350,12 @@ function renderReadmeSection(readme, news) {
     : `${readme.trimEnd()}\n\n## Dernières news\n\n${block}\n`;
 }
 
-function renderAll(news) {
-  fs.writeFileSync(INDEX_HTML, renderIndex(news));
+export function loadReels() {
+  try { return JSON.parse(fs.readFileSync(REELS_JSON, 'utf8')); } catch { return []; }
+}
+
+export function renderAll(news = loadNews()) {
+  fs.writeFileSync(INDEX_HTML, renderIndex(news, loadReels()));
   if (fs.existsSync(README)) fs.writeFileSync(README, renderReadmeSection(fs.readFileSync(README, 'utf8'), news));
 }
 
@@ -361,4 +400,6 @@ async function main() {
   }
 }
 
-main().catch((e) => fail(e.stack || String(e)));
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  main().catch((e) => fail(e.stack || String(e)));
+}
