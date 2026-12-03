@@ -101,6 +101,26 @@
   height: 48px;
 }
 
+.memoire-affichage {
+  text-align: center;
+}
+
+.memoire-suite {
+  margin: 0;
+  font-family: var(--font-titre);
+  font-weight: 800;
+  font-size: 56px;
+  line-height: 1.1;
+  letter-spacing: 1px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.memoire-form {
+  display: grid;
+  gap: var(--e4);
+}
+
 .resultat-test {
   display: flex;
   align-items: center;
