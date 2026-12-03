@@ -45,9 +45,24 @@ code{font-size:.9em;overflow-wrap:anywhere}
 <header class="cover"><div class="in">
   <h1>Making-of</h1>
   <p>Le carnet de bord du projet, écrit par une IA à chaque changement poussé sur GitHub : avancées, échecs, correctifs et virages.</p>
-  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>35</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
+  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>36</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
 </div></header>
 <main><div class="in">
+
+<article class="news t-avancee" data-type="avancee" id="2026-12-03-23-24-ajout-de-la-localisation-pour-choisir-son-biome">
+  <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-03T23:24:15.378Z">4 décembre 2026 à 00:24</time><span>branche <code>main</code></span></div>
+  <h2><a href="#2026-12-03-23-24-ajout-de-la-localisation-pour-choisir-son-biome">Ajout de la localisation pour choisir son biome</a></h2>
+  <p class="chapo">Un nouveau système permet de proposer un biome basé sur la position GPS de l&#39;utilisateur, enrichissant ainsi l&#39;expérience.</p>
+  <p>Cette mise à jour permet aux utilisateurs d&#39;obtenir automatiquement une suggestion de biome en fonction de leur position géographique. Un bouton &#39;Utiliser ma position&#39; a été ajouté dans les réglages, accompagné d&#39;une réponse dynamique qui informe l&#39;utilisateur du biome correspondant.</p>
+  <p>Le code a été considérablement enrichi avec des fonctions qui intègrent la localisation via l&#39;API Geolocation de JavaScript. Cela facilitera le choix du biome, rendant l&#39;interaction plus intuitive et personnalisée.</p>
+  <p>Cette fonctionnalité est importante car elle répond à un besoin d&#39;adaptation aux environnements réels des utilisateurs, augmentant ainsi l&#39;engagement avec l&#39;application.</p>
+  <ul class="hl"><li>Introduction d&#39;un bouton pour utiliser la position GPS</li><li>Suggestion de biome automatique basée sur la localisation</li><li>Amélioration de l&#39;expérience utilisateur</li></ul>
+  <p class="next"><strong>Et ensuite ?</strong> Tester la nouvelle fonctionnalité avec différents emplacements</p>
+  
+  <details><summary>1 commit(s) · +69 / −2</summary>
+    <ul><li><a href="https://github.com/KingofNil/n2i-projet/commit/643075767e3bfd457c04ad68db91e9f7535798dc"><code>6430757</code></a> [R2-06.1] Réglages : proposer le biome selon la position GPS, avec Appliquer <small>— KingofNil</small></li></ul>
+  </details>
+</article>
 
 <article class="news t-avancee" data-type="avancee" id="2026-12-03-23-20-amelioration-du-controle-du-sac-avant-sortie">
   <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-03T23:20:58.218Z">4 décembre 2026 à 00:20</time><span>branche <code>main</code></span></div>
