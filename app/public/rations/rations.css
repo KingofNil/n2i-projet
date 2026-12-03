@@ -1,1 +1,117 @@
 /* Styles propres à l'écran « Rationnement ». propriétaire : Sasha, tâche R4-06 */
+
+[hidden] {
+  display: none !important;
+}
+
+.icone-etat {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rations-ravitaillement {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--e2);
+  font-size: 18px;
+}
+
+.rations-besoins {
+  display: grid;
+  gap: var(--e3);
+}
+
+.ration-carte {
+  display: grid;
+  gap: var(--e2);
+}
+
+.ration-carte p {
+  margin: 0;
+}
+
+.ration-tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--e2);
+}
+
+.ration-nom {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  margin: 0;
+  font-size: 20px;
+}
+
+.ration-etat {
+  background: var(--fond);
+  color: var(--encre);
+}
+
+.ration-etat .icone-etat {
+  width: 18px;
+  height: 18px;
+}
+
+.ration-valeur {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--e2);
+  font-family: var(--font-titre);
+  font-weight: 800;
+}
+
+.ration-nombre {
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ration-unite {
+  font-size: 22px;
+}
+
+/* Alerte « insuffisant » et lien vers l'écran Urgence (R4-06.2) */
+.rations-insuffisant-texte {
+  display: grid;
+  gap: var(--e1);
+}
+
+.rations-insuffisant-texte p {
+  margin: 0;
+}
+
+.rations-lien-qg {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  min-height: 48px;
+  color: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Le focus de la charte (couleur Alerte) serait invisible sur le fond de l'alerte. */
+.rations-lien-qg:focus-visible {
+  outline: 3px solid var(--fond);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.ration-ligne {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--e2);
+}
