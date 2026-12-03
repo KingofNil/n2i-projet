@@ -45,9 +45,24 @@ code{font-size:.9em;overflow-wrap:anywhere}
 <header class="cover"><div class="in">
   <h1>Making-of</h1>
   <p>Le carnet de bord du projet, écrit par une IA à chaque changement poussé sur GitHub : avancées, échecs, correctifs et virages.</p>
-  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>26</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
+  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>27</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
 </div></header>
 <main><div class="in">
+
+<article class="news t-avancee" data-type="avancee" id="2026-12-03-22-58-les-inscriptions-prennent-forme-mot-de-passe-en-di">
+  <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-03T22:58:07.533Z">3 décembre 2026 à 23:58</time><span>branche <code>main</code></span></div>
+  <h2><a href="#2026-12-03-22-58-les-inscriptions-prennent-forme-mot-de-passe-en-di">Les inscriptions prennent forme : mot de passe en direct</a></h2>
+  <p class="chapo">Nous avons enrichi la page d&#39;inscription avec une étape dédiée au mot de passe, incluant des règles en temps réel.</p>
+  <p>Dans notre quête d&#39;une meilleure expérience utilisateur, nous avons ajouté une section pour la saisie du mot de passe sur la page d&#39;inscription. L&#39;utilisateur peut maintenant visualiser le mot de passe grâce à un bouton &#39;Afficher&#39;, ce qui facilite sa vérification.</p>
+  <p>De plus, quatre règles de validation du mot de passe sont affichées en temps réel : longueur, présence d&#39;une majuscule, d&#39;un chiffre et d&#39;un caractère spécial. Cela permet aux utilisateurs de savoir immédiatement si leur mot de passe respecte les critères requis, un ajout qui renforce la sécurité.</p>
+  <p>Les engagements de non-stockage du mot de passe dans le localStorage ou les logs, ainsi que la suppression complète des données sensibles avant toute redirection, assurent la protection des informations de l&#39;utilisateur.</p>
+  <ul class="hl"><li>Ajout d&#39;un champ de mot de passe avec affichage en direct</li><li>Validation instantanée grâce à quatre règles</li><li>Aucune donnée sensible stockée sur le système</li></ul>
+  
+  
+  <details><summary>2 commit(s) · +96 / −3</summary>
+    <ul><li><a href="https://github.com/KingofNil/n2i-projet/commit/dd5f6a4af7769e63adebf35204975dda58c89020"><code>dd5f6a4</code></a> [R2-02.2] Inscription : envoi du profil à POST /api/profil puis accueil, sans stocker le mot de passe <small>— KingofNil</small></li><li><a href="https://github.com/KingofNil/n2i-projet/commit/e908151eeab8f3698167fc6966399bc0af200c55"><code>e908151</code></a> [R2-02.1] Inscription : étape mot de passe avec 4 règles en direct et bouton Afficher <small>— KingofNil</small></li></ul>
+  </details>
+</article>
 
 <article class="news t-avancee" data-type="avancee" id="2026-12-03-22-57-ameliorations-du-greenskill-checklist-et-rapport-d">
   <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-03T22:57:40.868Z">3 décembre 2026 à 23:57</time><span>branche <code>main</code></span></div>

@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-03** · Avancée · [Les inscriptions prennent forme : mot de passe en direct](news/2026-12-03-22-58-les-inscriptions-prennent-forme-mot-de-passe-en-di.md)
 - **2026-12-03** · Avancée · [Améliorations du GreenSkill : Checklist et rapport détaillé](news/2026-12-03-22-57-ameliorations-du-greenskill-checklist-et-rapport-d.md)
 - **2026-12-03** · Avancée · [Nouvelles alertes d'immobilité pour le centre d'urgence](news/2026-12-03-22-56-nouvelles-alertes-d-immobilite-pour-le-centre-d-ur.md)
 - **2026-12-03** · Avancée · [Le README : un guide complet pour l'application explorateur](news/2026-12-03-22-54-le-readme-un-guide-complet-pour-l-application-expl.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-03** · Avancée · [Présentation d'Arthur C. : un nouveau membre en vue](news/2026-12-03-22-44-presentation-d-arthur-c-un-nouveau-membre-en-vue.md)
 - **2026-12-03** · Avancée · [Ajout de nouveaux outils d'action pour l'équipe sur le terrain](news/2026-12-03-22-42-ajout-de-nouveaux-outils-d-action-pour-l-equipe-su.md)
 - **2026-12-03** · Avancée · [Nouveaux outils ajoutés pour les situations d'urgence et la météo](news/2026-12-03-22-39-nouveaux-outils-ajoutes-pour-les-situations-d-urge.md)
-- **2026-12-03** · Avancée · [Sasha se présente : entre vigilance et tests de réflexe](news/2026-12-03-22-35-sasha-se-presente-entre-vigilance-et-tests-de-refl.md)
 <!-- NEWS:END -->
