@@ -45,9 +45,23 @@ code{font-size:.9em;overflow-wrap:anywhere}
 <header class="cover"><div class="in">
   <h1>Making-of</h1>
   <p>Le carnet de bord du projet, écrit par une IA à chaque changement poussé sur GitHub : avancées, échecs, correctifs et virages.</p>
-  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>9</span></button></div>
+  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>10</span></button></div>
 </div></header>
 <main><div class="in">
+
+<article class="news t-avancee" data-type="avancee" id="2026-12-03-22-26-validation-des-inscriptions-et-sauvegarde-des-etat">
+  <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-03T22:26:42.334Z">3 décembre 2026 à 23:26</time><span>branche <code>main</code></span></div>
+  <h2><a href="#2026-12-03-22-26-validation-des-inscriptions-et-sauvegarde-des-etat">Validation des inscriptions et sauvegarde des états en mémoire</a></h2>
+  <p class="chapo">De nouvelles validations des champs d&#39;inscription et une meilleure persistance des données ont été mises en place.</p>
+  <p>Deux commits ont été effectués pour renforcer la validation des données et améliorer la gestion des états en mémoire. La validation des champs d&#39;inscription est désormais en place, incluant des vérifications sur l&#39;email, le téléphone et le mot de passe, ce qui garantit une meilleure intégrité des données.</p>
+  <p>De plus, le système de persistance est désormais fonctionnel en mémoire grâce à la sauvegarde des états dans les fichiers JSON après chaque POST. Cela permet d&#39;accéder aux données sans avoir à les lire à chaque requête, ce qui améliore les performances de l&#39;application.</p>
+  <ul class="hl"><li>Validation complète des données d&#39;inscription.</li><li>Les états sont maintenant chargés et sauvegardés en mémoire.</li></ul>
+  <p class="next"><strong>Et ensuite ?</strong> Poursuivre les tests des fonctionnalités et la correction des bugs restants.</p>
+  
+  <details><summary>2 commit(s) · +209 / −37</summary>
+    <ul><li><a href="https://github.com/KingofNil/n2i-projet/commit/097558ae8aae0aaf3d1d57e4261651e6447a7bc9"><code>097558a</code></a> [R5-01.2] Inscription : validation des champs et mot de passe haché en scrypt dans data/state/comptes.json <small>— b4l0z</small></li><li><a href="https://github.com/KingofNil/n2i-projet/commit/9cf8b95bd623749d7d2526c94887cb2b90834bd3"><code>9cf8b95</code></a> [R5-01.1] API : état en mémoire chargé depuis les mocks et sauvé dans data/state après chaque POST <small>— b4l0z</small></li></ul>
+  </details>
+</article>
 
 <article class="news t-avancee" data-type="avancee" id="2026-12-03-22-19-presentation-d-arthur-p-un-nouvel-acteur-dans-l-eq">
   <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-03T22:19:35.776Z">3 décembre 2026 à 23:19</time><span>branche <code>main</code></span></div>
