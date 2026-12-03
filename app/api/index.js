@@ -23,6 +23,10 @@ const MAX_RESULTATS = 200;
 const MAX_NOTIFICATIONS = 200;
 const MAX_PERTES = 500;
 
+const _envSeuil = Number(process.env.SEUIL_MIN);
+const SEUIL_MIN = Number.isFinite(_envSeuil) && _envSeuil > 0 ? _envSeuil : 30;
+const RAYON_IMMOBILITE_M = 50;
+
 // ---------- État en mémoire ----------
 
 const etat = new Map();
@@ -179,6 +183,45 @@ function centreLePlusProche(centres, lat, lon, situation) {
   };
 }
 
+function recalculerSuivi() {
+  const liste = lireEtat('positions').positions;
+  const suivi = lireEtat('suivi');
+  suivi.seuil_min = SEUIL_MIN;
+  if (!liste.length) return suivi;
+
+  const triees = liste
+    .map((p) => ({ p, t: Date.parse(p.date) }))
+    .filter((x) => !Number.isNaN(x.t))
+    .sort((a, b) => a.t - b.t);
+  if (!triees.length) return suivi;
+
+  const derniere = triees[triees.length - 1];
+  const plusAncienne = triees[0];
+  const seuilMs = SEUIL_MIN * 60000;
+
+  // Remonte depuis la dernière position tant que le déplacement reste < 50 m.
+  let debutImmobile = derniere.t;
+  for (let i = triees.length - 2; i >= 0; i--) {
+    const distM = haversine(derniere.p.lat, derniere.p.lon, triees[i].p.lat, triees[i].p.lon) * 1000;
+    if (distM >= RAYON_IMMOBILITE_M) break;
+    debutImmobile = triees[i].t;
+  }
+
+  const dureeMs = derniere.t - debutImmobile;
+  const fenetreComplete = (derniere.t - plusAncienne.t) >= seuilMs;
+  const immobile = fenetreComplete && dureeMs >= seuilMs;
+  const immobileMin = immobile ? Math.floor(dureeMs / 60000) : 0;
+
+  suivi.immobile = immobile;
+  suivi.immobile_depuis_min = immobileMin;
+  suivi.derniere_position = { lat: derniere.p.lat, lon: derniere.p.lon, date: derniere.p.date };
+  suivi.etat = immobile ? 'alerte' : 'ok';
+  suivi.message = immobile
+    ? `Aucun mouvement depuis ${immobileMin} min. Confirmez que tout va bien.`
+    : 'Position reçue. Tout va bien.';
+  return suivi;
+}
+
 // ---------- Routes ----------
 
 // Ressources servies en GET (nom d'URL -> nom de l'état).
@@ -238,7 +281,8 @@ const ACTIONS = {
     const positions = lireEtat('positions');
     positions.positions.push(recu);
     garderDerniers(positions.positions, MAX_POSITIONS);
-    await sauver('positions');
+    recalculerSuivi();
+    await Promise.all([sauver('positions'), sauver('suivi')]);
     return [201, { ok: true, recu }];
   },
 
@@ -273,6 +317,11 @@ module.exports = async function api(req, res, url) {
       const resultat = centreLePlusProche(u.centres, lat, lon, situation);
       if (!resultat) return erreur(res, 404, 'Aucun centre disponible.');
       return json(res, 200, resultat);
+    }
+    if (route === 'suivi/statut') {
+      const s = lireEtat('suivi');
+      s.seuil_min = SEUIL_MIN;
+      return json(res, 200, s);
     }
     if (LECTURE[route]) return json(res, 200, lireEtat(LECTURE[route]));
     return erreur(res, 404, 'Ressource inconnue. Voir contracts/api.md.');
