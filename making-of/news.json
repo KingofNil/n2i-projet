@@ -1,5 +1,47 @@
 [
   {
+    "id": "2026-12-03-23-30-des-polices-allegees-et-auto-hebergees-pour-l-appl",
+    "date": "2026-12-03T23:30:12.100Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Des polices allégées et auto-hébergées pour l'appli",
+    "summary": "Nous avons réduit notre dépendance à Google Fonts en auto-hébergeant des polices, allégeant ainsi notre application.",
+    "body": [
+      "Aujourd'hui, l'équipe a réussi à mettre en place des polices auto-hébergées pour l'application, passant de Google Fonts à des fichiers locaux. Cela a permis de réduire le poids des requêtes et d'éliminer les dépendances externes, ce qui est une avancée cruciale pour la performance.",
+      "Le bilan est plutôt positif, avec une réduction de 16,1 Ko (soit 22%) dans le poids des fichiers transférés. Auparavant, nous avions quatre requêtes vers Google Fonts, maintenant, nous n'avons plus aucune. Cela améliore non seulement la vitesse de chargement, mais renforce également notre indépendance technologique.",
+      "Un nouveau document a été créé pour détailler ce défi, incluant les mesures de performance avant et après la transition. Cela nous permettra de mieux suivre nos progrès et d'informer l'équipe sur les impacts de ces changements."
+    ],
+    "highlights": [
+      "Passage à des polices auto-hébergées",
+      "Réduction de 16,1 Ko dans les fichiers transférés",
+      "Aucune requête vers Google Fonts"
+    ],
+    "next": "Exploration d'autres domaines pour optimiser les performances",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 6,
+      "insertions": 290,
+      "deletions": 4
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "eb69dbef8bc8b80e9f6a438a615dcb0af901253e",
+        "short": "eb69dbe",
+        "subject": "[R2-07.2] Doc Prends tes ailes : polices passées de 73,6 Ko à 57,5 Ko, zéro requête Google",
+        "author": "KingofNil",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/eb69dbef8bc8b80e9f6a438a615dcb0af901253e"
+      },
+      {
+        "sha": "e46f4138a51496eed74212c811f47032870333a3",
+        "short": "e46f413",
+        "subject": "[R2-07.1] Polices auto-hébergées en woff2 latin : plus aucune requête vers Google Fonts",
+        "author": "KingofNil",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/e46f4138a51496eed74212c811f47032870333a3"
+      }
+    ]
+  },
+  {
     "id": "2026-12-03-23-24-mise-a-jour-de-la-page-a-propos-infos-enrichies-et",
     "date": "2026-12-03T23:24:39.559Z",
     "branch": "main",

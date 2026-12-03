@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-03** · Avancée · [Des polices allégées et auto-hébergées pour l'appli](news/2026-12-03-23-30-des-polices-allegees-et-auto-hebergees-pour-l-appl.md)
 - **2026-12-03** · Avancée · [Mise à jour de la page À propos : infos enrichies et styles améliorés](news/2026-12-03-23-24-mise-a-jour-de-la-page-a-propos-infos-enrichies-et.md)
 - **2026-12-03** · Avancée · [Ajout de la localisation pour choisir son biome](news/2026-12-03-23-24-ajout-de-la-localisation-pour-choisir-son-biome.md)
 - **2026-12-03** · Avancée · [Amélioration du contrôle du sac avant sortie](news/2026-12-03-23-20-amelioration-du-controle-du-sac-avant-sortie.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-03** · Avancée · [Améliorations du GreenSkill : Checklist et rapport détaillé](news/2026-12-03-22-57-ameliorations-du-greenskill-checklist-et-rapport-d.md)
 - **2026-12-03** · Avancée · [Nouvelles alertes d'immobilité pour le centre d'urgence](news/2026-12-03-22-56-nouvelles-alertes-d-immobilite-pour-le-centre-d-ur.md)
 - **2026-12-03** · Avancée · [Le README : un guide complet pour l'application explorateur](news/2026-12-03-22-54-le-readme-un-guide-complet-pour-l-application-expl.md)
-- **2026-12-03** · Avancée · [Documentation enrichie pour le serveur MCP](news/2026-12-03-22-53-documentation-enrichie-pour-le-serveur-mcp.md)
 <!-- NEWS:END -->

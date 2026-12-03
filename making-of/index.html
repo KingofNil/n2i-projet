@@ -45,9 +45,24 @@ code{font-size:.9em;overflow-wrap:anywhere}
 <header class="cover"><div class="in">
   <h1>Making-of</h1>
   <p>Le carnet de bord du projet, écrit par une IA à chaque changement poussé sur GitHub : avancées, échecs, correctifs et virages.</p>
-  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>37</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
+  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>38</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
 </div></header>
 <main><div class="in">
+
+<article class="news t-avancee" data-type="avancee" id="2026-12-03-23-30-des-polices-allegees-et-auto-hebergees-pour-l-appl">
+  <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-03T23:30:12.100Z">4 décembre 2026 à 00:30</time><span>branche <code>main</code></span></div>
+  <h2><a href="#2026-12-03-23-30-des-polices-allegees-et-auto-hebergees-pour-l-appl">Des polices allégées et auto-hébergées pour l&#39;appli</a></h2>
+  <p class="chapo">Nous avons réduit notre dépendance à Google Fonts en auto-hébergeant des polices, allégeant ainsi notre application.</p>
+  <p>Aujourd&#39;hui, l&#39;équipe a réussi à mettre en place des polices auto-hébergées pour l&#39;application, passant de Google Fonts à des fichiers locaux. Cela a permis de réduire le poids des requêtes et d&#39;éliminer les dépendances externes, ce qui est une avancée cruciale pour la performance.</p>
+  <p>Le bilan est plutôt positif, avec une réduction de 16,1 Ko (soit 22%) dans le poids des fichiers transférés. Auparavant, nous avions quatre requêtes vers Google Fonts, maintenant, nous n&#39;avons plus aucune. Cela améliore non seulement la vitesse de chargement, mais renforce également notre indépendance technologique.</p>
+  <p>Un nouveau document a été créé pour détailler ce défi, incluant les mesures de performance avant et après la transition. Cela nous permettra de mieux suivre nos progrès et d&#39;informer l&#39;équipe sur les impacts de ces changements.</p>
+  <ul class="hl"><li>Passage à des polices auto-hébergées</li><li>Réduction de 16,1 Ko dans les fichiers transférés</li><li>Aucune requête vers Google Fonts</li></ul>
+  <p class="next"><strong>Et ensuite ?</strong> Exploration d&#39;autres domaines pour optimiser les performances</p>
+  
+  <details><summary>2 commit(s) · +290 / −4</summary>
+    <ul><li><a href="https://github.com/KingofNil/n2i-projet/commit/eb69dbef8bc8b80e9f6a438a615dcb0af901253e"><code>eb69dbe</code></a> [R2-07.2] Doc Prends tes ailes : polices passées de 73,6 Ko à 57,5 Ko, zéro requête Google <small>— KingofNil</small></li><li><a href="https://github.com/KingofNil/n2i-projet/commit/e46f4138a51496eed74212c811f47032870333a3"><code>e46f413</code></a> [R2-07.1] Polices auto-hébergées en woff2 latin : plus aucune requête vers Google Fonts <small>— KingofNil</small></li></ul>
+  </details>
+</article>
 
 <article class="news t-avancee" data-type="avancee" id="2026-12-03-23-24-mise-a-jour-de-la-page-a-propos-infos-enrichies-et">
   <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-03T23:24:39.559Z">4 décembre 2026 à 00:24</time><span>branche <code>main</code></span></div>
