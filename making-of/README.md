@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-03** · Avancée · [Ajout d'une alerte pour les stocks bas](news/2026-12-03-23-49-ajout-d-une-alerte-pour-les-stocks-bas.md)
 - **2026-12-03** · Avancée · [Documentation enrichie pour le défi 'curl-moi ça'](news/2026-12-03-23-45-documentation-enrichie-pour-le-defi-curl-moi-ca.md)
 - **2026-12-03** · Avancée · [Déploiement automatisé : une nouvelle ère pour notre appli](news/2026-12-03-23-42-deploiement-automatise-une-nouvelle-ere-pour-notre.md)
 - **2026-12-03** · Avancée · [Routes du terminal : nouveau contenu et mises en page](news/2026-12-03-23-38-routes-du-terminal-nouveau-contenu-et-mises-en-pag.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-03** · Avancée · [Trois questions de logique ajoutées à l'application !](news/2026-12-03-23-07-trois-questions-de-logique-ajoutees-a-l-applicatio.md)
 - **2026-12-03** · Avancée · [Optimisations significatives de GreenSkill appliquées](news/2026-12-03-23-05-optimisations-significatives-de-greenskill-appliqu.md)
 - **2026-12-03** · Avancée · [Intégration des biomes : un sélecteur qui change la donne](news/2026-12-03-23-04-integration-des-biomes-un-selecteur-qui-change-la-.md)
-- **2026-12-03** · Avancée · [Contrôle des fichiers : une nouvelle sécurité pour les PR](news/2026-12-03-23-02-controle-des-fichiers-une-nouvelle-securite-pour-l.md)
 <!-- NEWS:END -->
