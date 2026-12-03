@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-03** · Avancée · [Routes du terminal : nouveau contenu et mises en page](news/2026-12-03-23-38-routes-du-terminal-nouveau-contenu-et-mises-en-pag.md)
 - **2026-12-03** · Avancée · [Recette du Merge 1 : un bilan prometteur !](news/2026-12-03-23-37-recette-du-merge-1-un-bilan-prometteur.md)
 - **2026-12-03** · Avancée · [Mesures de mémoire : l'appli reste bien en dessous de la limite](news/2026-12-03-23-36-mesures-de-memoire-l-appli-reste-bien-en-dessous-d.md)
 - **2026-12-03** · Avancée · [Améliorations des prévisions météo et alertes](news/2026-12-03-23-31-ameliorations-des-previsions-meteo-et-alertes.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-03** · Avancée · [Contrôle des fichiers : une nouvelle sécurité pour les PR](news/2026-12-03-23-02-controle-des-fichiers-une-nouvelle-securite-pour-l.md)
 - **2026-12-03** · Avancée · [Des améliorations bien ressenties sur l'écran d'accueil !](news/2026-12-03-23-02-des-ameliorations-bien-ressenties-sur-l-ecran-d-ac.md)
 - **2026-12-03** · Avancée · [Un nouveau test de mémoire fait son apparition](news/2026-12-03-23-01-un-nouveau-test-de-memoire-fait-son-apparition.md)
-- **2026-12-03** · Avancée · [Les inscriptions prennent forme : mot de passe en direct](news/2026-12-03-22-58-les-inscriptions-prennent-forme-mot-de-passe-en-di.md)
 <!-- NEWS:END -->

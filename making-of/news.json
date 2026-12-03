@@ -1,5 +1,53 @@
 [
   {
+    "id": "2026-12-03-23-38-routes-du-terminal-nouveau-contenu-et-mises-en-pag",
+    "date": "2026-12-03T23:38:13.461Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Routes du terminal : nouveau contenu et mises en page",
+    "summary": "Le terminal va maintenant offrir une navigation améliorée avec plusieurs nouvelles routes et une mise en page étendue.",
+    "body": [
+      "Aujourd'hui, le développeur b4l0z a ajouté plusieurs routes dans le terminal : /meteo, /parcours, /stocks, /urgence, et /aide. Cela permet une interaction plus riche et ciblée avec l'application, rendant accessible une grande variété d'informations.",
+      "En plus de cela, un nouveau fichier format.js a été créé pour gérer la mise en page. La sortie du terminal est maintenant formatée de manière cohérente avec un affichage en 80 colonnes, grâce à des fonctions bien définies pour tronquer, aligner et encadrer le texte.",
+      "Ces changements sont cruciaux, car ils améliorent l'expérience utilisateur et assurent que toutes les données affichées sont non seulement visuellement attractives, mais aussi pratiques à lire."
+    ],
+    "highlights": [
+      "Nouvelles routes ajoutées : /meteo, /parcours, /stocks, /urgence, /aide",
+      "Mise en page uniforme en 80 colonnes pour une meilleure lisibilité"
+    ],
+    "next": "Continuer à affiner et tester les nouvelles routes ajoutées.",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 2,
+      "insertions": 273,
+      "deletions": 29
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "307ec53b8b223d37d3276dcb8fd67ef7d5a19d6b",
+        "short": "307ec53",
+        "subject": "[R5-06.3] Terminal : routes /meteo, /parcours, /stocks, /urgence, /aide et aide sur route inconnue",
+        "author": "b4l0z",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/307ec53b8b223d37d3276dcb8fd67ef7d5a19d6b"
+      },
+      {
+        "sha": "354cda44f0b42b108e37157877df9dd45e95ac10",
+        "short": "354cda4",
+        "subject": "[R5-06.2] Terminal : affichage complet des rubriques sur GET / en 80 colonnes",
+        "author": "b4l0z",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/354cda44f0b42b108e37157877df9dd45e95ac10"
+      },
+      {
+        "sha": "f8fddbfa0b7ac82c12941f7c6f5c863e2465fd60",
+        "short": "f8fddbf",
+        "subject": "[R5-06.1] Terminal : fonctions de mise en page 80 colonnes (cadre, tableau, couper)",
+        "author": "b4l0z",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/f8fddbfa0b7ac82c12941f7c6f5c863e2465fd60"
+      }
+    ]
+  },
+  {
     "id": "2026-12-03-23-37-recette-du-merge-1-un-bilan-prometteur",
     "date": "2026-12-03T23:37:14.274Z",
     "branch": "main",
