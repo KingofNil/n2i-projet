@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-03** · Avancée · [Clé SSH pour accès au dépôt privé, fin du jeton GitHub](news/2026-12-03-21-35-cle-ssh-pour-acces-au-depot-prive-fin-du-jeton-git.md)
 - **2026-12-03** · Avancée · [Chaque tâche avance de manière autonome grâce à Git](news/2026-12-03-21-30-chaque-tache-avance-de-maniere-autonome-grace-a-gi.md)
 - **2026-12-03** · Avancée · [Nouvelle charte graphique par biome ajoutée](news/2026-12-03-20-30-nouvelle-charte-graphique-par-biome-ajoutee.md)
 - **2026-12-03** · Avancée · [Ajout de fonctionnalités clés pour l'application](news/2026-12-03-20-26-ajout-de-fonctionnalites-cles-pour-l-application.md)

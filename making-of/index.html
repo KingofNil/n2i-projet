@@ -45,9 +45,24 @@ code{font-size:.9em;overflow-wrap:anywhere}
 <header class="cover"><div class="in">
   <h1>Making-of</h1>
   <p>Le carnet de bord du projet, écrit par une IA à chaque changement poussé sur GitHub : avancées, échecs, correctifs et virages.</p>
-  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>4</span></button></div>
+  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>5</span></button></div>
 </div></header>
 <main><div class="in">
+
+<article class="news t-avancee" data-type="avancee" id="2026-12-03-21-35-cle-ssh-pour-acces-au-depot-prive-fin-du-jeton-git">
+  <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-03T21:35:01.269Z">3 décembre 2026 à 22:35</time><span>branche <code>main</code></span></div>
+  <h2><a href="#2026-12-03-21-35-cle-ssh-pour-acces-au-depot-prive-fin-du-jeton-git">Clé SSH pour accès au dépôt privé, fin du jeton GitHub</a></h2>
+  <p class="chapo">La mise à jour permet désormais d&#39;utiliser une clé SSH pour accéder au dépôt privé, simplifiant l&#39;authentification.</p>
+  <p>Dans notre dernier commit, nous avons remplacé l&#39;utilisation du jeton GitHub par une clé SSH pour le clonage et le fetch de notre dépôt privé. Cette modification permet une gestion plus sécurisée et simplifiée, sans avoir à manipuler de jetons d&#39;authentification.</p>
+  <p>Le fichier `README.md` a été mis à jour pour inclure de nouvelles instructions sur l&#39;utilisation de la clé SSH pour accéder au dépôt. Cela devrait faciliter les étapes d&#39;installation pour les membres de l&#39;équipe et renforcer la sécurité de nos accès.</p>
+  <p>Dans le fichier `server.js`, des ajustements ont également été faits pour intégrer correctement la variable d&#39;environnement `SSH_KEY`, rendant le système plus robuste face aux erreurs potentielles de configuration.</p>
+  <ul class="hl"><li>Passage à l&#39;authentification par clé SSH</li><li>Fin de la dépendance au jeton GitHub pour l&#39;accès</li><li>Améliorations notables des instructions et de la sécurité</li></ul>
+  <p class="next"><strong>Et ensuite ?</strong> Poursuivre les tests de la matrice et s&#39;assurer que tout fonctionne correctement avec la nouvelle configuration</p>
+  
+  <details><summary>1 commit(s) · +11 / −5</summary>
+    <ul><li><a href="https://github.com/KingofNil/n2i-projet/commit/d0ebfd229d2249e863a5323dcbd491acfb080555"><code>d0ebfd2</code></a> [R0-05] Matrice : lecture du dépôt privé par clé de déploiement SSH <small>— KingofNil</small></li></ul>
+  </details>
+</article>
 
 <article class="news t-avancee" data-type="avancee" id="2026-12-03-21-30-chaque-tache-avance-de-maniere-autonome-grace-a-gi">
   <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-03T21:30:23.710Z">3 décembre 2026 à 22:30</time><span>branche <code>main</code></span></div>

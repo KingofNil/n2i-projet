@@ -1,5 +1,40 @@
 [
   {
+    "id": "2026-12-03-21-35-cle-ssh-pour-acces-au-depot-prive-fin-du-jeton-git",
+    "date": "2026-12-03T21:35:01.269Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Clé SSH pour accès au dépôt privé, fin du jeton GitHub",
+    "summary": "La mise à jour permet désormais d'utiliser une clé SSH pour accéder au dépôt privé, simplifiant l'authentification.",
+    "body": [
+      "Dans notre dernier commit, nous avons remplacé l'utilisation du jeton GitHub par une clé SSH pour le clonage et le fetch de notre dépôt privé. Cette modification permet une gestion plus sécurisée et simplifiée, sans avoir à manipuler de jetons d'authentification.",
+      "Le fichier `README.md` a été mis à jour pour inclure de nouvelles instructions sur l'utilisation de la clé SSH pour accéder au dépôt. Cela devrait faciliter les étapes d'installation pour les membres de l'équipe et renforcer la sécurité de nos accès.",
+      "Dans le fichier `server.js`, des ajustements ont également été faits pour intégrer correctement la variable d'environnement `SSH_KEY`, rendant le système plus robuste face aux erreurs potentielles de configuration."
+    ],
+    "highlights": [
+      "Passage à l'authentification par clé SSH",
+      "Fin de la dépendance au jeton GitHub pour l'accès",
+      "Améliorations notables des instructions et de la sécurité"
+    ],
+    "next": "Poursuivre les tests de la matrice et s'assurer que tout fonctionne correctement avec la nouvelle configuration",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 2,
+      "insertions": 11,
+      "deletions": 5
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "d0ebfd229d2249e863a5323dcbd491acfb080555",
+        "short": "d0ebfd2",
+        "subject": "[R0-05] Matrice : lecture du dépôt privé par clé de déploiement SSH",
+        "author": "KingofNil",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/d0ebfd229d2249e863a5323dcbd491acfb080555"
+      }
+    ]
+  },
+  {
     "id": "2026-12-03-21-30-chaque-tache-avance-de-maniere-autonome-grace-a-gi",
     "date": "2026-12-03T21:30:23.710Z",
     "branch": "main",
