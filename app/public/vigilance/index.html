@@ -180,6 +180,48 @@
       <button type="button" class="bouton-2" data-retour>Retour aux tests</button>
     </section>
 
+    <section id="section-bilan" class="carte bilan" aria-labelledby="bilan-titre" hidden>
+      <h2 id="bilan-titre">Votre bilan</h2>
+      <p class="bilan-score"><span id="bilan-chiffre" class="chiffre">0</span><span class="bilan-sur">/ 100</span></p>
+      <p class="aide">Score moyen des 3 tests.</p>
+
+      <div id="bilan-fatigue" class="alerte" role="alert" hidden>
+        <svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3L2 20h20L12 3z"/>
+          <path d="M12 10v4"/>
+          <path d="M12 17h.01"/>
+        </svg>
+        <strong>Vous êtes fatigué. Reposez-vous 20 minutes.</strong>
+      </div>
+
+      <div id="bilan-ok" class="bilan-etat" role="status" hidden>
+        <svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M8.5 12.5l2.5 2.5 4.5-5"/>
+        </svg>
+        <strong>Vous êtes vigilant. Bonne route.</strong>
+      </div>
+
+      <button type="button" id="bilan-prevenir" class="bouton" hidden>Prévenir le QG</button>
+
+      <div id="bilan-qg-ok" class="bilan-etat" role="status" hidden>
+        <svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M8.5 12.5l2.5 2.5 4.5-5"/>
+        </svg>
+        <strong>QG prévenu. Restez à l'ombre.</strong>
+      </div>
+
+      <div id="bilan-qg-erreur" class="alerte" role="alert" hidden>
+        <svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3L2 20h20L12 3z"/>
+          <path d="M12 10v4"/>
+          <path d="M12 17h.01"/>
+        </svg>
+        <strong id="bilan-qg-erreur-msg"></strong>
+      </div>
+    </section>
+
     <div id="envoi-alerte" class="alerte" role="alert" hidden>
       <svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 3L2 20h20L12 3z"/>

@@ -29,9 +29,81 @@
   var histoVideEl = document.getElementById('historique-vide');
   var histoAlerteEl = document.getElementById('historique-alerte');
   var histoAlerteMsgEl = document.getElementById('historique-alerte-msg');
+  var bilanEl = document.getElementById('section-bilan');
+  var bilanChiffreEl = document.getElementById('bilan-chiffre');
+  var bilanFatigueEl = document.getElementById('bilan-fatigue');
+  var bilanOkEl = document.getElementById('bilan-ok');
+  var bilanPrevenirEl = document.getElementById('bilan-prevenir');
+  var bilanQgOkEl = document.getElementById('bilan-qg-ok');
+  var bilanQgErreurEl = document.getElementById('bilan-qg-erreur');
+  var bilanQgErreurMsgEl = document.getElementById('bilan-qg-erreur-msg');
   var dernierBouton = null;
+  var seuilVigilance = 60;
+  var moyenneCourante = null;
+  var bilanCle = '';
 
   if (!menu) return;
+
+  // Score moyen des 3 tests, arrondi ; null tant qu'un test manque.
+  function calculerMoyenne() {
+    var v = window.vigilance || {};
+    var types = ['reflexe', 'memoire', 'logique'];
+    var total = 0;
+    for (var i = 0; i < types.length; i++) {
+      var r = v[types[i]];
+      if (!r || typeof r.score !== 'number' || isNaN(r.score)) return null;
+      total += r.score;
+    }
+    return Math.round(total / types.length);
+  }
+
+  function majBilan() {
+    if (!bilanEl) return;
+    var moyenne = calculerMoyenne();
+    if (moyenne === null) {
+      bilanCle = '';
+      bilanEl.hidden = true;
+      return;
+    }
+    var cle = moyenne + '/' + seuilVigilance;
+    if (cle === bilanCle) return; // rien n'a changé : on garde l'état du bouton QG
+    bilanCle = cle;
+    moyenneCourante = moyenne;
+    var fatigue = moyenne < seuilVigilance;
+    bilanChiffreEl.textContent = String(moyenne);
+    bilanFatigueEl.hidden = !fatigue;
+    bilanOkEl.hidden = fatigue;
+    bilanPrevenirEl.hidden = !fatigue;
+    bilanPrevenirEl.disabled = false;
+    bilanPrevenirEl.textContent = 'Prévenir le QG';
+    bilanQgOkEl.hidden = true;
+    bilanQgErreurEl.hidden = true;
+    bilanEl.hidden = false;
+  }
+
+  function prevenirQg() {
+    if (moyenneCourante === null || bilanPrevenirEl.disabled) return;
+    bilanPrevenirEl.disabled = true;
+    bilanPrevenirEl.textContent = 'Envoi en cours…';
+    bilanQgErreurEl.hidden = true;
+
+    N2I.api('/api/centre/alerte', {
+      body: {
+        type: 'vigilance',
+        message: 'Vigilance basse : score moyen ' + moyenneCourante + '/100.'
+      }
+    }).then(function () {
+      bilanPrevenirEl.hidden = true;
+      bilanQgOkEl.hidden = false;
+    }).catch(function (err) {
+      bilanPrevenirEl.disabled = false;
+      bilanPrevenirEl.textContent = 'Prévenir le QG';
+      bilanQgErreurMsgEl.textContent = (err && err.message ? err.message + ' ' : '') + 'QG non prévenu. Réessayez.';
+      bilanQgErreurEl.hidden = false;
+    });
+  }
+
+  if (bilanPrevenirEl) bilanPrevenirEl.addEventListener('click', prevenirQg);
 
   function formaterHeure(iso) {
     if (!iso) return '—';
@@ -73,6 +145,10 @@
   function chargerResultats() {
     if (!histoListeEl) return;
     N2I.api('/api/tests').then(function (data) {
+      if (data && typeof data.seuil_vigilance === 'number') {
+        seuilVigilance = data.seuil_vigilance;
+        majBilan();
+      }
       afficherHistorique(data && data.resultats);
     }).catch(function (err) {
       if (histoVideEl) histoVideEl.hidden = true;
@@ -143,6 +219,7 @@
   document.addEventListener('vigilance:resultat', function (e) {
     if (!e.detail || !e.detail.type) return;
     envoyerResultat(e.detail.type, e.detail.resultat);
+    majBilan();
   });
 
   chargerResultats();

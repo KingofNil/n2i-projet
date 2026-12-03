@@ -180,3 +180,33 @@
   background: var(--fond);
   color: var(--encre);
 }
+
+/* Bilan des 3 tests (R4-04.2) */
+.bilan {
+  display: grid;
+  gap: var(--e3);
+}
+
+.bilan h2,
+.bilan p {
+  margin: 0;
+}
+
+.bilan-score {
+  display: flex;
+  align-items: baseline;
+  gap: var(--e2);
+}
+
+.bilan-sur {
+  font-family: var(--font-titre);
+  font-weight: 800;
+  font-size: 24px;
+}
+
+.bilan-etat {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  font-size: 18px;
+}
