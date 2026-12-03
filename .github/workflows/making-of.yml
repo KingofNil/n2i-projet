@@ -1,0 +1,57 @@
+name: Making-of (news IA)
+
+# À chaque push sur main, l'IA (OpenAI) lit les commits + le diff
+# et publie une news dans making-of/ (avancée, échec, correctif, pivot…).
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'making-of/**'   # évite que le bot se déclenche sur ses propres news
+  workflow_dispatch:
+    inputs:
+      range:
+        description: 'Plage git optionnelle (ex. abc123..HEAD). Vide = dernier commit.'
+        required: false
+        default: ''
+
+permissions:
+  contents: write   # committer la news
+  actions: read     # lire les workflows en échec
+
+concurrency:
+  group: making-of
+  cancel-in-progress: false
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-actions[bot]'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Rédiger la news avec OpenAI
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-4o-mini' }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RANGE: ${{ inputs.range }}
+        run: node making-of/scripts/generate-news.mjs
+
+      - name: Publier la news
+        run: |
+          git config user.name "making-of[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add making-of
+          if git diff --cached --quiet; then
+            echo "Rien à publier."
+            exit 0
+          fi
+          git commit -m "making-of: nouvelle news [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin HEAD:"${GITHUB_REF_NAME}"

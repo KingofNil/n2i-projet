@@ -1,0 +1,46 @@
+# Making-of
+
+Le carnet de bord du projet, **écrit automatiquement par une IA** à chaque changement poussé sur GitHub.
+
+À chaque push sur `main`, le workflow [`making-of.yml`](../.github/workflows/making-of.yml) :
+
+1. récupère les commits du push et leur diff (hors dossier `making-of/`) ;
+2. regarde les workflows GitHub en échec depuis la dernière news ;
+3. envoie tout ça à l'API OpenAI avec les 5 dernières news (pour la continuité) ;
+4. publie la news rédigée : avancée, échec, correctif, design, documentation, infra ou pivot ;
+5. committe le résultat dans ce dossier.
+
+## Contenu
+
+| Fichier | Rôle |
+| --- | --- |
+| [`index.html`](index.html) | Le journal en page web (charte graphique du projet), filtrable par type |
+| [`news/`](news/) | Une news par fichier Markdown |
+| `news.json` | Toutes les news en données brutes (source de vérité) |
+| [`scripts/generate-news.mjs`](scripts/generate-news.mjs) | Le générateur (Node 20, aucune dépendance) |
+
+## Mise en place
+
+1. Sur GitHub : **Settings › Secrets and variables › Actions › New repository secret**
+   - `OPENAI_API_KEY` : votre clé OpenAI.
+2. (Optionnel) onglet **Variables** : `OPENAI_MODEL` (défaut `gpt-4o-mini`).
+3. **Settings › Actions › General › Workflow permissions** : cocher *Read and write permissions*.
+4. Pousser sur `main`. La news apparaît quelques secondes plus tard.
+
+Lancement manuel : onglet **Actions › Making-of (news IA) › Run workflow** (avec une plage git optionnelle, ex. `2ee1845..HEAD` pour raconter tout l'historique).
+
+## En local
+
+```bash
+node making-of/scripts/generate-news.mjs --dry-run              # voir ce qui serait envoyé à l'IA
+OPENAI_API_KEY=sk-... node making-of/scripts/generate-news.mjs  # générer une vraie news
+node making-of/scripts/generate-news.mjs --render               # régénérer index.html et ce README
+```
+
+Astuce : des messages de commit clairs (« revert : … », « fix : le login plantait ») donnent de bien meilleures news.
+
+## Dernières news
+
+<!-- NEWS:START -->
+_Aucune news pour l'instant._
+<!-- NEWS:END -->

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making-of · Journal du projet</title>
+<!-- Fichier généré automatiquement par making-of/scripts/generate-news.mjs : ne pas éditer à la main. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--olive:#383100;--rouille:#8C3F00;--sable:#FFD0AA;
+ --bg:light-dark(#F5F5F5,#1b1800);--ink:light-dark(#383100,#FFD0AA);--surf:light-dark(#FFD0AA,#2a2500);
+ --line:light-dark(rgb(56 49 0/.2),rgb(255 208 170/.2));--acc:light-dark(#8C3F00,#ff9a52)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}:focus-visible{outline:4px solid var(--acc);outline-offset:3px}
+header.cover{background:var(--olive);color:var(--sable);padding:clamp(40px,7vw,96px) max(5vw,16px) 40px}
+.in{max-width:820px;margin:0 auto}
+.cover h1{font-size:clamp(44px,8vw,96px)}
+.cover p{max-width:44ch;font-size:clamp(17px,2vw,20px);margin:16px 0 0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.filters button{font:inherit;font-size:14px;background:transparent;color:var(--sable);border:1.5px solid var(--sable);border-radius:999px;padding:6px 14px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--sable);color:var(--olive)}
+.filters span{opacity:.7}
+main{padding:24px max(5vw,16px) 80px}
+.news{border-left:1.5px solid var(--line);padding:28px 0 28px 28px;position:relative}
+.news::before{content:"";position:absolute;left:-7px;top:36px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.news.t-echec::before{background:var(--acc)}
+.news h2{font-size:clamp(26px,3.5vw,34px);margin:10px 0}.news h2 a{text-decoration:none}
+.news p{margin:0 0 12px;max-width:68ch}.chapo{font-size:19px;font-weight:700}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;align-items:center;opacity:.9}
+.tag{background:var(--surf);border-radius:8px;padding:2px 10px;font-weight:700}
+.t-echec .tag{background:var(--acc);color:var(--bg)}
+.hl{margin:4px 0 14px;padding-left:20px}.next{border-top:1px solid var(--line);padding-top:12px}
+.fail{color:var(--acc)}
+details{font-size:14px;margin-top:8px}summary{cursor:pointer}details ul{padding-left:20px}
+code{font-size:.9em;overflow-wrap:anywhere}
+.empty{padding:48px 0;font-size:19px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="cover"><div class="in">
+  <h1>Making-of</h1>
+  <p>Le carnet de bord du projet, écrit par une IA à chaque changement poussé sur GitHub : avancées, échecs, correctifs et virages.</p>
+  
+</div></header>
+<main><div class="in">
+<p class="empty">Aucune news pour l'instant. La première arrivera au prochain push.</p>
+</div></main>
+<script>
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  const on=b.getAttribute('aria-pressed')!=='true';
+  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed',String(on));
+  document.querySelectorAll('.news').forEach(n=>n.hidden=on&&n.dataset.type!==b.dataset.filter);
+}));
+</script>
+</body>
+</html>
