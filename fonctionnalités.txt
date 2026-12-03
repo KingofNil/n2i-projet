@@ -1,0 +1,9 @@
+FONCTIONNALITES : 
+Inscription : choisir le biome et ensuite l’application changera de DA – et en fonction de sa pos
+Mail tel nom prénom Age poids taille mdp(8caractere, maj, chiffre, caractere, spe), inscription stepper
+Ensuite dire objectifs / parcours et l’application, donne les étapes importantes et dangereuses
+Suivi de personne si elle ne bouge plus envoyer notif au centre et le centre appel, appel directement le centre urgence le plus proche (tous les trucs d’urgence pour que celle-ci soit la plus adaptée).
+Test de reflex mémoire logique 
+Prévisions météo et étapes importantes gestion des stocks (s’il y a des pertes) 
+Map sans connexion +
+Gestion de rationnement 
