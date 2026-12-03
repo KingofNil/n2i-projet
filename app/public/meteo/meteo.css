@@ -1,1 +1,8 @@
-/* Styles propres à l'écran « Météo et alertes ». propriétaire : Timothé, tâche R3-02 */
+/* Styles propres à l'écran « Météo et alertes ». propriétaire : Arthur C. (R3), tâche R3-02 */
+
+.entete { border-radius: 0; }
+.alertes { display: grid; gap: var(--e3); }
+.alertes h2 { margin: 0; }
+.alertes p { margin: 0; }
+.alerte .icone { width: 32px; height: 32px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.alerte-corps { display: grid; gap: var(--e1); }
