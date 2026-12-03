@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- propriétaire : Timothé, tâche R3-01 — seul Timothé modifie ce dossier (app/public/accueil/) -->
+<!-- propriétaire : Arthur C. (R3), tâche R3-01 — seul R3 modifie ce dossier (app/public/accueil/) -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -13,14 +13,12 @@
 </head>
 <body>
 <div class="app">
-  <header class="entete"><h1>Accueil</h1></header>
-  <main class="contenu" id="contenu">
-    <div class="page-vide">
-      <p><strong>Écran à construire.</strong></p>
-      <p>Chiffre vital, alerte la plus grave, prochaine étape, bouton « Appeler le QG ».</p>
-      <p class="aide">Propriétaire : Timothé · tâche R3-01</p>
-    </div>
-  </main>
+  <header class="entete" id="entete">
+    <small id="jour">Jour … sur …</small>
+    <div class="chiffre" id="chiffre" aria-live="polite">…</div>
+    <p id="resume">Chargement…</p>
+  </header>
+  <main class="contenu" id="contenu"></main>
 </div>
 </body>
 </html>
