@@ -134,6 +134,51 @@ function erreurProfil(c) {
   return null;
 }
 
+// ---------- Centre d'urgence le plus proche ----------
+
+const RAYON_TERRE_KM = 6371;
+const rad = (deg) => deg * Math.PI / 180;
+
+// Distance de haversine, en km.
+function haversine(lat1, lon1, lat2, lon2) {
+  const a = Math.sin(rad(lat2 - lat1) / 2) ** 2
+    + Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(rad(lon2 - lon1) / 2) ** 2;
+  return 2 * RAYON_TERRE_KM * Math.asin(Math.sqrt(a));
+}
+
+// Nombre lu dans l'URL : null si absent, vide ou pas un nombre.
+function nombreParam(texte) {
+  if (texte === null || texte.trim() === '') return null;
+  const n = Number(texte);
+  return Number.isFinite(n) ? n : null;
+}
+
+const NOM_TYPE = {
+  hopital: 'Hôpital', clinique: 'Clinique', secours: 'Poste de secours',
+  antipoison: 'Centre antipoison', evacuation: "Centre d'évacuation",
+};
+
+// Centres dont les compétences contiennent la situation ; sinon tous. Un seul passage.
+function centreLePlusProche(centres, lat, lon, situation) {
+  const adaptes = situation ? centres.filter((c) => c.competences.includes(situation)) : [];
+  const liste = adaptes.length ? adaptes : centres;
+  let meilleur = null; let min = Infinity;
+  for (const c of liste) {
+    const d = haversine(lat, lon, c.lat, c.lon);
+    if (d < min) { min = d; meilleur = c; }
+  }
+  if (!meilleur) return null;
+  const nom = NOM_TYPE[meilleur.type] || 'Centre';
+  const km = Math.round(min);
+  return {
+    centre: meilleur,
+    distance_km: Math.round(min * 10) / 10,
+    raison: adaptes.length || !situation
+      ? `${nom} le plus proche : ${km} km.`
+      : `Aucun centre spécialisé. ${nom} le plus proche : ${km} km.`,
+  };
+}
+
 // ---------- Routes ----------
 
 // Ressources servies en GET (nom d'URL -> nom de l'état).
@@ -217,9 +262,17 @@ module.exports = async function api(req, res, url) {
 
   if (req.method === 'GET') {
     if (route === 'urgences/proche') {
-      // Factice : renvoie le premier centre. R5-02 calcule le vrai plus proche.
+      const q = url.searchParams;
+      const lat = nombreParam(q.get('lat'));
+      const lon = nombreParam(q.get('lon'));
+      if (lat === null || lat < -90 || lat > 90) return erreur(res, 400, 'La latitude est invalide.');
+      if (lon === null || lon < -180 || lon > 180) return erreur(res, 400, 'La longitude est invalide.');
+      const situation = q.get('situation');
       const u = lireEtat('urgences');
-      return json(res, 200, { centre: u.centres[0], distance_km: 42.0, raison: 'Centre de démonstration (données factices).' });
+      if (situation && !u.situations.includes(situation)) return erreur(res, 400, 'La situation est inconnue.');
+      const resultat = centreLePlusProche(u.centres, lat, lon, situation);
+      if (!resultat) return erreur(res, 404, 'Aucun centre disponible.');
+      return json(res, 200, resultat);
     }
     if (LECTURE[route]) return json(res, 200, lireEtat(LECTURE[route]));
     return erreur(res, 404, 'Ressource inconnue. Voir contracts/api.md.');
