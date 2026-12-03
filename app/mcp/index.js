@@ -14,6 +14,7 @@ const TAILLE_MAX = 64 * 1024; // un message MCP tient largement dans 64 Ko
 
 // Registre d'outils : nom -> { name, description, inputSchema, handler(args) } (voir outils.js).
 const { OUTILS, DESCRIPTIONS, valider, pret } = require('./outils');
+const { controler } = require('./securite'); // jeton, Origin, 30 appels/min (R6-04)
 
 const JSON_TYPE = { 'Content-Type': 'application/json; charset=utf-8' };
 
@@ -96,6 +97,12 @@ async function traiter(msg) {
 }
 
 module.exports = async function mcp(req, res) {
+  const refus = controler(req);
+  if (refus) {
+    res.writeHead(refus.code, { ...JSON_TYPE, ...refus.entetes });
+    res.end(JSON.stringify(refus.corps));
+    return;
+  }
   if (req.method !== 'POST') {
     res.writeHead(405, { ...JSON_TYPE, Allow: 'POST' });
     res.end(JSON.stringify({ erreur: 'Utilisez POST sur /mcp.' }));
