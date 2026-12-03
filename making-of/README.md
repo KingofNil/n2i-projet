@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-03** · Avancée · [Présentation d'Arthur P. : un nouvel acteur dans l'équipe](news/2026-12-03-22-19-presentation-d-arthur-p-un-nouvel-acteur-dans-l-eq.md)
 - **2026-12-03** · Avancée · [Modification de la gestion des IDs dans les commits](news/2026-12-03-22-05-modification-de-la-gestion-des-ids-dans-les-commit.md)
 - **2026-12-03** · Avancée · [Nouveaux rôles et prompts IA pour la matrice des tâches](news/2026-12-03-22-02-nouveaux-roles-et-prompts-ia-pour-la-matrice-des-t.md)
 - **2026-12-03** · Avancée · [Nouveau tableau de bord plein écran pour la matrice des tâches](news/2026-12-03-21-47-nouveau-tableau-de-bord-plein-ecran-pour-la-matric.md)
