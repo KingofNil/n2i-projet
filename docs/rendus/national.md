@@ -18,7 +18,7 @@ Un seul serveur Node, sans dépendance ni build. HTML, CSS et JavaScript natifs.
 - **Mes tâches** (`/taches/`) : les tâches du jour avec leur heure, à cocher.
 - **Mon sac** (`/sac/`) : contrôle avant une sortie, objets obligatoires signalés.
 - **Mes stocks** (`/stocks/`) : stocks restants, déclarer une perte.
-- **Rationnement** (`/rations/`) : TODO, écran encore vide.
+- **Rationnement** (`/rations/`) : combien manger et boire par jour, selon les stocks.
 - **Mon parcours** (`/parcours/`) : TODO, écran encore vide.
 
 ### Axe 2 · Cockpit portable
