@@ -5,21 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Matrice · 120F</title>
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/ensemble.css">
 <script src="/app.js" defer></script>
 </head>
 <body data-page="ensemble">
-<div class="app">
-  <header class="entete">
-    <h1>La Matrice · 120F</h1>
-    <p class="sous">Nuit de l'Info 2026 · Assistant de l'explorateur</p>
-    <div class="chiffre" id="global">…</div>
-    <div class="barre" aria-hidden="true"><span id="global-barre" style="width:0"></span></div>
-    <p class="sous" id="global-txt">Chargement…</p>
+<div class="ecran">
+  <header class="bandeau">
+    <div class="marque">
+      <h1>Matrice 120F</h1>
+      <div class="sous"><span id="horloge">--:--</span> · <span id="pied">…</span></div>
+    </div>
+    <div class="comptes" id="compte"></div>
+    <div class="global">
+      <div class="g-chiffre" id="global">…</div>
+      <div class="g-detail">
+        <div class="barre" aria-hidden="true"><span id="global-barre" style="width:0"></span></div>
+        <div id="global-txt" class="g-txt">Chargement…</div>
+      </div>
+    </div>
   </header>
-  <main class="contenu" id="contenu" aria-live="polite">
+  <main class="matrice" id="contenu" aria-label="Matrice des tâches">
     <p>Chargement de la matrice…</p>
   </main>
-  <footer class="pied" id="pied"></footer>
+  <aside class="cote" id="cote" aria-label="Défis, jalons et commits"></aside>
 </div>
+<div class="bulle" id="bulle" role="tooltip" hidden></div>
 </body>
 </html>

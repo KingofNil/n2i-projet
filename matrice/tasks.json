@@ -19,13 +19,13 @@
     "ailes":     "Prends tes ailes"
   },
   "jalons": [
-    { "heure": "2026-12-03T22:30:00+01:00", "titre": "Fondations dans main, matrice en ligne" },
-    { "heure": "2026-12-04T00:30:00+01:00", "titre": "Merge 1 : chaque écran s'affiche avec les mocks" },
-    { "heure": "2026-12-04T03:30:00+01:00", "titre": "Merge 2 : branché sur l'API + défis" },
-    { "heure": "2026-12-04T05:30:00+01:00", "titre": "Gel des fonctionnalités : corrections seulement" },
-    { "heure": "2026-12-04T06:30:00+01:00", "titre": "Appli en ligne, testée sur téléphones et au curl" },
-    { "heure": "2026-12-04T07:30:00+01:00", "titre": "Rendus des défis déposés par Maixent" },
-    { "heure": "2026-12-04T08:01:00+01:00", "titre": "Fin du dépôt des rendus" }
+    { "heure": "2026-12-03T22:30:00+01:00", "court": "Fondations", "titre": "Fondations dans main, matrice en ligne" },
+    { "heure": "2026-12-04T00:30:00+01:00", "court": "Merge 1", "titre": "Merge 1 : chaque écran s'affiche avec les mocks" },
+    { "heure": "2026-12-04T03:30:00+01:00", "court": "Merge 2", "titre": "Merge 2 : branché sur l'API + défis" },
+    { "heure": "2026-12-04T05:30:00+01:00", "court": "Gel", "titre": "Gel des fonctionnalités : corrections seulement" },
+    { "heure": "2026-12-04T06:30:00+01:00", "court": "En ligne", "titre": "Appli en ligne, testée sur téléphones et au curl" },
+    { "heure": "2026-12-04T07:30:00+01:00", "court": "Rendus", "titre": "Rendus des défis déposés par Maixent" },
+    { "heure": "2026-12-04T08:01:00+01:00", "court": "Fin", "titre": "Fin du dépôt des rendus" }
   ],
   "taches": [
     { "id": "R0-01", "owner": "claude", "order": 1, "weight": 2, "defis": ["national", "ailes"],
