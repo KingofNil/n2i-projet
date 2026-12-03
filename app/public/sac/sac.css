@@ -1,1 +1,19 @@
-/* Styles propres à l'écran « Mon sac ». propriétaire : Arthur C., tâche R2-05 */
+/* Styles propres à l'écran « Mon sac ». propriétaire : Jules, rôle R2 */
+
+/* Zone tactile de 48 px autour de la .case (32 px) de la charte. */
+.case-zone { width: 48px; height: 48px; flex: none; display: grid; place-items: center; padding: 0; margin: 0; background: none; border: 0; border-radius: var(--rayon); cursor: pointer; color: inherit; }
+.case-zone .case { font-weight: 700; }
+
+.objet-texte { flex: 1; min-width: 0; display: grid; }
+.objet-nom { font-weight: 700; }
+.objet-etat { font-size: 16px; }
+.liste .pastille { flex: none; }
+
+/* Bloc de sortie : alerte ou « Sac prêt », bouton principal, puis « Tout décocher ». */
+.actions { display: grid; gap: var(--e3); }
+.alerte p { margin: 0; }
+.etat-sac { display: flex; gap: var(--e2); align-items: center; margin: 0; }
+
+/* Message hors connexion : icône + phrase. */
+.info { display: flex; gap: var(--e2); align-items: center; margin: 0; font-weight: 700; }
+[hidden] { display: none !important; }

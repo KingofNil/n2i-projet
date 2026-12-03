@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- propriétaire : Arthur C., tâche R2-05 — seul Arthur C. modifie ce dossier (app/public/sac/) -->
+<!-- propriétaire : Jules, rôle R2 (tâche R2-05) — seul R2 modifie ce dossier (app/public/sac/) -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -13,12 +13,21 @@
 </head>
 <body>
 <div class="app">
-  <header class="entete"><h1>Mon sac</h1></header>
+  <header class="entete">
+    <h1>Mon sac</h1>
+    <p id="sortie">Chargement du sac…</p>
+  </header>
   <main class="contenu" id="contenu">
-    <div class="page-vide">
-      <p><strong>Écran à construire.</strong></p>
-      <p>Contrôle du sac avant une sortie.</p>
-      <p class="aide">Propriétaire : Arthur C. · tâche R2-05</p>
+    <p class="carte info" id="info" role="status" hidden><span aria-hidden="true">📱</span> <span></span></p>
+    <ul class="liste" id="sac" aria-label="Objets du sac"></ul>
+    <div class="actions" id="actions" hidden>
+      <div aria-live="polite">
+        <div class="alerte" id="manque"><span aria-hidden="true">⚠</span><p><strong>Attention :</strong> <span id="manque-texte"></span></p></div>
+        <p class="carte etat-sac" id="pret" hidden><span aria-hidden="true">✓</span> <strong>Sac prêt.</strong> Bonne sortie.</p>
+      </div>
+      <button type="button" class="bouton" id="sortir" disabled>Je peux sortir</button>
+      <p class="carte etat-sac" id="sortie-notee" role="status" hidden><span aria-hidden="true">🕒</span> <strong>Sortie notée.</strong> Revenez avant la nuit.</p>
+      <button type="button" class="bouton-2" id="decocher">Tout décocher</button>
     </div>
   </main>
 </div>
