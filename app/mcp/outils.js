@@ -58,6 +58,13 @@ function valider(schema, args) {
 
 const SANS_ARGUMENT = { type: 'object', properties: {}, additionalProperties: false };
 
+// Gravité des alertes, de la plus grave à la moins grave (contrat : info | attention | danger).
+const GRAVITE = { danger: 0, attention: 1, info: 2 };
+const ETATS = { ok: 'va bien', attention: 'demande de l’attention', alerte: 'est en alerte' };
+
+// « 2026-12-03T20:30:00+01:00 » -> « 03/12 à 20:30 » (sans Date : l'heure locale de la mission est gardée).
+const quand = (iso) => (typeof iso === 'string' && iso.length >= 16 ? `${iso.slice(8, 10)}/${iso.slice(5, 7)} à ${iso.slice(11, 16)}` : 'date inconnue');
+
 const LISTE = [
   {
     name: 'ping_explorateur',
@@ -69,6 +76,66 @@ const LISTE = [
       // Pas d'e-mail ni de téléphone : l'IA n'en a pas besoin pour ce ping.
       const phrase = `${p.prenom} ${p.nom} est en mission « ${m.nom} », jour ${m.jour} sur ${m.duree_jours}, biome ${p.biome}.`;
       return texte(phrase, { prenom: p.prenom, nom: p.nom, biome: p.biome, mission: m });
+    },
+  },
+  {
+    name: 'etat_explorateur',
+    description:
+      "À utiliser pour savoir si l'explorateur va bien : « Comment va-t-il ? », « Bouge-t-il encore ? ». " +
+      'Renvoie une phrase de synthèse en tête, puis le jour de mission, le suivi (immobile ou non, ' +
+      'dernière position, dernier signe de vie) et le dernier test de vigilance comparé au seuil.',
+    inputSchema: SANS_ARGUMENT,
+    async handler() {
+      const [p, s, t] = await Promise.all([api('/profil'), api('/suivi/statut'), api('/tests')]);
+      const m = p.mission || {};
+      const v = s.dernier_test_vigilance || {};
+      const seuil = t.seuil_vigilance;
+      const vigilant = typeof v.score === 'number' && typeof seuil === 'number' ? v.score >= seuil : null;
+      const pos = s.derniere_position || {};
+
+      const lignes = [
+        `${p.prenom} ${ETATS[s.etat] || 'a un état inconnu'}, jour ${m.jour} sur ${m.duree_jours}.`,
+        `Suivi : ${s.message || 'aucun message.'}`,
+        s.immobile
+          ? `Immobile depuis ${s.immobile_depuis_min} min (seuil : ${s.seuil_min} min).`
+          : `En mouvement (alerte si immobile plus de ${s.seuil_min} min).`,
+        `Dernière position : ${pos.lat}, ${pos.lon}, le ${quand(pos.date)}.`,
+        `Dernier test de vigilance : ${v.score ?? '?'}/100 le ${quand(v.date)}` +
+          (vigilant === null ? '.' : vigilant ? ` (seuil ${seuil} : vigilant).` : ` (seuil ${seuil} : sous le seuil).`),
+      ];
+      return texte(lignes.join('\n'), {
+        explorateur: { prenom: p.prenom, nom: p.nom, biome: p.biome, mission: m },
+        suivi: s,
+        vigilance: { dernier_test: v, seuil, vigilant },
+      });
+    },
+  },
+  {
+    name: 'meteo_et_alertes',
+    description:
+      "À utiliser pour « Quel temps fait-il ? », « Y a-t-il un danger ? ». Renvoie la météo actuelle " +
+      "(température, ressenti, vent, UV), les prévisions sur 5 jours avec le risque d'orage, et les alertes " +
+      'en cours (chaleur, orage, serpent…) triées de la plus grave à la moins grave, avec leur consigne.',
+    inputSchema: SANS_ARGUMENT,
+    async handler() {
+      const [mt, al] = await Promise.all([api('/meteo'), api('/alertes')]);
+      const a = mt.actuel || {};
+      const jours = (mt.jours || []).slice(0, 5);
+      const alertes = (al.alertes || []).slice().sort((x, y) => (GRAVITE[x.niveau] ?? 3) - (GRAVITE[y.niveau] ?? 3));
+
+      const lignes = [
+        `${mt.lieu} : ${a.temperature_c} °C (ressenti ${a.ressenti_c} °C), ${String(a.resume || '').toLowerCase()}.`,
+        `Vent ${a.vent_kmh} km/h, humidité ${a.humidite_pct} %, UV ${a.uv}.`,
+        '',
+        'Prévisions :',
+        ...jours.map((j) => `- ${j.date} : ${j.min_c} à ${j.max_c} °C, ${j.resume}, orage ${j.risque_orage_pct} %.`),
+        '',
+        alertes.length ? `Alertes (${alertes.length}), de la plus grave à la moins grave :` : 'Aucune alerte en cours.',
+        ...alertes.map((x) => `- [${String(x.niveau).toUpperCase()}] ${x.titre} : ${x.message} Consigne : ${x.consigne}`),
+      ];
+      return texte(lignes.join('\n'), {
+        lieu: mt.lieu, mis_a_jour: mt.mis_a_jour, actuel: a, jours, alertes,
+      });
     },
   },
 ];
