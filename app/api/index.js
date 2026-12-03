@@ -1,22 +1,65 @@
 // API JSON de l'appli. Contrat figé : contracts/api.md
 // propriétaire : Arthur P., rôle R5 (tâches R5-01 à R5-04)
 //
-// VERSION FACTICE posée par les fondations (R0-02) :
-//  - chaque GET renvoie le fichier data/mock/<ressource>.json ;
-//  - chaque POST valide grossièrement puis renvoie une réponse au bon format, sans rien garder.
-// R5 remplace ce comportement par du vrai SANS CHANGER LE FORMAT des réponses.
+// PERSISTANCE (R5-01) :
+//  - au démarrage, chaque mock de data/mock/ est chargé en mémoire ;
+//    si data/state/<nom>.json existe, il prend la place du mock ;
+//  - les GET servent cet état (jamais de relecture de fichier) ;
+//  - chaque POST qui modifie l'état l'écrit dans data/state/<nom>.json
+//    (écriture dans un .tmp puis renommage : le fichier n'est jamais à moitié écrit).
+// Le FORMAT des réponses ne change pas : voir contracts/api.md.
 
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
 
 const MOCK = path.join(__dirname, '..', '..', 'data', 'mock');
-const cache = new Map();
+const STATE = path.join(__dirname, '..', '..', 'data', 'state');
 
-function lireMock(nom) {
-  if (!cache.has(nom)) cache.set(nom, JSON.parse(fs.readFileSync(path.join(MOCK, nom + '.json'), 'utf8')));
-  return structuredClone(cache.get(nom));
+// Garde-fous mémoire (défi « Prends tes ailes ») : on ne garde que les plus récents.
+const MAX_POSITIONS = 500;
+const MAX_RESULTATS = 200;
+const MAX_NOTIFICATIONS = 200;
+const MAX_PERTES = 500;
+
+// ---------- État en mémoire ----------
+
+const etat = new Map();
+
+function charger(nom) {
+  const fichierEtat = path.join(STATE, nom + '.json');
+  if (fs.existsSync(fichierEtat)) {
+    try { return JSON.parse(fs.readFileSync(fichierEtat, 'utf8')); }
+    catch { console.error(`État illisible (${nom}.json) : retour au mock.`); }
+  }
+  return JSON.parse(fs.readFileSync(path.join(MOCK, nom + '.json'), 'utf8'));
 }
+
+function lireEtat(nom) {
+  if (!etat.has(nom)) etat.set(nom, charger(nom));
+  return etat.get(nom);
+}
+
+// Copie, pour les appelants (curl, MCP) qui voudraient modifier ce qu'ils lisent.
+function lireMock(nom) {
+  return structuredClone(lireEtat(nom));
+}
+
+// Écritures sérialisées par ressource : .tmp puis renommage.
+const files = new Map();
+function sauver(nom) {
+  const suite = (files.get(nom) || Promise.resolve()).then(async () => {
+    await fs.promises.mkdir(STATE, { recursive: true });
+    const cible = path.join(STATE, nom + '.json');
+    const tmp = cible + '.tmp';
+    await fs.promises.writeFile(tmp, JSON.stringify(lireEtat(nom)));
+    await fs.promises.rename(tmp, cible);
+  });
+  files.set(nom, suite.catch(() => {}));
+  return suite;
+}
+
+// ---------- Utilitaires HTTP ----------
 
 function json(res, code, data) {
   const corps = JSON.stringify(data);
@@ -28,23 +71,113 @@ function json(res, code, data) {
   res.end(corps);
 }
 
+const erreur = (res, code, phrase) => json(res, code, { erreur: phrase });
+
 function lireCorps(req, max = 64 * 1024) {
   return new Promise((ok, ko) => {
     let taille = 0; const morceaux = [];
-    req.on('data', (m) => { taille += m.length; if (taille > max) { ko(new Error('trop gros')); req.destroy(); } else morceaux.push(m); });
+    req.on('data', (m) => { taille += m.length; if (taille > max) { ko(new Error('Message trop gros.')); req.destroy(); } else morceaux.push(m); });
     req.on('end', () => {
       if (!morceaux.length) return ok({});
-      try { ok(JSON.parse(Buffer.concat(morceaux).toString('utf8'))); } catch { ko(new Error('JSON invalide')); }
+      try { ok(JSON.parse(Buffer.concat(morceaux).toString('utf8'))); } catch { ko(new Error('JSON invalide.')); }
     });
     req.on('error', ko);
   });
 }
 
-// Ressources servies telles quelles en GET (nom d'URL -> fichier mock).
+// ---------- Validation ----------
+
+const estObjet = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+const estNombre = (v) => typeof v === 'number' && Number.isFinite(v);
+const estTexte = (v, max) => typeof v === 'string' && v.trim().length > 0 && v.length <= max;
+const dateIso = (v) => typeof v === 'string' && !Number.isNaN(Date.parse(v));
+
+let compteur = 0;
+const nouvelId = (prefixe) => `${prefixe}-${Date.now().toString(36)}${(compteur++).toString(36)}`;
+
+function garderDerniers(liste, max) {
+  if (liste.length > max) liste.splice(0, liste.length - max);
+}
+
+const TYPES_TEST = ['reflexe', 'memoire', 'logique'];
+const TYPES_ALERTE = ['immobilite', 'vigilance', 'manuelle', 'sos'];
+
+// ---------- Routes ----------
+
+// Ressources servies en GET (nom d'URL -> nom de l'état).
 const LECTURE = {
   profil: 'profil', biomes: 'biomes', parcours: 'parcours', meteo: 'meteo', alertes: 'alertes',
   stocks: 'stocks', rations: 'rations', positions: 'positions', tests: 'tests', urgences: 'urgences',
   taches: 'taches', sac: 'sac', 'centre/notifications': 'notifications', 'suivi/statut': 'suivi',
+};
+
+// Chaque action valide, modifie l'état, le sauve, puis renvoie [code, réponse].
+// Elle renvoie [400, { erreur }] si une entrée est invalide.
+const ACTIONS = {
+  'stocks/pertes': async (corps, maintenant) => {
+    if (!estTexte(corps.article_id, 60)) return [400, { erreur: "L'article est obligatoire." }];
+    if (!estNombre(corps.quantite) || corps.quantite <= 0 || corps.quantite > 100000) return [400, { erreur: 'La quantité doit être positive.' }];
+    if (corps.raison !== undefined && !estTexte(corps.raison, 200)) return [400, { erreur: 'La raison est invalide.' }];
+    const stocks = lireEtat('stocks');
+    const art = stocks.articles.find((a) => a.id === corps.article_id);
+    if (!art) return [404, { erreur: 'Article inconnu.' }];
+    art.quantite = Math.max(0, Math.round((art.quantite - corps.quantite) * 100) / 100);
+    stocks.pertes.push({ id: nouvelId('p'), article_id: art.id, quantite: corps.quantite, raison: corps.raison || 'Non précisée', date: maintenant });
+    garderDerniers(stocks.pertes, MAX_PERTES);
+    stocks.mis_a_jour = maintenant;
+    await sauver('stocks');
+    return [201, { ok: true, article: art }];
+  },
+
+  taches: async (corps) => {
+    if (!estTexte(corps.id, 60)) return [400, { erreur: "L'identifiant est obligatoire." }];
+    if (typeof corps.faite !== 'boolean') return [400, { erreur: 'Indiquez vrai ou faux pour « faite ».' }];
+    const tache = lireEtat('taches').taches.find((t) => t.id === corps.id);
+    if (!tache) return [404, { erreur: 'Tâche inconnue.' }];
+    tache.faite = corps.faite;
+    await sauver('taches');
+    return [200, { ok: true, id: tache.id, faite: tache.faite }];
+  },
+
+  tests: async (corps, maintenant) => {
+    if (!TYPES_TEST.includes(corps.type)) return [400, { erreur: 'Le type de test est invalide.' }];
+    if (!estNombre(corps.score) || corps.score < 0 || corps.score > 100) return [400, { erreur: 'Le score doit être entre 0 et 100.' }];
+    if (corps.detail !== undefined && !estObjet(corps.detail)) return [400, { erreur: 'Le détail est invalide.' }];
+    const resultat = { id: nouvelId('res'), type: corps.type, score: corps.score, detail: corps.detail || {}, date: maintenant };
+    const tests = lireEtat('tests');
+    tests.resultats.push(resultat);
+    garderDerniers(tests.resultats, MAX_RESULTATS);
+    await sauver('tests');
+    return [201, { ok: true, resultat }];
+  },
+
+  positions: async (corps, maintenant) => {
+    if (!estNombre(corps.lat) || corps.lat < -90 || corps.lat > 90) return [400, { erreur: 'La latitude est invalide.' }];
+    if (!estNombre(corps.lon) || corps.lon < -180 || corps.lon > 180) return [400, { erreur: 'La longitude est invalide.' }];
+    if (corps.date !== undefined && !dateIso(corps.date)) return [400, { erreur: 'La date est invalide.' }];
+    if (corps.precision_m !== undefined && (!estNombre(corps.precision_m) || corps.precision_m < 0)) return [400, { erreur: 'La précision est invalide.' }];
+    const recu = { lat: corps.lat, lon: corps.lon, date: corps.date || maintenant };
+    if (corps.precision_m !== undefined) recu.precision_m = corps.precision_m;
+    const positions = lireEtat('positions');
+    positions.positions.push(recu);
+    garderDerniers(positions.positions, MAX_POSITIONS);
+    await sauver('positions');
+    return [201, { ok: true, recu }];
+  },
+
+  'centre/alerte': async (corps, maintenant) => {
+    if (corps.type !== undefined && !TYPES_ALERTE.includes(corps.type)) return [400, { erreur: "Le type d'alerte est invalide." }];
+    if (corps.message !== undefined && !estTexte(corps.message, 300)) return [400, { erreur: 'Le message est invalide.' }];
+    const notification = {
+      id: nouvelId('notif'), date: maintenant, type: corps.type || 'manuelle',
+      message: corps.message || 'Alerte envoyée au centre.', statut: 'envoyee',
+    };
+    const notifs = lireEtat('notifications');
+    notifs.notifications.push(notification);
+    garderDerniers(notifs.notifications, MAX_NOTIFICATIONS);
+    await sauver('notifications');
+    return [201, { ok: true, notification }];
+  },
 };
 
 module.exports = async function api(req, res, url) {
@@ -52,46 +185,40 @@ module.exports = async function api(req, res, url) {
 
   if (req.method === 'GET') {
     if (route === 'urgences/proche') {
-      // Factice : renvoie le premier centre. R5-04 calcule le vrai plus proche.
-      const u = lireMock('urgences');
+      // Factice : renvoie le premier centre. R5-02 calcule le vrai plus proche.
+      const u = lireEtat('urgences');
       return json(res, 200, { centre: u.centres[0], distance_km: 42.0, raison: 'Centre de démonstration (données factices).' });
     }
-    if (LECTURE[route]) return json(res, 200, lireMock(LECTURE[route]));
-    return json(res, 404, { erreur: 'Ressource inconnue. Voir contracts/api.md.' });
+    if (LECTURE[route]) return json(res, 200, lireEtat(LECTURE[route]));
+    return erreur(res, 404, 'Ressource inconnue. Voir contracts/api.md.');
   }
 
   if (req.method === 'POST') {
     let corps;
-    try { corps = await lireCorps(req); } catch (e) { return json(res, 400, { erreur: e.message }); }
+    try { corps = await lireCorps(req); } catch (e) { return erreur(res, 400, e.message); }
+    if (!estObjet(corps)) return erreur(res, 400, 'Le message doit être un objet JSON.');
     const maintenant = new Date().toISOString();
+
+    if (ACTIONS[route]) {
+      const [code, reponse] = await ACTIONS[route](corps, maintenant);
+      return json(res, code, reponse);
+    }
+
+    // Pas encore persistants : réponses au bon format, sans rien garder.
     switch (route) {
       case 'profil': {
         const { mot_de_passe, ...profil } = corps; // le mot de passe n'est jamais renvoyé
-        return json(res, 201, { ...lireMock('profil'), ...profil });
+        return json(res, 201, { ...lireEtat('profil'), ...profil });
       }
       case 'parcours':
-        return json(res, 201, { ...lireMock('parcours'), ...(corps.description ? { description: corps.description } : {}) });
-      case 'positions':
-        return json(res, 201, { ok: true, recu: { lat: corps.lat, lon: corps.lon, date: corps.date || maintenant } });
-      case 'tests':
-        return json(res, 201, { ok: true, resultat: { id: 'res-' + Date.now(), date: maintenant, ...corps } });
-      case 'stocks/pertes': {
-        const stocks = lireMock('stocks');
-        const art = stocks.articles.find((a) => a.id === corps.article_id);
-        if (!art) return json(res, 404, { erreur: 'Article inconnu.' });
-        art.quantite = Math.max(0, art.quantite - (Number(corps.quantite) || 0));
-        return json(res, 201, { ok: true, article: art });
-      }
-      case 'taches':
-        return json(res, 200, { ok: true, id: corps.id, faite: !!corps.faite });
-      case 'centre/alerte':
-        return json(res, 201, { ok: true, notification: { id: 'notif-' + Date.now(), date: maintenant, type: corps.type || 'manuelle', message: corps.message || 'Alerte envoyée au centre.', statut: 'envoyee' } });
+        return json(res, 201, { ...lireEtat('parcours'), ...(corps.description ? { description: corps.description } : {}) });
       default:
-        return json(res, 404, { erreur: 'Action inconnue. Voir contracts/api.md.' });
+        return erreur(res, 404, 'Action inconnue. Voir contracts/api.md.');
     }
   }
 
-  return json(res, 405, { erreur: 'Méthode non autorisée.' });
+  return erreur(res, 405, 'Méthode non autorisée.');
 };
 
 module.exports.lireMock = lireMock;
+module.exports.lireEtat = lireEtat;
