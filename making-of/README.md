@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-03** · Avancée · [Introduction des tests de réflexe : une étape clé franchie](news/2026-12-03-22-49-introduction-des-tests-de-reflexe-une-etape-cle-fr.md)
 - **2026-12-03** · Avancée · [Sécurisation des données et journalisation améliorée](news/2026-12-03-22-48-securisation-des-donnees-et-journalisation-amelior.md)
 - **2026-12-03** · Avancée · [Calcul du centre d'urgence le plus proche enfin opérationnel](news/2026-12-03-22-46-calcul-du-centre-d-urgence-le-plus-proche-enfin-op.md)
 - **2026-12-03** · Avancée · [Timothé rejoint la danse avec sa présentation](news/2026-12-03-22-46-timothe-rejoint-la-danse-avec-sa-presentation.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-03** · Avancée · [Modification de la gestion des IDs dans les commits](news/2026-12-03-22-05-modification-de-la-gestion-des-ids-dans-les-commit.md)
 - **2026-12-03** · Avancée · [Nouveaux rôles et prompts IA pour la matrice des tâches](news/2026-12-03-22-02-nouveaux-roles-et-prompts-ia-pour-la-matrice-des-t.md)
 - **2026-12-03** · Avancée · [Nouveau tableau de bord plein écran pour la matrice des tâches](news/2026-12-03-21-47-nouveau-tableau-de-bord-plein-ecran-pour-la-matric.md)
-- **2026-12-03** · Avancée · [Clé SSH pour accès au dépôt privé, fin du jeton GitHub](news/2026-12-03-21-35-cle-ssh-pour-acces-au-depot-prive-fin-du-jeton-git.md)
 <!-- NEWS:END -->

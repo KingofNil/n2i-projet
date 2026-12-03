@@ -1,5 +1,47 @@
 [
   {
+    "id": "2026-12-03-22-49-introduction-des-tests-de-reflexe-une-etape-cle-fr",
+    "date": "2026-12-03T22:49:43.448Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Introduction des tests de réflexe : une étape clé franchie",
+    "summary": "Nous avons intégré une fonctionnalité testant les réflexes des utilisateurs, un ajout crucial pour renforcer l'expérience interactive.",
+    "body": [
+      "Cette mise à jour marque l'introduction d'un test de réflexe où les utilisateurs peuvent passer trois essais. Le score est calculé en fonction de la rapidité de la réponse, ajoutant un élément de jeu et d'interaction bienvenu. Dans l'interface, un menu a également été créé pour permettre le choix entre différents types de tests.",
+      "Les modifications apportées au fichier index.html permettent maintenant d'accéder à divers tests, bien que pour l'instant seuls les réflexes soient disponibles. Le code JavaScript qui gère le test a été soigneusement développé dans le nouveau fichier reflexe.js et inclut des mécanismes pour afficher des alertes et gérer l'état du test.",
+      "Il est important de noter que le style et le comportement visuel ont aussi été enrichis grâce aux mises à jour de vigilance.css, rendant l'ensemble plus intuitif et engageant pour l'utilisateur."
+    ],
+    "highlights": [
+      "Ajout d'un test de réflexe avec calcul de score",
+      "Nouveau menu permettant de choisir le test",
+      "Mises à jour visuelles et de style significatives"
+    ],
+    "next": "Continuer le développement des tests de mémoire et de logique",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 4,
+      "insertions": 404,
+      "deletions": 6
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "3b09527fe5e041e84bd294cd1751dc695a01866f",
+        "short": "3b09527",
+        "subject": "[R4-01.2] test de réflexe en 3 essais avec calcul du score",
+        "author": "sashavlk5931",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/3b09527fe5e041e84bd294cd1751dc695a01866f"
+      },
+      {
+        "sha": "09adfc05131901ec6d2375c795a3216ae21aacd0",
+        "short": "09adfc0",
+        "subject": "[R4-01.1] menu des tests sur l'écran Tout va bien ?",
+        "author": "sashavlk5931",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/09adfc05131901ec6d2375c795a3216ae21aacd0"
+      }
+    ]
+  },
+  {
     "id": "2026-12-03-22-48-securisation-des-donnees-et-journalisation-amelior",
     "date": "2026-12-03T22:48:05.526Z",
     "branch": "main",
