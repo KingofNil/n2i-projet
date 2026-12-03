@@ -1,1 +1,44 @@
-[]
+[
+  {
+    "id": "2026-12-03-20-08-configuration-des-secrets-openai-pour-le-making-of",
+    "date": "2026-12-03T20:08:02.331Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Configuration des secrets OpenAI pour le making-of",
+    "summary": "Introduction à l'utilisation d'API OpenAI via sécurisation des clés.",
+    "body": [
+      "Aujourd'hui, nous avons modifié le fichier de workflow pour intégrer correctement les clés d'API OpenAI. Ce changement permet à notre système de rédaction automatisée de fonctionner de manière sécurisée en utilisant des secrets appropriés.",
+      "Nous avons également corrigé un petit détail : au lieu d'utiliser des variables globales, nous avons opté pour des secrets spécifiquement définis. Cela renforce la sécurité de notre approche et évite les erreurs potentielles liés aux variables mal configurées."
+    ],
+    "highlights": [
+      "Utilisation sécurisée des clés OpenAI",
+      "Correction des références de variables"
+    ],
+    "next": "Fixer les workflows GitHub en échec pour valider la configuration",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 1,
+      "insertions": 2,
+      "deletions": 2
+    },
+    "failedRuns": [
+      {
+        "name": "Making-of (news IA)",
+        "branch": "main",
+        "commit": "d1fabbf",
+        "title": "Ajoute le making-of : news du projet générées par IA via GitHub Actions",
+        "url": "https://github.com/KingofNil/n2i-projet/actions/runs/47191237592",
+        "date": "2026-12-03T20:00:35Z"
+      }
+    ],
+    "commits": [
+      {
+        "sha": "a748c6a499f10d1c31ae5a009c1531e133b636af",
+        "short": "a748c6a",
+        "subject": "Making-of : clé et modèle OpenAI via les secrets API_OPENAI_KEY et API_OPENAI_MODEL",
+        "author": "Maixent59",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/a748c6a499f10d1c31ae5a009c1531e133b636af"
+      }
+    ]
+  }
+]

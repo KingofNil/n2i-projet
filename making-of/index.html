@@ -45,10 +45,23 @@ code{font-size:.9em;overflow-wrap:anywhere}
 <header class="cover"><div class="in">
   <h1>Making-of</h1>
   <p>Le carnet de bord du projet, écrit par une IA à chaque changement poussé sur GitHub : avancées, échecs, correctifs et virages.</p>
-  
+  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>1</span></button></div>
 </div></header>
 <main><div class="in">
-<p class="empty">Aucune news pour l'instant. La première arrivera au prochain push.</p>
+
+<article class="news t-avancee" data-type="avancee" id="2026-12-03-20-08-configuration-des-secrets-openai-pour-le-making-of">
+  <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-03T20:08:02.331Z">3 décembre 2026 à 21:08</time><span>branche <code>main</code></span></div>
+  <h2><a href="#2026-12-03-20-08-configuration-des-secrets-openai-pour-le-making-of">Configuration des secrets OpenAI pour le making-of</a></h2>
+  <p class="chapo">Introduction à l&#39;utilisation d&#39;API OpenAI via sécurisation des clés.</p>
+  <p>Aujourd&#39;hui, nous avons modifié le fichier de workflow pour intégrer correctement les clés d&#39;API OpenAI. Ce changement permet à notre système de rédaction automatisée de fonctionner de manière sécurisée en utilisant des secrets appropriés.</p>
+  <p>Nous avons également corrigé un petit détail : au lieu d&#39;utiliser des variables globales, nous avons opté pour des secrets spécifiquement définis. Cela renforce la sécurité de notre approche et évite les erreurs potentielles liés aux variables mal configurées.</p>
+  <ul class="hl"><li>Utilisation sécurisée des clés OpenAI</li><li>Correction des références de variables</li></ul>
+  <p class="next"><strong>Et ensuite ?</strong> Fixer les workflows GitHub en échec pour valider la configuration</p>
+  <p class="fail"><strong>Workflows en échec :</strong> <a href="https://github.com/KingofNil/n2i-projet/actions/runs/47191237592">Making-of (news IA)</a></p>
+  <details><summary>1 commit(s) · +2 / −2</summary>
+    <ul><li><a href="https://github.com/KingofNil/n2i-projet/commit/a748c6a499f10d1c31ae5a009c1531e133b636af"><code>a748c6a</code></a> Making-of : clé et modèle OpenAI via les secrets API_OPENAI_KEY et API_OPENAI_MODEL <small>— Maixent59</small></li></ul>
+  </details>
+</article>
 </div></main>
 <script>
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{

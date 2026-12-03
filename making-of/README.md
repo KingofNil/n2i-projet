@@ -44,5 +44,5 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
-_Aucune news pour l'instant._
+- **2026-12-03** · Avancée · [Configuration des secrets OpenAI pour le making-of](news/2026-12-03-20-08-configuration-des-secrets-openai-pour-le-making-of.md)
 <!-- NEWS:END -->
