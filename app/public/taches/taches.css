@@ -9,3 +9,7 @@
 .tache-etat { font-size: 16px; }
 .fait .tache-titre { text-decoration: line-through; }
 .liste .pastille { flex: none; }
+
+/* Message hors connexion : icône téléphone + phrase. */
+.info { display: flex; gap: var(--e2); align-items: center; margin: 0; font-weight: 700; }
+[hidden] { display: none !important; }
