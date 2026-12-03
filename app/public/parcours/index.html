@@ -16,7 +16,22 @@
   <header class="entete"><h1>Mon parcours</h1></header>
   <main class="contenu" id="contenu">
     <section id="etapes" aria-labelledby="t-etapes">
-      <h2 id="t-etapes" class="resume">Chargement…</h2>
+      <h2 id="t-etapes" class="resume" aria-live="polite">Chargement…</h2>
+      <div class="filtres" id="filtres" role="group" aria-label="Filtrer les étapes" hidden>
+        <button type="button" class="pastille filtre" data-filtre="toutes" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="6" cy="18" r="2"/><path d="M11 6h9M11 12h9M11 18h9"/></svg>
+          Toutes
+        </button>
+        <button type="button" class="pastille filtre" data-filtre="importante" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg>
+          Importantes
+        </button>
+        <button type="button" class="pastille filtre" data-filtre="dangereuse" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>
+          Dangereuses
+        </button>
+      </div>
+      <div id="liste-etapes"></div>
     </section>
   </main>
 </div>

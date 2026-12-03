@@ -2,7 +2,13 @@
 
 .entete { border-radius: 0; }
 .contenu > * { min-width: 0; }
-.resume { font-size: 22px; margin: 0 0 var(--e4); }
+.resume { font-size: 22px; margin: 0 0 var(--e3); }
+
+/* Filtres en pastilles-boutons de 48 px minimum */
+.filtres { display: flex; flex-wrap: wrap; gap: var(--e2); margin-bottom: var(--e4); }
+.filtres[hidden] { display: none; }
+.filtre { min-height: 48px; padding: 0 14px; border: var(--filet); font-family: inherit; cursor: pointer; }
+.filtre[aria-pressed="true"] { background: var(--encre); color: var(--surface); }
 
 /* Frise verticale : un filet à gauche, un rond par étape */
 .frise { --retrait: 28px; list-style: none; margin: 0 0 0 10px; padding: 0 0 0 var(--retrait); border-left: var(--filet); display: grid; gap: var(--e4); }
