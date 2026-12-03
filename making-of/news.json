@@ -1,5 +1,39 @@
 [
   {
+    "id": "2026-12-03-22-44-presentation-d-arthur-c-un-nouveau-membre-en-vue",
+    "date": "2026-12-03T22:44:16.907Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Présentation d'Arthur C. : un nouveau membre en vue",
+    "summary": "Arthur C. se présente, partageant son rôle et sa vision pour la Nuit de l'Info.",
+    "body": [
+      "Aujourd'hui, Arthur C. a ajouté sa présentation, précisant son rôle pour cette nuit. Il se positionne en tant que responsable du cockpit, indiquant ses principales tâches : accueil, météo, alertes, ainsi que gestion de la carte hors connexion.",
+      "Il a également partagé un pronostic humoristique pour la nuit : 'je survis, le reste est un bonus'. Cette approche légère renforce l'esprit d'équipe tout en indiquant qu'il est prêt à relever le défi.",
+      "Cette présentation s'inscrit dans une série, suivant d'autres membres qui se sont également présentés récemment, contribuant ainsi à améliorer la cohésion et la dynamique au sein de l'équipe."
+    ],
+    "highlights": [
+      "Arthur C. se présente en tant que responsable du cockpit.",
+      "Il indique un pronostic humoristique pour la nuit."
+    ],
+    "next": "",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 1,
+      "insertions": 5,
+      "deletions": 0
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "a9668795eb24aa758c45ca0411a792f2b5be03c6",
+        "short": "a966879",
+        "subject": "[R3-00.1] présentation d'Arthur C. : qui je suis, mon rôle, mon pronostic",
+        "author": "carthxr",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/a9668795eb24aa758c45ca0411a792f2b5be03c6"
+      }
+    ]
+  },
+  {
     "id": "2026-12-03-22-42-ajout-de-nouveaux-outils-d-action-pour-l-equipe-su",
     "date": "2026-12-03T22:42:02.542Z",
     "branch": "main",
