@@ -6,3 +6,18 @@
 .alertes p { margin: 0; }
 .alerte .icone { width: 32px; height: 32px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .alerte-corps { display: grid; gap: var(--e1); }
+
+/* Prévisions : heures en ligne défilante, 5 jours en liste */
+.prevision h2 { margin: 0 0 var(--e3); }
+.prevision p { margin: 0; }
+.heures { list-style: none; margin: 0; padding: 0 0 var(--e2); display: flex; gap: var(--e2); overflow-x: auto; scroll-snap-type: x proximity; }
+.heures li { flex: none; min-width: 104px; scroll-snap-align: start; background: var(--surface); color: var(--encre); border-radius: var(--rayon); padding: var(--e3); display: grid; gap: var(--e1); text-align: center; }
+.heures .h { font-weight: 700; }
+.heures .t { font: 800 30px/1.1 var(--font-titre); }
+.jours li { display: grid; gap: var(--e1); align-items: start; }
+.jours .date { font-weight: 700; }
+.jours .ligne { display: flex; flex-wrap: wrap; gap: var(--e2); align-items: center; }
+
+/* Empêche la ligne des heures d'élargir la colonne (la page ne défile pas de côté) */
+.contenu > * { min-width: 0; }
+.heures { max-width: 100%; }
