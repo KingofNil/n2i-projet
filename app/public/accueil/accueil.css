@@ -1,1 +1,21 @@
-/* Styles propres à l'écran « Accueil ». propriétaire : Timothé, tâche R3-01 */
+/* Styles propres à l'écran « Accueil ». propriétaire : Arthur C. (R3), tâche R3-01 */
+
+/* En-tête droit : le chiffre vital d'abord, le reste se lit après */
+.entete { border-radius: 0; }
+.entete small { display: block; font-size: 16px; font-weight: 700; margin-bottom: var(--e2); }
+.entete .chiffre { margin: 0; }
+.entete p { font-size: 20px; font-weight: 700; }
+.entete.erreur .chiffre { font-size: 48px; line-height: 1.1; }
+
+/* Bouton « Appeler le QG » : toujours visible, juste au-dessus de la navigation */
+.app { padding-bottom: calc(var(--hauteur-nav) + 64px + var(--e6)); }
+.appel { position: fixed; left: 0; right: 0; bottom: var(--hauteur-nav); z-index: 9; max-width: var(--largeur-max); margin: 0 auto; padding: var(--e2) var(--e4); background: var(--fond); }
+.appel .bouton[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.alerte[hidden] { display: none; }
+
+/* Alerte, cartes et raccourcis */
+.alerte p { margin: 0; }
+.alerte .alerte-corps { display: grid; gap: var(--e1); }
+.carte h2 { font-size: 20px; margin: 0 0 var(--e2); }
+.carte .grand { font: 800 30px/1.1 var(--font-titre); margin: 0 0 var(--e1); }
+.liens { display: grid; gap: var(--e3); }
