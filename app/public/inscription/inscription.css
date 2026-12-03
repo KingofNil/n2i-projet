@@ -8,3 +8,7 @@
 .etape h2:focus-visible { outline: 4px solid var(--alerte); outline-offset: 3px; }
 .actions { display: grid; gap: var(--e3); align-self: end; }
 [hidden] { display: none !important; }
+
+/* Alerte de validation : icône + mot « Erreur » + phrase. */
+.alerte p { margin: 0; }
+.alerte-icone { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
