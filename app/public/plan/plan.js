@@ -258,6 +258,30 @@
     sec.hidden = false;
   }
 
+  // Un plan très long (455 jours) ne s'affiche pas d'un bloc : 14 jours, puis un bouton pour la suite.
+  var JOURS_AFFICHES = 14;
+  function afficherJours(jours, limite) {
+    var visibles = jours.slice(0, limite);
+    var reste = jours.length - visibles.length;
+    var suite = '';
+    if (reste > 0) {
+      var n = Math.min(reste, JOURS_AFFICHES);
+      suite = '<p class="aide">Jours 1 à ' + visibles.length + ' sur ' + jours.length + '.</p>' +
+        '<button type="button" class="bouton-2" id="jours-suite">Afficher ' + n + (n > 1 ? ' jours' : ' jour') + ' de plus</button>';
+    }
+    var liste = $('liste-jours');
+    liste.innerHTML = visibles.map(carteJour).join('') + suite;
+    var bouton = $('jours-suite');
+    if (!bouton) return;
+    bouton.addEventListener('click', function () {
+      afficherJours(jours, limite + JOURS_AFFICHES);
+      // Le premier jour ajouté prend le focus, sans faire sauter la page.
+      var premier = liste.children[limite];
+      var titre = premier && premier.querySelector('h3');
+      if (titre) { titre.setAttribute('tabindex', '-1'); titre.focus({ preventScroll: true }); }
+    });
+  }
+
   function afficherPlan(plan) {
     plan = plan || {};
     $('synthese').hidden = false;
@@ -298,7 +322,7 @@
     afficherDangers(plan);
 
     if (jours.length) {
-      $('liste-jours').innerHTML = jours.map(carteJour).join('');
+      afficherJours(jours, JOURS_AFFICHES);
     } else {
       $('liste-jours').innerHTML = '<p class="carte">Aucun jour planifié pour le moment.</p>';
     }
