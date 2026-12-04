@@ -1,5 +1,45 @@
 [
   {
+    "id": "2026-12-04-06-18-modifications-majeures-sur-le-protocole-mcp-et-aff",
+    "date": "2026-12-04T06:18:28.047Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Modifications majeures sur le protocole MCP et affichage des données",
+    "summary": "Le protocole MCP ne nécessite plus de jeton par défaut et l'affichage des plans longs est amélioré.",
+    "body": [
+      "Suite à une demande de Jules, le protocole MCP a été modifié pour ne plus exiger de jeton par défaut. Cela facilite l'accès au serveur sans complications supplémentaires. Cela dit, le jeton reste une option pour ceux qui souhaitent l'utiliser, garantissant ainsi une flexibilité pour les utilisateurs.",
+      "Du côté de l'affichage, les plans et parcours très longs ont été optimisés. Au lieu d'afficher toutes les étapes d'un bloc, les utilisateurs verront maintenant les données par tranche : 14 jours pour les plans et 30 étapes pour les parcours, avec la possibilité de charger plus en un clic. Cela devrait rendre l'expérience utilisateur beaucoup plus fluide."
+    ],
+    "highlights": [
+      "MCP sans jeton par défaut, plus accessible.",
+      "Affichage des plans et parcours amélioré par tranches."
+    ],
+    "next": "Finaliser la documentation de ces changements pour les utilisateurs.",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 4,
+      "insertions": 66,
+      "deletions": 25
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "5b5289269ad78204e9fce7a201089ffb95b91c8f",
+        "short": "5b52892",
+        "subject": "[R0-11][R6-05] MCP : aucun jeton demandé, notice mise à jour",
+        "author": "KingofNil",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/5b5289269ad78204e9fce7a201089ffb95b91c8f"
+      },
+      {
+        "sha": "bf0ca2b467ff7227c8a0c2da4978fcfb62d80076",
+        "short": "bf0ca2b",
+        "subject": "[R0-11][R2-10][R3-02] Plan et parcours très longs : affichage par tranches",
+        "author": "KingofNil",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/bf0ca2b467ff7227c8a0c2da4978fcfb62d80076"
+      }
+    ]
+  },
+  {
     "id": "2026-12-04-06-13-rendu-final-et-mise-en-ligne-tout-est-operationnel",
     "date": "2026-12-04T06:13:42.577Z",
     "branch": "main",
