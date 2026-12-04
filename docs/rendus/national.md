@@ -55,7 +55,7 @@ Seul notre serveur appelle ces services. Sans réseau, il se replie sur ses donn
 
 ## Où le voir
 
-- En ligne : pas encore publiée. La mise en ligne est décrite dans `deploy/README.md`.
+- En ligne : `http://83.228.210.76` (HTTP, sans HTTPS pour l'instant : pas de GPS ni de hors connexion dans le navigateur ; le mode démo des Réglages place l'appli où vous voulez).
 - Code : dépôt `KingofNil/n2i-projet`, dossier `app/public/` (un dossier par écran).
 - Ouvrez l'appli en mode téléphone : 390 px de large.
 
