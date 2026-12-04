@@ -1,1 +1,25 @@
-/* Styles propres à l'écran « Mon parcours ». propriétaire : Timothé, tâche R3-03 */
+/* Styles propres à l'écran « Mon parcours ». propriétaire : Arthur C. (R3), tâche R3-03 */
+
+.entete { border-radius: 0; }
+.contenu > * { min-width: 0; }
+.resume { font-size: 22px; margin: 0 0 var(--e3); }
+
+/* Filtres en pastilles-boutons de 48 px minimum */
+.filtres { display: flex; flex-wrap: wrap; gap: var(--e2); margin-bottom: var(--e4); }
+.filtres[hidden] { display: none; }
+.filtre { min-height: 48px; padding: 0 14px; border: var(--filet); font-family: inherit; cursor: pointer; }
+.filtre[aria-pressed="true"] { background: var(--encre); color: var(--surface); }
+
+/* Frise verticale : un filet à gauche, un rond par étape */
+.frise { --retrait: 28px; list-style: none; margin: 0 0 0 10px; padding: 0 0 0 var(--retrait); border-left: var(--filet); display: grid; gap: var(--e4); }
+.frise li { position: relative; }
+.frise .rond { position: absolute; top: 18px; left: calc(-1 * var(--retrait) - 10px + 1px); width: 20px; height: 20px; border-radius: 999px; border: var(--filet); background: var(--fond); }
+.frise .dangereuse .rond { background: var(--encre); }
+.etape { display: grid; gap: var(--e2); }
+.etape .jour { font-weight: 700; }
+.etape .nom { font: 800 22px/1.15 var(--font-titre); margin: 0; }
+.etape p { margin: 0; }
+.pastille svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.etape .pastille { justify-self: start; background: var(--fond); }
+.dangereuse .etape .pastille { background: var(--alerte); color: var(--fond); }
+.alerte[hidden] { display: none; }
