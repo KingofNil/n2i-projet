@@ -45,9 +45,24 @@ code{font-size:.9em;overflow-wrap:anywhere}
 <header class="cover"><div class="in">
   <h1>Making-of</h1>
   <p>Le carnet de bord du projet, écrit par une IA à chaque changement poussé sur GitHub : avancées, échecs, correctifs et virages.</p>
-  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>58</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
+  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>59</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
 </div></header>
 <main><div class="in">
+
+<article class="news t-avancee" data-type="avancee" id="2026-12-04-03-14-introduction-d-un-biome-automatique-par-regles">
+  <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-04T03:14:43.896Z">4 décembre 2026 à 04:14</time><span>branche <code>main</code></span></div>
+  <h2><a href="#2026-12-04-03-14-introduction-d-un-biome-automatique-par-regles">Introduction d&#39;un biome automatique par règles</a></h2>
+  <p class="chapo">Le système de classification des biomes a été enrichi de nouvelles règles basées sur l&#39;altitude, le pays et le climat de 2025, offrant des réponses plus précises.</p>
+  <p>Aujourd&#39;hui, une importante mise à jour a été apportée au fichier de gestion des biomes. Le nouveau système repose sur trois nouvelles données lues en parallèle : altitude, pays et climat de 2025. Cela permettra une classification plus dynamique et précise des biomes lors des requêtes.</p>
+  <p>Les nouvelles règles utilisent des API externes pour récupérer les informations nécessaires. Si aucune donnée n&#39;est disponible, le système pourra se replier sur des zones définies dans un fichier de mock, garantissant ainsi une continuité de service, même en cas d’échec des appels API.</p>
+  <p>Ces modifications sont un pas vers une expérience utilisateur plus robuste, rendant l&#39;application plus réactive face aux différentes conditions géographiques et climatiques. Cela montre aussi que l’équipe s&#39;engage à améliorer continuellement la qualité des données que nous fournissons.</p>
+  <ul class="hl"><li>Nouveau système basé sur des règles pour classer les biomes</li><li>Utilisation d&#39;API externes pour des données en temps réel</li><li>Repli sur des données de mock en cas d&#39;absence de résultats</li></ul>
+  <p class="next"><strong>Et ensuite ?</strong> Intégrer les retours d&#39;expérience sur cette mise à jour pour ajustements.</p>
+  
+  <details><summary>1 commit(s) · +75 / −6</summary>
+    <ul><li><a href="https://github.com/KingofNil/n2i-projet/commit/8f60cbe9426a4460045d5b6e6d7cb9edcc304c54"><code>8f60cbe</code></a> [R6-10.1] Biome automatique par règles : altitude, pays et climat 2025 lus en parallèle (cache 30 jours), règles du contrat dans l&#39;ordre, repli sur les zones du mock si tout échoue <small>— Maixent59</small></li></ul>
+  </details>
+</article>
 
 <article class="news t-avancee" data-type="avancee" id="2026-12-04-03-11-integration-du-plan-de-marche-dans-l-application">
   <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-04T03:11:38.106Z">4 décembre 2026 à 04:11</time><span>branche <code>main</code></span></div>
