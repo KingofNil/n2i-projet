@@ -40,7 +40,7 @@ function origineValide(req) {
   return url.host === req.headers.host; // le site lui-même
 }
 
-function sousLaLimite(req, maintenant) {
+function sousLaLimite(req, maintenant, poids = 1) {
   if (maintenant >= prochainMenage || compteurs.size > MAX_IPS) {
     for (const [ip, c] of compteurs) if (maintenant - c.debut >= FENETRE_MS) compteurs.delete(ip);
     if (compteurs.size > MAX_IPS) compteurs.clear();
@@ -48,8 +48,8 @@ function sousLaLimite(req, maintenant) {
   }
   const ip = req.socket.remoteAddress || 'inconnue'; // pas X-Forwarded-For : falsifiable
   const c = compteurs.get(ip);
-  if (!c || maintenant - c.debut >= FENETRE_MS) { compteurs.set(ip, { debut: maintenant, n: 1 }); return 0; }
-  c.n += 1;
+  if (!c || maintenant - c.debut >= FENETRE_MS) { compteurs.set(ip, { debut: maintenant, n: poids }); return poids > LIMITE ? 60 : 0; }
+  c.n += poids;
   return c.n > LIMITE ? Math.ceil((c.debut + FENETRE_MS - maintenant) / 1000) : 0;
 }
 
@@ -66,4 +66,4 @@ function controler(req) {
   return null;
 }
 
-module.exports = { controler, jetonActif: JETON !== null };
+module.exports = { controler, compter: (req, n) => sousLaLimite(req, Date.now(), n), jetonActif: JETON !== null };

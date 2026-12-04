@@ -5,12 +5,14 @@
 const LARGEUR = 80;
 
 // Compte les caractères Unicode, pas les octets.
+// Les caractères de contrôle (ESC, retour chariot, tabulation…) deviennent une espace : pas d'injection dans le terminal.
+const propre = (texte) => String(texte ?? '').replace(/[\u0000-\u0009\u000b-\u001f\u007f-\u009f]/g, ' ');
 function len(texte) {
-  return [...String(texte ?? '')].length;
+  return [...propre(texte)].length;
 }
 
 function tronquer(texte, max) {
-  const chars = [...String(texte ?? '')];
+  const chars = [...propre(texte).replace(/\n/g, ' ')];
   if (chars.length <= max) return chars.join('');
   if (max <= 1) return chars.slice(0, Math.max(0, max)).join('');
   return chars.slice(0, max - 1).join('') + '…';
@@ -26,7 +28,7 @@ function pad(texte, largeur, align = 'gauche') {
 function couperLignes(texte, largeur = LARGEUR) {
   const w = Math.max(1, largeur);
   const out = [];
-  for (const paragraphe of String(texte ?? '').split(/\r?\n/)) {
+  for (const paragraphe of propre(texte).split(/\r?\n/)) {
     const mots = paragraphe.trim().split(/\s+/).filter(Boolean);
     if (!mots.length) { out.push(''); continue; }
     let cur = '';

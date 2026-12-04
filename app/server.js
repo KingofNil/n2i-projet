@@ -38,12 +38,14 @@ function estTerminal(req) {
 }
 
 function servirFichier(req, res, url) {
-  let p = decodeURIComponent(url.pathname);
+  let p;
+  try { p = decodeURIComponent(url.pathname); } catch { p = '\0'; }
+  if (p.includes('\0')) { res.writeHead(400).end('Adresse invalide'); return; }
   if (p.endsWith('/')) p += 'index.html';
   const fichier = path.normalize(path.join(PUBLIC, p));
-  if (!fichier.startsWith(PUBLIC)) { res.writeHead(403).end('Interdit'); return; }
+  if (!fichier.startsWith(PUBLIC + path.sep)) { res.writeHead(403).end('Interdit'); return; }
   fs.stat(fichier, (err, st) => {
-    if (!err && st.isDirectory()) { res.writeHead(301, { Location: p + '/' }).end(); return; }
+    if (!err && st.isDirectory()) { res.writeHead(301, { Location: url.pathname.replace(/^\/+/, '/') + '/' }).end(); return; }
     if (err) {
       res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
       res.end('<!doctype html><meta charset="utf-8"><title>Introuvable</title><p>Page introuvable. <a href="/">Revenir à l\'accueil</a></p>');
@@ -56,16 +58,19 @@ function servirFichier(req, res, url) {
       'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=300',
     });
     if (req.method === 'HEAD') { res.end(); return; }
-    fs.createReadStream(fichier).pipe(res);
+    fs.createReadStream(fichier).on('error', () => res.destroy()).pipe(res);
   });
 }
 
 const serveur = http.createServer(async (req, res) => {
-  const url = new URL(req.url, 'http://localhost');
+  let url;
+  try { url = new URL(req.url, 'http://localhost'); }
+  catch { res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' }).end('{"erreur":"Adresse invalide."}'); return; }
   try {
     if (url.pathname === '/mcp' || url.pathname.startsWith('/mcp/')) return await mcp(req, res, url);
     if (url.pathname.startsWith('/api/')) return await api(req, res, url);
-    if (estTerminal(req) && (req.method === 'GET' || req.method === 'HEAD')) return await curl(req, res, url);
+    // Version texte pour les terminaux ; une adresse de fichier (/sw.js, /css/charte.css) reste servie telle quelle.
+    if (estTerminal(req) && (req.method === 'GET' || req.method === 'HEAD') && path.extname(url.pathname) === '') return await curl(req, res, url);
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405).end(); return; }
     servirFichier(req, res, url);
   } catch (e) {

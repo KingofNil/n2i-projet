@@ -237,7 +237,9 @@ Réponse `201` : le plan (ci-dessous). Entrée invalide : `400 { "erreur" }`. `G
 **Ce que `POST /api/plan` met aussi à jour**, pour que l'accueil, les étapes, la carte, curl et le MCP suivent sans rien changer :
 - `GET /api/parcours` : `description`, `depart`, `arrivee` et `etapes` déduites du plan (une étape `importante` par fin de journée
   et par point d'eau, une étape `dangereuse` par danger situé), au format v1 ;
-- `GET /api/profil` : `mission` = `{ "nom": "Départ → Arrivée", "debut": date_depart, "duree_jours": nb_jours, "jour": 1 }`.
+- `GET /api/profil` : `mission` = `{ "nom": "Départ → Arrivée", "debut": date_depart, "duree_jours": nb_jours, "jour": 1 }` ;
+- `GET /api/rations` : `jours_restants_mission` = nb_jours, `prochain_ravitaillement` = la fin du trajet dans nb_jours jours,
+  et le besoin d'eau par jour = `eau.par_jour_l` (le rationnement suit le plan).
 
 ### Ce qui reste sur le téléphone
 La **fiche médicale** (groupe sanguin, allergies, traitements, contact proche) n'est **jamais** envoyée au serveur :

@@ -52,7 +52,7 @@ const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? String(Math.ro
 const parmi = (v, liste) => (liste.includes(v) ? v : '?');
 const id = (v) => (typeof v === 'string' && /^[\w-]{1,60}$/.test(v) ? v : '?');
 const unite = (v) => (typeof v === 'string' && /^[\p{L}.]{1,12}$/u.test(v) ? v : '');
-const tel = (v) => (typeof v === 'string' && /^\+?[0-9 ]{3,20}$/.test(v) ? v : '?');
+const tel = (v) => (typeof v === 'string' && /^\+?[0-9 ]{2,20}$/.test(v) ? v : '?');
 const jour = (v) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}/.test(v) ? v.slice(0, 10) : '?');
 
 // Valide des arguments contre un inputSchema simple (objet à plat : type, enum,
@@ -63,7 +63,7 @@ function valider(schema, args) {
     if (args[nom] === undefined) return `Argument « ${nom} » manquant.`;
   }
   for (const [nom, valeur] of Object.entries(args)) {
-    const p = props[nom];
+    const p = Object.hasOwn(props, nom) ? props[nom] : null;
     if (!p) {
       if (schema.additionalProperties === false) return `Argument « ${nom.slice(0, 32)} » inconnu.`;
       continue;
@@ -378,7 +378,7 @@ const LISTE = [
       const pays = s.pays && /^[A-Z]{2}$/.test(s.pays.code) ? s.pays.code : null;
       const numeros = ['general', 'police', 'ambulance', 'pompiers'].filter((k) => tel(n[k]) !== '?').map((k) => `${k} ${tel(n[k])}`);
       const lignes = [
-        pays ? `Pays : ${pays}.` : 'Aucun pays à ce point : en mer.',
+        pays ? `Pays : ${pays}.` : n.mer ? 'Aucun pays à ce point : en mer.' : 'Pays inconnu (service indisponible).',
         `Numéros d'urgence : ${numeros.join(', ') || 'general 112'}.` + (n.mer ? ' En mer : voir les données.' : ''),
         h ? `Hôpital le plus proche à ${num(h.distance_km)} km, téléphone ${h.telephone ? tel(h.telephone) : 'inconnu'}.`
           : 'Aucun hôpital à moins de 300 km.',

@@ -18,7 +18,7 @@ function erreurDemande(c) {
   if (!estPoint(c.arrivee)) return "Le point d'arrivée est invalide.";
   if (c.type !== undefined && !TYPES.includes(c.type)) return 'Le type de trajet est inconnu.';
   if (c.passages !== undefined && (!Array.isArray(c.passages) || c.passages.length > 5 || !c.passages.every(estPoint))) return 'Les passages sont invalides (5 au plus).';
-  if (c.date_depart !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(String(c.date_depart))) return 'La date de départ est invalide.';
+  if (c.date_depart !== undefined && (typeof c.date_depart !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(c.date_depart) || Number.isNaN(Date.parse(c.date_depart + 'T00:00:00Z')))) return 'La date de départ est invalide.';
   if (c.heures_par_jour !== undefined && (!estNombre(c.heures_par_jour) || c.heures_par_jour < 1 || c.heures_par_jour > 12)) return 'Les heures par jour vont de 1 à 12.';
   if (c.rythme !== undefined && !RYTHMES.includes(c.rythme)) return 'Le rythme est inconnu.';
   if (c.poids_kg !== undefined && (!estNombre(c.poids_kg) || c.poids_kg < 30 || c.poids_kg > 250)) return 'Le poids doit être entre 30 et 250 kg.';
@@ -62,11 +62,13 @@ exports.creer = async function creer(corps, ctx) {
   const fin = t.trace[t.trace.length - 1];
   const autour = [[depart.lat, depart.lon], milieu, fin].map(([lat, lon]) =>
     require('./secours').lieux({ lat, lon, type: 'eau' }, ctx).then(([, r]) => (r && Array.isArray(r.lieux) ? r.lieux : [])).catch(() => []));
-  const [altitudes, lots, m] = await Promise.all([
+  const [altitudes, lots, mBrut] = await Promise.all([
     auPlus(trajet.altitudes(t.trace, ctx), reste(), null),
     auPlus(Promise.all(autour), reste(), []),
     meteo,
   ]);
+  // La météo du mock est celle de Sossusvlei : on ne s'en sert que pour un départ dans le Namib.
+  const m = mBrut && mBrut.source === 'mock' && ctx.haversine(depart.lat, depart.lon, -24.7275, 15.342) > 300 ? null : mBrut;
   // Points d'eau sans doublon ; calculer() ne garde que ceux à moins de 2 km de la trace et calcule leur km.
   const vus = new Set();
   const points_eau = [];
@@ -91,7 +93,6 @@ exports.creer = async function creer(corps, ctx) {
   plan.id = 'plan-' + Date.now().toString(36);
   plan.cree_le = new Date().toISOString();
   const finTrajet = plusJours(plan.date_depart, plan.nb_jours - 1);
-  plan.meteo = (Date.parse(finTrajet) - Date.parse(aujourdhui)) / 86400000 < 16 ? 'prevision' : 'habituelle';
   plan.attribution = ATTRIBUTION;
 
   // Parcours (format v1) : une étape importante par fin de journée et par point d'eau, une dangereuse par danger situé.
@@ -104,7 +105,7 @@ exports.creer = async function creer(corps, ctx) {
   for (const j of plan.jours) {
     kmFait += j.km;
     const derniere = j.jour === plan.nb_jours;
-    brutes.push({ km: kmFait, nom: j.arrivee.nom, lat: j.arrivee.lat, lon: j.arrivee.lon, jour: j.jour, type: 'importante',
+    brutes.push({ km: kmFait, fin: derniere, nom: j.arrivee.nom, lat: j.arrivee.lat, lon: j.arrivee.lon, jour: j.jour, type: 'importante',
       raison: derniere ? 'Arrivée.' : `Fin du jour ${j.jour} : ${virgule(j.km)} km.`,
       consigne: derniere ? 'Prévenez le QG de votre arrivée.' : 'Installez le bivouac, buvez et mangez.' });
   }
@@ -117,8 +118,8 @@ exports.creer = async function creer(corps, ctx) {
     const [lat, lon] = position(d.km);
     brutes.push({ km: d.km, nom: d.titre, lat, lon, jour: d.jour || jourAuKm(d.km), type: 'dangereuse', raison: d.message, consigne: d.consigne });
   }
-  brutes.sort((a, b) => a.km - b.km);
-  const etapes = brutes.map(({ km, ...e }, i) => ({ id: 'e' + (i + 1), ordre: i + 1, ...e }));
+  brutes.sort((a, b) => a.km - b.km || (a.fin ? 1 : 0) - (b.fin ? 1 : 0)); // au même km, l'arrivée reste la dernière étape
+  const etapes = brutes.map(({ km, fin, ...e }, i) => ({ id: 'e' + (i + 1), ordre: i + 1, ...e }));
   const km = Math.round(plan.distance_km);
   ctx.remplacer('plan', plan);
   ctx.remplacer('parcours', {
@@ -127,7 +128,18 @@ exports.creer = async function creer(corps, ctx) {
     depart: plan.depart, arrivee: plan.arrivee, etapes,
   });
   ctx.remplacer('profil', { ...profil, mission: { nom: `${plan.depart.nom} → ${plan.arrivee.nom}`, debut: plan.date_depart, duree_jours: plan.nb_jours, jour: 1 } });
-  await Promise.all([ctx.sauver('plan'), ctx.sauver('parcours'), ctx.sauver('profil')]);
+  // Rationnement : il suit le plan (durée, ravitaillement à la fin du trajet, besoin d'eau par jour).
+  const rations = ctx.lireEtat('rations');
+  const finTrajetNom = plan.type === 'aller_simple' ? plan.arrivee.nom : plan.depart.nom;
+  ctx.remplacer('rations', {
+    ...rations,
+    jours_restants_mission: plan.nb_jours,
+    prochain_ravitaillement: { nom: finTrajetNom, dans_jours: plan.nb_jours },
+    besoins_jour: (Array.isArray(rations.besoins_jour) ? rations.besoins_jour : []).map((b) => (
+      b.article_id === 'eau' && estNombre(plan.eau.par_jour_l) && plan.eau.par_jour_l > 0
+        ? { ...b, par_jour: plan.eau.par_jour_l, pourquoi: 'Besoin calculé par votre plan.' } : b)),
+  });
+  await Promise.all([ctx.sauver('plan'), ctx.sauver('parcours'), ctx.sauver('profil'), ctx.sauver('rations')]);
   return [201, plan];
 };
 
@@ -434,7 +446,7 @@ function calculer({ demande = {}, distance_km, trace, altitudes, source, jours_m
   const objet = (nomObjet, quantite, pourquoi) => ({ nom: nomObjet, quantite, pourquoi, obligatoire: true });
   const sac = [
     objet('Eau', `${virgule(eau.portage_max_l)} L`, "Le plus long tronçon sans point d'eau."),
-    objet('Nourriture', `${virgule(nourriture.poids_total_kg)} kg`, `${kcal} kcal par jour pendant ${nbJours} jour(s).`),
+    objet('Nourriture', `${virgule(nourriture.poids_total_kg)} kg`, `${kcal} kcal par jour pendant ${nbJours} jour${nbJours > 1 ? 's' : ''}.`),
   ];
   if (chaleur || uvMax > 6) {
     const pourquoi = chaleur ? 'Ressenti au-dessus de 40 °C.' : `UV forts : indice ${Math.round(uvMax)}.`;

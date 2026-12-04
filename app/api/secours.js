@@ -153,7 +153,7 @@ async function eauNominatim(lat2, lon2, ctx) {
   const d = await ctx.externe.appel(url, { ttl_s: 21600, intervalle_ms: 1100, delai_ms: 8000 });
   return (Array.isArray(d) ? d : []).map((r, i) => ({
     id: r.osm_id ? `nom-${r.osm_id}` : `nom-${i + 1}`,
-    nom: r.name || (r.display_name ? r.display_name.split(',')[0] : '') || "Point d'eau",
+    nom: r.name || (r.display_name && r.display_name.split(',')[0].trim() ? "Point d'eau, " + r.display_name.split(',')[0].trim() : "Point d'eau"),
     type: 'robinet',
     lat: Number(r.lat),
     lon: Number(r.lon),

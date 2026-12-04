@@ -14,7 +14,7 @@ const TAILLE_MAX = 64 * 1024; // un message MCP tient largement dans 64 Ko
 
 // Registre d'outils : nom -> { name, description, inputSchema, handler(args) } (voir outils.js).
 const { OUTILS, DESCRIPTIONS, valider, pret, erreurOutil } = require('./outils');
-const { controler } = require('./securite'); // jeton, Origin, 30 appels/min (R6-04)
+const { controler, compter } = require('./securite'); // jeton, Origin, 30 appels/min (R6-04)
 
 const JSON_TYPE = { 'Content-Type': 'application/json; charset=utf-8' };
 
@@ -159,6 +159,7 @@ module.exports = async function mcp(req, res) {
 
   if (Array.isArray(msg)) {
     if (msg.length === 0) { envoyer(res, 400, erreur(null, -32600, 'Tableau de messages vide.')); return; }
+    if (msg.length > 1 && compter(req, msg.length - 1)) { envoyer(res, 429, { erreur: 'Trop d’appels. Réessayez dans une minute.' }); return; }
     const reponses = (await Promise.all(msg.map(traiter))).filter((r) => r !== undefined);
     if (reponses.length === 0) { res.writeHead(202).end(); return; }
     envoyer(res, 200, reponses);

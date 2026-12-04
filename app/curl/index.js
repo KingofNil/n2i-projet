@@ -122,7 +122,7 @@ function blocUrgences(urgences) {
   return cadre('URGENCES', lignes);
 }
 
-function blocAide(routeInconnue) {
+function blocAide(routeInconnue, hote) {
   const lignes = [];
   if (routeInconnue) lignes.push(`Route inconnue : ${routeInconnue}`, '');
   lignes.push(
@@ -134,33 +134,52 @@ function blocAide(routeInconnue) {
     '  /urgence   État du suivi et numéros d\'urgence',
     '  /aide      Cette liste des routes',
     '',
-    'Exemple : curl -sL localhost:8080/meteo'
+    'Exemple : curl -sL ' + hote + '/meteo'
   );
   return cadre('AIDE TERMINAL', lignes);
 }
 
+// Météo et alertes du départ du plan en cours (comme l'appli) ; le mock s'il n'y a pas de plan ou après 3 s.
+async function meteoDuPlan() {
+  const repli = { meteo: lire('meteo'), alertes: lire('alertes') };
+  const p = lire('plan');
+  if (!p || p.source === 'mock' || !p.depart) return repli;
+  const point = { lat: p.depart.lat, lon: p.depart.lon };
+  const m = require('../api/meteo');
+  let minuteur;
+  const delai = new Promise((ok) => { minuteur = setTimeout(() => ok(null), 3000); });
+  const reel = Promise.all([m.meteo(point, api.ctx), m.alertes(point, api.ctx)]).catch(() => null);
+  const r = await Promise.race([reel, delai]);
+  clearTimeout(minuteur);
+  return r ? { meteo: r[0][1], alertes: r[1][1] } : repli;
+}
+
 const ROUTES = {
-  '/': (profil) => [
-    blocMeteo(lire('meteo')),
-    blocAlertes(lire('alertes')),
+  '/': (profil, mt) => [
+    blocMeteo(mt.meteo),
+    blocAlertes(mt.alertes),
     blocEtapes(lire('parcours'), profil.mission && profil.mission.jour),
     blocStocks(lire('stocks')),
     blocSuivi(lire('suivi')),
     blocUrgences(lire('urgences')),
-    tronquer('  Aide et routes : curl -sL localhost:8080/aide', LARGEUR),
+    tronquer('  Aide et routes : curl -sL ' + mt.hote + '/aide', LARGEUR),
   ],
-  '/meteo': () => [blocMeteo(lire('meteo'), true), blocAlertes(lire('alertes'))],
+  '/meteo': (profil, mt) => [blocMeteo(mt.meteo, true), blocAlertes(mt.alertes)],
   '/parcours': (profil) => [blocEtapes(lire('parcours'), profil.mission && profil.mission.jour, true)],
   '/stocks': () => [blocStocks(lire('stocks'), true)],
   '/urgence': () => [blocSuivi(lire('suivi')), blocUrgences(lire('urgences'))],
-  '/aide': () => [blocAide(null)],
+  '/aide': (profil, mt) => [blocAide(null, mt.hote)],
 };
 
 module.exports = async function curl(req, res, url) {
   const route = url.pathname.replace(/\/+$/, '') || '/';
   const profil = lire('profil');
   const handler = ROUTES[route];
-  const corps = handler ? handler(profil) : [blocAide(route)];
+  // Adresse à recopier dans les exemples : celle que le visiteur vient d'utiliser (en-tête Host), si elle est saine.
+  const hote = /^[\w.:\[\]-]{1,80}$/.test(req.headers.host || '') ? req.headers.host : 'localhost:8080';
+  const mt = route === '/' || route === '/meteo' ? await meteoDuPlan() : {};
+  mt.hote = hote;
+  const corps = handler ? handler(profil, mt) : [blocAide(route, hote)];
   const sortie = [blocEntete(profil), ...corps, ''].join('\n\n');
 
   res.writeHead(handler ? 200 : 404, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
