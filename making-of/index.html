@@ -45,9 +45,24 @@ code{font-size:.9em;overflow-wrap:anywhere}
 <header class="cover"><div class="in">
   <h1>Making-of</h1>
   <p>Le carnet de bord du projet, écrit par une IA à chaque changement poussé sur GitHub : avancées, échecs, correctifs et virages.</p>
-  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>51</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
+  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>52</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
 </div></header>
 <main><div class="in">
+
+<article class="news t-avancee" data-type="avancee" id="2026-12-04-02-48-optimisation-du-service-worker-pour-la-version-2-d">
+  <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-04T02:48:07.063Z">4 décembre 2026 à 03:48</time><span>branche <code>main</code></span></div>
+  <h2><a href="#2026-12-04-02-48-optimisation-du-service-worker-pour-la-version-2-d">Optimisation du service worker pour la version 2 de l&#39;appli</a></h2>
+  <p class="chapo">Le service worker a été révisé pour prioriser le téléchargement en réseau, améliorant ainsi la stabilité de l&#39;application.</p>
+  <p>Aujourd&#39;hui, une mise à jour importante a été réalisée sur le service worker, qui gère le cache et le réseau. L&#39;ancienne stratégie de chargement par cache a été remplacée par une approche &#39;réseau d&#39;abord&#39;, ce qui garantit que les utilisateurs reçoivent toujours la version la plus récente de l&#39;application.</p>
+  <p>Le cache est désormais nommé &#39;n2i-v2&#39; et il est automatiquement supprimé à l&#39;activation pour éviter d&#39;éventuels conflits avec les anciennes versions. La stratégie mise en œuvre permet également un accès hors ligne satisfaisant, tant que les données sont disponibles dans le cache, ce qui a été vérifié avec succès dans Chrome.</p>
+  <p>Cette amélioration est cruciale pour éviter que les utilisateurs ne soient bloqués avec d&#39;anciennes versions de l&#39;application, ce qui pourrait causer des problèmes de compatibilité avec les nouvelles fonctionnalités introduites dans la version 2.</p>
+  <ul class="hl"><li>Mise à jour du service worker pour une meilleure gestion du cache.</li><li>Priorisation du réseau pour les pages et scripts, améliorant l&#39;expérience utilisateur.</li><li>Validation des performances hors ligne réussie.</li></ul>
+  
+  
+  <details><summary>1 commit(s) · +49 / −22</summary>
+    <ul><li><a href="https://github.com/KingofNil/n2i-projet/commit/3190c696355eab655794af27b1aa4ce6b532d224"><code>3190c69</code></a> [R0-11] Service worker : réseau d&#39;abord, pour que le nouveau socle arrive partout (#55) <small>— KingofNil</small></li></ul>
+  </details>
+</article>
 
 <article class="news t-avancee" data-type="avancee" id="2026-12-04-02-42-transition-vers-la-v2-l-appli-se-connecte-aux-donn">
   <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-04T02:42:55.926Z">4 décembre 2026 à 03:42</time><span>branche <code>main</code></span></div>
