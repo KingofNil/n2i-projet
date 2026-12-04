@@ -1,5 +1,47 @@
 [
   {
+    "id": "2026-12-04-03-44-lancement-de-la-v2-0-une-etape-majeure-vers-la-rea",
+    "date": "2026-12-04T03:44:07.137Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Lancement de la v2.0 : une étape majeure vers la réalité",
+    "summary": "La version 2.0 de l'application est en ligne, apportant des données réelles et de nouvelles fonctionnalités importantes.",
+    "body": [
+      "Aujourd'hui, le projet a franchi une étape cruciale avec le déploiement de la v2.0. Cette mise à jour inclut des données réelles provenant de sources variées et introduit une série de nouvelles fonctionnalités, telles que l'inscription en trois étapes et un plan de marche interactif.",
+      "Parmi les ajouts, on trouve la météo réelle, l'itinéraire à pied basé sur Valhalla, ainsi qu'une fiche médicale conservée localement. Bien que des éléments comme le HTTPS et le mode démo ne soient pas encore intégrés dans la branche principale, l'équipe a réussi à corriger plusieurs défauts hérités de la version précédente.",
+      "Le README et le CHANGELOG ont été mis à jour pour refleter ces changements, sans oublier l'organisation du projet qui avance sans accrocs."
+    ],
+    "highlights": [
+      "Mise à jour vers la v2.0 avec des données réelles.",
+      "Introduction de fonctionnalités clés comme le plan de marche.",
+      "Correction de plusieurs défauts de la version précédente."
+    ],
+    "next": "Finaliser l'intégration du HTTPS et publier l'application en ligne.",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 7,
+      "insertions": 142,
+      "deletions": 43
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "aedb859b80d7cd83ea473cdb8b11cc115e1a860b",
+        "short": "aedb859",
+        "subject": "[R1-13.2] CHANGELOG : entrée v2.0 (ajouté, modifié, corrigé) d'après les commits [R…] de la v2 dans main",
+        "author": "Timothé Desprez",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/aedb859b80d7cd83ea473cdb8b11cc115e1a860b"
+      },
+      {
+        "sha": "81465b180fb123fe5683226e964e476582617f6f",
+        "short": "81465b1",
+        "subject": "[R1-13.1] README et rendus v2 : barre du bas, écran /plan/, parcours v2 (inscription en 3 étapes, plan réel, mode démo, SOS), plus aucun TODO",
+        "author": "Timothé Desprez",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/81465b180fb123fe5683226e964e476582617f6f"
+      }
+    ]
+  },
+  {
     "id": "2026-12-04-03-35-ajout-d-informations-sur-les-sources-de-donnees-et",
     "date": "2026-12-04T03:35:36.127Z",
     "branch": "main",
