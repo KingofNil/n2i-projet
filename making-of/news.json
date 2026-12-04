@@ -1,5 +1,49 @@
 [
   {
+    "id": "2026-12-04-04-50-mise-a-jour-de-l-api-acces-a-openstreetmap-pour-le",
+    "date": "2026-12-04T04:50:48.237Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Mise à jour de l'API : accès à OpenStreetMap pour les tuiles",
+    "summary": "Nous avons introduit une nouvelle route /api/tuile pour récupérer les tuiles OpenStreetMap à travers notre serveur.",
+    "body": [
+      "Cette mise à jour permet d'accéder aux tuiles OpenStreetMap directement via notre API. Au lieu de faire appel à OpenStreetMap depuis le navigateur, toutes les requêtes passeront par notre serveur, ce qui améliore la gestion du cache.",
+      "Le cache est configuré pour stocker jusqu'à 200 tuiles, et leur validité est de 7 jours. Cela garantit que les utilisateurs reçoivent rapidement les données sans solliciter OpenStreetMap à chaque fois, ce qui améliore l'efficacité et respecte les règles d'usage du service externe.",
+      "Cependant, le workflow de contrôle des fichiers a échoué en lien avec cette modification. Nous devrons régler ce problème pour garantir que toutes les dépendances sont correctement gérées et ne causent pas de conflits."
+    ],
+    "highlights": [
+      "Introduction de la route /api/tuile pour récupérer des tuiles OSM.",
+      "Amélioration de la gestion du cache avec une expiration de 7 jours.",
+      "Échec du workflow de contrôle des fichiers à résoudre."
+    ],
+    "next": "Vérifier et corriger le workflow de contrôle des fichiers pour éviter des problèmes futurs.",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 3,
+      "insertions": 47,
+      "deletions": 14
+    },
+    "failedRuns": [
+      {
+        "name": "Contrôle des fichiers propriétaires",
+        "branch": "maixent/R6-08-tuiles",
+        "commit": "8267039",
+        "title": "[R6-08] Route /api/tuile : vraie carte OpenStreetMap via le serveur",
+        "url": "https://github.com/KingofNil/n2i-projet/actions/runs/47269463516",
+        "date": "2026-12-04T04:50:17Z"
+      }
+    ],
+    "commits": [
+      {
+        "sha": "8267039248bf4f0ac4fa63604c89d26cb27bbf86",
+        "short": "8267039",
+        "subject": "[R6-08.5] Route /api/tuile : fond OpenStreetMap passé par le serveur (cache à part de 200 tuiles, 7 jours), contrat à jour ; fichiers gelés modifiés par Maixent en l'absence de R1 (issue #78)",
+        "author": "Maixent59",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/8267039248bf4f0ac4fa63604c89d26cb27bbf86"
+      }
+    ]
+  },
+  {
     "id": "2026-12-04-04-46-ajout-d-itineraires-longs-exploration-repensee",
     "date": "2026-12-04T04:46:50.531Z",
     "branch": "main",
