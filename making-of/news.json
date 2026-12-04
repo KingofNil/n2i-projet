@@ -1,5 +1,40 @@
 [
   {
+    "id": "2026-12-04-02-42-transition-vers-la-v2-l-appli-se-connecte-aux-donn",
+    "date": "2026-12-04T02:42:55.926Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Transition vers la v2 : l'appli se connecte aux données réelles",
+    "summary": "Le commit d'aujourd'hui marque le passage à la v2 de l'application, avec des modules API adaptés aux données réelles et une meilleure organisation pour l'équipe.",
+    "body": [
+      "L'équipe fait un grand pas en avant avec la version 2.0, qui intègre des modules d'API par domaine et commence à travailler avec des données réelles. Ce nouveau design permet de mieux répartir les tâches entre les membres de l'équipe, garantissant des responsabilités claires sans dépendances étroites.",
+      "Le commit inclut de nouvelles fonctionnalités comme un bouton SOS, divers modules gérant la météo, le trajet, et des alertes de secours, en plus d'une barre de navigation améliorée. Les tâches ont été définies, et la matrice des prompts a été enrichie pour guider chaque développeur dans son rôle.",
+      "Bien que cette réorganisation soit prometteuse, la stabilité doit encore être confirmée avec des tests. L'application est en mode démo pour assurer que tout fonctionne conformément aux spécifications, avant un déploiement vers un public plus large."
+    ],
+    "highlights": [
+      "Modules API structurés pour une utilisation parallèle",
+      "Introduction des données réelles dans l'application",
+      "Nouvelles fonctionnalités et navigation améliorée"
+    ],
+    "next": "Préparation des tests de performance et validation des nouvelles APIs",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 20,
+      "insertions": 2158,
+      "deletions": 158
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "f3eab1e125d65bf58745681222b32629840ea926",
+        "short": "f3eab1e",
+        "subject": "[R0-11] Fondations v2 : contrat, modules d'API par domaine, position et mode démo, barre du bas, bouton SOS, 20 tâches réparties à 5 (#54)",
+        "author": "KingofNil",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/f3eab1e125d65bf58745681222b32629840ea926"
+      }
+    ]
+  },
+  {
     "id": "2026-12-04-01-10-formulaire-de-description-du-parcours-ajoute",
     "date": "2026-12-04T01:10:39.193Z",
     "branch": "main",
