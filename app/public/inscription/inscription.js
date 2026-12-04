@@ -3,6 +3,8 @@
 // 3 Votre trajet (le formulaire arrive avec la tâche R2-10).
 // Les valeurs saisies restent dans l'objet profil ; « Terminer » les envoie à POST /api/profil.
 // Le biome ne se choisit plus ici : on envoie N2I.biome() (R2-10 le trouvera d'après le départ).
+// Fiche médicale (étape 2, facultative) : champs data-medical sans name, donc jamais envoyés au serveur.
+// Elle est gardée seulement sur le téléphone, dans localStorage n2i.medical, une fois l'inscription finie.
 // Le mot de passe reste en mémoire seulement : jamais dans localStorage ni dans les logs.
 // Les textes passent par textContent ; N2I.esc() si un jour on passe par innerHTML.
 'use strict';
@@ -80,7 +82,9 @@
     nom: function (v) { return v ? '' : 'Votre nom manque. Écrivez-le ici.'; },
     age: entre(16, 99, 'Âge entre 16 et 99 ans.'),
     poids_kg: entre(30, 250, 'Poids entre 30 et 250 kg.'),
-    taille_cm: entre(100, 230, 'Taille entre 100 et 230 cm.')
+    taille_cm: entre(100, 230, 'Taille entre 100 et 230 cm.'),
+    // Fiche médicale : tout est facultatif ; le téléphone du contact, s'il est rempli, suit la règle du téléphone.
+    contact_tel: function (v) { return v ? REGLES.telephone(v) : ''; }
   };
 
   // Le mot de passe est pris tel quel ; les autres champs sans espaces autour.
@@ -112,12 +116,12 @@
     champ.focus();
   }
 
-  // Vérifie les champs de l'étape affichée ; s'arrête au premier fautif.
+  // Vérifie les champs de l'étape affichée (fiche médicale comprise) ; s'arrête au premier fautif.
   function valider() {
     cacherErreurs();
-    var champs = sections[etape - 1].querySelectorAll('[name]');
+    var champs = sections[etape - 1].querySelectorAll('[name], [data-medical]');
     for (var i = 0; i < champs.length; i++) {
-      var regle = REGLES[champs[i].name];
+      var regle = REGLES[champs[i].name || champs[i].getAttribute('data-medical')];
       var message = regle ? regle(valeur(champs[i])) : '';
       if (message) {
         montrerErreurChamp(champs[i], message);
@@ -131,6 +135,14 @@
   function memoriser() {
     var champs = sections[etape - 1].querySelectorAll('[name]');
     for (var i = 0; i < champs.length; i++) profil[champs[i].name] = valeur(champs[i]);
+  }
+
+  // Fiche médicale : seulement sur le téléphone, jamais dans le corps de POST /api/profil.
+  function garderFicheMedicale() {
+    var fiche = {};
+    var champs = form.querySelectorAll('[data-medical]');
+    for (var i = 0; i < champs.length; i++) fiche[champs[i].getAttribute('data-medical')] = champs[i].value.trim();
+    try { localStorage.setItem('n2i.medical', JSON.stringify(fiche)); } catch (e) { /* stockage plein ou interdit */ }
   }
 
   function montrerErreur(message) {
@@ -156,6 +168,7 @@
     N2I.api('/api/profil', { body: corps }).then(function (reponse) {
       delete reponse.mot_de_passe; // par sécurité : la réponse ne doit jamais l'avoir
       N2I.setProfil(reponse);
+      garderFicheMedicale();
       delete profil.mot_de_passe;
       mdp.value = '';
       location.href = '/accueil/';

@@ -69,6 +69,46 @@
         <label for="taille_cm">Taille (cm)</label>
         <input id="taille_cm" name="taille_cm" type="number" inputmode="numeric" min="100" max="230" step="1" autocomplete="off" required>
       </div>
+      <details class="carte pourquoi">
+        <summary>Pourquoi on vous le demande</summary>
+        <p>Votre poids sert à calculer l'eau et la nourriture. Votre âge et votre taille servent à doser l'effort. Rien n'est vendu ni partagé.</p>
+      </details>
+      <!-- Fiche médicale : champs sans attribut name, donc jamais dans POST /api/profil.
+           inscription.js la garde dans localStorage n2i.medical à la fin de l'inscription. -->
+      <div class="carte fiche-medicale" role="group" aria-labelledby="titre-medical" aria-describedby="medical-aide">
+        <h3 id="titre-medical">Fiche médicale (facultatif)</h3>
+        <p class="aide" id="medical-aide">Cette fiche reste sur votre téléphone. Elle s'affiche en cas d'urgence.</p>
+        <div class="champ">
+          <label for="groupe">Groupe sanguin</label>
+          <select id="groupe" data-medical="groupe">
+            <option value="A+">A+</option>
+            <option value="A-">A−</option>
+            <option value="B+">B+</option>
+            <option value="B-">B−</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB−</option>
+            <option value="O+">O+</option>
+            <option value="O-">O−</option>
+            <option value="" selected>Je ne sais pas</option>
+          </select>
+        </div>
+        <div class="champ">
+          <label for="allergies">Allergies</label>
+          <textarea id="allergies" data-medical="allergies" maxlength="200" autocomplete="off"></textarea>
+        </div>
+        <div class="champ">
+          <label for="traitements">Traitements</label>
+          <textarea id="traitements" data-medical="traitements" maxlength="200" autocomplete="off"></textarea>
+        </div>
+        <div class="champ">
+          <label for="contact_nom">Contact proche : nom</label>
+          <input id="contact_nom" data-medical="contact_nom" type="text" autocomplete="off">
+        </div>
+        <div class="champ">
+          <label for="contact_tel">Contact proche : téléphone</label>
+          <input id="contact_tel" data-medical="contact_tel" type="tel" inputmode="tel" autocomplete="off">
+        </div>
+      </div>
     </section>
     <section class="etape" data-etape="3" aria-labelledby="titre-3" hidden>
       <h2 id="titre-3" tabindex="-1">Votre trajet</h2>
