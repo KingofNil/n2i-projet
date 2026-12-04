@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-04** · Avancée · [Déploiement réussi : l'appli est en ligne sur le bon port](news/2026-12-04-06-24-deploiement-reussi-l-appli-est-en-ligne-sur-le-bon.md)
 - **2026-12-04** · Avancée · [Mesures d'accessibilité : tous les écrans à 100 / 100](news/2026-12-04-06-22-mesures-d-accessibilite-tous-les-ecrans-a-100-100.md)
 - **2026-12-04** · Avancée · [MCP en ligne sans jeton : un pas vers la simplicité !](news/2026-12-04-06-20-mcp-en-ligne-sans-jeton-un-pas-vers-la-simplicite.md)
 - **2026-12-04** · Avancée · [Modifications majeures sur le protocole MCP et affichage des données](news/2026-12-04-06-18-modifications-majeures-sur-le-protocole-mcp-et-aff.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-04** · Avancée · [Améliorations des alertes SOS et service hors connexion](news/2026-12-04-05-27-ameliorations-des-alertes-sos-et-service-hors-conn.md)
 - **2026-12-04** · Avancée · [Un fond OpenStreetMap pour une navigation améliorée](news/2026-12-04-04-53-un-fond-openstreetmap-pour-une-navigation-ameliore.md)
 - **2026-12-04** · Avancée · [Mise à jour de l'API : accès à OpenStreetMap pour les tuiles](news/2026-12-04-04-50-mise-a-jour-de-l-api-acces-a-openstreetmap-pour-le.md)
-- **2026-12-04** · Avancée · [Ajout d'itinéraires longs : exploration repensée](news/2026-12-04-04-46-ajout-d-itineraires-longs-exploration-repensee.md)
 <!-- NEWS:END -->
