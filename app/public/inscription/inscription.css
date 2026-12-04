@@ -9,7 +9,7 @@
 .actions { display: grid; gap: var(--e3); align-self: end; }
 [hidden] { display: none !important; }
 
-/* Étape 4 : champ mot de passe + bouton Afficher côte à côte, puis les 4 règles. */
+/* Étape 1 : champ mot de passe + bouton Afficher côte à côte, puis les 4 règles. */
 .mdp-ligne { display: grid; grid-template-columns: 1fr auto; gap: var(--e2); }
 .mdp-ligne input { min-width: 0; }
 .mdp-ligne .bouton-2 { width: auto; min-height: 48px; }
@@ -17,6 +17,9 @@
 .mdp-icone { width: 24px; text-align: center; font-weight: 700; flex: none; }
 .mdp-regles .ok strong { font-weight: 400; }
 
-/* Alerte de validation : icône + mot « Erreur » + phrase. */
+/* Erreurs : icône + mot « Erreur » + phrase, sous le champ fautif (ou au-dessus des boutons pour l'envoi).
+   Le filet du champ fautif passe en Alerte : un repère en plus, jamais le seul. */
+.champ input[aria-invalid="true"] { border-color: var(--alerte); }
+.champ > .alerte { margin-top: var(--e2); } /* l'anneau de focus (4 px + 3 px) ne mord pas sur l'alerte */
 .alerte p { margin: 0; }
 .alerte-icone { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

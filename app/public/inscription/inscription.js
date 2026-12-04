@@ -1,12 +1,14 @@
-// Écran « Inscription » : stepper en 5 étapes. propriétaire : Jules, rôle R2
-// Étapes : 1 Vous joindre, 2 Qui êtes-vous ?, 3 Votre corps, 4 Mot de passe, 5 Biome.
+// Écran « Inscription » : stepper en 3 étapes. propriétaire : Jules, rôle R2
+// Étapes : 1 Votre compte (mail, téléphone, mot de passe), 2 Votre profil (prénom, nom, âge, poids, taille),
+// 3 Votre trajet (le formulaire arrive avec la tâche R2-10).
 // Les valeurs saisies restent dans l'objet profil ; « Terminer » les envoie à POST /api/profil.
+// Le biome ne se choisit plus ici : on envoie N2I.biome() (R2-10 le trouvera d'après le départ).
 // Le mot de passe reste en mémoire seulement : jamais dans localStorage ni dans les logs.
-// Toujours N2I.esc() avant d'insérer du texte dans innerHTML.
+// Les textes passent par textContent ; N2I.esc() si un jour on passe par innerHTML.
 'use strict';
 
 (function () {
-  var TOTAL = 5;
+  var TOTAL = 3;
   var profil = {};
   var etape = 1;
 
@@ -15,10 +17,10 @@
   var progression = document.getElementById('progression');
   var continuer = document.getElementById('continuer');
   var retour = document.getElementById('retour');
-  var erreur = document.getElementById('erreur');
+  var erreur = document.getElementById('erreur');                // erreur d'envoi, au-dessus des boutons
   var erreurTexte = document.getElementById('erreur-texte');
-  var ETAPE_MDP = 4;
-  var biomesAffiches = false;
+  var erreurChamp = document.getElementById('erreur-champ');     // erreur de saisie, sous le champ fautif
+  var erreurChampTexte = document.getElementById('erreur-champ-texte');
   var mdp = document.getElementById('mot_de_passe');
   var mdpVoir = document.getElementById('mdp-voir');
   var mdpLignes = document.querySelectorAll('#mdp-regles li');
@@ -30,19 +32,22 @@
     chiffre: function (v) { return /\d/.test(v); },
     special: function (v) { return /[^\p{L}\p{N}\s]/u.test(v); }
   };
+  // Message sous le champ pour la première règle qui manque.
+  var MANQUE_MDP = {
+    longueur: 'Mot de passe trop court. Mettez 8 caractères au moins.',
+    majuscule: 'Il manque une majuscule. Ajoutez-en une.',
+    chiffre: 'Il manque un chiffre. Ajoutez-en un.',
+    special: 'Il manque un caractère spécial, comme # ou @. Ajoutez-en un.'
+  };
 
-  // Met à jour chaque règle (icône + mot) ; renvoie true si toutes sont OK.
+  // Met à jour chaque règle en direct (icône + mot).
   function verifierMdp() {
-    var tout = true;
     for (var i = 0; i < mdpLignes.length; i++) {
       var ok = REGLES_MDP[mdpLignes[i].getAttribute('data-regle')](mdp.value);
       mdpLignes[i].classList.toggle('ok', ok);
       mdpLignes[i].querySelector('.mdp-icone').textContent = ok ? '✓' : '✗';
       mdpLignes[i].querySelector('strong').textContent = ok ? 'OK' : 'Manque';
-      if (!ok) tout = false;
     }
-    if (etape === ETAPE_MDP) continuer.disabled = !tout;
-    return tout;
   }
 
   mdp.addEventListener('input', verifierMdp);
@@ -53,7 +58,7 @@
     mdpVoir.setAttribute('aria-pressed', String(cache));
   });
 
-  // Règles par champ : renvoie un message (10 mots max.) si la valeur est fausse.
+  // Règles par champ : renvoie un message (10 mots max. par phrase) si la valeur est fausse.
   function entre(min, max, message) {
     return function (v) {
       var n = Number(v);
@@ -66,35 +71,56 @@
       if (!/^[+\d\s]+$/.test(v)) return 'Numéro invalide. Gardez chiffres, espaces et +.';
       return v.replace(/\D/g, '').length >= 10 ? '' : "Numéro trop court. Ajoutez l'indicatif.";
     },
-    nom: function (v) { return v ? '' : 'Votre nom manque. Écrivez-le ici.'; },
+    mot_de_passe: function (v) {
+      if (!v) return 'Votre mot de passe manque. Choisissez-en un.';
+      for (var cle in REGLES_MDP) if (!REGLES_MDP[cle](v)) return MANQUE_MDP[cle];
+      return '';
+    },
     prenom: function (v) { return v ? '' : 'Votre prénom manque. Écrivez-le ici.'; },
+    nom: function (v) { return v ? '' : 'Votre nom manque. Écrivez-le ici.'; },
     age: entre(16, 99, 'Âge entre 16 et 99 ans.'),
     poids_kg: entre(30, 250, 'Poids entre 30 et 250 kg.'),
     taille_cm: entre(100, 230, 'Taille entre 100 et 230 cm.')
   };
 
-  function cacherErreur() {
+  // Le mot de passe est pris tel quel ; les autres champs sans espaces autour.
+  function valeur(champ) {
+    return champ.name === 'mot_de_passe' ? champ.value : champ.value.trim();
+  }
+
+  function cacherErreurs() {
     erreur.hidden = true;
+    erreurChamp.hidden = true;
     var fautifs = form.querySelectorAll('[aria-invalid="true"]');
     for (var i = 0; i < fautifs.length; i++) {
       fautifs[i].removeAttribute('aria-invalid');
-      fautifs[i].removeAttribute('aria-describedby');
+      // On retire le lien vers l'erreur, mais on garde l'aide (les règles du mot de passe).
+      var aide = (fautifs[i].getAttribute('aria-describedby') || '').replace('erreur-champ', '').trim();
+      if (aide) fautifs[i].setAttribute('aria-describedby', aide);
+      else fautifs[i].removeAttribute('aria-describedby');
     }
+  }
+
+  // Affiche le message juste sous le champ fautif, et y met le focus.
+  function montrerErreurChamp(champ, message) {
+    champ.closest('.champ').appendChild(erreurChamp);
+    erreurChampTexte.textContent = message; // textContent : jamais d'injection HTML
+    erreurChamp.hidden = false;
+    champ.setAttribute('aria-invalid', 'true');
+    var aide = champ.getAttribute('aria-describedby');
+    champ.setAttribute('aria-describedby', aide ? 'erreur-champ ' + aide : 'erreur-champ');
+    champ.focus();
   }
 
   // Vérifie les champs de l'étape affichée ; s'arrête au premier fautif.
   function valider() {
-    cacherErreur();
+    cacherErreurs();
     var champs = sections[etape - 1].querySelectorAll('[name]');
     for (var i = 0; i < champs.length; i++) {
       var regle = REGLES[champs[i].name];
-      var message = regle ? regle(champs[i].value.trim()) : '';
+      var message = regle ? regle(valeur(champs[i])) : '';
       if (message) {
-        erreurTexte.textContent = message;
-        erreur.hidden = false;
-        champs[i].setAttribute('aria-invalid', 'true');
-        champs[i].setAttribute('aria-describedby', 'erreur');
-        champs[i].focus();
+        montrerErreurChamp(champs[i], message);
         return false;
       }
     }
@@ -104,7 +130,7 @@
   // Garde dans profil les champs nommés de l'étape affichée.
   function memoriser() {
     var champs = sections[etape - 1].querySelectorAll('[name]');
-    for (var i = 0; i < champs.length; i++) profil[champs[i].name] = champs[i].name === 'mot_de_passe' ? champs[i].value : champs[i].value.trim();
+    for (var i = 0; i < champs.length; i++) profil[champs[i].name] = valeur(champs[i]);
   }
 
   function montrerErreur(message) {
@@ -120,9 +146,9 @@
     corps.age = Number(profil.age);
     corps.poids_kg = Number(profil.poids_kg);
     corps.taille_cm = Number(profil.taille_cm);
-    corps.biome = profil.biome || N2I.biome();
+    corps.biome = N2I.biome(); // plus de choix à la main : le biome suivra le lieu de départ (R2-10)
 
-    cacherErreur();
+    cacherErreurs();
     continuer.disabled = true;
     retour.disabled = true;
     continuer.textContent = 'Envoi en cours…';
@@ -147,31 +173,23 @@
     progression.textContent = 'Étape ' + n + ' sur ' + TOTAL;
     retour.hidden = (n === 1);
     continuer.textContent = n === TOTAL ? 'Terminer' : 'Continuer';
-    continuer.disabled = false;
-    if (n === ETAPE_MDP) verifierMdp(); // désactivé tant qu'une règle manque
-    if (n === TOTAL && !biomesAffiches) {
-      // Étape 5 « Votre terrain » : sélecteur partagé (/reglages/biomes.js).
-      biomesAffiches = true;
-      profil.biome = profil.biome || N2I.biome();
-      afficherBiomes(document.getElementById('biomes'), function (id) { profil.biome = id; });
-    }
     if (focus) sections[n - 1].querySelector('h2').focus();
   }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     memoriser();
-    if (!valider()) return; // « Continuer » ne passe pas
-    if (etape === ETAPE_MDP && !verifierMdp()) return;
+    if (!valider()) return; // « Continuer » ne passe pas : le message est sous le champ
     if (etape < TOTAL) afficher(etape + 1, true);
     else envoyer();
   });
 
   retour.addEventListener('click', function () {
     memoriser(); // Retour n'efface rien
-    cacherErreur();
+    cacherErreurs();
     if (etape > 1) afficher(etape - 1, true);
   });
 
   afficher(1, false);
+  verifierMdp(); // un mot de passe déjà rempli par le navigateur
 })();
