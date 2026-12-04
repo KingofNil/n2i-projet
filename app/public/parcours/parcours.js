@@ -11,6 +11,8 @@
 
   var toutesEtapes = [];
   var filtreActif = 'toutes';
+  var ETAPES_AFFICHEES = 30; // un très long parcours s'affiche par tranches
+  var limite = ETAPES_AFFICHEES;
 
   function pastille(type) {
     var danger = type === 'dangereuse';
@@ -66,7 +68,14 @@
       $('liste-etapes').innerHTML = '<p class="carte">Aucune étape dans ce filtre. Affichez toutes les étapes.</p>';
       return;
     }
-    $('liste-etapes').innerHTML = '<ol class="frise">' + visibles.map(uneEtape).join('') + '</ol>';
+    var montrees = visibles.slice(0, limite);
+    var reste = visibles.length - montrees.length;
+    var n = Math.min(reste, ETAPES_AFFICHEES);
+    $('liste-etapes').innerHTML = '<ol class="frise">' + montrees.map(uneEtape).join('') + '</ol>' +
+      (reste > 0
+        ? '<p class="aide">Étapes 1 à ' + montrees.length + ' sur ' + visibles.length + '.</p>' +
+          '<button type="button" class="bouton-2" id="etapes-suite">Afficher ' + n + (n > 1 ? ' étapes' : ' étape') + ' de plus</button>'
+        : '');
   }
 
   function afficher(data) {
@@ -84,6 +93,7 @@
 
     toutesEtapes = ((data && data.etapes) || []).slice().sort(function (a, b) { return (a.ordre || 0) - (b.ordre || 0); });
     $('filtres').hidden = !toutesEtapes.length;
+    limite = ETAPES_AFFICHEES;
     rendre();
   }
 
@@ -133,7 +143,19 @@
     var btn = ev.target.closest('[data-filtre]');
     if (!btn) return;
     filtreActif = btn.getAttribute('data-filtre');
+    limite = ETAPES_AFFICHEES;
     rendre();
+  });
+
+  // « Afficher N étapes de plus » : la première étape ajoutée prend le focus, sans faire sauter la page.
+  $('liste-etapes').addEventListener('click', function (ev) {
+    if (!ev.target.closest('#etapes-suite')) return;
+    var avant = limite;
+    limite += ETAPES_AFFICHEES;
+    rendre();
+    var etapes = $('liste-etapes').querySelectorAll('.frise > li');
+    var titre = etapes[avant] && etapes[avant].querySelector('h3');
+    if (titre) { titre.setAttribute('tabindex', '-1'); titre.focus({ preventScroll: true }); }
   });
 
   N2I.api('/api/parcours').then(afficher).catch(erreur);
