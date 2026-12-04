@@ -6,8 +6,19 @@ La v2 passe l'appli aux **données réelles, partout dans le monde**. Lancée à
 Seul notre serveur appelle les services extérieurs (`app/api/externe.js`), avec cache et délai.
 Sans réseau, chaque route se replie sur les données d'exemple et renvoie `"source": "mock"`.
 
-Pas encore dans `main` à l'écriture : le HTTPS (R0-12), le mode démo dans les Réglages (R2-11),
-la carte v2 (R3-10) et le hors connexion v2 (R3-11). L'appli n'est pas encore publiée en ligne.
+Depuis, sont entrés dans `main` : le mode démo dans les Réglages (R2-11), la carte v2 avec fond OpenStreetMap (R3-10),
+le hors connexion v2 (R3-11) et l'écran du QG (B-01). Pas encore dans `main` : le HTTPS (R0-12).
+
+### Corrigé au contrôle final (05:00 – 06:30)
+
+- **Serveur** : deux adresses piégées (`GET //`) arrêtaient le process. Elles répondent 400.
+- **SOS** : sur réseau lent, l'appui de 2 s n'envoyait aucune alerte. Corrigé.
+- **Plan** : le rationnement suit le plan ; l'arrivée reste la dernière étape.
+- **curl** : météo du plan en cours, adresse réelle dans les exemples.
+- **MCP** : `secours_du_point` donne le 15, le 17 et le 18 ; un lot d'appels compte dans la limite.
+- **API** : 413 au-delà de 64 Ko, date de plan impossible refusée, suivi mis à jour après un test.
+- **Écrans** : titre `h1` sur l'accueil, alertes météo répétées regroupées, repère `<main>` sur l'inscription.
+- **Hors connexion** : le check du matin est en cache (cache `n2i-v4`).
 
 ### Ajouté
 

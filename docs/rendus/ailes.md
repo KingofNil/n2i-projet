@@ -34,11 +34,15 @@ Côté serveur, le process Node pèse 18,9 Mo après 100 requêtes (rapport Gree
 - **Pas de polling agressif.** La position part une fois par minute.
 - **Code sobre vérifié par IA.** Notre skill GreenSkill a traqué les gaspillages (voir `greenskill.md`).
 
-- **Carte sans tuiles.** L'écran Carte dessine le parcours en SVG : aucune tuile d'image n'est chargée.
-- **Service worker.** `sw.js` garde les pages et les dernières réponses de l'API (cache `n2i-v2`).
+- **Carte légère.** L'écran Carte dessine le parcours en SVG. Le fond OpenStreetMap passe par notre serveur, qui garde 200 tuiles au plus.
+- **Service worker.** `sw.js` garde les pages et les dernières réponses de l'API (cache `n2i-v4`).
   Pour l'API : réseau d'abord, cache si le réseau ne répond pas dans les 3 s.
 
 Carte et service worker ont été construits après la mesure de 00:35 : ils n'y figurent pas.
+
+**Mesure de contrôle de la v2, vers 05:00.** 15 écrans, service worker actif, vrai Chrome 158, navigateur neuf à chaque écran.
+Processus de l'onglet : 33,4 à 40,5 Mo (maximum sur Mon parcours). Tas JavaScript : 1,0 à 1,2 Mo. Aucune erreur JavaScript.
+Cette mesure date d'avant le fond de carte OpenStreetMap (ajouté vers 06:00) : la Carte avec ses tuiles n'a pas été remesurée.
 
 ### En v2 : cache et replis
 
