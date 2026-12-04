@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-04** · Avancée · [Intégration du plan de marche dans l'application](news/2026-12-04-03-11-integration-du-plan-de-marche-dans-l-application.md)
 - **2026-12-04** · Avancée · [Amélioration du système de secours avec numéros d'urgence et hôpitaux](news/2026-12-04-03-10-amelioration-du-systeme-de-secours-avec-numeros-d-.md)
 - **2026-12-04** · Avancée · [Des ondulations graphiques pour chaque biome](news/2026-12-04-03-07-des-ondulations-graphiques-pour-chaque-biome.md)
 - **2026-12-04** · Avancée · [Neuf ajouts pour l'écran ‘Votre plan’ avec tri et indications](news/2026-12-04-03-06-neuf-ajouts-pour-l-ecran-votre-plan-avec-tri-et-in.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-04** · Avancée · [Nouveau filtre pour les étapes de parcours](news/2026-12-04-00-27-nouveau-filtre-pour-les-etapes-de-parcours.md)
 - **2026-12-03** · Avancée · [Ajout d'une alerte pour les stocks bas](news/2026-12-03-23-49-ajout-d-une-alerte-pour-les-stocks-bas.md)
 - **2026-12-03** · Avancée · [Documentation enrichie pour le défi 'curl-moi ça'](news/2026-12-03-23-45-documentation-enrichie-pour-le-defi-curl-moi-ca.md)
-- **2026-12-03** · Avancée · [Déploiement automatisé : une nouvelle ère pour notre appli](news/2026-12-03-23-42-deploiement-automatise-une-nouvelle-ere-pour-notre.md)
 <!-- NEWS:END -->

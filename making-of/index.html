@@ -45,9 +45,24 @@ code{font-size:.9em;overflow-wrap:anywhere}
 <header class="cover"><div class="in">
   <h1>Making-of</h1>
   <p>Le carnet de bord du projet, écrit par une IA à chaque changement poussé sur GitHub : avancées, échecs, correctifs et virages.</p>
-  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>57</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
+  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>58</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
 </div></header>
 <main><div class="in">
+
+<article class="news t-avancee" data-type="avancee" id="2026-12-04-03-11-integration-du-plan-de-marche-dans-l-application">
+  <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-04T03:11:38.106Z">4 décembre 2026 à 04:11</time><span>branche <code>main</code></span></div>
+  <h2><a href="#2026-12-04-03-11-integration-du-plan-de-marche-dans-l-application">Intégration du plan de marche dans l&#39;application</a></h2>
+  <p class="chapo">Le système de calcul de plan a été complètement révisé pour améliorer l&#39;expérience utilisateur lors de la planification d&#39;itinéraires.</p>
+  <p>Dans le dernier commit, une refonte importante du calcul de plan a été effectuée. Désormais, l&#39;application peut générer un plan de marche complet, comprenant itinéraire, altitudes, météo au départ, et points d&#39;eau en moins de 25 secondes. Cela est crucial car cela améliore la réactivité de l&#39;application et fournit à l&#39;utilisateur toutes les informations nécessaires en un minimum de temps.</p>
+  <p>Les ajouts principaux d&#39;aujourd&#39;hui incluent la mise en parallèle des requêtes pour la météo et le calcul des altitudes ainsi que des points d&#39;eau, permettant une meilleure optimisation des temps de chargement. Le tout est désormais intégré dans une seule fonction pour réduire la complexité du code.</p>
+  <p>Cette mise à jour fait suite aux précédentes améliorations de l&#39;interface utilisateur et des fonctionnalités, consolidant ainsi notre objectif d&#39;offrir une application efficace et conviviale aux utilisateurs qui planifient des activités en extérieur.</p>
+  <ul class="hl"><li>Calcul de plan de marche intégré avec divers paramètres.</li><li>Temps de réponse optimisé sous 25 secondes.</li><li>Mise à jour des fonctionnalités déjà présentes pour améliorer l&#39;expérience utilisateur.</li></ul>
+  
+  
+  <details><summary>2 commit(s) · +444 / −15</summary>
+    <ul><li><a href="https://github.com/KingofNil/n2i-projet/commit/a307f17d1a30ce9ad3ad62372f91ffd55c36f42b"><code>a307f17</code></a> [R6-09.2] Plan réel branché sur toute l&#39;appli : POST /api/plan assemble itinéraire, altitudes, météo et points d&#39;eau (moins de 25 s même si tout est lent), puis met à jour parcours et mission du profil <small>— Maixent59</small></li><li><a href="https://github.com/KingofNil/n2i-projet/commit/95505e0902b3f2905c048a690bb82d33fc70166f"><code>95505e0</code></a> [R6-09.1] Calcul pur du plan de marche : profil et dénivelés, durée Naismith ou Aitken, jours de durée égale, fenêtres, eau, nourriture, dangers et liste de sac, selon les formules du contrat <small>— Maixent59</small></li></ul>
+  </details>
+</article>
 
 <article class="news t-avancee" data-type="avancee" id="2026-12-04-03-10-amelioration-du-systeme-de-secours-avec-numeros-d-">
   <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-04T03:10:19.228Z">4 décembre 2026 à 04:10</time><span>branche <code>main</code></span></div>
