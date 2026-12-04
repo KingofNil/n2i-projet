@@ -2,7 +2,8 @@
 // propriétaire : Maixent, rôle R6 (tâche R6-08) — seul R6 modifie ce fichier.
 //
 // geo : Open-Meteo Geocoding, avec les lieux du mock en tête (R6-08.1).
-// itineraire : Valhalla piéton, repli en ligne droite. altitudes : Open-Meteo Elevation (R6-08.2).
+// itineraire : Valhalla piéton ; au-delà de 70 km, guide en voiture redemandé à pied par tronçons (R6-08.4).
+// altitudes : Open-Meteo Elevation (R6-08.2).
 // ctx : voir app/api/meteo.js.
 
 'use strict';
@@ -107,7 +108,8 @@ function reduire(trace) {
 }
 
 // Repli : ligne droite entre les points, avec un point tous les PAS_KM environ (le profil garde du relief).
-function ligneDroite(points, ctx) {
+// Renvoie { km, trace } sans réduire la trace (elle peut être mise bout à bout avec d'autres morceaux).
+function ligneDroiteBrute(points, ctx) {
   let km = 0;
   const trace = points.length ? [[points[0].lat, points[0].lon]] : [];
   for (let i = 1; i < points.length; i++) {
@@ -119,44 +121,147 @@ function ligneDroite(points, ctx) {
       trace.push([arrondi(a.lat + ((b.lat - a.lat) * k) / n, 6), arrondi(a.lon + ((b.lon - a.lon) * k) / n, 6)]);
     }
   }
+  return { km, trace };
+}
+function ligneDroite(points, ctx) {
+  const { km, trace } = ligneDroiteBrute(points, ctx);
   return { distance_km: arrondi(km, 1), trace: reduire(trace), source: 'ligne_droite' };
+}
+
+// Le serveur Valhalla public refuse les trajets à pied de plus de 100 km (erreur 154). Pour un long trajet :
+// 1) un itinéraire « guide » en voiture (pas de limite de 100 km) donne le vrai réseau de routes et de pistes ;
+// 2) on le coupe en tronçons de 60 km, chacun redemandé À PIED (sentiers, pas d'autoroute) ;
+//    un tronçon à pied introuvable garde le tracé du guide : c'est toujours un vrai chemin.
+// Sans guide (aucune route, ex. une ville sans voitures) : tronçons de 70 km à vol d'oiseau, demandés à pied.
+// La ligne droite ne reste que là où aucun chemin n'existe (dunes, mer, banquise).
+const MAX_TRONCON_KM = 70;          // à vol d'oiseau : le vrai chemin reste sous la limite de 100 km
+const PAS_GUIDE_KM = 60;            // longueur des tronçons coupés le long du guide
+const BUDGET_ITINERAIRE_MS = 15000; // plan.js doit répondre en moins de 25 s au total
+
+const distance = (a, b, ctx) => ctx.haversine(a[0], a[1], b[0], b[1]);
+const longueur = (trace, ctx) => { let km = 0; for (let i = 1; i < trace.length; i++) km += distance(trace[i - 1], trace[i], ctx); return km; };
+
+// Une demande à Valhalla. Renvoie { km, legs: [trace d'un leg, …] } ou lève une erreur (injoignable, pas de chemin…).
+async function demander(points, costing, ctx, delai_ms, poli) {
+  const d = await ctx.externe.appel('https://valhalla1.openstreetmap.de/route', {
+    methode: 'POST',
+    corps: JSON.stringify({
+      locations: points.map((p) => ({ lat: p.lat, lon: p.lon })),
+      costing, units: 'kilometers', directions_type: 'none',
+    }),
+    entetes: { 'Content-Type': 'application/json' },
+    ttl_s: 86400, delai_ms,
+    intervalle_ms: poli ? 1000 : 0, // plusieurs demandes d'affilée : une par seconde au plus (serveur public)
+    cle: (costing === 'pedestrian' ? 'route ' : 'route-' + costing + ' ') + points.map((p) => p.lat.toFixed(4) + ',' + p.lon.toFixed(4)).join(' '),
+  });
+  const legs = d && d.trip && Array.isArray(d.trip.legs) ? d.trip.legs : [];
+  if (!legs.length) throw new Error('Aucun chemin.');
+  let km = 0;
+  const traces = [];
+  for (const leg of legs) {
+    if (!leg || typeof leg.shape !== 'string' || !Number.isFinite(leg.summary && leg.summary.length)) throw new Error('Leg illisible.');
+    km += leg.summary.length;
+    traces.push(decoder(leg.shape));
+  }
+  if (traces.reduce((n, t) => n + t.length, 0) < 2) throw new Error('Trace vide.');
+  return { km, legs: traces };
+}
+
+// Met un morceau au bout de la trace, sans répéter le point de jonction.
+function ajouter(trace, morceau) {
+  const dernier = trace[trace.length - 1];
+  const debut = dernier && morceau.length && morceau[0][0] === dernier[0] && morceau[0][1] === dernier[1] ? 1 : 0;
+  for (let i = debut; i < morceau.length; i++) trace.push(morceau[i]);
+}
+
+// Coupe une trace en morceaux d'environ PAS_GUIDE_KM (chaque morceau commence où finit le précédent).
+function couperGuide(trace, ctx) {
+  const morceaux = [];
+  let debut = 0; let km = 0;
+  for (let i = 1; i < trace.length; i++) {
+    km += distance(trace[i - 1], trace[i], ctx);
+    if (km >= PAS_GUIDE_KM && i < trace.length - 1) { morceaux.push(trace.slice(debut, i + 1)); debut = i; km = 0; }
+  }
+  morceaux.push(trace.slice(debut));
+  return morceaux;
+}
+
+// Sans guide : points -> groupes de 70 km au plus à vol d'oiseau (points intermédiaires sur la ligne droite).
+function decouper(points, ctx) {
+  const pts = [points[0]];
+  for (let i = 1; i < points.length; i++) {
+    const a = points[i - 1]; const b = points[i];
+    const n = Math.max(1, Math.ceil(ctx.haversine(a.lat, a.lon, b.lat, b.lon) / MAX_TRONCON_KM));
+    for (let k = 1; k <= n; k++) {
+      pts.push(k === n ? b : { lat: arrondi(a.lat + ((b.lat - a.lat) * k) / n, 6), lon: arrondi(a.lon + ((b.lon - a.lon) * k) / n, 6) });
+    }
+  }
+  const groupes = [];
+  let groupe = [pts[0]]; let cumul = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const d = ctx.haversine(pts[i - 1].lat, pts[i - 1].lon, pts[i].lat, pts[i].lon);
+    if (cumul + d > MAX_TRONCON_KM && groupe.length >= 2) { groupes.push(groupe); groupe = [pts[i - 1]]; cumul = 0; }
+    groupe.push(pts[i]);
+    cumul += d;
+  }
+  groupes.push(groupe);
+  return groupes;
 }
 
 // Itinéraire à pied entre des points [{ lat, lon }, …] (2 au moins).
 // Renvoie { distance_km, trace: [[lat, lon], …], source: 'valhalla' | 'ligne_droite' }. Ne lève jamais d'erreur.
+// source vaut 'valhalla' si tout le trajet suit un vrai chemin. Sinon 'ligne_droite' (durée hors sentier, plus prudente),
+// mais la trace garde les vrais chemins trouvés : seuls les tronçons sans chemin sont en ligne droite.
 exports.itineraire = async function itineraire(points, ctx) {
   const valides = (Array.isArray(points) ? points : []).filter(pointValide);
   if (valides.length < 2) return ligneDroite(valides, ctx);
-  try {
-    const d = await ctx.externe.appel('https://valhalla1.openstreetmap.de/route', {
-      methode: 'POST',
-      corps: JSON.stringify({
-        locations: valides.map((p) => ({ lat: p.lat, lon: p.lon })),
-        costing: 'pedestrian', units: 'kilometers', directions_type: 'none',
-      }),
-      entetes: { 'Content-Type': 'application/json' },
-      ttl_s: 86400, delai_ms: 12000,
-      cle: 'route ' + valides.map((p) => p.lat.toFixed(4) + ',' + p.lon.toFixed(4)).join(' '),
-    });
-    const legs = d && d.trip && Array.isArray(d.trip.legs) ? d.trip.legs : [];
-    if (!legs.length) throw new Error('Aucun chemin.');
-    let km = 0;
-    const trace = [];
-    for (const leg of legs) {
-      if (!leg || typeof leg.shape !== 'string' || !Number.isFinite(leg.summary && leg.summary.length)) throw new Error('Leg illisible.');
-      km += leg.summary.length;
-      const morceau = decoder(leg.shape);
-      const dernier = trace[trace.length - 1];
-      // Le premier point d'un leg est le dernier du précédent : on ne le met pas deux fois.
-      const debut = dernier && morceau.length && morceau[0][0] === dernier[0] && morceau[0][1] === dernier[1] ? 1 : 0;
-      for (let i = debut; i < morceau.length; i++) trace.push(morceau[i]);
+  const debut = Date.now();
+  const reste = () => BUDGET_ITINERAIRE_MS - (Date.now() - debut);
+  const delai = () => Math.min(12000, reste());
+
+  // Trajet court : une seule demande à pied (comme avant).
+  let volOiseau = 0;
+  for (let i = 1; i < valides.length; i++) volOiseau += ctx.haversine(valides[i - 1].lat, valides[i - 1].lon, valides[i].lat, valides[i].lon);
+  if (volOiseau <= MAX_TRONCON_KM) {
+    try {
+      const r = await demander(valides, 'pedestrian', ctx, delai(), false);
+      const trace = [];
+      for (const t of r.legs) ajouter(trace, t);
+      return { distance_km: arrondi(r.km, 1), trace: reduire(trace), source: 'valhalla' };
+    } catch {
+      return ligneDroite(valides, ctx); // Valhalla injoignable, ou pas de chemin (désert, mer, banquise)
     }
-    if (trace.length < 2) throw new Error('Trace vide.');
-    return { distance_km: arrondi(km, 1), trace: reduire(trace), source: 'valhalla' };
-  } catch {
-    // Valhalla injoignable, ou pas de chemin (désert, mer, banquise) : ligne droite.
-    return ligneDroite(valides, ctx);
   }
+
+  // Trajet long : le guide en voiture, puis chaque tronçon redemandé à pied.
+  let km = 0;
+  let toutChemin = true;
+  const trace = [];
+  let guide = null;
+  try { guide = await demander(valides, 'auto', ctx, delai(), true); } catch { /* pas de route : sans guide */ }
+  if (guide) {
+    for (const leg of guide.legs) {
+      for (const morceau of couperGuide(leg, ctx)) {
+        let pied = null;
+        if (reste() > 1500 && morceau.length >= 2) {
+          const bouts = [morceau[0], morceau[morceau.length - 1]].map(([lat, lon]) => ({ lat, lon }));
+          try { pied = await demander(bouts, 'pedestrian', ctx, delai(), true); } catch { /* garde le guide */ }
+        }
+        if (pied) { km += pied.km; for (const t of pied.legs) ajouter(trace, t); } else { km += longueur(morceau, ctx); ajouter(trace, morceau); }
+      }
+    }
+  } else {
+    for (const g of decouper(valides, ctx)) {
+      let pied = null;
+      if (reste() > 1500) { try { pied = await demander(g, 'pedestrian', ctx, delai(), true); } catch { /* ligne droite */ } }
+      if (pied) { km += pied.km; for (const t of pied.legs) ajouter(trace, t); } else {
+        toutChemin = false;
+        const l = ligneDroiteBrute(g, ctx);
+        km += l.km; ajouter(trace, l.trace);
+      }
+    }
+  }
+  return { distance_km: arrondi(km, 1), trace: reduire(trace), source: toutChemin ? 'valhalla' : 'ligne_droite' };
 };
 
 // ---------- Altitudes (Open-Meteo Elevation) ----------
