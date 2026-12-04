@@ -8,7 +8,7 @@
 .entete.erreur .chiffre { font-size: 48px; line-height: 1.1; }
 
 /* Bouton « Appeler le QG » : toujours visible, juste au-dessus de la navigation */
-.app { padding-bottom: calc(var(--hauteur-nav) + 64px + var(--e6)); }
+.app { padding-bottom: calc(var(--hauteur-nav) + 88px + var(--e5)); }
 .appel { position: fixed; left: 0; right: 0; bottom: var(--hauteur-nav); z-index: 9; max-width: var(--largeur-max); margin: 0 auto; padding: var(--e2) var(--e4); background: var(--fond); }
 .appel .bouton[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
 .alerte[hidden] { display: none; }
