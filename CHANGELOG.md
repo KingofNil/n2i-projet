@@ -9,7 +9,7 @@ Sans réseau, chaque route se replie sur les données d'exemple et renvoie `"sou
 Depuis, sont entrés dans `main` : le mode démo dans les Réglages (R2-11), la carte v2 avec fond OpenStreetMap (R3-10),
 le hors connexion v2 (R3-11) et l'écran du QG (B-01). Pas encore dans `main` : le HTTPS (R0-12).
 
-### Corrigé au contrôle final (05:00 – 06:30)
+### Corrigé au contrôle final (05:00 – 07:00)
 
 - **Serveur** : deux adresses piégées (`GET //`) arrêtaient le process. Elles répondent 400.
 - **SOS** : sur réseau lent, l'appui de 2 s n'envoyait aucune alerte. Corrigé.
@@ -19,6 +19,13 @@ le hors connexion v2 (R3-11) et l'écran du QG (B-01). Pas encore dans `main` : 
 - **API** : 413 au-delà de 64 Ko, date de plan impossible refusée, suivi mis à jour après un test.
 - **Écrans** : titre `h1` sur l'accueil, alertes météo répétées regroupées, repère `<main>` sur l'inscription.
 - **Hors connexion** : le check du matin est en cache (cache `n2i-v4`).
+- **Carte et accueil** : le cap et la prochaine étape suivent le jour en cours du plan ; plus de position par défaut dessinée.
+- **Urgence** : l'appui long SOS marche hors connexion, bouton « Renvoyer l'alerte », coordonnées et SMS sans attendre les secours.
+- **Stocks, sac, tâches** : liens permanents vers Stocks et Rationnement, perte plus grande que le stock refusée, coche faite sans réseau renvoyée.
+- **Charte** : la fin de chaque page reste lisible au-dessus du bouton SOS.
+- **Sobriété** (B-04) : deux fonctions allégées après l'analyse GreenSkill.
+- **En ligne** : appli publiée à 06:47 sur `http://83.228.210.76`, avec déploiement automatique de `main`.
+- **Mesures finales** : accessibilité 100 / 100 sur 15 écrans et 3 biomes (`docs/accessibilite.md`), mémoire 89,4 Mo au pire (`docs/defis/ailes.md`).
 
 ### Ajouté
 
