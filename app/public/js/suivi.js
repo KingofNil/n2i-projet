@@ -1,56 +1,43 @@
-// Suivi de l'explorateur : envoi de la position, détection d'immobilité et bandeau « Tout va bien ? ».
+// Suivi de l'explorateur : envoi de la position (GPS réel uniquement), pré-alerte et bandeau « Tout va bien ? ».
 // Chargé automatiquement sur toutes les pages par js/app.js.
-// propriétaire : Arthur P., tâche R5-05
+// propriétaire : Arthur P., tâche R5-11
 'use strict';
 
 (function () {
   if (!window.N2I) return;
 
-  // --- 1. Envoi périodique de la position GPS ---
+  // --- 1. Envoi périodique de la position (uniquement si source === 'gps') ---
   var DELAI_POS_MS = 60000;
-  var timerPos = null;
-  var refusee = false;
+  var preAlerteAffichee = false;
 
-  function arreterPos() {
-    refusee = true;
-    if (timerPos) { clearInterval(timerPos); timerPos = null; }
+  function verifierStatut() {
+    N2I.api('/api/suivi/statut').then(function (s) {
+      if (!s || !s.seuil_min) return;
+      var depasse = !s.immobile && s.immobile_depuis_min > (s.seuil_min * 2) / 3;
+      if (depasse && !preAlerteAffichee && !bandeau) {
+        preAlerteAffichee = true;
+        afficherBandeau('Vous ne bougez plus.', 'Tout va bien ?', 'Je vais bien');
+      } else if (!depasse) {
+        preAlerteAffichee = false;
+      }
+    }).catch(function (e) {
+      console.debug('[suivi] statut ignoré :', e && e.message);
+    });
   }
 
   function envoyerPosition() {
-    if (refusee || !navigator.geolocation) return;
-    navigator.geolocation.getCurrentPosition(
-      function (pos) {
-        var corps = {
-          lat: pos.coords.latitude,
-          lon: pos.coords.longitude,
-          precision_m: Math.round(pos.coords.accuracy || 0)
-        };
-        N2I.api('/api/positions', { body: corps }).catch(function (e) {
-          console.debug('[suivi] envoi position ignoré :', e && e.message);
-        });
-      },
-      function (err) {
-        console.debug('[suivi] géolocalisation indisponible :', err && err.message);
-        if (err && err.code === 1) arreterPos();
-      },
-      { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 }
-    );
+    N2I.position().then(function (p) {
+      if (!p || p.source !== 'gps') return;
+      return N2I.api('/api/positions', {
+        body: { lat: p.lat, lon: p.lon, precision_m: p.precision_m || 0 }
+      }).then(verifierStatut);
+    }).catch(function (e) {
+      console.debug('[suivi] envoi position ignoré :', e && e.message);
+    });
   }
 
-  if (navigator.geolocation) {
-    var demarrerPos = function () {
-      envoyerPosition();
-      timerPos = setInterval(envoyerPosition, DELAI_POS_MS);
-    };
-    if (navigator.permissions && navigator.permissions.query) {
-      navigator.permissions.query({ name: 'geolocation' }).then(function (etat) {
-        if (etat.state === 'denied') { arreterPos(); return; }
-        demarrerPos();
-      }).catch(demarrerPos);
-    } else {
-      demarrerPos();
-    }
-  }
+  envoyerPosition();
+  setInterval(envoyerPosition, DELAI_POS_MS);
 
   // --- 2. Contrôle de vigilance : bandeau « Tout va bien ? » ---
   var CLE_OK = 'n2i.dernier_ok';
@@ -96,9 +83,13 @@
     document.head.appendChild(s);
   }
 
-  function afficherBandeau() {
+  function afficherBandeau(titre, suite, libelleOui) {
     if (bandeau || !document.body) return;
     injecterStyles();
+
+    var t = titre || 'Tout va bien ?';
+    var s = suite || 'Confirmez ou faites un test.';
+    var b = libelleOui || 'Oui';
 
     var el = document.createElement('div');
     el.className = 'alerte suivi-bandeau';
@@ -106,10 +97,10 @@
     el.innerHTML =
       '<div class="suivi-bandeau-ligne">' +
         '<span aria-hidden="true">⚠</span>' +
-        '<p style="margin:0"><strong>Tout va bien ?</strong> Confirmez ou faites un test.</p>' +
+        '<p style="margin:0"><strong>' + N2I.esc(t) + '</strong> ' + N2I.esc(s) + '</p>' +
       '</div>' +
       '<div class="suivi-bandeau-actions">' +
-        '<button type="button" class="bouton-2" id="suivi-oui">Oui</button>' +
+        '<button type="button" class="bouton-2" id="suivi-oui">' + N2I.esc(b) + '</button>' +
         '<a class="bouton-2" href="/vigilance/" id="suivi-test">Faire un test</a>' +
       '</div>';
     document.body.appendChild(el);

@@ -117,11 +117,96 @@ exports.secours = async function secours({ lat, lon }, ctx) {
 };
 
 // GET /api/lieux?lat=&lon=&type=eau|hopital
+async function eauOverpass(lat2, lon2, ctx) {
+  const requete = `[out:json][timeout:8];(nwr(around:25000,${lat2},${lon2})[amenity=drinking_water];nwr(around:25000,${lat2},${lon2})[natural=spring];nwr(around:25000,${lat2},${lon2})[man_made=water_well];);out tags center 60;`;
+  const d = await ctx.externe.appel('https://overpass-api.de/api/interpreter', {
+    methode: 'POST',
+    corps: 'data=' + encodeURIComponent(requete),
+    entetes: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    ttl_s: 21600,
+    delai_ms: 8000,
+    cle: `eau ${lat2} ${lon2}`,
+  });
+  return (d && d.elements ? d.elements : []).map((el) => {
+    const tags = el.tags || {};
+    const type = tags.natural === 'spring' ? 'source'
+      : tags.man_made === 'water_well' ? 'puits' : 'robinet';
+    return {
+      id: `${el.type || 'osm'}-${el.id}`,
+      nom: tags.name || tags['name:fr'] || "Point d'eau",
+      type,
+      lat: el.lat ?? (el.center && el.center.lat),
+      lon: el.lon ?? (el.center && el.center.lon),
+      telephone: null,
+    };
+  }).filter((l) => Number.isFinite(l.lat) && Number.isFinite(l.lon));
+}
+
+async function eauNominatim(lat2, lon2, ctx) {
+  const delta = 0.25;
+  const loMin = Math.max(-180, lon2 - delta).toFixed(2);
+  const loMax = Math.min(180, lon2 + delta).toFixed(2);
+  const laMin = Math.max(-90, lat2 - delta).toFixed(2);
+  const laMax = Math.min(90, lat2 + delta).toFixed(2);
+  const url = 'https://nominatim.openstreetmap.org/search?amenity=drinking_water&format=jsonv2&limit=30&bounded=1&accept-language=fr'
+    + `&viewbox=${loMin},${laMax},${loMax},${laMin}`;
+  const d = await ctx.externe.appel(url, { ttl_s: 21600, intervalle_ms: 1100, delai_ms: 8000 });
+  return (Array.isArray(d) ? d : []).map((r, i) => ({
+    id: r.osm_id ? `nom-${r.osm_id}` : `nom-${i + 1}`,
+    nom: r.name || (r.display_name ? r.display_name.split(',')[0] : '') || "Point d'eau",
+    type: 'robinet',
+    lat: Number(r.lat),
+    lon: Number(r.lon),
+    telephone: null,
+  })).filter((l) => Number.isFinite(l.lat) && Number.isFinite(l.lon));
+}
+
+async function chercherEau(lat2, lon2, ctx) {
+  try {
+    const ov = await eauOverpass(lat2, lon2, ctx);
+    if (ov.length) return { liste: ov, source: 'overpass' };
+  } catch { /* repli Nominatim */ }
+
+  try {
+    const nom = await eauNominatim(lat2, lon2, ctx);
+    if (nom.length) return { liste: nom, source: 'nominatim' };
+  } catch { /* repli mock */ }
+
+  const mock = ctx.lireEtat('lieux').lieux.filter((l) => l.categorie === 'eau');
+  return { liste: mock, source: 'mock' };
+}
+
 exports.lieux = async function lieux({ lat, lon, type }, ctx) {
-  const tous = ctx.lireEtat('lieux').lieux.filter((l) => l.categorie === type);
-  const tries = tous
-    .map((l) => ({ id: l.id, nom: l.nom, type: l.type, lat: l.lat, lon: l.lon, distance_km: arrondi(ctx.haversine(lat, lon, l.lat, l.lon)), telephone: l.telephone || null }))
+  const lat2 = Math.round(lat * 100) / 100;
+  const lon2 = Math.round(lon * 100) / 100;
+
+  let res;
+  if (type === 'hopital') {
+    res = await chercherHopitaux(lat2, lon2, ctx.lireEtat('urgences'), ctx);
+    if (res.source === 'mock') {
+      res.liste = ctx.lireEtat('lieux').lieux.filter((l) => l.categorie === 'hopital');
+    }
+  } else {
+    res = await chercherEau(lat2, lon2, ctx);
+  }
+
+  const tries = res.liste
+    .map((l, i) => ({
+      id: l.id || `${type}-${i + 1}`,
+      nom: l.nom || (type === 'hopital' ? 'Hôpital' : "Point d'eau"),
+      type: l.type || (type === 'hopital' ? 'hopital' : 'robinet'),
+      lat: l.lat,
+      lon: l.lon,
+      distance_km: arrondi(ctx.haversine(lat, lon, l.lat, l.lon)),
+      telephone: l.telephone || null,
+    }))
     .sort((a, b) => a.distance_km - b.distance_km)
     .slice(0, 20);
-  return [200, { type, lieux: tries, rayon_km: 50, source: 'mock' }];
+
+  return [200, {
+    type,
+    lieux: tries,
+    rayon_km: res.source === 'mock' ? 50 : (type === 'hopital' ? 60 : 25),
+    source: res.source,
+  }];
 };
