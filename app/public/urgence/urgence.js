@@ -1,17 +1,20 @@
 // Écran « Urgence » v2. propriétaire : Arthur P., tâche R5-10
-// Données : GET /api/secours, /api/urgences/proche, /api/suivi/statut.
+// Données : GET /api/secours, /api/urgences/proche, /api/suivi/statut, POST /api/centre/alerte.
 // Le 112 et les 5 situations sont dans le HTML : ils marchent même sans réseau.
 'use strict';
 
 (function () {
   var CLE_SECOURS = 'n2i.secours';
+  var CLE_MEDICAL = 'n2i.medical';
   var appelGeneral = document.getElementById('appel-general');
   var libelleGeneral = document.getElementById('libelle-general');
   var autresNumeros = document.getElementById('autres-numeros');
   var qg = document.getElementById('appel-qg');
+  var smsSecours = document.getElementById('sms-secours');
   var message = document.getElementById('message');
   var blocPos = document.getElementById('bloc-position');
   var blocHopital = document.getElementById('bloc-hopital');
+  var blocMedical = document.getElementById('bloc-medical');
   var resultat = document.getElementById('resultat');
   var suivi = document.getElementById('suivi');
   var boutons = document.querySelectorAll('[data-situation]');
@@ -26,15 +29,17 @@
   };
   function icone(nom) { return '<svg class="icone" viewBox="0 0 24 24" aria-hidden="true">' + ICONES[nom] + '</svg>'; }
   function numero(tel) { return String(tel == null ? '' : tel).replace(/[^+\d]/g, ''); }
+  function textePropre(v) { return typeof v === 'string' ? v.trim() : ''; }
 
-  function alerteHtml(texte) {
-    return '<div class="alerte"><span aria-hidden="true">⚠</span><p><strong>Attention.</strong> ' +
+  function alerteHtml(texte, titre) {
+    return '<div class="alerte"><span aria-hidden="true">⚠</span><p>' +
+      (titre ? '<strong>' + N2I.esc(titre) + '</strong> ' : '') +
       N2I.esc(texte) + '</p></div>';
   }
-  function alerte(zone, texte) { zone.innerHTML = alerteHtml(texte); }
+  function alerte(zone, texte, titre) { zone.innerHTML = alerteHtml(texte, titre); }
 
-  function lireCacheSecours() {
-    try { return JSON.parse(localStorage.getItem(CLE_SECOURS)); } catch (e) { return null; }
+  function lireJson(cle) {
+    try { return JSON.parse(localStorage.getItem(cle)); } catch (e) { return null; }
   }
   function sauverCacheSecours(s) {
     try { localStorage.setItem(CLE_SECOURS, JSON.stringify(s)); } catch (e) {}
@@ -52,6 +57,26 @@
       document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
       ok();
     } catch (e) {}
+  }
+
+  // 0. Alerte SOS déclenchée par appui long (?sos=1)
+  var params = new URLSearchParams(location.search);
+  var sosActif = params.get('sos') === '1';
+  if (sosActif) {
+    params.delete('sos');
+    var q = params.toString();
+    history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
+    N2I.position().then(function (pos) {
+      var coords = pos.lat.toFixed(4) + ', ' + pos.lon.toFixed(4);
+      var prefixe = pos.source === 'demo' ? '[DÉMO] ' : '';
+      return N2I.api('/api/centre/alerte', {
+        body: { type: 'sos', message: prefixe + 'SOS. Position : ' + coords + '.' }
+      });
+    }).then(function () {
+      alerte(message, 'Alerte envoyée au QG.');
+    }).catch(function () {
+      alerte(message, 'Pas de réseau. Appelez le 112.');
+    });
   }
 
   function afficherAppels(s) {
@@ -84,9 +109,9 @@
       : (s && s.numeros && s.numeros.mer ? 'En mer' : 'Pays inconnu');
     var avert = '';
     if (p.source === 'demo') {
-      avert = alerteHtml('Position simulée (mode démo). Ce ne sont pas vos vraies coordonnées.');
+      avert = alerteHtml('Position simulée (mode démo). Ce ne sont pas vos vraies coordonnées.', 'Attention.');
     } else if (p.source === 'memoire' || p.source === 'defaut') {
-      avert = alerteHtml('Position approximative.');
+      avert = alerteHtml('Position approximative.', 'Attention.');
     }
     blocPos.innerHTML =
       '<p class="coords">' + N2I.esc(coords) + '</p>' +
@@ -116,24 +141,72 @@
       '</div>';
   }
 
+  function afficherMedical(med) {
+    if (!med) {
+      blocMedical.innerHTML = '<p>Aucune fiche médicale. Remplissez-la à l\'inscription.</p>';
+      return;
+    }
+    var lignes = [];
+    if (textePropre(med.groupe)) lignes.push('<p><strong>Groupe sanguin :</strong> ' + N2I.esc(med.groupe) + '</p>');
+    if (textePropre(med.allergies)) lignes.push('<p><strong>Allergies :</strong> ' + N2I.esc(med.allergies) + '</p>');
+    if (textePropre(med.traitements)) lignes.push('<p><strong>Traitements :</strong> ' + N2I.esc(med.traitements) + '</p>');
+    var nomC = textePropre(med.contact_nom);
+    var telC = numero(med.contact_tel);
+    if (nomC || telC) {
+      lignes.push('<p><strong>Contact proche :</strong> ' + N2I.esc(nomC || telC) + '</p>');
+      if (telC) {
+        lignes.push('<a class="bouton-2" href="tel:' + N2I.esc(telC) + '">' + icone('tel') + 'Appeler le contact</a>');
+      }
+    }
+    blocMedical.innerHTML = lignes.length
+      ? lignes.join('')
+      : '<p>Aucune fiche médicale. Remplissez-la à l\'inscription.</p>';
+  }
+
+  function preparerSms(p, s, med) {
+    var tel = numero(med && med.contact_tel) || numero(s && s.qg && s.qg.telephone);
+    var profil = N2I.profil();
+    var identite = profil ? [textePropre(profil.prenom), textePropre(profil.nom)].filter(Boolean).join(' ') : '';
+    var lat4 = p.lat.toFixed(4);
+    var lon4 = p.lon.toFixed(4);
+    var pays = s && s.pays && s.pays.nom ? ' (' + s.pays.nom + ')' : '';
+
+    var morceaux = ['SOS.'];
+    if (identite) morceaux.push('Je suis ' + identite + '.');
+    morceaux.push('Position : ' + lat4 + ', ' + lon4 + pays + '.');
+    morceaux.push('Carte : https://www.openstreetmap.org/?mlat=' + lat4 + '&mlon=' + lon4);
+    if (med && textePropre(med.groupe)) morceaux.push('Groupe sanguin : ' + textePropre(med.groupe) + '.');
+    if (med && textePropre(med.allergies)) morceaux.push('Allergies : ' + textePropre(med.allergies) + '.');
+    if (med && textePropre(med.traitements)) morceaux.push('Traitements : ' + textePropre(med.traitements) + '.');
+
+    smsSecours.href = 'sms:' + tel + '?body=' + encodeURIComponent(morceaux.join(' '));
+  }
+
+  var med = lireJson(CLE_MEDICAL);
+  afficherMedical(med);
+
   // 1. Chargement secours + position (avec cache hors ligne n2i.secours)
   Promise.all([N2I.position(), N2I.apiIci('/api/secours').then(function (s) {
     sauverCacheSecours(s);
     return { s: s, cache: false };
   }).catch(function (e) {
-    var c = lireCacheSecours();
+    var c = lireJson(CLE_SECOURS);
     if (c) return { s: c, cache: true, err: e };
     throw e;
   })]).then(function (res) {
     var p = res[0];
     var s = res[1].s;
-    if (res[1].cache) alerte(message, 'Hors ligne. Derniers secours affichés.');
+    if (res[1].cache && !sosActif) alerte(message, 'Hors ligne. Derniers secours affichés.', 'Attention.');
     afficherAppels(s);
     afficherPosition(p, s);
     afficherHopital(s);
+    preparerSms(p, s, med);
   }).catch(function (e) {
-    alerte(message, 'Secours indisponibles. Appelez le 112. ' + (e && e.message ? e.message : ''));
-    N2I.position().then(function (p) { afficherPosition(p, null); });
+    if (!sosActif) alerte(message, 'Secours indisponibles. Appelez le 112. ' + (e && e.message ? e.message : ''), 'Attention.');
+    N2I.position().then(function (p) {
+      afficherPosition(p, null);
+      preparerSms(p, null, med);
+    });
     blocHopital.innerHTML = '<p>Hôpital indisponible hors ligne.</p>';
   });
 
@@ -163,7 +236,7 @@
       return N2I.api(q).then(function (r) { if (moi === dernier) afficherCentre(situation, pos, r); });
     }).catch(function (e) {
       if (moi !== dernier) return;
-      alerte(resultat, 'Centre introuvable. Appelez le 112. ' + (e && e.message ? e.message : ''));
+      alerte(resultat, 'Centre introuvable. Appelez le 112. ' + (e && e.message ? e.message : ''), 'Attention.');
     });
   }
 
@@ -178,6 +251,6 @@
     suivi.innerHTML = '<div class="carte"><p><span class="pastille">' + icone(e[0]) + N2I.esc(e[1]) + '</span></p>' +
       '<p>' + N2I.esc(s.message) + '</p></div>';
   }).catch(function (e) {
-    alerte(suivi, 'Suivi indisponible. ' + (e && e.message ? e.message : ''));
+    alerte(suivi, 'Suivi indisponible. ' + (e && e.message ? e.message : ''), 'Attention.');
   });
 })();

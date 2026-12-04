@@ -27,6 +27,10 @@
         <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
         Appeler le QG
       </a>
+      <a class="bouton-2" id="sms-secours" href="sms:">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Envoyer un SMS de secours
+      </a>
     </section>
 
     <div id="message" role="status"></div>
@@ -45,6 +49,12 @@
       <div id="bloc-hopital" class="carte">
         <p class="aide">Recherche de l'hôpital…</p>
       </div>
+    </section>
+
+    <!-- Fiche médicale (localStorage n2i.medical) -->
+    <section aria-labelledby="titre-medical">
+      <h2 id="titre-medical">Fiche médicale</h2>
+      <div id="bloc-medical" class="carte"></div>
     </section>
 
     <section aria-labelledby="titre-situations">
