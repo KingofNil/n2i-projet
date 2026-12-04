@@ -9,6 +9,21 @@ Si `main` a bougé, il met le serveur à jour et redémarre l'appli.
 - Dossier : `~/n2i/app` (clone du dépôt `KingofNil/n2i-projet`, branche `main`).
 - Processus pm2 : `n2i-app` (l'appli) et `n2i-deploy` (le déploiement automatique).
 
+## État réel au 4 décembre, 07:20
+
+L'appli est en ligne sur `http://83.228.210.76` (port 80), pas sur le port 8080.
+
+- Les étapes 1 à 4 sont faites : `n2i-app` (port 8080, interne) et `n2i-deploy` tournent avec pm2.
+- Le port 8080 est fermé par le pare-feu, et `sudo` demande un mot de passe : l'étape 6 n'a pas été faite.
+- Contournement : le site nginx de l'adresse IP (port 80) vise `127.0.0.1:3011`.
+  Un petit relais, `~/n2i/relais-80.js` (pm2 : `n2i-port80`), renvoie ce port vers l'appli.
+- Le port 3011 était celui de `larzilliere-api`, arrêté depuis octobre. Ne lancez pas les deux en même temps.
+- `pm2 save` est fait, et le service `pm2-half` est actif : les trois processus repartent après un redémarrage du serveur.
+- Le MCP tourne sans `MCP_TOKEN` : aucun jeton n'est demandé.
+- Pas de HTTPS : le navigateur ne donne ni le GPS ni le mode hors connexion.
+
+Pour revenir au montage prévu : faites l'étape 6, puis `pm2 delete n2i-port80 && pm2 save`.
+
 ## 0. Prérequis
 
 Node 18 ou plus, git et pm2. Vérifiez :
