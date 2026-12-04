@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-04** · Avancée · [Nouveaux ajouts sur la carte : points d'eau et direction](news/2026-12-04-03-45-nouveaux-ajouts-sur-la-carte-points-d-eau-et-direc.md)
 - **2026-12-04** · Avancée · [Lancement de la v2.0 : une étape majeure vers la réalité](news/2026-12-04-03-44-lancement-de-la-v2-0-une-etape-majeure-vers-la-rea.md)
 - **2026-12-04** · Avancée · [Ajout d'informations sur les sources de données et leur licence](news/2026-12-04-03-35-ajout-d-informations-sur-les-sources-de-donnees-et.md)
 - **2026-12-04** · Avancée · [Nouveau système d'inscription avec gestion de trajet](news/2026-12-04-03-35-nouveau-systeme-d-inscription-avec-gestion-de-traj.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-04** · Avancée · [Amélioration du système de secours avec numéros d'urgence et hôpitaux](news/2026-12-04-03-10-amelioration-du-systeme-de-secours-avec-numeros-d-.md)
 - **2026-12-04** · Avancée · [Des ondulations graphiques pour chaque biome](news/2026-12-04-03-07-des-ondulations-graphiques-pour-chaque-biome.md)
 - **2026-12-04** · Avancée · [Neuf ajouts pour l'écran ‘Votre plan’ avec tri et indications](news/2026-12-04-03-06-neuf-ajouts-pour-l-ecran-votre-plan-avec-tri-et-in.md)
-- **2026-12-04** · Avancée · [Intégration des prévisions météorologiques en version 2](news/2026-12-04-03-03-integration-des-previsions-meteorologiques-en-vers.md)
 <!-- NEWS:END -->

@@ -1,5 +1,46 @@
 [
   {
+    "id": "2026-12-04-03-45-nouveaux-ajouts-sur-la-carte-points-d-eau-et-direc",
+    "date": "2026-12-04T03:45:27.916Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Nouveaux ajouts sur la carte : points d'eau et direction",
+    "summary": "Nous avons effectué des ajouts essentiels à l'écran de la carte, intégrant des points d'eau et un système de direction.",
+    "body": [
+      "Dans ce dernier commit, l'équipe a enrichi l'écran de la carte avec des éléments clés : l'affichage des points d'eau et une boussole indiquant la direction. Ces améliorations visent à offrir une meilleure expérience utilisateur, notamment en matière de navigation et de gestion des itinéraires.",
+      "Les modifications comprennent aussi des ajustements CSS pour le design de la carte, rendant certaines informations plus accessibles visuellement. Cela devrait faciliter la lecture des données lors des aventures, en mettant l'accent sur les éléments essentiels.",
+      "Il est important de noter que cette avancée s'inscrit dans la continuité des travaux récents, suite au lancement de la version 2.0 de l'application qui vise à rendre l'expérience utilisateur plus riche et informative."
+    ],
+    "highlights": [
+      "Ajout de points d'eau sur la carte",
+      "Intégration d'une boussole pour la navigation"
+    ],
+    "next": "",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 3,
+      "insertions": 455,
+      "deletions": 137
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "003ea7279d55e7d02a5d63f3e467e84a58e88ad4",
+        "short": "003ea72",
+        "subject": "[R3-10.2] carte : points d'eau, cap vers la prochaine étape et boussole",
+        "author": "carthxr",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/003ea7279d55e7d02a5d63f3e467e84a58e88ad4"
+      },
+      {
+        "sha": "5769392da469e66bad5584812ed3e35b86eb7f87",
+        "short": "5769392",
+        "subject": "[R3-10.1] carte : tracé réel du plan, bivouacs J1/J2 et position unifiée",
+        "author": "carthxr",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/5769392da469e66bad5584812ed3e35b86eb7f87"
+      }
+    ]
+  },
+  {
     "id": "2026-12-04-03-44-lancement-de-la-v2-0-une-etape-majeure-vers-la-rea",
     "date": "2026-12-04T03:44:07.137Z",
     "branch": "main",
