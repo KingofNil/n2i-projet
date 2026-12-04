@@ -45,9 +45,24 @@ code{font-size:.9em;overflow-wrap:anywhere}
 <header class="cover"><div class="in">
   <h1>Making-of</h1>
   <p>Le carnet de bord du projet, écrit par une IA à chaque changement poussé sur GitHub : avancées, échecs, correctifs et virages.</p>
-  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>72</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
+  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>73</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
 </div></header>
 <main><div class="in">
+
+<article class="news t-avancee" data-type="avancee" id="2026-12-04-04-46-ajout-d-itineraires-longs-exploration-repensee">
+  <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-04T04:46:50.531Z">4 décembre 2026 à 05:46</time><span>branche <code>main</code></span></div>
+  <h2><a href="#2026-12-04-04-46-ajout-d-itineraires-longs-exploration-repensee">Ajout d&#39;itinéraires longs : exploration repensée</a></h2>
+  <p class="chapo">La gestion des trajets de plus de 100 km a été améliorée pour permettre une navigation plus efficace et sécurisée.</p>
+  <p>Aujourd&#39;hui, l&#39;équipe a réalisé d&#39;importantes modifications dans le fichier `trajet.js`. L&#39;itinéraire à pied pour les trajets dépassant 100 km a été optimisé. Désormais, si un chemin n&#39;est pas accessible en raison de restrictions, le système utilisera une méthode en plusieurs tronçons de 60 km en utilisant un guide en voiture pour le trajet.</p>
+  <p>Cette approche nouvelle permettra une meilleure navigation en milieu naturel là où les chemins peuvent manquer ou être impraticables, ce qui est crucial pour assurer la sécurité de l&#39;utilisateur et optimiser ses déplacements.</p>
+  <p>Malgré la complexité apportée par ces nouvelles règles pour le traitement des trajets, l&#39;équipe a su rester concentrée et gérer les modifications avec assurance, démontrant ainsi sa capacité à s&#39;adapter et à innover face aux défis.</p>
+  <ul class="hl"><li>Optimisation des trajets au-delà de 100 km</li><li>Introduction d&#39;une méthode en tronçons de 60 km</li><li>Meilleure navigation en terrain difficile</li></ul>
+  <p class="next"><strong>Et ensuite ?</strong> Intégrer des tests pour valider les nouveaux itinéraires et vérifier leur fiabilité</p>
+  
+  <details><summary>1 commit(s) · +135 / −30</summary>
+    <ul><li><a href="https://github.com/KingofNil/n2i-projet/commit/01736bc0d88d8667fa4fa91ba8199d0b9600e4f0"><code>01736bc</code></a> [R6-08.4] Trajet : vrai chemin au-delà de 100 km (limite de Valhalla à pied) : guide en voiture redemandé à pied par tronçons de 60 km, ligne droite seulement là où aucun chemin n&#39;existe <small>— Maixent59</small></li></ul>
+  </details>
+</article>
 
 <article class="news t-avancee" data-type="avancee" id="2026-12-04-04-34-nouveau-qg-un-ecran-pour-suivre-l-explorateur-en-d">
   <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-04T04:34:02.085Z">4 décembre 2026 à 05:34</time><span>branche <code>main</code></span></div>

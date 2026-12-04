@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-04** · Avancée · [Ajout d'itinéraires longs : exploration repensée](news/2026-12-04-04-46-ajout-d-itineraires-longs-exploration-repensee.md)
 - **2026-12-04** · Avancée · [Nouveau QG : Un écran pour suivre l'explorateur en direct](news/2026-12-04-04-34-nouveau-qg-un-ecran-pour-suivre-l-explorateur-en-d.md)
 - **2026-12-04** · Avancée · [Contrôles finaux : synchronisation de l'API et correction des alertes](news/2026-12-04-04-27-controles-finaux-synchronisation-de-l-api-et-corre.md)
 - **2026-12-04** · Avancée · [Mise à jour du service worker : nouvelle version pour plus de cache](news/2026-12-04-03-48-mise-a-jour-du-service-worker-nouvelle-version-pou.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-04** · Avancée · [Inscription améliorée avec fiche médicale et nouvelles étapes](news/2026-12-04-03-16-inscription-amelioree-avec-fiche-medicale-et-nouve.md)
 - **2026-12-04** · Avancée · [Améliorations de l'écran d'accueil pour une meilleure expérience](news/2026-12-04-03-15-ameliorations-de-l-ecran-d-accueil-pour-une-meille.md)
 - **2026-12-04** · Avancée · [Introduction d'un biome automatique par règles](news/2026-12-04-03-14-introduction-d-un-biome-automatique-par-regles.md)
-- **2026-12-04** · Avancée · [Intégration du plan de marche dans l'application](news/2026-12-04-03-11-integration-du-plan-de-marche-dans-l-application.md)
 <!-- NEWS:END -->
