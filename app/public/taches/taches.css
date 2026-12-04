@@ -2,7 +2,7 @@
 
 /* Zone tactile de 48 px autour de la .case (32 px) de la charte. */
 .case-zone { width: 48px; height: 48px; flex: none; display: grid; place-items: center; padding: 0; margin: 0; background: none; border: 0; border-radius: var(--rayon); cursor: pointer; color: inherit; }
-.case-zone .case { font-weight: 700; }
+.case-zone .case { font-weight: 700; font-size: 16px; } /* le ✓ héritait des 13 px du bouton */
 
 .tache-texte { flex: 1; min-width: 0; display: grid; }
 .tache-titre { font-weight: 700; }
