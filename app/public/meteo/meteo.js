@@ -11,6 +11,8 @@
     chaleur: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
     orage: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
     serpent: '<path d="M7 20a3 3 0 0 1 0-6h8a3 3 0 0 0 0-6H9a2 2 0 0 1 0-4h8"/><circle cx="18" cy="4" r="1"/>',
+    vent: '<path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/>',
+    froid: '<path d="M12 2v20M4 7l16 10M20 7L4 17M9 4l3 3 3-3M9 20l3-3 3 3"/>',
     autre: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>'
   };
   var NIVEAUX = { danger: { rang: 3, mot: 'Danger' }, attention: { rang: 2, mot: 'Attention' }, info: { rang: 1, mot: 'Info' } };
@@ -35,7 +37,7 @@
       .sort(function (x, y) { return rang(y.a) - rang(x.a) || x.i - y.i; })
       .map(function (x) { return x.a; });
     var html = '<h2 id="t-alertes">Alertes</h2>';
-    html += liste.length ? liste.map(unAlerte).join('') : '<p class="carte">✔ Aucune alerte. Continuez prudemment.</p>';
+    html += liste.length ? liste.map(unAlerte).join('') : '<p class="carte">✔ Aucune alerte. Bonne route.</p>';
     $('alertes').innerHTML = html;
   }
 
@@ -76,6 +78,7 @@
 
   function bandeau() {
     var iso = depuisCache[CLE_METEO] || depuisCache[CLE_ALERTES];
+    $('bandeau').hidden = true;
     if (!iso) return;
     var quand = heureClaire(iso);
     var b = $('bandeau');
@@ -84,7 +87,6 @@
     b.hidden = false;
   }
 
-  var pAlertes = charger('/api/alertes', CLE_ALERTES).then(afficherAlertes, erreurAlertes);
 
   // Prévisions : actuel, heures du jour, puis 5 jours.
   function motOrage(pct) { return pct < 30 ? 'faible' : pct < 60 ? 'possible' : 'fort'; }
@@ -96,7 +98,10 @@
     uv: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
     vent: '<path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/>',
     goutte: '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
-    soleil: '<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 6v3M5.6 10.6l1.4 1.4M18.4 10.6L17 12"/>'
+    soleil: '<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 6v3M5.6 10.6l1.4 1.4M18.4 10.6L17 12"/>',
+    orage: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+    repere: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'
   };
   function pastille(picto, texte) {
     return '<span class="pastille"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">' + PICTOS[picto] + '</svg>' + texte + '</span>';
@@ -106,10 +111,8 @@
   function afficherActuel(meteo) {
     var a = (meteo && meteo.actuel) || {}, soleil = (meteo && meteo.soleil) || {};
     $('lieu').textContent = present(meteo && meteo.lieu) ? meteo.lieu : '';
-    if (present(a.ressenti_c)) {
-      $('chiffre').textContent = a.ressenti_c + ' °C';
-      $('ressenti').hidden = false;
-    }
+    $('chiffre').textContent = present(a.ressenti_c) ? a.ressenti_c + ' °C' : '';
+    $('ressenti').hidden = !present(a.ressenti_c);
     var reel = [];
     if (present(a.temperature_c)) reel.push('Température réelle : ' + N2I.esc(a.temperature_c) + ' °C');
     if (present(a.resume)) reel.push(N2I.esc(a.resume));
@@ -152,7 +155,7 @@
         if (present(j.rafales_max_kmh)) p.push(pastille('vent', 'Rafales ' + N2I.esc(j.rafales_max_kmh) + ' km/h'));
         if (present(j.risque_orage_pct)) {
           var pct = Number(j.risque_orage_pct) || 0;
-          p.push('<span class="pastille"><span aria-hidden="true">⚡</span> Orage ' + N2I.esc(motOrage(pct)) + ' : ' + N2I.esc(pct) + ' %</span>');
+          p.push(pastille('orage', 'Orage ' + N2I.esc(motOrage(pct)) + ' : ' + N2I.esc(pct) + ' %'));
         }
         return '<li><span class="date">' + N2I.esc(jourSemaine(j.date)) + '</span>' +
           (temp.length ? '<span class="t-jour">' + temp.join(' · ') + '</span>' : '') +
@@ -169,6 +172,44 @@
     $('jours').innerHTML = '<h2 id="t-jours">5 jours</h2>' + msg;
   }
 
-  var pMeteo = charger('/api/meteo', CLE_METEO).then(afficherPrevisions, erreurPrevisions);
-  Promise.all([pAlertes, pMeteo]).then(bandeau);
+  // Près du lieu : « Données d'exemple » (repli sur le mock) et « Position simulée : … » (mode démo).
+  function etiquettes(meteo, pos) {
+    var e = [];
+    if (meteo && meteo.source === 'mock') e.push(pastille('info', 'Données d\'exemple'));
+    if (pos && pos.source === 'demo') e.push(pastille('repere', 'Position simulée : ' + N2I.esc(pos.nom || 'lieu de démo')));
+    $('etiquettes').innerHTML = e.join('');
+    $('etiquettes').hidden = !e.length;
+  }
+
+  function heureMaj(meteo) {
+    var d = new Date((meteo && meteo.mis_a_jour) || Date.now());
+    if (isNaN(d.getTime())) d = new Date();
+    return d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  // Charge (ou recharge) alertes et météo. Appelé au démarrage et par « Actualiser ».
+  var bouton = $('actualiser'), enCours = false;
+  function toutCharger() {
+    if (enCours) return;
+    enCours = true;
+    depuisCache = {};
+    bouton.disabled = true;
+    $('maj').textContent = 'Mise à jour en cours…';
+    var meteoLue = null;
+    var pAlertes = charger('/api/alertes', CLE_ALERTES).then(afficherAlertes, erreurAlertes);
+    var pMeteo = charger('/api/meteo', CLE_METEO).then(function (m) { meteoLue = m; afficherPrevisions(m); }, erreurPrevisions);
+    var pPos = N2I.position();
+    Promise.all([pAlertes, pMeteo, pPos]).then(function (r) {
+      etiquettes(meteoLue, r[2]);
+      bandeau();
+      $('maj').textContent = meteoLue && !depuisCache[CLE_METEO]
+        ? 'Mis à jour à ' + heureMaj(meteoLue) + '.'
+        : 'Pas de nouvelles données. Réessayez plus tard.';
+    }).catch(function () {
+      $('maj').textContent = 'Pas de nouvelles données. Réessayez plus tard.';
+    }).then(function () { enCours = false; bouton.disabled = false; });
+  }
+
+  bouton.addEventListener('click', toutCharger);
+  toutCharger();
 })();

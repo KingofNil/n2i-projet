@@ -10,6 +10,19 @@
 .entete .mot { font: 800 22px var(--font-titre); }
 .entete .reel { margin-top: var(--e2); }
 .entete .reel:empty { display: none; }
+.entete .etiquettes { display: flex; flex-wrap: wrap; gap: var(--e2); }
+.entete .etiquettes[hidden] { display: none; }
+
+/* Actualiser : bouton secondaire et heure de mise à jour */
+.actualiser { display: grid; gap: var(--e2); }
+.actualiser .aide { margin: 0; }
+.bouton-2 .icone { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bouton-2:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Mention de la source, toujours visible en bas de page (licence CC BY 4.0) */
+/* Marge du bas : en fin de défilement, la mention passe au-dessus du bouton SOS flottant. */
+.source { margin: 0 0 80px; font-size: 16px; }
+.source a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; text-underline-offset: 3px; }
 
 /* Mesures actuelles : pastilles icône + mot */
 .mesures { display: flex; flex-wrap: wrap; gap: var(--e2); }
