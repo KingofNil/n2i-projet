@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- propriétaire : Timothé, tâche R3-04 — seul Timothé modifie ce dossier (app/public/carte/) -->
+<!-- propriétaire : Arthur C. (R3), tâche R3-04 — seul R3 modifie ce dossier (app/public/carte/) -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -15,11 +15,51 @@
 <div class="app">
   <header class="entete"><h1>Carte</h1></header>
   <main class="contenu" id="contenu">
-    <div class="page-vide">
-      <p><strong>Écran à construire.</strong></p>
-      <p>Carte hors connexion du parcours et position actuelle.</p>
-      <p class="aide">Propriétaire : Timothé · tâche R3-04</p>
-    </div>
+    <p class="alerte" id="erreur-carte" role="alert" hidden></p>
+    <section class="zone-carte" aria-labelledby="t-carte">
+      <h2 id="t-carte" class="sous-titre">Chargement du parcours…</h2>
+      <div class="cadre-svg" id="cadre-svg">
+        <svg id="svg-carte" viewBox="0 0 360 440" role="img" aria-label="Carte du parcours hors connexion"></svg>
+      </div>
+      <div class="controles-zoom" role="group" aria-label="Zoom de la carte">
+        <button type="button" class="bouton-2 zoom-btn" id="zoom-moins" aria-label="Dézoomer" disabled>−</button>
+        <span class="zoom-niveau" id="zoom-niveau" aria-live="polite">Zoom ×1</span>
+        <button type="button" class="bouton-2 zoom-btn" id="zoom-plus" aria-label="Zoomer">+</button>
+      </div>
+      <p class="carte prochaine" id="prochaine-etape" aria-live="polite">Calcul de votre position…</p>
+    </section>
+    <section class="carte legende" aria-labelledby="t-legende">
+      <h2 id="t-legende">Légende</h2>
+      <ul class="liste">
+        <li>
+          <svg class="symbole" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="11" fill="none" stroke="var(--encre)" stroke-width="1.5"/>
+            <circle cx="16" cy="16" r="7" fill="var(--encre)"/>
+          </svg>
+          <span>Votre position actuelle (« Vous »)</span>
+        </li>
+        <li>
+          <svg class="symbole" viewBox="0 0 32 32" aria-hidden="true">
+            <line x1="3" y1="16" x2="29" y2="16" stroke="var(--encre)" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Tracé du parcours entre les étapes</span>
+        </li>
+        <li>
+          <svg class="symbole" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="11" fill="var(--fond)" stroke="var(--encre)" stroke-width="2"/>
+            <text x="16" y="16" text-anchor="middle" dominant-baseline="central" fill="var(--encre)" font-size="13" font-weight="800">1</text>
+          </svg>
+          <span>Étape importante (rond numéroté)</span>
+        </li>
+        <li>
+          <svg class="symbole" viewBox="0 0 32 32" aria-hidden="true">
+            <polygon points="16,3 29,27 3,27" fill="var(--alerte)" stroke="var(--encre)" stroke-width="2" stroke-linejoin="round"/>
+            <text x="16" y="20" text-anchor="middle" dominant-baseline="central" fill="var(--fond)" font-size="12" font-weight="800">2</text>
+          </svg>
+          <span>Étape dangereuse (triangle numéroté)</span>
+        </li>
+      </ul>
+    </section>
   </main>
 </div>
 </body>
