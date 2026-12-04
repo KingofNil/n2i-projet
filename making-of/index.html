@@ -45,9 +45,24 @@ code{font-size:.9em;overflow-wrap:anywhere}
 <header class="cover"><div class="in">
   <h1>Making-of</h1>
   <p>Le carnet de bord du projet, écrit par une IA à chaque changement poussé sur GitHub : avancées, échecs, correctifs et virages.</p>
-  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>53</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
+  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>54</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
 </div></header>
 <main><div class="in">
+
+<article class="news t-avancee" data-type="avancee" id="2026-12-04-03-03-integration-des-previsions-meteorologiques-en-vers">
+  <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-04T03:03:29.811Z">4 décembre 2026 à 04:03</time><span>branche <code>main</code></span></div>
+  <h2><a href="#2026-12-04-03-03-integration-des-previsions-meteorologiques-en-vers">Intégration des prévisions météorologiques en version 2</a></h2>
+  <p class="chapo">Les nouvelles alertes et prévisions météorologiques sont désormais en place, incluant des informations essentielles sur cinq jours.</p>
+  <p>Aujourd&#39;hui, l&#39;équipe a finalisé l&#39;intégration des prévisions météorologiques réelles via l&#39;API Open-Meteo. Cela remplace le précédent mock utilisé pour le développement. Les utilisateurs peuvent maintenant accéder à des données actuelles et des prévisions détaillées sur cinq jours.</p>
+  <p>Le nouveau code contient plusieurs fonctions pour traiter les données météorologiques, incluant le formatage des prévisions horaires et la gestion des alertes pour des conditions météorologiques extrêmes, comme la chaleur ou les orages. Ces fonctionnalités sont essentielles pour garantir une expérience utilisateur informative et réactive.</p>
+  <p>Nous avons également ajouté des alertes basées sur des règles prédéfinies, permettant d&#39;avertir les utilisateurs sur des risques météorologiques potentiellement dangereux. Cela promet d&#39;enrichir l&#39;expérience globale des utilisateurs, mais nous sommes conscients que des tests approfondis seront nécessaires pour s&#39;assurer de la fiabilité de ces alertes.</p>
+  <ul class="hl"><li>Intégration de prévisions météorologiques réelles</li><li>Gestion améliorée des alertes météo</li><li>Support pour des données sur cinq jours</li></ul>
+  
+  
+  <details><summary>2 commit(s) · +150 / −4</summary>
+    <ul><li><a href="https://github.com/KingofNil/n2i-projet/commit/92015f19fa7662906a27c332bed8bfe9fc8812dd"><code>92015f1</code></a> [R5-08.2] Alertes v2 : calcul sur les 5 jours météo (chaleur, orage, vent, UV, froid) avec repli mock <small>— b4l0z</small></li><li><a href="https://github.com/KingofNil/n2i-projet/commit/686637101231fbcb5aa92345d694509ab372cf42"><code>6866371</code></a> [R5-08.1] Météo v2 : prévisions réelles Open-Meteo et pays en parallèle avec repli mock <small>— b4l0z</small></li></ul>
+  </details>
+</article>
 
 <article class="news t-avancee" data-type="avancee" id="2026-12-04-02-59-nouvelles-fonctionnalites-pour-l-itineraire-et-l-a">
   <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-04T02:59:50.514Z">4 décembre 2026 à 03:59</time><span>branche <code>main</code></span></div>

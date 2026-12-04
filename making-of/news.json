@@ -1,5 +1,47 @@
 [
   {
+    "id": "2026-12-04-03-03-integration-des-previsions-meteorologiques-en-vers",
+    "date": "2026-12-04T03:03:29.811Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Intégration des prévisions météorologiques en version 2",
+    "summary": "Les nouvelles alertes et prévisions météorologiques sont désormais en place, incluant des informations essentielles sur cinq jours.",
+    "body": [
+      "Aujourd'hui, l'équipe a finalisé l'intégration des prévisions météorologiques réelles via l'API Open-Meteo. Cela remplace le précédent mock utilisé pour le développement. Les utilisateurs peuvent maintenant accéder à des données actuelles et des prévisions détaillées sur cinq jours.",
+      "Le nouveau code contient plusieurs fonctions pour traiter les données météorologiques, incluant le formatage des prévisions horaires et la gestion des alertes pour des conditions météorologiques extrêmes, comme la chaleur ou les orages. Ces fonctionnalités sont essentielles pour garantir une expérience utilisateur informative et réactive.",
+      "Nous avons également ajouté des alertes basées sur des règles prédéfinies, permettant d'avertir les utilisateurs sur des risques météorologiques potentiellement dangereux. Cela promet d'enrichir l'expérience globale des utilisateurs, mais nous sommes conscients que des tests approfondis seront nécessaires pour s'assurer de la fiabilité de ces alertes."
+    ],
+    "highlights": [
+      "Intégration de prévisions météorologiques réelles",
+      "Gestion améliorée des alertes météo",
+      "Support pour des données sur cinq jours"
+    ],
+    "next": "",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 1,
+      "insertions": 150,
+      "deletions": 4
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "92015f19fa7662906a27c332bed8bfe9fc8812dd",
+        "short": "92015f1",
+        "subject": "[R5-08.2] Alertes v2 : calcul sur les 5 jours météo (chaleur, orage, vent, UV, froid) avec repli mock",
+        "author": "b4l0z",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/92015f19fa7662906a27c332bed8bfe9fc8812dd"
+      },
+      {
+        "sha": "686637101231fbcb5aa92345d694509ab372cf42",
+        "short": "6866371",
+        "subject": "[R5-08.1] Météo v2 : prévisions réelles Open-Meteo et pays en parallèle avec repli mock",
+        "author": "b4l0z",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/686637101231fbcb5aa92345d694509ab372cf42"
+      }
+    ]
+  },
+  {
     "id": "2026-12-04-02-59-nouvelles-fonctionnalites-pour-l-itineraire-et-l-a",
     "date": "2026-12-04T02:59:50.514Z",
     "branch": "main",
