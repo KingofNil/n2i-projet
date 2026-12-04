@@ -1,12 +1,25 @@
-/* Styles propres à l'écran « Carte ». propriétaire : Arthur C. (R3), tâche R3-04 */
+/* Styles propres à l'écran « Carte ». propriétaire : Arthur C. (R3), tâches R3-04, R3-10 */
 
 .entete { border-radius: 0; }
+.app { padding-bottom: calc(var(--hauteur-nav) + 88px); }
 .contenu > * { min-width: 0; }
-.alerte[hidden] { display: none; }
+[hidden] { display: none !important; }
 
 .zone-carte { display: grid; gap: var(--e3); }
 .sous-titre { font-size: 20px; margin: 0; }
-.prochaine { margin: 0; font-weight: 700; }
+
+.infos-position { display: grid; gap: var(--e2); justify-items: start; }
+.infos-position .prochaine { width: 100%; margin: 0; font-weight: 700; }
+#badge-demo svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
 /* Boutons de zoom : cibles tactiles >= 48 px */
 .controles-zoom {
@@ -32,6 +45,17 @@
   font-family: var(--font-titre);
 }
 
+/* Anneau discret autour de la position actuelle */
+.pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: onde-pos 2.4s ease-out infinite;
+}
+@keyframes onde-pos {
+  0% { transform: scale(0.85); opacity: 0.9; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
 .legende h2 { font-size: 20px; margin: 0 0 var(--e2); }
 .legende .liste li:last-child { border-bottom: 0; padding-bottom: 0; }
-.symbole { width: 32px; height: 32px; flex: none; font-family: var(--font-titre); }
+.symbole { width: 36px; height: 36px; flex: none; font-family: var(--font-titre); }
