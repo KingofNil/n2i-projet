@@ -1,4 +1,4 @@
-// Sélecteur de biome partagé (étape 5 de l'inscription + page Réglages). propriétaire : Jules, rôle R2
+// Sélecteur de biome de la page Réglages. propriétaire : Jules, rôle R2
 // Usage : <link rel="stylesheet" href="/reglages/biomes.css"> et <script src="/reglages/biomes.js"></script>
 //   afficherBiomes(conteneur, surChoix?) -> Promise ; surChoix(id) est appelé à chaque choix.
 // Données : GET /api/biomes. Textes passés par N2I.esc() ; couleurs acceptées seulement en #RRGGBB.

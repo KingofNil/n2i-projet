@@ -1,9 +1,33 @@
 /* Styles propres à l'écran « Réglages ». propriétaire : Jules, rôle R2
-   Le sélecteur de biome a ses styles dans biomes.css. */
-#biomes { margin-top: var(--e3); }
+   Le sélecteur « Forcer un biome » a ses styles dans biomes.css. */
+[hidden] { display: none !important; } /* .bouton-2 et les listes en grid ne doivent pas l'emporter sur hidden */
 
-/* Biome selon la position : bouton, puis résultat (icône + phrase). */
-.position { display: grid; gap: var(--e3); margin-top: var(--e3); }
-#position-resultat { display: grid; gap: var(--e3); }
-#position-resultat:empty { display: none; }
-.position-message { display: flex; gap: var(--e2); align-items: center; margin: 0; }
+/* Me placer à… : un bouton-carte par lieu de démo. Actif = filet Encre + coche + mot « Actif », jamais la couleur seule. */
+.demo { display: grid; gap: var(--e3); }
+.demo h2, .demo .aide { margin: 0; }
+.liste-demo { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e2); }
+.lieu-demo { display: grid; gap: var(--e1); width: 100%; min-height: 48px; text-align: left; font: inherit; cursor: pointer; border: var(--filet-leger); }
+.lieu-demo[aria-pressed="true"] { border: var(--filet); }
+.lieu-demo-nom { font: 800 21px/1.1 var(--font-titre); }
+.lieu-demo-etat { display: none; font-weight: 700; }
+.lieu-demo[aria-pressed="true"] .lieu-demo-etat { display: inline-flex; gap: var(--e1); }
+.demo-etat { margin: 0; font-weight: 700; }
+.demo .bouton-2:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Votre biome : interrupteur automatique, détection, puis « Forcer un biome ». */
+.biome { display: grid; gap: var(--e3); }
+.biome h2, .biome h3, .biome .aide { margin: 0; }
+.biome h3 { margin-top: var(--e3); }
+/* Interrupteur : toute la ligne est cliquable (56 px). État = .case cochée + mot « Activé » / « Coupé ». */
+.interrupteur { display: flex; align-items: center; gap: var(--e3); width: 100%; min-height: 56px; padding: 0 var(--e3); background: none; color: var(--encre); border: var(--filet); border-radius: var(--rayon); font: 700 17px/1.2 var(--font-texte); text-align: left; cursor: pointer; }
+.interrupteur .case { font-weight: 800; }
+.interrupteur[aria-checked="true"] .case { background: var(--encre); }
+.interrupteur[aria-checked="false"] .case { color: transparent; }
+.interrupteur-etat { margin-left: auto; }
+#detecter:disabled { opacity: .45; cursor: not-allowed; }
+/* Résultat de la détection : icône + phrase, puis la raison renvoyée par le serveur. */
+#biome-resultat:empty { display: none; }
+.biome-message { display: flex; gap: var(--e2); align-items: flex-start; }
+.biome-message p { margin: 0; }
+.biome .alerte span[aria-hidden="true"] { flex: none; }
+.biome .alerte p { margin: 0; }
