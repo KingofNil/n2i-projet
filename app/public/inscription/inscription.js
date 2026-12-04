@@ -2,8 +2,8 @@
 // Étapes : 1 Votre compte (mail, téléphone, mot de passe), 2 Votre profil (prénom, nom, âge, poids, taille),
 // 3 Votre trajet : départ et arrivée cherchés par GET /api/geo (ou « Partir d'ici »), type, date, heures, rythme.
 //   « Créer mon plan » reste inactif tant que départ et arrivée ne sont pas choisis dans la liste.
-// Les valeurs saisies restent dans l'objet profil ; « Terminer » les envoie à POST /api/profil.
-// Le biome ne se choisit plus ici : on envoie N2I.biome() (R2-10 le trouvera d'après le départ).
+// « Créer mon plan » : POST /api/profil, POST /api/plan, GET /api/biome du départ, fiche médicale, puis /plan/.
+// Profil déjà là : « Refaire seulement mon trajet » (/inscription/?etape=3) n'envoie que le plan.
 // Fiche médicale (étape 2, facultative) : champs data-medical sans name, donc jamais envoyés au serveur.
 // Elle est gardée seulement sur le téléphone, dans localStorage n2i.medical, une fois l'inscription finie.
 // Le mot de passe reste en mémoire seulement : jamais dans localStorage ni dans les logs.
@@ -158,30 +158,64 @@
     erreur.hidden = false;
   }
 
-  // Fin du stepper : POST /api/profil, puis l'accueil.
+  var seulTrajet = false;   // « Refaire seulement mon trajet » : le profil existe déjà, on n'envoie que le plan
+  var profilEnvoye = false; // un nouvel essai après une erreur ne renvoie pas le profil (remis à false par Retour)
+
   // Le mot de passe part dans le corps de la requête, mais n'est jamais stocké ni affiché.
-  function envoyer() {
+  function corpsProfil() {
     var corps = {};
     for (var cle in profil) corps[cle] = profil[cle];
     corps.age = Number(profil.age);
     corps.poids_kg = Number(profil.poids_kg);
     corps.taille_cm = Number(profil.taille_cm);
-    corps.biome = N2I.biome(); // plus de choix à la main : le biome suivra le lieu de départ (R2-10)
+    corps.biome = N2I.biome(); // le biome du départ arrive juste après, par GET /api/biome
+    return corps;
+  }
 
+  // Corps de POST /api/plan. Sans poids connu, le serveur prend celui du profil.
+  function corpsPlan(poids) {
+    var corps = {
+      depart: lieux.depart,
+      arrivee: lieux.arrivee,
+      type: form.querySelector('input[name="type_trajet"]:checked').value,
+      date_depart: dateDepart.value,
+      heures_par_jour: Number(document.getElementById('heures_par_jour').value),
+      rythme: form.querySelector('input[name="rythme"]:checked').value
+    };
+    if (typeof poids === 'number' && isFinite(poids)) corps.poids_kg = poids;
+    return corps;
+  }
+
+  // « Créer mon plan » : 1) profil, 2) plan, 3) biome du départ, 4) fiche médicale, 5) l'écran /plan/.
+  // Une erreur arrête tout et laisse l'étape 3, sauf celle du biome : on va quand même au plan.
+  function envoyer() {
+    var depart = lieux.depart;
     cacherErreurs();
     continuer.disabled = true;
     retour.disabled = true;
-    continuer.textContent = 'Envoi en cours…';
+    continuer.textContent = 'Calcul du plan…'; // jusqu'à une dizaine de secondes
 
-    N2I.api('/api/profil', { body: corps }).then(function (reponse) {
-      delete reponse.mot_de_passe; // par sécurité : la réponse ne doit jamais l'avoir
-      N2I.setProfil(reponse);
-      garderFicheMedicale();
+    var etapeProfil = (seulTrajet || profilEnvoye) ? Promise.resolve(N2I.profil()) :
+      N2I.api('/api/profil', { body: corpsProfil() }).then(function (reponse) {
+        delete reponse.mot_de_passe; // par sécurité : la réponse ne doit jamais l'avoir
+        N2I.setProfil(reponse);
+        profilEnvoye = true;
+        return reponse;
+      });
+
+    etapeProfil.then(function (p) {
+      return N2I.api('/api/plan', { body: corpsPlan(p && Number(p.poids_kg)) });
+    }).then(function () {
+      return N2I.api('/api/biome?lat=' + depart.lat + '&lon=' + depart.lon).then(function (d) {
+        if (d && d.biome) N2I.setBiome(d.biome); // biome null : on garde le biome actuel
+      }).catch(function () { /* biome introuvable : on garde le biome actuel */ });
+    }).then(function () {
+      if (!seulTrajet) garderFicheMedicale(); // sinon la fiche (vide ici) écraserait l'ancienne
       delete profil.mot_de_passe;
       mdp.value = '';
-      location.href = '/accueil/';
+      location.href = '/plan/';
     }).catch(function (e) {
-      montrerErreur(e.message || "L'envoi a échoué. Réessayez.");
+      montrerErreur(e.message || "Le plan n'a pas été créé. Réessayez.");
       continuer.disabled = false;
       retour.disabled = false;
       continuer.textContent = 'Créer mon plan';
@@ -192,7 +226,7 @@
     etape = n;
     for (var i = 0; i < sections.length; i++) sections[i].hidden = (i !== n - 1);
     progression.textContent = 'Étape ' + n + ' sur ' + TOTAL;
-    retour.hidden = (n === 1);
+    retour.hidden = (n === 1) || seulTrajet; // trajet seul : pas de retour vers un profil vide
     continuer.textContent = n === TOTAL ? 'Créer mon plan' : 'Continuer';
     continuer.disabled = false;
     if (n === TOTAL) { continuer.setAttribute('aria-describedby', 'plan-aide'); majBouton(); }
@@ -210,6 +244,7 @@
 
   retour.addEventListener('click', function () {
     memoriser(); // Retour n'efface rien
+    profilEnvoye = false; // le profil a pu changer : il repartira
     cacherErreurs();
     if (etape > 1) afficher(etape - 1, true);
   });
@@ -349,6 +384,12 @@
     majBouton();
   });
 
-  afficher(1, false);
+  // Profil déjà là : lien « Refaire seulement mon trajet » ; /inscription/?etape=3 ouvre directement l'étape 3.
+  // Sans profil, ?etape=3 est ignoré : il faut d'abord un compte.
+  if (N2I.profil()) {
+    document.getElementById('deja-inscrit').hidden = false;
+    seulTrajet = new URLSearchParams(location.search).get('etape') === '3';
+  }
+  afficher(seulTrajet ? TOTAL : 1, false);
   verifierMdp(); // un mot de passe déjà rempli par le navigateur
 })();
