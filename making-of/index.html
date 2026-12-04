@@ -45,9 +45,24 @@ code{font-size:.9em;overflow-wrap:anywhere}
 <header class="cover"><div class="in">
   <h1>Making-of</h1>
   <p>Le carnet de bord du projet, écrit par une IA à chaque changement poussé sur GitHub : avancées, échecs, correctifs et virages.</p>
-  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>80</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>2</span></button></div>
+  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>81</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>2</span></button></div>
 </div></header>
 <main><div class="in">
+
+<article class="news t-avancee" data-type="avancee" id="2026-12-04-05-53-mesure-des-performances-des-chiffres-a-la-hausse-p">
+  <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-04T05:53:07.303Z">4 décembre 2026 à 06:53</time><span>branche <code>main</code></span></div>
+  <h2><a href="#2026-12-04-05-53-mesure-des-performances-des-chiffres-a-la-hausse-p">Mesure des performances : des chiffres à la hausse pour l&#39;appli</a></h2>
+  <p class="chapo">Une nouvelle évaluation des performances a été réalisée, illustrant l&#39;évolution des mesures de mémoire de l&#39;application au fil du temps.</p>
+  <p>Ce matin, une mesure de performance approfondie a été effectuée, assurant que toutes les pages de l&#39;application restent bien en deçà de la limite fatidique de 300 Mo. La version finale affiche un pic à 89,4 Mo pour l&#39;écran d&#39;inscription, mais rassurez-vous, cela reste plus de trois fois sous la limite permise.</p>
+  <p>La mesure a été réalisée sur un véritable navigateur Chrome, avec un service worker actif et une carte d&#39;OpenStreetMap fonctionnelle. Cela signifie que nous avons des données plus réalistes, même si on utilise encore un simulateur de téléphone. Pas d&#39;erreurs JavaScript ont été signalées pendant l&#39;évaluation, ce qui est un bon signe.</p>
+  <p>Nous avons également mis à jour la documentation des performances avec ces nouvelles mesures, pour permettre une meilleure compréhension de notre application par l&#39;équipe et les utilisateurs. Notez que les limites de ces mesures sont clairement indiquées : aucune évaluation sur des appareils réels n&#39;a encore été réalisée.</p>
+  <ul class="hl"><li>Version finale à 89,4 Mo au pire pour l&#39;écran d&#39;inscription</li><li>Aucune erreur JavaScript détectée</li><li>Mesures actualisées dans la documentation</li></ul>
+  <p class="next"><strong>Et ensuite ?</strong> Prévoir des tests sur de vrais appareils pour valider les performances</p>
+  
+  <details><summary>1 commit(s) · +53 / −9</summary>
+    <ul><li><a href="https://github.com/KingofNil/n2i-projet/commit/710dbb3529b40fb6d1618a0fa3bb3f12e782d232"><code>710dbb3</code></a> [R2-08] Prends tes ailes : mesure de la version finale (16 écrans, 89,4 Mo au pire) <small>— KingofNil</small></li></ul>
+  </details>
+</article>
 
 <article class="news t-avancee" data-type="avancee" id="2026-12-04-05-50-l-application-est-desormais-en-ligne-adresse-et-ac">
   <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-04T05:50:52.140Z">4 décembre 2026 à 06:50</time><span>branche <code>main</code></span></div>
