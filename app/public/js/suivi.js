@@ -74,7 +74,7 @@
     s.id = 'suivi-bandeau-style';
     s.textContent =
       '.suivi-bandeau{position:fixed;left:50%;transform:translateX(-50%);' +
-      'bottom:calc(var(--hauteur-nav,76px) + var(--e2,8px));' +
+      'bottom:calc(var(--hauteur-nav,76px) + 96px);' + // au-dessus du bouton SOS, jamais dessus
       'width:min(calc(100% - 16px),calc(var(--largeur-max,420px) - 16px));' +
       'z-index:20;flex-direction:column;gap:var(--e2,8px);}' +
       '.suivi-bandeau-ligne{display:flex;gap:var(--e2,8px);align-items:center;}' +
@@ -118,7 +118,7 @@
     var delaiReponse = enModeTest() ? 30000 : 300000;
     timerSansReponse = setTimeout(function () {
       N2I.api('/api/centre/alerte', {
-        body: { type: 'vigilance', message: 'Pas de réponse à « Tout va bien ? ».' }
+        body: { type: 'vigilance', message: (typeof N2I.demo === 'function' && N2I.demo() ? '[DÉMO] ' : '') + 'Pas de réponse à « Tout va bien ? ».' }
       }).catch(function (e) {
         console.debug('[suivi] alerte non envoyée :', e && e.message);
       });
@@ -135,6 +135,8 @@
   }
 
   function demarrerVigilance() {
+    // Pas de contrôle tant qu'il n'y a pas de profil, ni pendant l'inscription : personne à surveiller.
+    if (!N2I.profil() || location.pathname.indexOf('/inscription/') === 0) return;
     lireDernierOk();
     setInterval(verifierVigilance, 5000);
   }
