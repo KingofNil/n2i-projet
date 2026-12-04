@@ -1,5 +1,57 @@
 [
   {
+    "id": "2026-12-04-00-54-amelioration-du-service-worker-reseau-et-cache-opt",
+    "date": "2026-12-04T00:54:23.230Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Amélioration du service worker : réseau et cache optimisés",
+    "summary": "Le service worker a été fondamentalement révisé pour prioriser le réseau pour les API et le cache pour les pages, offrant ainsi une expérience utilisateur améliorée.",
+    "body": [
+      "Dans les derniers commits, nous avons enrichi le service worker avec deux stratégies clés. D'abord, pour les requêtes API, le réseau est consulté en priorité, suivie d'une réponse par le cache si nécessaire, et en dernier recours, une erreur 503 est renvoyée. Cela permet aux utilisateurs de toujours avoir accès aux données les plus récentes lorsqu'ils sont en ligne.",
+      "De plus, pour les ressources statiques comme les pages, le cache est désormais utilisé en premier. Cela devrait réduire les temps de chargement pour les utilisateurs, tout en maintenant des réponses fiables lorsque l'application est hors connexion.",
+      "L'ajout de nouveaux fichiers dans les caches va faciliter l'accès aux ressources, même sans connexion, ce qui est essentiel pour une application moderne.",
+      "Ce travail s'inscrit dans notre objectif d'améliorer continuellement l'expérience utilisateur, notamment après les récentes avancées dans la gestion des cartes et des filtres."
+    ],
+    "highlights": [
+      "Priorité au réseau pour les API, au cache pour les pages.",
+      "Réponses optimisées pour une application hors connexion.",
+      "Nouvelles stratégies de mise en cache appliquées."
+    ],
+    "next": "Poursuivre les tests sur la performance du service worker.",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 1,
+      "insertions": 136,
+      "deletions": 3
+    },
+    "failedRuns": [
+      {
+        "name": "Making-of (news IA)",
+        "branch": "main",
+        "commit": "7a21f49",
+        "title": "Merge pull request #50 from KingofNil/timothe/R1-08-v1",
+        "url": "https://github.com/KingofNil/n2i-projet/actions/runs/47238639339",
+        "date": "2026-12-04T00:47:21Z"
+      }
+    ],
+    "commits": [
+      {
+        "sha": "7907e37a9038bac9b832af10822b132bea34f601",
+        "short": "7907e37",
+        "subject": "[R3-05.2] service worker : réseau d'abord pour l'API et cache d'abord pour les pages",
+        "author": "carthxr",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/7907e37a9038bac9b832af10822b132bea34f601"
+      },
+      {
+        "sha": "816ff1df6a73d7460414c1700dd478a13558a581",
+        "short": "816ff1d",
+        "subject": "[R3-05.1] service worker : pré-cache n2i-v1 de toutes les pages et nettoyage",
+        "author": "carthxr",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/816ff1df6a73d7460414c1700dd478a13558a581"
+      }
+    ]
+  },
+  {
     "id": "2026-12-04-00-46-ameliorations-majeures-sur-la-carte-fonctionnalite",
     "date": "2026-12-04T00:46:54.465Z",
     "branch": "main",

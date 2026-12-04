@@ -45,9 +45,25 @@ code{font-size:.9em;overflow-wrap:anywhere}
 <header class="cover"><div class="in">
   <h1>Making-of</h1>
   <p>Le carnet de bord du projet, écrit par une IA à chaque changement poussé sur GitHub : avancées, échecs, correctifs et virages.</p>
-  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>48</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
+  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>49</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
 </div></header>
 <main><div class="in">
+
+<article class="news t-avancee" data-type="avancee" id="2026-12-04-00-54-amelioration-du-service-worker-reseau-et-cache-opt">
+  <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-04T00:54:23.230Z">4 décembre 2026 à 01:54</time><span>branche <code>main</code></span></div>
+  <h2><a href="#2026-12-04-00-54-amelioration-du-service-worker-reseau-et-cache-opt">Amélioration du service worker : réseau et cache optimisés</a></h2>
+  <p class="chapo">Le service worker a été fondamentalement révisé pour prioriser le réseau pour les API et le cache pour les pages, offrant ainsi une expérience utilisateur améliorée.</p>
+  <p>Dans les derniers commits, nous avons enrichi le service worker avec deux stratégies clés. D&#39;abord, pour les requêtes API, le réseau est consulté en priorité, suivie d&#39;une réponse par le cache si nécessaire, et en dernier recours, une erreur 503 est renvoyée. Cela permet aux utilisateurs de toujours avoir accès aux données les plus récentes lorsqu&#39;ils sont en ligne.</p>
+  <p>De plus, pour les ressources statiques comme les pages, le cache est désormais utilisé en premier. Cela devrait réduire les temps de chargement pour les utilisateurs, tout en maintenant des réponses fiables lorsque l&#39;application est hors connexion.</p>
+  <p>L&#39;ajout de nouveaux fichiers dans les caches va faciliter l&#39;accès aux ressources, même sans connexion, ce qui est essentiel pour une application moderne.</p>
+  <p>Ce travail s&#39;inscrit dans notre objectif d&#39;améliorer continuellement l&#39;expérience utilisateur, notamment après les récentes avancées dans la gestion des cartes et des filtres.</p>
+  <ul class="hl"><li>Priorité au réseau pour les API, au cache pour les pages.</li><li>Réponses optimisées pour une application hors connexion.</li><li>Nouvelles stratégies de mise en cache appliquées.</li></ul>
+  <p class="next"><strong>Et ensuite ?</strong> Poursuivre les tests sur la performance du service worker.</p>
+  <p class="fail"><strong>Workflows en échec :</strong> <a href="https://github.com/KingofNil/n2i-projet/actions/runs/47238639339">Making-of (news IA)</a></p>
+  <details><summary>2 commit(s) · +136 / −3</summary>
+    <ul><li><a href="https://github.com/KingofNil/n2i-projet/commit/7907e37a9038bac9b832af10822b132bea34f601"><code>7907e37</code></a> [R3-05.2] service worker : réseau d&#39;abord pour l&#39;API et cache d&#39;abord pour les pages <small>— carthxr</small></li><li><a href="https://github.com/KingofNil/n2i-projet/commit/816ff1df6a73d7460414c1700dd478a13558a581"><code>816ff1d</code></a> [R3-05.1] service worker : pré-cache n2i-v1 de toutes les pages et nettoyage <small>— carthxr</small></li></ul>
+  </details>
+</article>
 
 <article class="news t-avancee" data-type="avancee" id="2026-12-04-00-46-ameliorations-majeures-sur-la-carte-fonctionnalite">
   <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-04T00:46:54.465Z">4 décembre 2026 à 01:46</time><span>branche <code>main</code></span></div>
