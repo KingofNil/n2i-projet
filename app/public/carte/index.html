@@ -31,6 +31,24 @@
         <button type="button" class="bouton-2 zoom-btn" id="zoom-plus" aria-label="Zoomer">+</button>
       </div>
     </section>
+
+    <section class="carte bloc-cap" aria-labelledby="t-cap">
+      <h2 id="t-cap">Cap</h2>
+      <p class="texte-cap" id="texte-cap" aria-live="polite">Calcul du cap…</p>
+      <div class="boussole" id="boussole" hidden>
+        <svg id="fleche-cap" viewBox="0 0 64 64" role="img" aria-label="Flèche vers le cap à suivre">
+          <circle cx="32" cy="32" r="29" fill="none" stroke="var(--encre)" stroke-width="1.5"/>
+          <path d="M32 8 L44 34 H35 V56 H29 V34 H20 Z" fill="var(--encre)"/>
+        </svg>
+        <span>Suivez la flèche.</span>
+      </div>
+      <button type="button" class="bouton-2" id="btn-boussole" hidden>Activer la boussole</button>
+    </section>
+
+    <section class="carte bloc-eau" id="section-eau" aria-labelledby="t-eau">
+      <h2 id="t-eau">Points d'eau</h2>
+      <p>Chargement…</p>
+    </section>
     <section class="carte legende" aria-labelledby="t-legende">
       <h2 id="t-legende">Légende</h2>
       <ul class="liste">
@@ -53,6 +71,13 @@
             <text x="18" y="18" text-anchor="middle" dominant-baseline="central" fill="var(--encre)" font-size="13" font-weight="800">J1</text>
           </svg>
           <span>Bivouac de fin de journée (J1, J2…)</span>
+        </li>
+        <li>
+          <svg class="symbole" viewBox="0 0 36 36" aria-hidden="true">
+            <circle cx="18" cy="18" r="13" fill="var(--fond)" stroke="var(--encre)" stroke-width="1.5"/>
+            <g transform="translate(7 7) scale(0.92)" fill="none" stroke="var(--encre)" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2.5C12 2.5 5 10.2 5 15a7 7 0 0 0 14 0c0-4.8-7-12.5-7-12.5z"/></g>
+          </svg>
+          <span>Eau : source, puits ou robinet</span>
         </li>
         <li>
           <svg class="symbole" viewBox="0 0 36 36" aria-hidden="true">

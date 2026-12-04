@@ -217,10 +217,136 @@
         meilleur = candidats[j];
       }
     }
-    return { nom: meilleur.nom, km: haversineKm(pos, meilleur) };
+    return { nom: meilleur.nom, lat: meilleur.lat, lon: meilleur.lon, km: haversineKm(pos, meilleur) };
   }
 
-  function dessiner(plan, parcoursData, pos) {
+  // ---- Points d'eau, cap et boussole (R3-10.2) ----
+  var ICONE_GOUTTE = '<path d="M12 2.5C12 2.5 5 10.2 5 15a7 7 0 0 0 14 0c0-4.8-7-12.5-7-12.5z"/>';
+  var CLE_LIEUX_EAU = 'n2i.lieux_eau';
+  var NOMS_CAP = ['nord', 'nord-est', 'est', 'sud-est', 'sud', 'sud-ouest', 'ouest', 'nord-ouest'];
+  var capCible = null;      // azimut en degrés vers la prochaine fin de journée
+  var boussoleActive = false;
+
+  // Azimut initial de a vers b, en degrés (0 = nord, sens horaire).
+  function azimut(a, b) {
+    var p1 = rad(a.lat), p2 = rad(b.lat), dl = rad(b.lon - a.lon);
+    var y = Math.sin(dl) * Math.cos(p2);
+    var x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
+    return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+  }
+
+  function nomCardinal(deg) {
+    return NOMS_CAP[Math.round(deg / 45) % 8];
+  }
+
+  function trois(n) {
+    var s = String(Math.round(n) % 360);
+    while (s.length < 3) s = '0' + s;
+    return s;
+  }
+
+  function distanceTexte(km) {
+    return km >= 100 ? formaterGrandeDistance(km) : formaterKm(km);
+  }
+
+  // Points d'eau du plan + ceux autour de moi, sans doublon (même nom ou moins de 200 m).
+  function fusionnerEau(plan, lieux) {
+    var sources = [];
+    var pts = (plan && plan.eau && Array.isArray(plan.eau.points)) ? plan.eau.points : [];
+    pts.forEach(function (p) { sources.push(p); });
+    var proches = (lieux && Array.isArray(lieux.lieux)) ? lieux.lieux : [];
+    proches.forEach(function (p) { sources.push(p); });
+
+    var garde = [];
+    sources.forEach(function (p) {
+      if (!p || !isFinite(Number(p.lat)) || !isFinite(Number(p.lon))) return;
+      var nom = String(p.nom || 'Point d\'eau').trim();
+      var cle = nom.toLowerCase();
+      var doublon = garde.some(function (g) {
+        return g.cle === cle || haversineKm(g, { lat: Number(p.lat), lon: Number(p.lon) }) < 0.2;
+      });
+      if (!doublon) garde.push({ nom: nom, cle: cle, lat: Number(p.lat), lon: Number(p.lon) });
+    });
+    return garde;
+  }
+
+  function marqueurEau(e, p) {
+    return '<g class="point-eau-svg">' +
+      '<title>' + N2I.esc('Eau : ' + e.nom) + '</title>' +
+      '<circle cx="' + p.x + '" cy="' + p.y + '" r="11" fill="var(--fond)" stroke="var(--encre)" stroke-width="1.5"/>' +
+      '<g transform="translate(' + (p.x - 8.4) + ' ' + (p.y - 8.4) + ') scale(0.7)" fill="none" stroke="var(--encre)" stroke-width="2.4" stroke-linejoin="round">' + ICONE_GOUTTE + '</g>' +
+      '</g>';
+  }
+
+  function afficherListeEau(eau, pos) {
+    var liste = eau.map(function (e) {
+      return { nom: e.nom, km: pos ? haversineKm(pos, e) : null };
+    });
+    liste.sort(function (a, b) { return (a.km == null ? 0 : a.km) - (b.km == null ? 0 : b.km); });
+    liste = liste.slice(0, 10);
+
+    var html = '<h2 id="t-eau">Points d\'eau</h2>';
+    if (!liste.length) {
+      html += '<p><strong>Aucun point d\'eau connu. Portez tout.</strong></p>';
+    } else {
+      html += '<ul class="liste points-eau">' + liste.map(function (e) {
+        return '<li><span class="point-eau-nom"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICONE_GOUTTE + '</svg>' +
+          '<span>' + N2I.esc(e.nom) + '</span></span>' +
+          (e.km != null ? '<span class="point-eau-km">' + N2I.esc(distanceTexte(e.km)) + ' km</span>' : '') +
+          '</li>';
+      }).join('') + '</ul>';
+    }
+    $('section-eau').innerHTML = html;
+  }
+
+  function afficherCap(pos, cible) {
+    var zone = $('texte-cap');
+    if (!pos || !cible) {
+      capCible = null;
+      zone.textContent = 'Cap indisponible.';
+      $('btn-boussole').hidden = true;
+      return;
+    }
+    capCible = azimut(pos, cible);
+    zone.textContent = 'Cap : ' + trois(capCible) + '° ' + nomCardinal(capCible) + ' · ' + distanceTexte(cible.km) + ' km';
+    // Le bouton n'existe que si le téléphone sait donner une orientation.
+    $('btn-boussole').hidden = boussoleActive || typeof window === 'undefined' || !('DeviceOrientationEvent' in window);
+  }
+
+  function tournerFleche(cap) {
+    var fleche = $('fleche-cap');
+    var angle = Math.round(capCible - cap);
+    fleche.setAttribute('style', 'transform: rotate(' + angle + 'deg)');
+    $('boussole').hidden = false;
+  }
+
+  function surOrientation(ev) {
+    if (capCible == null) return;
+    var cap = null;
+    if (typeof ev.webkitCompassHeading === 'number') cap = ev.webkitCompassHeading;
+    else if (ev.absolute && typeof ev.alpha === 'number') cap = (360 - ev.alpha) % 360;
+    if (cap == null || !isFinite(cap)) return;
+    tournerFleche(cap);
+  }
+
+  function activerBoussole() {
+    var DOE = window.DeviceOrientationEvent;
+    function brancher() {
+      boussoleActive = true;
+      $('btn-boussole').hidden = true;
+      window.addEventListener('deviceorientationabsolute', surOrientation, true);
+      window.addEventListener('deviceorientation', surOrientation, true);
+    }
+    if (DOE && typeof DOE.requestPermission === 'function') {
+      DOE.requestPermission().then(function (etat) {
+        if (etat === 'granted') brancher();
+      }).catch(function () { /* refus : le texte du cap suffit */ });
+    } else {
+      brancher();
+    }
+  }
+
+  function dessiner(plan, parcoursData, pos, lieuxEau) {
     var etapes = ((parcoursData && parcoursData.etapes) || []).slice().sort(function (a, b) {
       return (a.ordre || 0) - (b.ordre || 0);
     });
@@ -287,17 +413,28 @@
     var nord = '<text x="' + (LARGEUR - 12) + '" y="24" text-anchor="end" fill="var(--encre)" font-size="16" font-weight="800">N ↑</text>';
     var traceSvg = '<polyline points="' + attrPoints + '" fill="none" stroke="var(--encre)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
 
-    $('svg-carte').innerHTML = traceSvg + dangersSvg + joursSvg + depSvg + arrSvg + vousSvg + nord;
+    // Points d'eau (plan + autour de moi), dessinés seulement s'ils tiennent dans la carte.
+    var eau = fusionnerEau(plan, lieuxEau);
+    var eauSvg = eau.map(function (e) {
+      var p = projeter(e.lat, e.lon);
+      if (p.x < 6 || p.x > LARGEUR - 6 || p.y < 6 || p.y > HAUTEUR - 6) return '';
+      return marqueurEau(e, p);
+    }).join('');
+
+    $('svg-carte').innerHTML = traceSvg + eauSvg + dangersSvg + joursSvg + depSvg + arrSvg + vousSvg + nord;
     appliquerZoom();
 
     var nomDep = (depart && depart.nom) ? depart.nom : 'Départ';
     var nomArr = (arrivee && arrivee.nom) ? arrivee.nom : 'Arrivée';
     $('t-carte').textContent = nomDep + ' → ' + nomArr;
 
+    var cible = pos ? trouverCibleProche(pos, plan, etapes) : null;
+    afficherCap(pos, cible);
+    afficherListeEau(eau, pos);
+
     if (pos && !posProche) {
       $('prochaine-etape').textContent = 'Vous êtes à ' + formaterGrandeDistance(distTrajet) + ' km du trajet.';
     } else if (posProche) {
-      var cible = trouverCibleProche(pos, plan, etapes);
       if (cible) {
         $('prochaine-etape').innerHTML = 'Prochaine étape : ' + N2I.esc(cible.nom) + ', à ' + N2I.esc(formaterKm(cible.km)) + ' km.';
       } else {
@@ -353,6 +490,17 @@
     return lireStockage(CLE_PARCOURS) || { etapes: [] };
   });
 
+  // Points d'eau autour de moi : la panne de ce service ne bloque jamais la carte.
+  var pLieux = (typeof N2I.apiIci === 'function' ? N2I.apiIci('/api/lieux?type=eau') : Promise.reject(new Error('indisponible')))
+    .then(function (data) {
+      ecrireStockage(CLE_LIEUX_EAU, data);
+      return data;
+    }, function () {
+      return lireStockage(CLE_LIEUX_EAU) || { lieux: [] };
+    });
+
+  $('btn-boussole').addEventListener('click', activerBoussole);
+
   Promise.all([
     pPlan.catch(function (e) {
       var parc = lireStockage(CLE_PARCOURS);
@@ -360,9 +508,10 @@
       throw e;
     }),
     pParcours,
-    lirePosition()
+    lirePosition(),
+    pLieux
   ]).then(function (r) {
     if (horsLigne) afficherBandeauHorsLigne();
-    dessiner(r[0], r[1], r[2]);
+    dessiner(r[0], r[1], r[2], r[3]);
   }).catch(afficherErreur);
 })();
