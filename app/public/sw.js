@@ -85,20 +85,27 @@ function reponseHorsLigneApi() {
   });
 }
 
-// GET /api/* : réseau d'abord, copie en cache (jamais une erreur) ; sans réseau : la même adresse,
-// puis la même route sans ses paramètres (?lat=…&lon=…) ; sinon 503 JSON.
+// GET /api/* : réseau d'abord, copie en cache (jamais une erreur) ; sans réseau : la dernière copie
+// de la route ; sinon 503 JSON.
+// Clé de cache d'une route d'API : sans lat ni lon. Une seule copie par route, toujours la dernière
+// (avant : une copie par position, et hors connexion c'était la plus ancienne qui revenait).
+function cleApi(req) {
+  var u = new URL(req.url);
+  u.searchParams.delete('lat');
+  u.searchParams.delete('lon');
+  return u.pathname + u.search;
+}
+
 function strategieApi(req) {
   return fetch(req).then(function (res) {
     if (res && res.ok && res.status < 400) {
       var copie = res.clone();
-      caches.open(NOM_CACHE).then(function (cache) { cache.put(req, copie); });
+      caches.open(NOM_CACHE).then(function (cache) { cache.put(cleApi(req), copie); });
     }
     return res;
   }).catch(function () {
     return caches.open(NOM_CACHE).then(function (cache) {
-      return cache.match(req).then(function (exacte) {
-        return exacte || cache.match(req, { ignoreSearch: true });
-      });
+      return cache.match(cleApi(req));
     }).then(function (enCache) {
       return enCache || reponseHorsLigneApi();
     });

@@ -177,7 +177,8 @@
     $('chiffre').textContent = '⚠ Erreur';
     $('mot-ressenti').textContent = '';
     $('temp-reelle').textContent = '';
-    $('resume').textContent = ((e && e.message) || 'Erreur inconnue.') + ' Réessayez.';
+    var phrase = (e && e.message) || 'Erreur inconnue.';
+    $('resume').textContent = /essayez/i.test(phrase) ? phrase : phrase + ' Réessayez.';
     $('fenetres-matin').hidden = true;
   }
 
@@ -329,7 +330,7 @@
     } else {
       liste.forEach(function (a) {
         var r = (NIVEAUX[a.niveau] || { rang: 0 }).rang;
-        if (!pire || r >= pire.rang) pire = { rang: r, alerte: a };
+        if (!pire || r > pire.rang) pire = { rang: r, alerte: a }; // à niveau égal : la plus proche dans le temps
       });
     }
 
@@ -341,9 +342,10 @@
       '<p>' + N2I.esc(a.consigne) + '</p></div></div>';
   }
 
-  // Prochaine étape : première étape du parcours.
-  function afficherEtape(data) {
-    var e = ((data && data.etapes) || [])[0];
+  // Prochaine étape : la première étape du jour en cours (ou des jours suivants), sinon la dernière.
+  function afficherEtape(data, jourCourant) {
+    var liste = (data && data.etapes) || [];
+    var e = liste.filter(function (x) { return x && (jourCourant == null || Number(x.jour) >= Number(jourCourant)); })[0] || liste[liste.length - 1];
     if (!e) throw new Error('Pas d\'étape.');
     $('etape').innerHTML = '<h2 id="t-etape">Prochaine étape</h2>' +
       '<p class="grand">' + N2I.esc(e.nom) + '</p>' +
@@ -395,5 +397,8 @@
 
   chargerAlertes();
   demarrerSuiviAlertes();
-  N2I.api('/api/parcours').then(afficherEtape).catch(enPanne('etape', 'Prochaine étape'));
+  Promise.all([N2I.api('/api/parcours'), promessePlan, promesseProfil]).then(function (r) {
+    var jourActif = calculerEtatPlan(r[1], r[2]).jourActif;
+    afficherEtape(r[0], jourActif && jourActif.jour);
+  }).catch(enPanne('etape', 'Prochaine étape'));
 })();

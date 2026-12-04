@@ -27,3 +27,6 @@
 .etape .pastille { justify-self: start; background: var(--fond); }
 .dangereuse .etape .pastille { background: var(--alerte); color: var(--fond); }
 .alerte[hidden] { display: none; }
+
+/* La fin de la liste reste lisible au-dessus du bouton SOS (même règle que l'accueil et la carte). */
+.app { padding-bottom: calc(var(--hauteur-nav) + 88px); }

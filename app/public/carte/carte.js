@@ -251,6 +251,18 @@
         candidats.push({ nom: a.nom || ('Jour ' + (jours[i].jour || (i + 1))), lat: Number(a.lat), lon: Number(a.lon) });
       }
     }
+    // La fin de l'étape du jour d'abord ; avant le départ, celle du jour 1.
+    var dj = new Date();
+    var auj = dj.getFullYear() + '-' + ('0' + (dj.getMonth() + 1)).slice(-2) + '-' + ('0' + dj.getDate()).slice(-2);
+    for (var k = 0; k < jours.length; k++) {
+      var f = jours[k] && jours[k].arrivee;
+      var date = jours[k] && typeof jours[k].date === 'string' ? jours[k].date : '';
+      if (f && isFinite(Number(f.lat)) && isFinite(Number(f.lon)) && (date === auj || (k === 0 && date > auj))) {
+        var duJour = { nom: f.nom || ('Jour ' + (jours[k].jour || (k + 1))), lat: Number(f.lat), lon: Number(f.lon) };
+        duJour.km = haversineKm(pos, duJour);
+        return duJour;
+      }
+    }
     if (!candidats.length) candidats = etapes;
     if (!candidats.length) return null;
 
@@ -401,6 +413,8 @@
       $('t-carte').textContent = 'Aucun trajet à afficher.';
       $('svg-carte').innerHTML = '';
       $('prochaine-etape').textContent = 'Créez un plan pour afficher le tracé.';
+      afficherCap(null, null);
+      afficherListeEau([], null);
       return;
     }
 
@@ -502,6 +516,8 @@
   function afficherErreur(e) {
     $('t-carte').textContent = 'Carte indisponible.';
     $('prochaine-etape').textContent = 'Position indisponible. Réessayez plus tard.';
+    afficherCap(null, null);
+    $('section-eau').innerHTML = "<h2 id='t-eau'>Points d'eau</h2><p>Points d'eau indisponibles.</p>";
     var err = $('erreur-carte');
     err.innerHTML = '⚠ Données indisponibles. ' + N2I.esc((e && e.message) || 'Réessayez plus tard.');
     err.hidden = false;
@@ -556,10 +572,13 @@
       throw e;
     }),
     pParcours,
-    lirePosition(),
-    pLieux
+    lirePosition()
   ]).then(function (r) {
     if (horsLigne) afficherBandeauHorsLigne();
-    dessiner(r[0], r[1], r[2], r[3]);
+    // Sans GPS ni mode démo, la position d'exemple (Sossusvlei) n'est pas la vôtre : pas de marqueur ni de cap.
+    var pos = (r[2] && r[2].source === 'defaut') ? null : r[2];
+    // Le tracé s'affiche tout de suite ; les points d'eau autour de vous arrivent ensuite (jusqu'à 8 s).
+    dessiner(r[0], r[1], pos, lireStockage(CLE_LIEUX_EAU) || { lieux: [] });
+    pLieux.then(function (lieux) { dessiner(r[0], r[1], pos, lieux); });
   }).catch(afficherErreur);
 })();
