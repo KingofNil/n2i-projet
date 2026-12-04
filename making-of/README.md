@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-04** · Avancée · [Nouveau système d'inscription avec gestion de trajet](news/2026-12-04-03-35-nouveau-systeme-d-inscription-avec-gestion-de-traj.md)
 - **2026-12-04** · Avancée · [Check du matin : une étape vers l'autonomie !](news/2026-12-04-03-30-check-du-matin-une-etape-vers-l-autonomie.md)
 - **2026-12-04** · Avancée · [Mise à jour des fonctionnalités de sécurité et de suivi GPS](news/2026-12-04-03-23-mise-a-jour-des-fonctionnalites-de-securite-et-de-.md)
 - **2026-12-04** · Avancée · [La météo prend forme avec de nouvelles alertes et données](news/2026-12-04-03-18-la-meteo-prend-forme-avec-de-nouvelles-alertes-et-.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-04** · Avancée · [Intégration des prévisions météorologiques en version 2](news/2026-12-04-03-03-integration-des-previsions-meteorologiques-en-vers.md)
 - **2026-12-04** · Avancée · [Nouvelles fonctionnalités pour l'itinéraire et l'altitude](news/2026-12-04-02-59-nouvelles-fonctionnalites-pour-l-itineraire-et-l-a.md)
 - **2026-12-04** · Avancée · [Optimisation du service worker pour la version 2 de l'appli](news/2026-12-04-02-48-optimisation-du-service-worker-pour-la-version-2-d.md)
-- **2026-12-04** · Avancée · [Transition vers la v2 : l'appli se connecte aux données réelles](news/2026-12-04-02-42-transition-vers-la-v2-l-appli-se-connecte-aux-donn.md)
 <!-- NEWS:END -->

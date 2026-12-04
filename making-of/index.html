@@ -45,9 +45,24 @@ code{font-size:.9em;overflow-wrap:anywhere}
 <header class="cover"><div class="in">
   <h1>Making-of</h1>
   <p>Le carnet de bord du projet, écrit par une IA à chaque changement poussé sur GitHub : avancées, échecs, correctifs et virages.</p>
-  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>65</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
+  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>66</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
 </div></header>
 <main><div class="in">
+
+<article class="news t-avancee" data-type="avancee" id="2026-12-04-03-35-nouveau-systeme-d-inscription-avec-gestion-de-traj">
+  <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-04T03:35:11.747Z">4 décembre 2026 à 04:35</time><span>branche <code>main</code></span></div>
+  <h2><a href="#2026-12-04-03-35-nouveau-systeme-d-inscription-avec-gestion-de-traj">Nouveau système d&#39;inscription avec gestion de trajet</a></h2>
+  <p class="chapo">L&#39;inscription s&#39;enrichit d&#39;une étape consacrée à la gestion des trajets, essentiel pour préparer les plans d&#39;itinéraires.</p>
+  <p>Nous avons désormais intégré une nouvelle étape dans le processus d&#39;inscription dédiée à la sélection des trajets. Les utilisateurs peuvent maintenant choisir leur départ et leur arrivée en effectuant une recherche sur une base de données géographique, ce qui simplifie considérablement la création de leur plan de marche.</p>
+  <p>Cette fonctionnalité a été soigneusement testée, et les résultats sont encourageants : aucun bug détecté durant les essais. Les boutons de sélection fonctionnent comme prévu, offrant un maximum de facilité aux utilisateurs. De plus, si un profil existe déjà, l&#39;option &#39;Refaire seulement mon trajet&#39; est désormais disponible, permettant ainsi de gagner du temps.</p>
+  <p>Cette avancée est cruciale pour améliorer l&#39;expérience utilisateur et la cohérence des données envoyées au serveur. À l&#39;avenir, il sera important de continuer à optimiser cette étape et à surveiller tout retour d&#39;expérience des utilisateurs pour des ajustements futurs.</p>
+  <ul class="hl"><li>Nouvelle étape de sélection de trajet intégrée.</li><li>Tests non-régressifs réussis avec 101 validations.</li><li>Amélioration de l&#39;expérience utilisateur avec des choix rapides.</li></ul>
+  <p class="next"><strong>Et ensuite ?</strong> Poursuivre le développement d&#39;autres fonctionnalités liées au planification.</p>
+  
+  <details><summary>2 commit(s) · +273 / −23</summary>
+    <ul><li><a href="https://github.com/KingofNil/n2i-projet/commit/3178c6db1b85cbcffaed4e19a43a00ff008222d1"><code>3178c6d</code></a> [R2-10.2] Inscription : « Créer mon plan » envoie le profil, crée le plan, suit le biome du départ <small>— KingofNil</small></li><li><a href="https://github.com/KingofNil/n2i-projet/commit/5f5aa9c4e6743ac9a729df9650c4c7402908eac8"><code>5f5aa9c</code></a> [R2-10.1] Inscription : étape « Votre trajet » avec recherche de lieux, type, date, heures et rythme <small>— KingofNil</small></li></ul>
+  </details>
+</article>
 
 <article class="news t-avancee" data-type="avancee" id="2026-12-04-03-30-check-du-matin-une-etape-vers-l-autonomie">
   <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-04T03:30:14.583Z">4 décembre 2026 à 04:30</time><span>branche <code>main</code></span></div>
