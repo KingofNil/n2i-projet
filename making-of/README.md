@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-04** · Avancée · [Mise à jour de l'adresse en ligne de l'application](news/2026-12-04-05-54-mise-a-jour-de-l-adresse-en-ligne-de-l-application.md)
 - **2026-12-04** · Avancée · [Mesure des performances : des chiffres à la hausse pour l'appli](news/2026-12-04-05-53-mesure-des-performances-des-chiffres-a-la-hausse-p.md)
 - **2026-12-04** · Avancée · [L'application est désormais en ligne : adresse et accessibilité](news/2026-12-04-05-50-l-application-est-desormais-en-ligne-adresse-et-ac.md)
 - **2026-12-04** · Avancée · [Contrôles finaux et mises à jour pour la gestion des urgences](news/2026-12-04-05-49-controles-finaux-et-mises-a-jour-pour-la-gestion-d.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-04** · Avancée · [Contrôles finaux : synchronisation de l'API et correction des alertes](news/2026-12-04-04-27-controles-finaux-synchronisation-de-l-api-et-corre.md)
 - **2026-12-04** · Avancée · [Mise à jour du service worker : nouvelle version pour plus de cache](news/2026-12-04-03-48-mise-a-jour-du-service-worker-nouvelle-version-pou.md)
 - **2026-12-04** · Avancée · [Nouveaux ajouts sur la carte : points d'eau et direction](news/2026-12-04-03-45-nouveaux-ajouts-sur-la-carte-points-d-eau-et-direc.md)
-- **2026-12-04** · Avancée · [Lancement de la v2.0 : une étape majeure vers la réalité](news/2026-12-04-03-44-lancement-de-la-v2-0-une-etape-majeure-vers-la-rea.md)
 <!-- NEWS:END -->

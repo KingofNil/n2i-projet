@@ -1,5 +1,40 @@
 [
   {
+    "id": "2026-12-04-05-54-mise-a-jour-de-l-adresse-en-ligne-de-l-application",
+    "date": "2026-12-04T05:54:12.170Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Mise à jour de l'adresse en ligne de l'application",
+    "summary": "L'adresse de l'application en ligne a été ajustée pour refléter les modifications du pare-feu.",
+    "body": [
+      "Après vérification, l'adresse de l'application a été mise à jour dans le README, passant de port 8080 à port 80. Cela est crucial car le port 8080 est bloqué par le pare-feu du serveur virtuel privé (VPS).",
+      "Cette mise à jour permet une meilleure accessibilité pour les utilisateurs, assurant un accès à l'application via http://83.228.210.76, tout en évitant les messages d'erreur précédemment rencontrés.",
+      "Les équipes devront maintenant s'assurer que tous les outils et scripts utilisant l'ancienne adresse sont également actualisés pour éviter toute confusion."
+    ],
+    "highlights": [
+      "Changement d'adresse en ligne de l'appli",
+      "Accès désormais par le port 80",
+      "Mise à jour du README pour tous"
+    ],
+    "next": "",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 1,
+      "insertions": 2,
+      "deletions": 2
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "ba5b6064c9b796a0d343184d3b1d3ca2e8a27685",
+        "short": "ba5b606",
+        "subject": "[R0-11][R6-05] MCP : adresse en ligne à jour dans le README (port 80)",
+        "author": "KingofNil",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/ba5b6064c9b796a0d343184d3b1d3ca2e8a27685"
+      }
+    ]
+  },
+  {
     "id": "2026-12-04-05-53-mesure-des-performances-des-chiffres-a-la-hausse-p",
     "date": "2026-12-04T05:53:07.303Z",
     "branch": "main",
