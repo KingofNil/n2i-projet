@@ -44,6 +44,10 @@ img, svg { max-width: 100%; }
 .entete  { background: var(--encre); color: var(--surface); padding: 28px var(--e5) var(--e5); }
 .entete h1 { color: var(--surface); margin: 0; }
 .entete p { margin: var(--e2) 0 0; }
+/* Ondes : courbes de niveau dessinées par js/ondes.js (R1-09), derrière le texte de l'en-tête. */
+.entete { position: relative; overflow: hidden; }
+.entete > :not(.ondes) { position: relative; }
+.ondes { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--surface); opacity: .22; pointer-events: none; }
 .chiffre { font: 800 112px/0.9 var(--font-titre); letter-spacing: -2px; }
 .carte   { background: var(--surface); color: var(--encre); border-radius: var(--rayon); padding: 18px 20px; }
 .carte > :last-child { margin-bottom: 0; }
