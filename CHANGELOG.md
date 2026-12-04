@@ -1,5 +1,54 @@
 # Journal des versions
 
+## v2.0 — vendredi 4 décembre
+
+La v2 passe l'appli aux **données réelles, partout dans le monde**. Lancée à 04:00 (fondations R0-11 posées à 03:42).
+Seul notre serveur appelle les services extérieurs (`app/api/externe.js`), avec cache et délai.
+Sans réseau, chaque route se replie sur les données d'exemple et renvoie `"source": "mock"`.
+
+Pas encore dans `main` à l'écriture : le HTTPS (R0-12), le mode démo dans les Réglages (R2-11),
+la carte v2 (R3-10) et le hors connexion v2 (R3-11). L'appli n'est pas encore publiée en ligne.
+
+### Ajouté
+
+- **Fondations v2** (R0-11) : contrat v2, un module d'API par domaine, position commune, mode démo à 6 lieux, barre du bas, bouton SOS.
+- **Recherche de lieu réelle** (R6-08) : `/api/geo` interroge Open-Meteo Geocoding.
+- **Itinéraire à pied réel** (R6-08) : Valhalla, trace réduite à 200 points, altitudes Open-Meteo. Repli en ligne droite.
+- **Plan de marche** (R6-09) : `POST /api/plan` assemble itinéraire, altitudes, météo et points d'eau.
+  Durée par Naismith ou Aitken, jours de durée égale, eau, nourriture, dangers et liste de sac.
+  Le plan met à jour le parcours et la mission du profil.
+- **Écran « Votre plan »** (R3-08, `/plan/`) : résumé, profil d'altitude SVG, eau, nourriture, dangers triés, sac.
+- **Inscription en 3 étapes** (R2-09, R2-10) : compte, profil, trajet. « Créer mon plan » crée le plan.
+- **Fiche médicale sur le téléphone** (R2-09) : gardée dans `n2i.medical`, jamais envoyée au serveur.
+- **Météo réelle** (R5-08) : prévisions Open-Meteo. Alertes par règles : chaleur, orage, vent, UV, froid.
+- **Secours réels** (R5-09, R5-11) : numéro d'urgence du pays, hôpital le plus proche, points d'eau réels (Overpass, Nominatim).
+- **Biome automatique** (R6-10) : par règles, d'après l'altitude, le pays et le climat.
+- **MCP v2** (R6-11) : 3 outils en lecture seule, `plan_de_marche`, `meteo_du_point` et `secours_du_point`. 10 outils en tout.
+- **Check du matin** (R1-11, `/sac/`) : 3 cases, eau et nourriture restantes. L'écart d'eau devient une perte, le QG est prévenu.
+- **Ondes des en-têtes** (R1-09) : courbes de niveau propres à chaque biome, fondu au changement.
+- **Sources de données** (R1-12) : Open-Meteo (CC BY 4.0), OpenStreetMap (ODbL), Valhalla, Nominatim, Overpass, dans `/a-propos/` et le README.
+
+### Modifié
+
+- **Accueil** (R3-09) : ressenti en gros, bulletin du matin, jour du plan, eau face au besoin, rappel du check du matin.
+- **Météo** (R1-10, `/meteo/`) : vraie météo de la position. Ressenti en gros, UV, rafales, humidité, soleil, 5 jours.
+  Pastilles « Données d'exemple » et « Position simulée », bouton « Actualiser », mention Open-Meteo.
+- **Urgence** (R5-10, `/urgence/`) : vrai numéro du pays, coordonnées en gros, hôpital le plus proche, SMS de secours.
+  Avec `?sos=1`, une seule alerte part au QG.
+- **Suivi** (R5-11) : la position n'est envoyée qu'avec un vrai GPS, jamais en mode démo. Pré-alerte aux 2/3 du seuil.
+- **Navigation** (R0-11) : 5 onglets, Accueil, Trajet, Météo, Sac, Routine.
+- **README et rendus** (R1-13) : décrivent la v2, plus aucun « TODO ».
+
+### Corrigé
+
+Depuis la v1.0 (01:38), ces manques sont réglés :
+
+- **Carte** (R3-04) : tracé SVG du parcours, position « Vous », distance à la prochaine étape, zoom.
+- **Hors connexion** (R3-05) : le service worker garde les pages et les dernières réponses de l'API.
+- **Vibration** de l'accueil sur nouveau danger (R3-06).
+- **Décrire son parcours** et recalculer les étapes (R3-07).
+- **Service worker** (R0-11) : réseau d'abord, pour que le nouveau socle arrive sur chaque téléphone.
+
 ## v1.0 — 4 décembre 2026, 07:15
 
 Première version complète de « L'assistant de l'explorateur », par l'équipe 120F (B1 EPSI Lille).

@@ -11,6 +11,7 @@ Servir le site en texte brut lisible dans un terminal, avec `curl`, en 80 colonn
 Le même serveur reconnaît un terminal (`curl`, `wget`…) par son User-Agent.
 Il répond alors en `text/plain; charset=utf-8`, au lieu du HTML.
 Mêmes données que l'appli : elles viennent de la même API.
+En v2, un plan créé dans l'appli (`POST /api/plan`) met à jour le parcours : `/parcours` montre alors ses étapes.
 
 L'accueil texte montre, encadrés :
 
@@ -33,22 +34,22 @@ D'autres routes donnent le détail :
 
 Les lignes sont coupées sur les mots, jamais au milieu. Les caractères Unicode sont comptés un par un.
 
-### Mesures (en local, 4 décembre, 00:45)
+### Mesures (en local, 4 décembre, 04:38, version v2)
 
-- Réponse `200`, type `text/plain; charset=utf-8`.
-- 66 lignes, **80 colonnes au maximum**.
-- Temps de réponse : 0,03 s (limite du défi : 10 s).
-- Mesure sur le VPS : TODO, le serveur ne répond pas encore.
+- Les 6 routes répondent `200`, type `text/plain; charset=utf-8`.
+- Accueil : 67 lignes. **80 colonnes au maximum** sur les 6 routes.
+- Temps de réponse : 0,011 s au plus (limite du défi : 10 s).
+- Ces mesures sont locales : l'appli n'est pas encore publiée en ligne.
 
 ## Où le voir
 
-- En ligne : `http://83.228.210.76:8080` (TODO : à vérifier une fois déployé).
+- En ligne : pas encore publiée. Une fois en ligne, même commande sur la même adresse que l'appli.
 - Code : `app/curl/index.js` (routes et blocs), `app/curl/format.js` (mise en page 80 colonnes).
 
 ## Le tester en une commande
 
 ```bash
-curl -sL --max-time 10 http://83.228.210.76:8080
+curl -sL --max-time 10 localhost:8080
 ```
 
-En local : `curl -sL localhost:8080`, puis `curl -sL localhost:8080/aide` pour les routes.
+Puis `curl -sL localhost:8080/aide` pour la liste des routes.

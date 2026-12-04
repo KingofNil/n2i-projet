@@ -24,12 +24,12 @@ Exemple : « Avancée · 04/12/2026 00:45:07 · branche `main` ».
 Pour que les news soient justes, toute l'équipe suit une règle de commit.
 L'ID de la tâche entre crochets, puis un résumé clair et sincère : `[R1-05.1] script de déploiement automatique…`.
 
-### Les chiffres (4 décembre, 00:45)
+### Les chiffres (4 décembre, 04:38)
 
-- **45 news** depuis 21:08 (heure de Paris), le jeudi 3 décembre.
-- 44 avancées, 1 correctif.
+- **68 news** depuis 21:08 (heure de Paris), le jeudi 3 décembre. Dernière news : 04:35.
+- 67 avancées, 1 correctif.
 - Chaque news garde ses commits, ses statistiques de diff et le modèle utilisé (`making-of/news.json`).
-- Total à la fin de la nuit : TODO, à recompter avant le rendu.
+- Le total continue d'augmenter jusqu'à la fin de la nuit : chaque push ajoute une news.
 
 ### Une page web, aux couleurs de l'appli
 
@@ -42,7 +42,6 @@ L'ID de la tâche entre crochets, puis un résumé clair et sincère : `[R1-05.1
 - Toutes les données : `making-of/news.json`.
 - Le workflow : `.github/workflows/making-of.yml`. Le générateur : `making-of/scripts/generate-news.mjs` (Node, zéro dépendance).
 - Sur GitHub : https://github.com/KingofNil/n2i-projet/tree/main/making-of
-- Page publique en ligne : TODO.
 
 ## Le tester en une commande
 
