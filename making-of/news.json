@@ -1,5 +1,54 @@
 [
   {
+    "id": "2026-12-04-03-06-neuf-ajouts-pour-l-ecran-votre-plan-avec-tri-et-in",
+    "date": "2026-12-04T03:06:54.525Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Neuf ajouts pour l'écran ‘Votre plan’ avec tri et indications",
+    "summary": "De nouveaux éléments essentiels ont été ajoutés à l'écran, améliorant l'utilisabilité et la visualisation des dangers et des ressources.",
+    "body": [
+      "La fonctionnalité ‘Votre plan’ a connu une mise à jour significative avec le tri des dangers, l'affichage des ressources et un résumé du plan. Ces améliorations visent à enrichir l'expérience utilisateur en fournissant des informations cruciales et mieux structurées.",
+      "Nous avons intégré des sections pour les dangers sur le trajet, un profil d'altitude et une liste jour par jour. Cela aidera les utilisateurs à mieux se préparer aux différentes étapes de leur parcours en analysant les informations de manière concise et intuitive.",
+      "Les styles CSS pour le nouvel écran ont été ajoutés, incluant des outils visuels pour le profil altimétrique et les ressources telles que l'eau et la nourriture. Cela permettra une navigation et une lecture plus agréable."
+    ],
+    "highlights": [
+      "Ajout d'un résumé des jours de trajet",
+      "Intégration des sections sur les dangers et ressources",
+      "Amélioration de l'affichage du profil d'altitude"
+    ],
+    "next": "Préparer des tests pour validité et correction des nouvelles sections",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 3,
+      "insertions": 529,
+      "deletions": 5
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "3df8b19bd13b14aaed2d7aa9713ec54ba959bbfb",
+        "short": "3df8b19",
+        "subject": "[R3-08.3] plan : dangers triés, liste du sac, liens et attribution",
+        "author": "carthxr",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/3df8b19bd13b14aaed2d7aa9713ec54ba959bbfb"
+      },
+      {
+        "sha": "6b7d418ee725d79a3d0d788a08a3eb70ba4ee79e",
+        "short": "6b7d418",
+        "subject": "[R3-08.2] plan : profil d'altitude SVG, carte Eau et carte Nourriture",
+        "author": "carthxr",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/6b7d418ee725d79a3d0d788a08a3eb70ba4ee79e"
+      },
+      {
+        "sha": "1a70a76d09a12ac6b9030db075c4d1b502653dae",
+        "short": "1a70a76",
+        "subject": "[R3-08.1] plan : affiche le résumé, les pastilles et les cartes par jour",
+        "author": "carthxr",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/1a70a76d09a12ac6b9030db075c4d1b502653dae"
+      }
+    ]
+  },
+  {
     "id": "2026-12-04-03-03-integration-des-previsions-meteorologiques-en-vers",
     "date": "2026-12-04T03:03:29.811Z",
     "branch": "main",

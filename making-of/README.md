@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-04** · Avancée · [Neuf ajouts pour l'écran ‘Votre plan’ avec tri et indications](news/2026-12-04-03-06-neuf-ajouts-pour-l-ecran-votre-plan-avec-tri-et-in.md)
 - **2026-12-04** · Avancée · [Intégration des prévisions météorologiques en version 2](news/2026-12-04-03-03-integration-des-previsions-meteorologiques-en-vers.md)
 - **2026-12-04** · Avancée · [Nouvelles fonctionnalités pour l'itinéraire et l'altitude](news/2026-12-04-02-59-nouvelles-fonctionnalites-pour-l-itineraire-et-l-a.md)
 - **2026-12-04** · Avancée · [Optimisation du service worker pour la version 2 de l'appli](news/2026-12-04-02-48-optimisation-du-service-worker-pour-la-version-2-d.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-03** · Avancée · [Déploiement automatisé : une nouvelle ère pour notre appli](news/2026-12-03-23-42-deploiement-automatise-une-nouvelle-ere-pour-notre.md)
 - **2026-12-03** · Avancée · [Routes du terminal : nouveau contenu et mises en page](news/2026-12-03-23-38-routes-du-terminal-nouveau-contenu-et-mises-en-pag.md)
 - **2026-12-03** · Avancée · [Recette du Merge 1 : un bilan prometteur !](news/2026-12-03-23-37-recette-du-merge-1-un-bilan-prometteur.md)
-- **2026-12-03** · Avancée · [Mesures de mémoire : l'appli reste bien en dessous de la limite](news/2026-12-03-23-36-mesures-de-memoire-l-appli-reste-bien-en-dessous-d.md)
 <!-- NEWS:END -->
