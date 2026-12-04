@@ -36,7 +36,7 @@ curl -s -X POST http://localhost:8080/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
-Vous devez voir la liste des 7 outils.
+Vous devez voir la liste des 10 outils.
 
 ## Les outils
 
@@ -47,8 +47,37 @@ Vous devez voir la liste des 7 outils.
 | `meteo_et_alertes` | Météo actuelle, 5 jours de prévisions, alertes triées par gravité. | « Quel temps fait-il pour l'explorateur ? » |
 | `etapes_du_parcours` | Étapes du parcours, avec un filtre `type` : `importante` ou `dangereuse`. | « Quelles sont les étapes dangereuses ? » |
 | `centre_urgence_proche` | Centre de secours adapté le plus proche (`lat`, `lon`, `situation`). | « Il est mordu par un serpent à -24.7, 15.3. Qui appeler ? » |
+| `plan_de_marche` | Plan de marche en cours : distance, montée, durée, jours, eau, dangers, fenêtres de marche. | « Combien d'eau dois-je porter ? » |
+| `meteo_du_point` | Météo réelle d'un point (`lat`, `lon`) : ressenti, rafales, UV, 5 jours. | « Quel temps fera-t-il à 45.92, 6.87 ? » |
+| `secours_du_point` | Secours d'un point (`lat`, `lon`) : pays, numéros d'urgence, hôpital le plus proche. | « Qui appeler à 45.92, 6.87 ? » |
 | `declarer_perte` | **Action.** Retire une quantité d'un stock (`article_id`, `quantite`, `raison`). | « J'ai renversé 4 L d'eau. » |
 | `alerter_le_qg` | **Action réelle.** Envoie une alerte au QG (`sos`, `vigilance` ou `manuelle`). | « Préviens le QG que je suis épuisé. » |
+
+### Exemples d'appel des outils v2
+
+Avec MCP Inspector en ligne de commande (voir « Tester avec MCP Inspector ») :
+
+```bash
+I="npx -y @modelcontextprotocol/inspector --cli http://localhost:8080/mcp --transport http --header 'Authorization: Bearer <jeton>'"
+
+# Le plan en cours (créé par POST /api/plan)
+eval "$I --method tools/call --tool-name plan_de_marche"
+
+# La météo réelle à Chamonix
+eval "$I --method tools/call --tool-name meteo_du_point --tool-arg lat=45.9237 --tool-arg lon=6.8693"
+
+# Les secours à Chamonix
+eval "$I --method tools/call --tool-name secours_du_point --tool-arg lat=45.9237 --tool-arg lon=6.8693"
+```
+
+Avec curl, en JSON-RPC brut :
+
+```bash
+curl -s -X POST http://localhost:8080/mcp -H "Content-Type: application/json" -H "Authorization: Bearer <jeton>" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"meteo_du_point","arguments":{"lat":45.9237,"lon":6.8693}}}'
+```
+
+Sans `MCP_TOKEN` sur le serveur, retirez l'en-tête `Authorization`.
 
 ### Les actions demandent une confirmation
 
@@ -109,7 +138,7 @@ npx @modelcontextprotocol/inspector
 1. Dans la page qui s'ouvre, choisissez le transport « Streamable HTTP ».
 2. URL : `http://localhost:8080/mcp` (ou l'adresse du serveur).
 3. Dans « Authentication », mettez l'en-tête `Authorization` à `Bearer <jeton>`.
-4. Cliquez sur « Connect », puis « List Tools ». Les 7 outils apparaissent.
+4. Cliquez sur « Connect », puis « List Tools ». Les 10 outils apparaissent.
 
 Sans navigateur, la même vérification tient en une ligne :
 
@@ -141,5 +170,5 @@ Claude lit `etat_explorateur` et `meteo_et_alertes`, puis répond comme un QG ca
 | Fichier | Rôle |
 |---|---|
 | `index.js` | Transport HTTP et JSON-RPC, journal des actions. |
-| `outils.js` | Registre des 7 outils et validation des arguments. |
+| `outils.js` | Registre des 10 outils et validation des arguments. |
 | `securite.js` | Jeton, contrôle de l'origine, limite d'appels. |
