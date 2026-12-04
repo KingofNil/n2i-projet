@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-04** · Avancée · [Un fond OpenStreetMap pour une navigation améliorée](news/2026-12-04-04-53-un-fond-openstreetmap-pour-une-navigation-ameliore.md)
 - **2026-12-04** · Avancée · [Mise à jour de l'API : accès à OpenStreetMap pour les tuiles](news/2026-12-04-04-50-mise-a-jour-de-l-api-acces-a-openstreetmap-pour-le.md)
 - **2026-12-04** · Avancée · [Ajout d'itinéraires longs : exploration repensée](news/2026-12-04-04-46-ajout-d-itineraires-longs-exploration-repensee.md)
 - **2026-12-04** · Avancée · [Nouveau QG : Un écran pour suivre l'explorateur en direct](news/2026-12-04-04-34-nouveau-qg-un-ecran-pour-suivre-l-explorateur-en-d.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-04** · Avancée · [La météo prend forme avec de nouvelles alertes et données](news/2026-12-04-03-18-la-meteo-prend-forme-avec-de-nouvelles-alertes-et-.md)
 - **2026-12-04** · Avancée · [Nouveaux outils pour la sécurité et la météo intégrés !](news/2026-12-04-03-17-nouveaux-outils-pour-la-securite-et-la-meteo-integ.md)
 - **2026-12-04** · Avancée · [Inscription améliorée avec fiche médicale et nouvelles étapes](news/2026-12-04-03-16-inscription-amelioree-avec-fiche-medicale-et-nouve.md)
-- **2026-12-04** · Avancée · [Améliorations de l'écran d'accueil pour une meilleure expérience](news/2026-12-04-03-15-ameliorations-de-l-ecran-d-accueil-pour-une-meille.md)
 <!-- NEWS:END -->
