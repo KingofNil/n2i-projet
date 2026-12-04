@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-04** · Avancée · [Contrôles finaux : synchronisation de l'API et correction des alertes](news/2026-12-04-04-27-controles-finaux-synchronisation-de-l-api-et-corre.md)
 - **2026-12-04** · Avancée · [Mise à jour du service worker : nouvelle version pour plus de cache](news/2026-12-04-03-48-mise-a-jour-du-service-worker-nouvelle-version-pou.md)
 - **2026-12-04** · Avancée · [Nouveaux ajouts sur la carte : points d'eau et direction](news/2026-12-04-03-45-nouveaux-ajouts-sur-la-carte-points-d-eau-et-direc.md)
 - **2026-12-04** · Avancée · [Lancement de la v2.0 : une étape majeure vers la réalité](news/2026-12-04-03-44-lancement-de-la-v2-0-une-etape-majeure-vers-la-rea.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-04** · Avancée · [Introduction d'un biome automatique par règles](news/2026-12-04-03-14-introduction-d-un-biome-automatique-par-regles.md)
 - **2026-12-04** · Avancée · [Intégration du plan de marche dans l'application](news/2026-12-04-03-11-integration-du-plan-de-marche-dans-l-application.md)
 - **2026-12-04** · Avancée · [Amélioration du système de secours avec numéros d'urgence et hôpitaux](news/2026-12-04-03-10-amelioration-du-systeme-de-secours-avec-numeros-d-.md)
-- **2026-12-04** · Avancée · [Des ondulations graphiques pour chaque biome](news/2026-12-04-03-07-des-ondulations-graphiques-pour-chaque-biome.md)
 <!-- NEWS:END -->
