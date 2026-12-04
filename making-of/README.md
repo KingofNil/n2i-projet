@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-04** · Avancée · [Rendu final et mise en ligne : tout est opérationnel](news/2026-12-04-06-13-rendu-final-et-mise-en-ligne-tout-est-operationnel.md)
 - **2026-12-04** · Avancée · [Mise à jour de l'adresse en ligne de l'application](news/2026-12-04-05-54-mise-a-jour-de-l-adresse-en-ligne-de-l-application.md)
 - **2026-12-04** · Avancée · [Mesure des performances : des chiffres à la hausse pour l'appli](news/2026-12-04-05-53-mesure-des-performances-des-chiffres-a-la-hausse-p.md)
 - **2026-12-04** · Avancée · [L'application est désormais en ligne : adresse et accessibilité](news/2026-12-04-05-50-l-application-est-desormais-en-ligne-adresse-et-ac.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-04** · Avancée · [Nouveau QG : Un écran pour suivre l'explorateur en direct](news/2026-12-04-04-34-nouveau-qg-un-ecran-pour-suivre-l-explorateur-en-d.md)
 - **2026-12-04** · Avancée · [Contrôles finaux : synchronisation de l'API et correction des alertes](news/2026-12-04-04-27-controles-finaux-synchronisation-de-l-api-et-corre.md)
 - **2026-12-04** · Avancée · [Mise à jour du service worker : nouvelle version pour plus de cache](news/2026-12-04-03-48-mise-a-jour-du-service-worker-nouvelle-version-pou.md)
-- **2026-12-04** · Avancée · [Nouveaux ajouts sur la carte : points d'eau et direction](news/2026-12-04-03-45-nouveaux-ajouts-sur-la-carte-points-d-eau-et-direc.md)
 <!-- NEWS:END -->
