@@ -21,10 +21,18 @@
       <div class="cadre-svg" id="cadre-svg">
         <svg id="svg-carte" viewBox="0 0 360 440" role="img" aria-label="Carte du parcours hors connexion"></svg>
       </div>
+      <p class="carte prochaine" id="prochaine-etape" aria-live="polite">Calcul de votre position…</p>
     </section>
     <section class="carte legende" aria-labelledby="t-legende">
       <h2 id="t-legende">Légende</h2>
       <ul class="liste">
+        <li>
+          <svg class="symbole" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="11" fill="none" stroke="var(--encre)" stroke-width="1.5"/>
+            <circle cx="16" cy="16" r="7" fill="var(--encre)"/>
+          </svg>
+          <span>Votre position actuelle (« Vous »)</span>
+        </li>
         <li>
           <svg class="symbole" viewBox="0 0 32 32" aria-hidden="true">
             <line x1="3" y1="16" x2="29" y2="16" stroke="var(--encre)" stroke-width="2" stroke-linecap="round"/>

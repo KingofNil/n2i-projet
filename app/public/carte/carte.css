@@ -6,6 +6,7 @@
 
 .zone-carte { display: grid; gap: var(--e3); }
 .sous-titre { font-size: 20px; margin: 0; }
+.prochaine { margin: 0; font-weight: 700; }
 
 .cadre-svg {
   background: var(--surface);
