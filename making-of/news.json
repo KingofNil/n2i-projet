@@ -1,5 +1,40 @@
 [
   {
+    "id": "2026-12-04-03-35-ajout-d-informations-sur-les-sources-de-donnees-et",
+    "date": "2026-12-04T03:35:36.127Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Ajout d'informations sur les sources de données et leur licence",
+    "summary": "Le README a été mis à jour pour inclure les sources de données utilisées par l'application, renforçant ainsi la transparence.",
+    "body": [
+      "Aujourd'hui, nous avons ajouté des sections essentielles au README et à la page « À propos », permettant aux utilisateurs de comprendre d'où proviennent les données utilisées dans l'application. Les mentions incluent Open-Meteo, OpenStreetMap, Valhalla et plus, ainsi que les licences associées.",
+      "Cette mise à jour est cruciale pour la confiance des utilisateurs, car elle clarifie la façon dont l'application utilise les données, et rappelle qu'aucune information personnelle n'est envoyée au serveur. En cas d'absence de réseau, des données d'exemple seront fournies, évitant tout désagrément pour l'utilisateur.",
+      "La mise en place de cette transparence démontre également notre engagement envers les bonnes pratiques d'utilisation des données en open source."
+    ],
+    "highlights": [
+      "Ajout de la section sur les sources de données dans le README.",
+      "Clarification des licences pour chaque service utilisé.",
+      "Renforcement de la confiance des utilisateurs avec des informations transparentes."
+    ],
+    "next": "",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 3,
+      "insertions": 55,
+      "deletions": 1
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "5ef52f6a944702b6dba7393d3ce0087550344ed0",
+        "short": "5ef52f6",
+        "subject": "[R1-12.1] à propos et README : sources de données et licences (Open-Meteo CC BY 4.0, OpenStreetMap ODbL, Valhalla FOSSGIS, Nominatim, Overpass)",
+        "author": "Timothé Desprez",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/5ef52f6a944702b6dba7393d3ce0087550344ed0"
+      }
+    ]
+  },
+  {
     "id": "2026-12-04-03-35-nouveau-systeme-d-inscription-avec-gestion-de-traj",
     "date": "2026-12-04T03:35:11.747Z",
     "branch": "main",
