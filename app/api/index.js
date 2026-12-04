@@ -89,7 +89,7 @@ const erreur = (res, code, phrase) => json(res, code, { erreur: phrase });
 function lireCorps(req, max = 64 * 1024) {
   return new Promise((ok, ko) => {
     let taille = 0; const morceaux = [];
-    req.on('data', (m) => { taille += m.length; if (taille > max) { ko(new Error('Message trop gros.')); req.destroy(); } else morceaux.push(m); });
+    req.on('data', (m) => { taille += m.length; if (taille > max) { req.removeAllListeners('data'); req.resume(); ko(new Error('Message trop gros.')); } else morceaux.push(m); });
     req.on('end', () => {
       if (!morceaux.length) return ok({});
       try { ok(JSON.parse(Buffer.concat(morceaux).toString('utf8'))); } catch { ko(new Error('JSON invalide.')); }
@@ -342,14 +342,15 @@ const ACTIONS = {
     const tests = lireEtat('tests');
     tests.resultats.push(resultat);
     garderDerniers(tests.resultats, MAX_RESULTATS);
-    await sauver('tests');
+    lireEtat('suivi').dernier_test_vigilance = { date: maintenant, score: corps.score };
+    await Promise.all([sauver('tests'), sauver('suivi')]);
     return [201, { ok: true, resultat }];
   },
 
   positions: async (corps, maintenant) => {
     if (!estNombre(corps.lat) || corps.lat < -90 || corps.lat > 90) return [400, { erreur: 'La latitude est invalide.' }];
     if (!estNombre(corps.lon) || corps.lon < -180 || corps.lon > 180) return [400, { erreur: 'La longitude est invalide.' }];
-    if (corps.date !== undefined && !dateIso(corps.date)) return [400, { erreur: 'La date est invalide.' }];
+    if (corps.date !== undefined && (!dateIso(corps.date) || Date.parse(corps.date) > Date.now() + 5 * 60000)) return [400, { erreur: 'La date est invalide.' }];
     if (corps.precision_m !== undefined && (!estNombre(corps.precision_m) || corps.precision_m < 0)) return [400, { erreur: 'La précision est invalide.' }];
     const recu = { lat: corps.lat, lon: corps.lon, date: corps.date || maintenant };
     if (corps.precision_m !== undefined) recu.precision_m = corps.precision_m;
@@ -398,23 +399,26 @@ module.exports = async function api(req, res, url) {
       s.seuil_min = SEUIL_MIN;
       return json(res, 200, s);
     }
-    if (V2[route]) {
+    if (Object.hasOwn(V2, route)) {
       // Même une erreur immédiate (module en cours d'écriture) finit en 502, jamais en plantage.
       let travail;
       try { travail = V2[route](url.searchParams); } catch (e) { travail = Promise.reject(e); }
       if (travail) return executer(res, () => travail);
     }
-    if (LECTURE[route]) return json(res, 200, lireEtat(LECTURE[route]));
+    if (Object.hasOwn(LECTURE, route)) return json(res, 200, lireEtat(LECTURE[route]));
     return erreur(res, 404, 'Ressource inconnue. Voir contracts/api.md.');
   }
 
   if (req.method === 'POST') {
     let corps;
-    try { corps = await lireCorps(req); } catch (e) { return erreur(res, 400, e.message); }
+    try { corps = await lireCorps(req); } catch (e) {
+      if (e.message === 'Message trop gros.') { res.setHeader('Connection', 'close'); return erreur(res, 413, 'Message trop gros, 64 Ko maximum.'); }
+      return erreur(res, 400, e.message);
+    }
     if (!estObjet(corps)) return erreur(res, 400, 'Le message doit être un objet JSON.');
     const maintenant = new Date().toISOString();
 
-    if (ACTIONS[route]) {
+    if (Object.hasOwn(ACTIONS, route)) {
       const [code, reponse] = await ACTIONS[route](corps, maintenant);
       return json(res, code, reponse);
     }

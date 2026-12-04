@@ -18,7 +18,7 @@ function erreurDemande(c) {
   if (!estPoint(c.arrivee)) return "Le point d'arrivée est invalide.";
   if (c.type !== undefined && !TYPES.includes(c.type)) return 'Le type de trajet est inconnu.';
   if (c.passages !== undefined && (!Array.isArray(c.passages) || c.passages.length > 5 || !c.passages.every(estPoint))) return 'Les passages sont invalides (5 au plus).';
-  if (c.date_depart !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(String(c.date_depart))) return 'La date de départ est invalide.';
+  if (c.date_depart !== undefined && (typeof c.date_depart !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(c.date_depart) || Number.isNaN(Date.parse(c.date_depart + 'T00:00:00Z')))) return 'La date de départ est invalide.';
   if (c.heures_par_jour !== undefined && (!estNombre(c.heures_par_jour) || c.heures_par_jour < 1 || c.heures_par_jour > 12)) return 'Les heures par jour vont de 1 à 12.';
   if (c.rythme !== undefined && !RYTHMES.includes(c.rythme)) return 'Le rythme est inconnu.';
   if (c.poids_kg !== undefined && (!estNombre(c.poids_kg) || c.poids_kg < 30 || c.poids_kg > 250)) return 'Le poids doit être entre 30 et 250 kg.';
@@ -62,11 +62,13 @@ exports.creer = async function creer(corps, ctx) {
   const fin = t.trace[t.trace.length - 1];
   const autour = [[depart.lat, depart.lon], milieu, fin].map(([lat, lon]) =>
     require('./secours').lieux({ lat, lon, type: 'eau' }, ctx).then(([, r]) => (r && Array.isArray(r.lieux) ? r.lieux : [])).catch(() => []));
-  const [altitudes, lots, m] = await Promise.all([
+  const [altitudes, lots, mBrut] = await Promise.all([
     auPlus(trajet.altitudes(t.trace, ctx), reste(), null),
     auPlus(Promise.all(autour), reste(), []),
     meteo,
   ]);
+  // La météo du mock est celle de Sossusvlei : on ne s'en sert que pour un départ dans le Namib.
+  const m = mBrut && mBrut.source === 'mock' && ctx.haversine(depart.lat, depart.lon, -24.7275, 15.342) > 300 ? null : mBrut;
   // Points d'eau sans doublon ; calculer() ne garde que ceux à moins de 2 km de la trace et calcule leur km.
   const vus = new Set();
   const points_eau = [];
@@ -91,7 +93,6 @@ exports.creer = async function creer(corps, ctx) {
   plan.id = 'plan-' + Date.now().toString(36);
   plan.cree_le = new Date().toISOString();
   const finTrajet = plusJours(plan.date_depart, plan.nb_jours - 1);
-  plan.meteo = (Date.parse(finTrajet) - Date.parse(aujourdhui)) / 86400000 < 16 ? 'prevision' : 'habituelle';
   plan.attribution = ATTRIBUTION;
 
   // Parcours (format v1) : une étape importante par fin de journée et par point d'eau, une dangereuse par danger situé.
