@@ -19,7 +19,8 @@
     distance: '<path d="M4 19l16-14"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/>',
     montee: '<path d="M3 18l7-8 4 4 7-9"/><path d="M16 5h5v5"/>',
     marche: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-    estime: '<path d="M3 12h3M10 12h4M18 12h3"/><circle cx="12" cy="12" r="9"/>'
+    estime: '<path d="M3 12h3M10 12h4M18 12h3"/><circle cx="12" cy="12" r="9"/>',
+    goutte: '<path d="M12 2.5C12 2.5 5 10.2 5 15a7 7 0 0 0 14 0c0-4.8-7-12.5-7-12.5z"/>'
   };
 
   function fr(valeur, decimales) {
@@ -90,6 +91,93 @@
       '</article>';
   }
 
+  function afficherProfil(plan) {
+    var profil = Array.isArray(plan.profil) ? plan.profil.filter(function (p) {
+      return p && isFinite(Number(p.km)) && isFinite(Number(p.altitude_m));
+    }) : [];
+    var sec = $('section-profil');
+    if (profil.length < 2) {
+      sec.hidden = true;
+      return;
+    }
+
+    var W = 360, H = 120, Y_HAUT = 12, Y_BAS = 110, Y_SOCLE = 118;
+    var dernierKm = Number(profil[profil.length - 1].km) || 0;
+    var kmTotal = Number(plan.distance_km) || dernierKm || 1;
+    var kmMax = Math.max(kmTotal, dernierKm, 0.1);
+
+    var alts = profil.map(function (p) { return Number(p.altitude_m); });
+    var altMin = plan.altitude_min_m != null ? Number(plan.altitude_min_m) : Math.min.apply(null, alts);
+    var altMax = plan.altitude_max_m != null ? Number(plan.altitude_max_m) : Math.max.apply(null, alts);
+    var ecartAlt = (altMax - altMin) || 10;
+
+    var coords = profil.map(function (p) {
+      var x = Math.round(((Number(p.km) / kmMax) * W) * 10) / 10;
+      var y = Math.round((Y_BAS - ((Number(p.altitude_m) - altMin) / ecartAlt) * (Y_BAS - Y_HAUT)) * 10) / 10;
+      return { x: x, y: y };
+    });
+
+    var lignePts = coords.map(function (c) { return c.x + ',' + c.y; }).join(' ');
+    var aireD = 'M ' + coords[0].x + ',' + Y_SOCLE + ' L ' +
+      coords.map(function (c) { return c.x + ',' + c.y; }).join(' L ') +
+      ' L ' + coords[coords.length - 1].x + ',' + Y_SOCLE + ' Z';
+
+    var svg = $('svg-profil');
+    svg.setAttribute('aria-label',
+      'Profil d\'altitude : de ' + fr(altMin, 0) + ' m à ' + fr(altMax, 0) + ' m sur ' + fr(kmTotal, 1) + ' km.');
+    svg.innerHTML =
+      '<path d="' + aireD + '" fill="var(--surface)"/>' +
+      '<polyline points="' + lignePts + '" fill="none" stroke="var(--encre)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<line x1="0" y1="' + Y_SOCLE + '" x2="' + W + '" y2="' + Y_SOCLE + '" stroke="var(--encre)" stroke-width="1.5"/>';
+
+    $('bornes-altitude').textContent = 'De ' + fr(altMin, 0) + ' m à ' + fr(altMax, 0) + ' m';
+    $('km-total-profil').textContent = fr(kmTotal, 1) + ' km';
+    sec.hidden = false;
+  }
+
+  function afficherEau(plan) {
+    var eau = plan.eau;
+    var sec = $('carte-eau');
+    if (!eau || typeof eau !== 'object') {
+      sec.hidden = true;
+      return;
+    }
+
+    var points = Array.isArray(eau.points) ? eau.points : [];
+    var listeHtml = points.length
+      ? '<ul class="liste points-eau">' + points.map(function (pt) {
+          return '<li>' +
+            '<span class="point-eau-nom"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICONES.goutte + '</svg>' +
+            '<span>' + N2I.esc(pt.nom || 'Point d\'eau') + '</span></span>' +
+            '<span class="point-eau-km">km ' + N2I.esc(fr(pt.km, 1)) + '</span>' +
+            '</li>';
+        }).join('') + '</ul>'
+      : '<p><strong>Aucun point d\'eau. Portez tout.</strong></p>';
+
+    sec.innerHTML =
+      '<h2 id="t-eau">Eau</h2>' +
+      '<p class="grand">Portez ' + N2I.esc(fr(eau.portage_max_l, 1)) + ' L au plus.</p>' +
+      '<p>' + N2I.esc(fr(eau.par_jour_l, 1)) + ' L par jour · ' + N2I.esc(fr(eau.total_l, 1)) + ' L au total</p>' +
+      listeHtml;
+    sec.hidden = false;
+  }
+
+  function afficherNourriture(plan, nbJours) {
+    var nour = plan.nourriture;
+    var sec = $('carte-nourriture');
+    if (!nour || typeof nour !== 'object') {
+      sec.hidden = true;
+      return;
+    }
+
+    var motJours = nbJours === 1 ? 'jour' : 'jours';
+    sec.innerHTML =
+      '<h2 id="t-nourriture">Nourriture</h2>' +
+      '<p class="grand">' + N2I.esc(fr(nour.poids_total_kg, 1)) + ' kg pour ' + N2I.esc(nbJours) + ' ' + motJours + '</p>' +
+      '<p>' + N2I.esc(fr(nour.kcal_par_jour, 0)) + ' kcal par jour · ' + N2I.esc(fr(nour.poids_par_jour_g, 0)) + ' g par jour</p>';
+    sec.hidden = false;
+  }
+
   function afficherPlan(plan) {
     plan = plan || {};
     var dep = (plan.depart && plan.depart.nom) ? plan.depart.nom : 'Départ';
@@ -122,6 +210,10 @@
       noteMeteo.textContent = '';
       noteMeteo.hidden = true;
     }
+
+    afficherProfil(plan);
+    afficherEau(plan);
+    afficherNourriture(plan, nbJours);
 
     if (jours.length) {
       $('liste-jours').innerHTML = jours.map(carteJour).join('');

@@ -5,7 +5,7 @@
 
 .app { padding-bottom: calc(var(--hauteur-nav) + 84px); }
 .contenu > * { min-width: 0; }
-.alerte[hidden], .note-meteo[hidden], .attribution[hidden] { display: none; }
+.alerte[hidden], .note-meteo[hidden], .attribution[hidden], .profil-alti[hidden], .bloc-ressource[hidden] { display: none; }
 
 /* Résumé en haut : nombre de jours en .chiffre + pastilles */
 .synthese { display: grid; gap: var(--e3); }
@@ -25,6 +25,32 @@
 }
 .pastille-estime { border: var(--filet); }
 .note-meteo { margin: 0; font-weight: 700; }
+
+/* Profil altimétrique */
+.profil-alti { display: grid; gap: var(--e2); }
+.profil-alti h2 { font-size: 20px; margin: 0; }
+#svg-profil { display: block; width: 100%; height: auto; color: var(--encre); }
+.reperes-profil { display: flex; justify-content: space-between; align-items: baseline; gap: var(--e2); flex-wrap: wrap; font-size: 16px; }
+
+/* Cartes Eau et Nourriture */
+.bloc-ressource { display: grid; gap: var(--e2); }
+.bloc-ressource h2 { font-size: 20px; margin: 0; }
+.bloc-ressource p { margin: 0; }
+.bloc-ressource .grand { font: 800 26px/1.15 var(--font-titre); }
+.points-eau li { justify-content: space-between; align-items: center; }
+.points-eau li:last-child { border-bottom: 0; padding-bottom: 0; }
+.point-eau-nom { display: flex; align-items: center; gap: var(--e2); min-width: 0; flex: 1; }
+.point-eau-nom svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.point-eau-km { font-weight: 700; white-space: nowrap; }
 
 /* Cartes jour par jour */
 .jours-plan { display: grid; gap: var(--e3); }
