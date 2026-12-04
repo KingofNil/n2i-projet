@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- propriétaire : Jules, rôle R2 (tâches R2-01 à R2-03, R2-09) — seul R2 modifie ce dossier (app/public/inscription/) -->
+<!-- propriétaire : Jules, rôle R2 (tâches R2-01 à R2-03, R2-09, R2-10) — seul R2 modifie ce dossier (app/public/inscription/) -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -112,7 +112,45 @@
     </section>
     <section class="etape" data-etape="3" aria-labelledby="titre-3" hidden>
       <h2 id="titre-3" tabindex="-1">Votre trajet</h2>
-      <!-- Le formulaire du trajet arrive avec la tâche R2-10. -->
+      <!-- Lieux cherchés par GET /api/geo?q= (300 ms après la frappe, 5 résultats au plus).
+           Champs sans name : ils ne partent pas dans POST /api/profil. -->
+      <div class="champ lieu">
+        <label for="depart">Départ</label>
+        <input id="depart" type="text" autocomplete="off" maxlength="80" enterkeyhint="search" aria-controls="depart-liste" aria-expanded="false" aria-describedby="depart-etat">
+        <p class="lieu-etat" id="depart-etat" role="status"></p>
+        <ul class="liste lieu-liste" id="depart-liste" aria-label="Lieux trouvés pour le départ" hidden></ul>
+      </div>
+      <button type="button" class="bouton-2" id="partir-ici">Partir d'ici</button>
+      <div class="champ lieu">
+        <label for="arrivee" id="arrivee-label">Arrivée</label>
+        <input id="arrivee" type="text" autocomplete="off" maxlength="80" enterkeyhint="search" aria-controls="arrivee-liste" aria-expanded="false" aria-describedby="arrivee-etat">
+        <p class="lieu-etat" id="arrivee-etat" role="status"></p>
+        <ul class="liste lieu-liste" id="arrivee-liste" aria-label="Lieux trouvés pour l'arrivée" hidden></ul>
+      </div>
+      <fieldset class="choix">
+        <legend>Type de trajet</legend>
+        <label class="option"><input type="radio" name="type_trajet" value="aller_simple" checked>
+          <svg class="option-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 7l5 5-5 5"/></svg>Aller simple</label>
+        <label class="option"><input type="radio" name="type_trajet" value="boucle">
+          <svg class="option-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Boucle</label>
+        <label class="option"><input type="radio" name="type_trajet" value="aller_retour">
+          <svg class="option-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg>Aller-retour</label>
+      </fieldset>
+      <div class="champ">
+        <label for="date_depart">Date de départ</label>
+        <input id="date_depart" data-trajet="date_depart" type="date" required>
+      </div>
+      <div class="champ">
+        <label for="heures_par_jour">Heures de marche par jour</label>
+        <input id="heures_par_jour" data-trajet="heures_par_jour" type="number" inputmode="numeric" min="1" max="12" step="1" value="6" required>
+      </div>
+      <fieldset class="choix">
+        <legend>Rythme</legend>
+        <label class="option"><input type="radio" name="rythme" value="tranquille">Tranquille</label>
+        <label class="option"><input type="radio" name="rythme" value="normal" checked>Normal</label>
+        <label class="option"><input type="radio" name="rythme" value="soutenu">Soutenu</label>
+      </fieldset>
+      <p class="aide" id="plan-aide"></p>
     </section>
     <div class="actions">
       <!-- Erreur d'envoi (réseau, serveur) : au-dessus des boutons. -->
