@@ -80,7 +80,7 @@ L'application répond au **sujet national** (2018, Stéphane Lévin) avec ses tr
 
 **Making-of** — Le journal du projet est généré automatiquement à chaque avancée sur `main` grâce aux workflows GitHub Actions. Vous pouvez le consulter dans le dossier `making-of/` (`making-of/index.html` et `making-of/news/`).
 
-**Prends tes ailes** — Limite : 300 Mo de mémoire. Maximum mesuré : 62,3 Mo (écran Réglages, mesure du 4 décembre vers 00:35, avant la v2). Contrôle de la v2 vers 05:00 : 33 à 41 Mo par onglet sur 15 écrans (Chrome 158). Zéro framework, zéro dépendance, polices auto-hébergées en `.woff2` allégé (`app/public/fonts/`). En v2, le serveur garde en cache chaque réponse des services extérieurs, et se replie sur ses données d'exemple sans réseau. Détails : [docs/rendus/ailes.md](docs/rendus/ailes.md).
+**Prends tes ailes** — Limite : 300 Mo de mémoire. Version finale : 89,4 Mo au pire sur 16 écrans (majorant : les 3 processus de rendu de Chrome 158 additionnés, mesure du 4 décembre vers 06:40). Le processus de la page pèse seul 34 à 39 Mo. Première mesure, avant la v2 : 62,3 Mo au pire. Zéro framework, zéro dépendance, polices auto-hébergées en `.woff2` allégé (`app/public/fonts/`). En v2, le serveur garde en cache chaque réponse des services extérieurs, et se replie sur ses données d'exemple sans réseau. Détails : [docs/rendus/ailes.md](docs/rendus/ailes.md).
 
 ## Sources de données et licences
 

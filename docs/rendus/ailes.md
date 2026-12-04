@@ -1,4 +1,4 @@
-**62,3 Mo au pire, pour 300 Mo permis : notre appli tient 5 fois sous la limite, sur chacun des 14 écrans.**
+**89,4 Mo au pire, pour 300 Mo permis : notre appli tient plus de 3 fois sous la limite, sur chacun des 16 écrans.**
 
 # Rendu · Prends tes ailes
 
@@ -40,9 +40,11 @@ Côté serveur, le process Node pèse 18,9 Mo après 100 requêtes (rapport Gree
 
 Carte et service worker ont été construits après la mesure de 00:35 : ils n'y figurent pas.
 
-**Mesure de contrôle de la v2, vers 05:00.** 15 écrans, service worker actif, vrai Chrome 158, navigateur neuf à chaque écran.
-Processus de l'onglet : 33,4 à 40,5 Mo (maximum sur Mon parcours). Tas JavaScript : 1,0 à 1,2 Mo. Aucune erreur JavaScript.
-Cette mesure date d'avant le fond de carte OpenStreetMap (ajouté vers 06:00) : la Carte avec ses tuiles n'a pas été remesurée.
+**Mesure de la version finale (v2), vers 06:40.** 16 écrans, service worker actif, vrai Chrome 158, navigateur neuf à chaque écran, Carte avec son fond OpenStreetMap.
+Majorant, tous les processus de rendu additionnés : 80,1 à 89,4 Mo (maximum sur l'inscription).
+Processus de la page seul : 34,3 à 39,0 Mo. Tas JavaScript : 1,0 à 1,2 Mo. Aucune erreur JavaScript.
+Chrome ouvre ici 3 processus de rendu, contre 2 lors de la mesure de 00:35 : les deux chiffres ne se comparent pas directement.
+Détail écran par écran : `docs/defis/ailes.md`. Aucun vrai téléphone n'a été mesuré.
 
 ### En v2 : cache et replis
 
