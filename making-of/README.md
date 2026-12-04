@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-04** · Avancée · [Mise à jour des fonctionnalités de sécurité et de suivi GPS](news/2026-12-04-03-23-mise-a-jour-des-fonctionnalites-de-securite-et-de-.md)
 - **2026-12-04** · Avancée · [La météo prend forme avec de nouvelles alertes et données](news/2026-12-04-03-18-la-meteo-prend-forme-avec-de-nouvelles-alertes-et-.md)
 - **2026-12-04** · Avancée · [Nouveaux outils pour la sécurité et la météo intégrés !](news/2026-12-04-03-17-nouveaux-outils-pour-la-securite-et-la-meteo-integ.md)
 - **2026-12-04** · Avancée · [Inscription améliorée avec fiche médicale et nouvelles étapes](news/2026-12-04-03-16-inscription-amelioree-avec-fiche-medicale-et-nouve.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-04** · Avancée · [Optimisation du service worker pour la version 2 de l'appli](news/2026-12-04-02-48-optimisation-du-service-worker-pour-la-version-2-d.md)
 - **2026-12-04** · Avancée · [Transition vers la v2 : l'appli se connecte aux données réelles](news/2026-12-04-02-42-transition-vers-la-v2-l-appli-se-connecte-aux-donn.md)
 - **2026-12-04** · Avancée · [Formulaire de description du parcours ajouté](news/2026-12-04-01-10-formulaire-de-description-du-parcours-ajoute.md)
-- **2026-12-04** · Avancée · [Amélioration du service worker : réseau et cache optimisés](news/2026-12-04-00-54-amelioration-du-service-worker-reseau-et-cache-opt.md)
 <!-- NEWS:END -->
