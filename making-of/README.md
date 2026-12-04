@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-04** · Avancée · [Contrôle final et mises à jour importantes dans le projet](news/2026-12-04-05-29-controle-final-et-mises-a-jour-importantes-dans-le.md)
 - **2026-12-04** · Avancée · [Améliorations des alertes SOS et service hors connexion](news/2026-12-04-05-27-ameliorations-des-alertes-sos-et-service-hors-conn.md)
 - **2026-12-04** · Avancée · [Un fond OpenStreetMap pour une navigation améliorée](news/2026-12-04-04-53-un-fond-openstreetmap-pour-une-navigation-ameliore.md)
 - **2026-12-04** · Avancée · [Mise à jour de l'API : accès à OpenStreetMap pour les tuiles](news/2026-12-04-04-50-mise-a-jour-de-l-api-acces-a-openstreetmap-pour-le.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-04** · Avancée · [Check du matin : une étape vers l'autonomie !](news/2026-12-04-03-30-check-du-matin-une-etape-vers-l-autonomie.md)
 - **2026-12-04** · Avancée · [Mise à jour des fonctionnalités de sécurité et de suivi GPS](news/2026-12-04-03-23-mise-a-jour-des-fonctionnalites-de-securite-et-de-.md)
 - **2026-12-04** · Avancée · [La météo prend forme avec de nouvelles alertes et données](news/2026-12-04-03-18-la-meteo-prend-forme-avec-de-nouvelles-alertes-et-.md)
-- **2026-12-04** · Avancée · [Nouveaux outils pour la sécurité et la météo intégrés !](news/2026-12-04-03-17-nouveaux-outils-pour-la-securite-et-la-meteo-integ.md)
 <!-- NEWS:END -->
