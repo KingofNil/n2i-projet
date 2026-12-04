@@ -45,9 +45,24 @@ code{font-size:.9em;overflow-wrap:anywhere}
 <header class="cover"><div class="in">
   <h1>Making-of</h1>
   <p>Le carnet de bord du projet, écrit par une IA à chaque changement poussé sur GitHub : avancées, échecs, correctifs et virages.</p>
-  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>56</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
+  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>57</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
 </div></header>
 <main><div class="in">
+
+<article class="news t-avancee" data-type="avancee" id="2026-12-04-03-10-amelioration-du-systeme-de-secours-avec-numeros-d-">
+  <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-04T03:10:19.228Z">4 décembre 2026 à 04:10</time><span>branche <code>main</code></span></div>
+  <h2><a href="#2026-12-04-03-10-amelioration-du-systeme-de-secours-avec-numeros-d-">Amélioration du système de secours avec numéros d&#39;urgence et hôpitaux</a></h2>
+  <p class="chapo">De nouvelles fonctionnalités ont été ajoutées pour la recherche des hôpitaux et des numéros d&#39;urgence par pays, optimisant ainsi l&#39;assistance lors des urgences.</p>
+  <p>Aujourd&#39;hui, deux commits significatifs ont été intégrés au projet. Le premier, ajoutant une base de données des numéros d&#39;urgence par pays dans le fichier &#39;numeros.json&#39;, permet à l&#39;application d&#39;afficher les bons contacts en fonction de la localisation de l&#39;utilisateur.</p>
+  <p>Le second commit met à jour le fichier &#39;secours.js&#39; afin d&#39;améliorer la recherche de l&#39;hôpital le plus proche. Grâce à l&#39;intégration de services externes tels qu&#39;Overpass et Nominatim, l&#39;application peut désormais véritablement localiser des hôpitaux dans un rayon de 300 km, ce qui pourrait sauver des vies lors de situations critiques.</p>
+  <p>Ces ajouts renforcent donc l&#39;efficacité de notre application dans les situations d&#39;urgence, rendant plus accessible l&#39;aide adéquate pour nos utilisateurs.</p>
+  <ul class="hl"><li>Ajout d&#39;une base de données des numéros d&#39;urgence par pays</li><li>Intégration des services Overpass et Nominatim pour trouver des hôpitaux</li></ul>
+  
+  
+  <details><summary>2 commit(s) · +131 / −11</summary>
+    <ul><li><a href="https://github.com/KingofNil/n2i-projet/commit/943e747d61c96d52fe9c92d9992f3162bcd8a043"><code>943e747</code></a> [R5-09.2] Secours v2 : recherche de l&#39;hôpital le plus proche via Overpass puis Nominatim (&lt; 300 km, repli mock) <small>— b4l0z</small></li><li><a href="https://github.com/KingofNil/n2i-projet/commit/bb58a3b88e47a5bf523b68ec249995621ac28b1b"><code>bb58a3b</code></a> [R5-09.1] Secours v2 : table des numéros d&#39;urgence par pays et détection du pays (ou en mer) via Nominatim <small>— b4l0z</small></li></ul>
+  </details>
+</article>
 
 <article class="news t-avancee" data-type="avancee" id="2026-12-04-03-07-des-ondulations-graphiques-pour-chaque-biome">
   <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-04T03:07:34.695Z">4 décembre 2026 à 04:07</time><span>branche <code>main</code></span></div>
