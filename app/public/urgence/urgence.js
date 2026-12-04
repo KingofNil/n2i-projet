@@ -1,16 +1,22 @@
-// Écran « Urgence ». propriétaire : Arthur P., tâche R5-05
-// Données : voir contracts/api.md (GET /api/urgences, /api/urgences/proche, /api/positions, /api/suivi/statut).
+// Écran « Urgence » v2. propriétaire : Arthur P., tâche R5-10
+// Données : GET /api/secours, /api/urgences/proche, /api/suivi/statut.
 // Le 112 et les 5 situations sont dans le HTML : ils marchent même sans réseau.
 'use strict';
 
 (function () {
+  var CLE_SECOURS = 'n2i.secours';
+  var appelGeneral = document.getElementById('appel-general');
+  var libelleGeneral = document.getElementById('libelle-general');
+  var autresNumeros = document.getElementById('autres-numeros');
   var qg = document.getElementById('appel-qg');
   var message = document.getElementById('message');
+  var blocPos = document.getElementById('bloc-position');
+  var blocHopital = document.getElementById('bloc-hopital');
   var resultat = document.getElementById('resultat');
   var suivi = document.getElementById('suivi');
   var boutons = document.querySelectorAll('[data-situation]');
   var NOMS = { chaleur: 'Chaleur', blessure: 'Blessure', serpent: 'Serpent', scorpion: 'Scorpion', perdu: 'Perdu' };
-  var dernier = 0; // numéro de la dernière demande : on ignore les réponses en retard
+  var dernier = 0;
 
   var ICONES = {
     tel: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
@@ -19,52 +25,126 @@
     alerte: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/>'
   };
   function icone(nom) { return '<svg class="icone" viewBox="0 0 24 24" aria-hidden="true">' + ICONES[nom] + '</svg>'; }
-
-  // Garde seulement les chiffres et le « + » : le numéro vient des données.
   function numero(tel) { return String(tel == null ? '' : tel).replace(/[^+\d]/g, ''); }
 
-  function alerte(zone, texte) {
-    zone.innerHTML = '<div class="alerte"><span aria-hidden="true">⚠</span><p><strong>Attention.</strong> ' +
+  function alerteHtml(texte) {
+    return '<div class="alerte"><span aria-hidden="true">⚠</span><p><strong>Attention.</strong> ' +
       N2I.esc(texte) + '</p></div>';
   }
+  function alerte(zone, texte) { zone.innerHTML = alerteHtml(texte); }
 
-  // 1. Numéro du QG
-  N2I.api('/api/urgences').then(function (u) {
-    var tel = numero(u && u.qg && u.qg.telephone);
-    if (!tel) throw new Error('Numéro du QG absent.');
-    qg.href = 'tel:' + tel;
-    qg.removeAttribute('aria-disabled');
+  function lireCacheSecours() {
+    try { return JSON.parse(localStorage.getItem(CLE_SECOURS)); } catch (e) { return null; }
+  }
+  function sauverCacheSecours(s) {
+    try { localStorage.setItem(CLE_SECOURS, JSON.stringify(s)); } catch (e) {}
+  }
+
+  function copierTexte(texte, btn) {
+    var ok = function () { btn.textContent = 'Copié'; setTimeout(function () { btn.textContent = 'Copier'; }, 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texte).then(ok).catch(function () {});
+      return;
+    }
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = texte; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      ok();
+    } catch (e) {}
+  }
+
+  function afficherAppels(s) {
+    var nums = (s && s.numeros) || {};
+    var gen = numero(nums.general) || '112';
+    appelGeneral.href = 'tel:' + gen;
+    libelleGeneral.textContent = 'Appeler le ' + gen;
+
+    var autres = [];
+    [['police', 'Police'], ['ambulance', 'Ambulance'], ['pompiers', 'Pompiers']].forEach(function (pair) {
+      var n = numero(nums[pair[0]]);
+      if (n) autres.push('<a class="bouton-2" href="tel:' + N2I.esc(n) + '">' + N2I.esc(pair[1]) + ' · ' + N2I.esc(n) + '</a>');
+    });
+    if (nums.mer) {
+      autres.push('<p class="mer-info">En mer : ' + N2I.esc(nums.mer) + '</p>');
+    }
+    autresNumeros.innerHTML = autres.join('');
+
+    var telQg = numero(s && s.qg && s.qg.telephone);
+    if (telQg) {
+      qg.href = 'tel:' + telQg;
+      qg.removeAttribute('aria-disabled');
+    }
+  }
+
+  function afficherPosition(p, s) {
+    var coords = p.lat.toFixed(4) + ', ' + p.lon.toFixed(4);
+    var paysTxt = s && s.pays && s.pays.nom
+      ? s.pays.nom
+      : (s && s.numeros && s.numeros.mer ? 'En mer' : 'Pays inconnu');
+    var avert = '';
+    if (p.source === 'demo') {
+      avert = alerteHtml('Position simulée (mode démo). Ce ne sont pas vos vraies coordonnées.');
+    } else if (p.source === 'memoire' || p.source === 'defaut') {
+      avert = alerteHtml('Position approximative.');
+    }
+    blocPos.innerHTML =
+      '<p class="coords">' + N2I.esc(coords) + '</p>' +
+      '<p>' + N2I.esc(paysTxt) + '</p>' +
+      avert +
+      '<div class="actions-carte"><button type="button" class="bouton-2" id="btn-copier">Copier</button></div>';
+    document.getElementById('btn-copier').addEventListener('click', function () {
+      copierTexte(coords, this);
+    });
+  }
+
+  function afficherHopital(s) {
+    var h = s && s.hopital;
+    if (!h) {
+      blocHopital.innerHTML = '<p>Aucun hôpital à moins de 300 km.</p>';
+      return;
+    }
+    var km = Number(h.distance_km).toLocaleString('fr-FR', { maximumFractionDigits: 1 });
+    var tel = numero(h.telephone);
+    var geo = 'geo:' + h.lat + ',' + h.lon;
+    blocHopital.innerHTML =
+      '<h3>' + N2I.esc(h.nom) + '</h3>' +
+      '<p>À ' + N2I.esc(km) + ' km.</p>' +
+      '<div class="actions-carte">' +
+        (tel ? '<a class="bouton" href="tel:' + N2I.esc(tel) + '">' + icone('tel') + 'Appeler</a>' : '') +
+        '<a class="bouton-2" href="' + N2I.esc(geo) + '">Ouvrir dans une carte</a>' +
+      '</div>';
+  }
+
+  // 1. Chargement secours + position (avec cache hors ligne n2i.secours)
+  Promise.all([N2I.position(), N2I.apiIci('/api/secours').then(function (s) {
+    sauverCacheSecours(s);
+    return { s: s, cache: false };
   }).catch(function (e) {
-    alerte(message, 'Numéro du QG indisponible. Appelez le 112. ' + (e && e.message ? e.message : ''));
+    var c = lireCacheSecours();
+    if (c) return { s: c, cache: true, err: e };
+    throw e;
+  })]).then(function (res) {
+    var p = res[0];
+    var s = res[1].s;
+    if (res[1].cache) alerte(message, 'Hors ligne. Derniers secours affichés.');
+    afficherAppels(s);
+    afficherPosition(p, s);
+    afficherHopital(s);
+  }).catch(function (e) {
+    alerte(message, 'Secours indisponibles. Appelez le 112. ' + (e && e.message ? e.message : ''));
+    N2I.position().then(function (p) { afficherPosition(p, null); });
+    blocHopital.innerHTML = '<p>Hôpital indisponible hors ligne.</p>';
   });
 
-  // 2. Position : GPS, sinon la dernière connue (/api/positions)
-  function positionGps() {
-    return new Promise(function (ok, ko) {
-      if (!navigator.geolocation) return ko(new Error('Pas de GPS.'));
-      navigator.geolocation.getCurrentPosition(function (p) {
-        ok({ lat: p.coords.latitude, lon: p.coords.longitude, source: 'GPS' });
-      }, function () { ko(new Error('GPS refusé.')); }, { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 });
-    });
-  }
-  function dernierePosition() {
-    return N2I.api('/api/positions').then(function (d) {
-      var l = d && d.positions;
-      if (!l || !l.length) throw new Error('Aucune position connue.');
-      var p = l[l.length - 1];
-      return { lat: p.lat, lon: p.lon, source: 'Dernière position connue' };
-    });
-  }
-  function position() { return positionGps().catch(dernierePosition); }
-
-  // 3. Centre le plus proche pour la situation choisie
+  // 2. Situations v1
   function afficherCentre(situation, pos, r) {
     var c = r.centre || {};
     var tel = numero(c.telephone);
     var km = Number(r.distance_km).toLocaleString('fr-FR', { maximumFractionDigits: 1 });
     resultat.innerHTML =
       '<div class="carte">' +
-        '<p class="aide">' + N2I.esc(NOMS[situation]) + ' · ' + N2I.esc(pos.source) + '</p>' +
+        '<p class="aide">' + N2I.esc(NOMS[situation]) + ' · ' + N2I.esc(pos.nom || pos.source) + '</p>' +
         '<h3>' + N2I.esc(c.nom) + '</h3>' +
         '<p>À ' + N2I.esc(km) + ' km. ' + N2I.esc(r.raison) + '</p>' +
         (tel
@@ -77,7 +157,7 @@
     var moi = ++dernier;
     boutons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === bouton)); });
     resultat.innerHTML = '<p class="aide">Recherche du centre le plus proche…</p>';
-    position().then(function (pos) {
+    N2I.position().then(function (pos) {
       var q = '/api/urgences/proche?lat=' + encodeURIComponent(pos.lat) + '&lon=' + encodeURIComponent(pos.lon) +
         '&situation=' + encodeURIComponent(situation);
       return N2I.api(q).then(function (r) { if (moi === dernier) afficherCentre(situation, pos, r); });
@@ -91,7 +171,7 @@
     b.addEventListener('click', function () { choisir(b.getAttribute('data-situation'), b); });
   });
 
-  // 4. État du suivi : icône + mot, jamais la couleur seule
+  // 3. État du suivi
   var ETATS = { ok: ['ok', 'OK'], attention: ['attention', 'Attention'], alerte: ['alerte', 'Alerte'] };
   N2I.api('/api/suivi/statut').then(function (s) {
     var e = ETATS[s.etat] || ETATS.attention;

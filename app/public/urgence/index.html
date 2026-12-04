@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- propriétaire : Arthur P., tâche R5-05 — seul Arthur P. modifie ce dossier (app/public/urgence/) -->
+<!-- propriétaire : Arthur P., tâche R5-10 — seul Arthur P. modifie ce dossier (app/public/urgence/) -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -16,19 +16,36 @@
   <header class="entete"><h1>Urgence</h1></header>
   <main class="contenu" id="contenu">
 
-    <!-- Toujours visibles en haut -->
+    <!-- Toujours visibles en haut : numéro du pays (64 px), secours locaux, QG -->
     <section class="appels" aria-label="Appels d'urgence">
-      <a class="bouton" id="appel-qg" aria-disabled="true">
+      <a class="bouton" id="appel-general" href="tel:112">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v5M12 18h.01"/></svg>
+        <span id="libelle-general">Appeler le 112</span>
+      </a>
+      <div id="autres-numeros" class="autres-numeros"></div>
+      <a class="bouton-2" id="appel-qg" aria-disabled="true">
         <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
         Appeler le QG
-      </a>
-      <a class="bouton-2" href="tel:112">
-        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v5M12 18h.01"/></svg>
-        Appeler le 112
       </a>
     </section>
 
     <div id="message" role="status"></div>
+
+    <!-- Coordonnées GPS en très gros -->
+    <section aria-labelledby="titre-pos">
+      <h2 id="titre-pos">Ma position</h2>
+      <div id="bloc-position" class="carte">
+        <p class="aide">Recherche de la position…</p>
+      </div>
+    </section>
+
+    <!-- Hôpital le plus proche -->
+    <section aria-labelledby="titre-hopital">
+      <h2 id="titre-hopital">Hôpital le plus proche</h2>
+      <div id="bloc-hopital" class="carte">
+        <p class="aide">Recherche de l'hôpital…</p>
+      </div>
+    </section>
 
     <section aria-labelledby="titre-situations">
       <h2 id="titre-situations">Que se passe-t-il ?</h2>
