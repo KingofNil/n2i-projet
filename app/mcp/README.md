@@ -91,7 +91,7 @@ Claude vous montre l'aperçu et attend votre accord avant de confirmer.
 ## Brancher Claude Code
 
 ```bash
-claude mcp add --transport http explorateur http://83.228.210.76:8080/mcp --header "Authorization: Bearer <jeton>"
+claude mcp add --transport http explorateur http://83.228.210.76/mcp --header "Authorization: Bearer <jeton>"
 ```
 
 Remplacez `<jeton>` par la valeur de `MCP_TOKEN`.
@@ -114,7 +114,7 @@ On passe donc par le pont `mcp-remote`, qui relaie vers notre adresse HTTP.
     "explorateur": {
       "command": "npx",
       "args": [
-        "-y", "mcp-remote", "http://83.228.210.76:8080/mcp",
+        "-y", "mcp-remote", "http://83.228.210.76/mcp",
         "--allow-http",
         "--header", "Authorization:${AUTH_HEADER}"
       ],
