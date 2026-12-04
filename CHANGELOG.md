@@ -104,7 +104,8 @@ Bilan de la matrice à 01:38 : **50 tâches validées sur 55**. La 51e est cette
 
 Nous préférons le dire clairement.
 
-- **L'appli n'est pas en ligne sur le VPS.** `http://83.228.210.76:8080` ne répondait pas à 01:38. Le déploiement est prêt, mais pas encore lancé.
+- **Pas de HTTPS.** L'appli est en ligne depuis 06:47 sur `http://83.228.210.76` (port 80), avec déploiement automatique de `main`.
+  Sans HTTPS, le navigateur ne donne ni le GPS ni le mode hors connexion : le mode démo des Réglages sert à se placer. Le port 8080 reste fermé par le pare-feu.
 - **Pas testée sur de vrais téléphones.** La recette finale a été faite en émulation et en local.
 - **Carte hors connexion** (`/carte/`) : écran encore vide (R3-04).
 - **Hors connexion** : le service worker est enregistré, mais ne met rien en cache (R3-05).

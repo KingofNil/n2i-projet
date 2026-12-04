@@ -39,11 +39,11 @@ Les lignes sont coupées sur les mots, jamais au milieu. Les caractères Unicode
 - Les 6 routes répondent `200`, type `text/plain; charset=utf-8`.
 - Accueil : 67 lignes. **80 colonnes au maximum** sur les 6 routes.
 - Temps de réponse : 0,011 s au plus (limite du défi : 10 s).
-- Ces mesures sont locales : l'appli n'est pas encore publiée en ligne.
+- Ces mesures sont locales. En ligne, le 4 décembre à 06:50 : les 6 routes répondent en moins de 0,5 s, 80 colonnes au plus.
 
 ## Où le voir
 
-- En ligne : pas encore publiée. Une fois en ligne, même commande sur la même adresse que l'appli.
+- En ligne : `curl -sL 83.228.210.76`, puis `curl -sL 83.228.210.76/aide` pour la liste des routes.
 - Code : `app/curl/index.js` (routes et blocs), `app/curl/format.js` (mise en page 80 colonnes).
 
 ## Le tester en une commande

@@ -20,7 +20,10 @@ Pour la version terminal (80 colonnes) :
 curl -s http://localhost:8080
 ```
 
-**Adresse en ligne :** pas encore publiée. La mise en ligne sur le VPS est décrite dans [deploy/README.md](deploy/README.md).
+**Adresse en ligne :** `http://83.228.210.76` (en ligne depuis le 4 décembre, 06:47). Version terminal : `curl -sL 83.228.210.76`.
+L'adresse est en HTTP, pas encore en HTTPS : le navigateur ne donne donc ni le GPS ni le mode hors connexion.
+Pour tester ailleurs qu'à Sossusvlei, ouvrez Réglages et touchez un lieu de « Me placer à… ».
+La mise en ligne sur le VPS est décrite dans [deploy/README.md](deploy/README.md).
 
 ## Architecture
 
