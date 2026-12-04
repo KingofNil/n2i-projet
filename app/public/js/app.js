@@ -93,7 +93,8 @@
     b.addEventListener('pointerdown', function () {
       annuler();
       b.classList.add('appui');
-      minuteur = setTimeout(function () { location.href = '/urgence/?sos=1'; }, 2000);
+      // Le lien lui-même passe en ?sos=1 : le clic du relâchement ne remplace plus l'alerte par /urgence/ (réseau lent).
+      minuteur = setTimeout(function () { b.setAttribute('href', '/urgence/?sos=1'); location.href = '/urgence/?sos=1'; }, 2000);
     });
     ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (e) { b.addEventListener(e, annuler); });
     b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
