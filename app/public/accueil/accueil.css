@@ -1,21 +1,53 @@
-/* Styles propres à l'écran « Accueil ». propriétaire : Arthur C. (R3), tâche R3-01 */
+/* Styles propres à l'écran « Accueil ». propriétaire : Arthur C. (R3), tâches R3-01, R3-06, R3-09 */
 
-/* En-tête droit : le chiffre vital d'abord, le reste se lit après */
+/* En-tête droit : le ressenti d'abord, puis le bulletin du matin */
 .entete { border-radius: 0; }
 .entete small { display: block; font-size: 16px; font-weight: 700; margin-bottom: var(--e2); }
+.pastilles-entete { display: flex; flex-wrap: wrap; gap: var(--e2); margin-bottom: var(--e3); }
+.pastilles-entete .pastille svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bloc-ressenti { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--e2) var(--e3); }
 .entete .chiffre { margin: 0; }
-.entete p { font-size: 20px; font-weight: 700; }
+.details-temp { display: grid; gap: 2px; }
+.mot-ressenti { font: 800 22px/1.1 var(--font-titre); }
+.temp-reelle { font-size: 17px; font-weight: 700; }
+
+.bulletin { display: grid; gap: var(--e1); margin-top: var(--e3); }
+.bulletin p { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35; }
 .entete.erreur .chiffre { font-size: 48px; line-height: 1.1; }
 
-/* Bouton « Appeler le QG » : toujours visible, juste au-dessus de la navigation */
-.app { padding-bottom: calc(var(--hauteur-nav) + 88px + var(--e5)); }
-.appel { position: fixed; left: 0; right: 0; bottom: var(--hauteur-nav); z-index: 9; max-width: var(--largeur-max); margin: 0 auto; padding: var(--e2) var(--e4); background: var(--fond); }
-.appel .bouton[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
-.alerte[hidden] { display: none; }
+/* Marge basse pour dégager la barre du bas et le bouton SOS flottant */
+.app { padding-bottom: calc(var(--hauteur-nav) + 88px); }
+.contenu > * { min-width: 0; }
+.bouton[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+[hidden] { display: none !important; }
+
+/* Check du matin */
+.bloc-check-afaire { display: grid; gap: var(--e2); }
+.check-fait { display: flex; align-items: center; gap: var(--e2); margin: 0; font-weight: 700; }
+.check-fait svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
 /* Alerte, cartes et raccourcis */
 .alerte p { margin: 0; }
 .alerte .alerte-corps { display: grid; gap: var(--e1); }
 .carte h2 { font-size: 20px; margin: 0 0 var(--e2); }
-.carte .grand { font: 800 30px/1.1 var(--font-titre); margin: 0 0 var(--e1); }
-.liens { display: grid; gap: var(--e3); }
+.carte .grand { font: 800 28px/1.15 var(--font-titre); margin: 0 0 var(--e1); }
+.liens { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e3); }

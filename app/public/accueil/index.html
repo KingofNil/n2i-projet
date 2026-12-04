@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- propriétaire : Arthur C. (R3), tâche R3-01 — seul R3 modifie ce dossier (app/public/accueil/) -->
+<!-- propriétaire : Arthur C. (R3), tâches R3-01, R3-06, R3-09 — seul R3 modifie ce dossier (app/public/accueil/) -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -14,33 +14,51 @@
 <body>
 <div class="app">
   <header class="entete" id="entete">
-    <small id="jour">Jour … sur …</small>
-    <div class="chiffre" id="chiffre" aria-live="polite">…</div>
-    <p id="resume">Chargement…</p>
+    <small id="jour">Chargement…</small>
+    <div class="pastilles-entete" id="pastilles-entete" hidden></div>
+    <div class="bloc-ressenti">
+      <div class="chiffre" id="chiffre" aria-live="polite">…</div>
+      <div class="details-temp">
+        <span class="mot-ressenti" id="mot-ressenti">ressenti</span>
+        <span class="temp-reelle" id="temp-reelle"></span>
+      </div>
+    </div>
+    <div class="bulletin" id="bulletin">
+      <p id="resume">Chargement…</p>
+      <p id="fenetres-matin" hidden></p>
+    </div>
   </header>
   <main class="contenu" id="contenu">
     <p class="alerte" id="message" role="status" hidden></p>
     <div id="alerte" aria-live="polite"></div>
-    <section class="carte" id="etape" aria-labelledby="t-etape">
-      <h2 id="t-etape">Prochaine étape</h2>
-      <p>Chargement…</p>
-    </section>
+    <div id="check-matin"></div>
+
     <section class="carte" id="eau" aria-labelledby="t-eau">
       <h2 id="t-eau">Eau</h2>
       <p>Chargement…</p>
     </section>
+
+    <section class="carte" id="etape" aria-labelledby="t-etape">
+      <h2 id="t-etape">Prochaine étape</h2>
+      <p>Chargement…</p>
+    </section>
+
+    <a class="bouton" id="appel-qg" aria-disabled="true">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+      Appeler le QG
+    </a>
+
     <nav class="liens" aria-label="Raccourcis">
-      <a class="bouton-2" href="/vigilance/">Tout va bien ?</a>
+      <a class="bouton-2" href="/plan/">Mon plan</a>
+      <a class="bouton-2" href="/carte/">Carte</a>
       <a class="bouton-2" href="/parcours/">Mon parcours</a>
+      <a class="bouton-2" href="/vigilance/">Tout va bien ?</a>
+      <a class="bouton-2" href="/stocks/">Stocks</a>
       <a class="bouton-2" href="/urgence/">Urgence</a>
     </nav>
+
+    <p class="aide" id="mention-meteo" hidden>Données météo : Open-Meteo.com</p>
   </main>
-</div>
-<div class="appel">
-  <a class="bouton" id="appel-qg" aria-disabled="true">
-    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
-    Appeler le QG
-  </a>
 </div>
 </body>
 </html>
