@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-04** · Avancée · [Améliorations majeures sur la carte : fonctionnalité hors ligne](news/2026-12-04-00-46-ameliorations-majeures-sur-la-carte-fonctionnalite.md)
 - **2026-12-04** · Avancée · [Recette finale en cours avec tests mobiles](news/2026-12-04-00-39-recette-finale-en-cours-avec-tests-mobiles.md)
 - **2026-12-04** · Avancée · [Nouveau filtre pour les étapes de parcours](news/2026-12-04-00-27-nouveau-filtre-pour-les-etapes-de-parcours.md)
 - **2026-12-03** · Avancée · [Ajout d'une alerte pour les stocks bas](news/2026-12-03-23-49-ajout-d-une-alerte-pour-les-stocks-bas.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-03** · Avancée · [Ajout de la localisation pour choisir son biome](news/2026-12-03-23-24-ajout-de-la-localisation-pour-choisir-son-biome.md)
 - **2026-12-03** · Avancée · [Amélioration du contrôle du sac avant sortie](news/2026-12-03-23-20-amelioration-du-controle-du-sac-avant-sortie.md)
 - **2026-12-03** · Avancée · [Mise à jour des tâches : gestion hors connexion et résumé intégré](news/2026-12-03-23-13-mise-a-jour-des-taches-gestion-hors-connexion-et-r.md)
-- **2026-12-03** · Avancée · [Trois questions de logique ajoutées à l'application !](news/2026-12-03-23-07-trois-questions-de-logique-ajoutees-a-l-applicatio.md)
 <!-- NEWS:END -->
