@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- propriétaire : Arthur C. (R3), tâche R3-02 — seul R3 modifie ce dossier (app/public/meteo/) -->
+<!-- propriétaire : Timothé (R1), tâche R1-10 (avant : Arthur C., R3-02) — seul R1 modifie ce dossier (app/public/meteo/) -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -13,9 +13,15 @@
 </head>
 <body>
 <div class="app">
-  <header class="entete"><h1>Météo et alertes</h1></header>
+  <header class="entete" id="entete">
+    <h1>Météo</h1>
+    <p class="lieu" id="lieu">Chargement…</p>
+    <p class="ressenti" id="ressenti" hidden><span class="chiffre" id="chiffre"></span><span class="mot">ressenti</span></p>
+    <p class="reel" id="reel"></p>
+  </header>
   <main class="contenu" id="contenu">
     <p class="alerte" id="bandeau" role="status" hidden></p>
+    <section class="mesures" id="mesures" aria-label="Mesures actuelles" hidden></section>
     <section class="alertes" id="alertes" aria-labelledby="t-alertes">
       <h2 id="t-alertes">Alertes</h2>
       <p>Chargement…</p>

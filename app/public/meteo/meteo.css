@@ -1,6 +1,21 @@
-/* Styles propres à l'écran « Météo et alertes ». propriétaire : Arthur C. (R3), tâche R3-02 */
+/* Styles propres à l'écran « Météo et alertes ». propriétaire : Timothé (R1), tâche R1-10 (avant : Arthur C., R3-02) */
 
 .entete { border-radius: 0; }
+
+/* En-tête : lieu, ressenti en gros, température réelle */
+.entete .lieu { font-weight: 700; }
+.entete .ressenti { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--e2); margin: var(--e3) 0 0; }
+.entete .ressenti[hidden] { display: none; }
+.entete .chiffre { font-size: clamp(64px, 24vw, 104px); white-space: nowrap; }
+.entete .mot { font: 800 22px var(--font-titre); }
+.entete .reel { margin-top: var(--e2); }
+.entete .reel:empty { display: none; }
+
+/* Mesures actuelles : pastilles icône + mot */
+.mesures { display: flex; flex-wrap: wrap; gap: var(--e2); }
+.mesures[hidden] { display: none; }
+.pastille .icone { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
 .alertes { display: grid; gap: var(--e3); }
 .alertes h2 { margin: 0; }
 .alertes p { margin: 0; }
@@ -16,6 +31,7 @@
 .heures .t { font: 800 30px/1.1 var(--font-titre); }
 .jours li { display: grid; gap: var(--e1); align-items: start; }
 .jours .date { font-weight: 700; }
+.jours .t-jour { font: 800 20px var(--font-titre); }
 .jours .ligne { display: flex; flex-wrap: wrap; gap: var(--e2); align-items: center; }
 
 /* Empêche la ligne des heures d'élargir la colonne (la page ne défile pas de côté) */

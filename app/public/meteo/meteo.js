@@ -1,5 +1,6 @@
-// Écran « Météo et alertes ». propriétaire : Arthur C. (R3), tâche R3-02
-// Données : voir contracts/api.md. Toujours N2I.esc() avant d'insérer du texte dans innerHTML.
+// Écran « Météo et alertes ». propriétaire : Timothé (R1), tâche R1-10 (avant : Arthur C., R3-02)
+// Données : voir contracts/api.md (partie v2). Toujours N2I.esc() avant d'insérer du texte dans innerHTML.
+// V2 : N2I.apiIci() ajoute la position (démo, GPS, sinon Sossusvlei). Un champ v2 absent n'affiche rien.
 'use strict';
 
 (function () {
@@ -54,9 +55,9 @@
     try { localStorage.setItem(cle, JSON.stringify({ date: new Date().toISOString(), data: data })); } catch (e) { /* stockage plein ou refusé : on continue */ }
   }
 
-  // Réseau d'abord ; si erreur, dernières données gardées ; sinon l'erreur remonte.
+  // Réseau d'abord, à la position actuelle ; si erreur, dernières données gardées ; sinon l'erreur remonte.
   function charger(chemin, cle) {
-    return N2I.api(chemin).then(function (data) {
+    return N2I.apiIci(chemin).then(function (data) {
       ecrireCache(cle, data);
       return data;
     }, function (e) {
@@ -85,17 +86,53 @@
 
   var pAlertes = charger('/api/alertes', CLE_ALERTES).then(afficherAlertes, erreurAlertes);
 
-  // Prévisions : heures du jour, puis 5 jours.
-  function dateClaire(iso) {
+  // Prévisions : actuel, heures du jour, puis 5 jours.
+  function motOrage(pct) { return pct < 30 ? 'faible' : pct < 60 ? 'possible' : 'fort'; }
+
+  // Un champ absent (ancien cache, repli) : on n'affiche rien, sans erreur.
+  function present(v) { return v !== undefined && v !== null && v !== ''; }
+
+  var PICTOS = {
+    uv: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    vent: '<path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/>',
+    goutte: '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
+    soleil: '<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 6v3M5.6 10.6l1.4 1.4M18.4 10.6L17 12"/>'
+  };
+  function pastille(picto, texte) {
+    return '<span class="pastille"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">' + PICTOS[picto] + '</svg>' + texte + '</span>';
+  }
+
+  // En haut : le lieu, le ressenti en gros, la température réelle et le résumé.
+  function afficherActuel(meteo) {
+    var a = (meteo && meteo.actuel) || {}, soleil = (meteo && meteo.soleil) || {};
+    $('lieu').textContent = present(meteo && meteo.lieu) ? meteo.lieu : '';
+    if (present(a.ressenti_c)) {
+      $('chiffre').textContent = a.ressenti_c + ' °C';
+      $('ressenti').hidden = false;
+    }
+    var reel = [];
+    if (present(a.temperature_c)) reel.push('Température réelle : ' + N2I.esc(a.temperature_c) + ' °C');
+    if (present(a.resume)) reel.push(N2I.esc(a.resume));
+    $('reel').innerHTML = reel.join(' · ');
+
+    var p = [];
+    if (present(a.uv)) p.push(pastille('uv', 'UV ' + N2I.esc(a.uv)));
+    if (present(a.rafales_kmh)) p.push(pastille('vent', 'Rafales ' + N2I.esc(a.rafales_kmh) + ' km/h'));
+    if (present(a.humidite_pct)) p.push(pastille('goutte', 'Humidité ' + N2I.esc(a.humidite_pct) + ' %'));
+    if (present(soleil.lever) && present(soleil.coucher)) p.push(pastille('soleil', 'Soleil ' + N2I.esc(soleil.lever) + ' – ' + N2I.esc(soleil.coucher)));
+    $('mesures').innerHTML = p.join('');
+    $('mesures').hidden = !p.length;
+  }
+
+  function jourSemaine(iso) {
     var d = new Date(String(iso) + 'T12:00:00');
     if (isNaN(d.getTime())) return String(iso);
-    var t = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+    var t = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric' });
     return t.charAt(0).toUpperCase() + t.slice(1);
   }
 
-  function motOrage(pct) { return pct < 30 ? 'faible' : pct < 60 ? 'possible' : 'fort'; }
-
   function afficherPrevisions(meteo) {
+    afficherActuel(meteo);
     var heures = (meteo && meteo.heures) || [];
     $('aujourdhui').innerHTML = '<h2 id="t-auj">Aujourd\'hui</h2>' + (heures.length
       ? '<ul class="heures" tabindex="0" aria-label="Températures heure par heure">' + heures.map(function (h) {
@@ -106,17 +143,28 @@
     var jours = (meteo && meteo.jours) || [];
     $('jours').innerHTML = '<h2 id="t-jours">5 jours</h2>' + (jours.length
       ? '<ul class="liste jours">' + jours.map(function (j) {
-        var pct = Number(j.risque_orage_pct) || 0;
-        return '<li><span class="date">' + N2I.esc(dateClaire(j.date)) + '</span>' +
-          '<span class="ligne"><span>Min ' + N2I.esc(j.min_c) + ' °C · Max ' + N2I.esc(j.max_c) + ' °C</span></span>' +
-          '<span>' + N2I.esc(j.resume) + '</span>' +
-          '<span class="ligne"><span class="pastille"><span aria-hidden="true">⚡</span> Orage ' + N2I.esc(motOrage(pct)) + ' : ' + N2I.esc(pct) + ' %</span></span></li>';
+        var temp = [];
+        if (present(j.min_c)) temp.push('Min ' + N2I.esc(j.min_c) + ' °C');
+        if (present(j.max_c)) temp.push('Max ' + N2I.esc(j.max_c) + ' °C');
+        var p = [];
+        if (present(j.ressenti_max_c)) p.push('<span class="pastille">Ressenti max ' + N2I.esc(j.ressenti_max_c) + ' °C</span>');
+        if (present(j.uv_max)) p.push(pastille('uv', 'UV max ' + N2I.esc(j.uv_max)));
+        if (present(j.rafales_max_kmh)) p.push(pastille('vent', 'Rafales ' + N2I.esc(j.rafales_max_kmh) + ' km/h'));
+        if (present(j.risque_orage_pct)) {
+          var pct = Number(j.risque_orage_pct) || 0;
+          p.push('<span class="pastille"><span aria-hidden="true">⚡</span> Orage ' + N2I.esc(motOrage(pct)) + ' : ' + N2I.esc(pct) + ' %</span>');
+        }
+        return '<li><span class="date">' + N2I.esc(jourSemaine(j.date)) + '</span>' +
+          (temp.length ? '<span class="t-jour">' + temp.join(' · ') + '</span>' : '') +
+          (present(j.resume) ? '<span>' + N2I.esc(j.resume) + '</span>' : '') +
+          (p.length ? '<span class="ligne">' + p.join('') + '</span>' : '') + '</li>';
       }).join('') + '</ul>'
       : '<p>Aucune prévision sur 5 jours.</p>');
   }
 
   function erreurPrevisions() {
     var msg = '<p class="alerte">⚠ Données indisponibles. Réessayez plus tard.</p>';
+    $('lieu').textContent = 'Météo indisponible. Réessayez plus tard.';
     $('aujourdhui').innerHTML = '<h2 id="t-auj">Aujourd\'hui</h2>' + msg;
     $('jours').innerHTML = '<h2 id="t-jours">5 jours</h2>' + msg;
   }
