@@ -3,12 +3,13 @@
 // propriétaire : Arthur C. (R3), tâche R3-05
 'use strict';
 
-// v2 : nouveau nom, pour que chaque téléphone reprenne le nouveau socle (js/app.js, charte.css).
-var NOM_CACHE = 'n2i-v2';
+// v3 : nouveau nom, pour que chaque téléphone reprenne les ajouts (plan, ondes, carte, accueil).
+var NOM_CACHE = 'n2i-v3';
 var DELAI_RESEAU_MS = 3000;
 
 var ECRANS = [
   'accueil',
+  'plan',
   'meteo',
   'parcours',
   'carte',
@@ -31,6 +32,7 @@ var RESSOURCES = [
   '/fonts/atkinson-hyperlegible-700-latin.woff2',
   '/fonts/bricolage-grotesque-800-latin.woff2',
   '/js/app.js',
+  '/js/ondes.js',
   '/js/suivi.js',
   '/reglages/biomes.css',
   '/reglages/biomes.js',
@@ -82,17 +84,20 @@ function reponseHorsLigneApi() {
   });
 }
 
-// GET /api/* : réseau d'abord, copie en cache ; sinon cache ; sinon 503 JSON.
+// GET /api/* : réseau d'abord, copie en cache (jamais une erreur) ; sans réseau : la même adresse,
+// puis la même route sans ses paramètres (?lat=…&lon=…) ; sinon 503 JSON.
 function strategieApi(req) {
   return fetch(req).then(function (res) {
-    if (res && res.ok) {
+    if (res && res.ok && res.status < 400) {
       var copie = res.clone();
       caches.open(NOM_CACHE).then(function (cache) { cache.put(req, copie); });
     }
     return res;
   }).catch(function () {
     return caches.open(NOM_CACHE).then(function (cache) {
-      return cache.match(req);
+      return cache.match(req).then(function (exacte) {
+        return exacte || cache.match(req, { ignoreSearch: true });
+      });
     }).then(function (enCache) {
       return enCache || reponseHorsLigneApi();
     });
