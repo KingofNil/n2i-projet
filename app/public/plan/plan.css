@@ -1,0 +1,102 @@
+/* Styles propres à l'écran « Votre plan ». propriétaire : Arthur C. (R3), tâche R3-08 */
+
+.entete { border-radius: 0; }
+.entete .type-trajet { font-weight: 700; margin-top: var(--e1); }
+
+.app { padding-bottom: calc(var(--hauteur-nav) + 92px); }
+.contenu > * { min-width: 0; }
+[hidden] { display: none !important; }
+
+.zone-erreur { display: grid; gap: var(--e2); }
+.zone-erreur .alerte { margin: 0; }
+
+/* Résumé en haut : nombre de jours en .chiffre + pastilles */
+.synthese { display: grid; gap: var(--e3); }
+.ligne-jours { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--e3); margin: 0; }
+.mot-jours { font: 800 34px/1 var(--font-titre); }
+
+.pastilles { display: flex; flex-wrap: wrap; gap: var(--e2); }
+.pastilles .pastille svg,
+.pastille-obligatoire svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pastille-estime { border: var(--filet); }
+.note-meteo { margin: 0; font-weight: 700; }
+
+/* Profil altimétrique */
+.profil-alti { display: grid; gap: var(--e2); }
+.profil-alti h2 { font-size: 20px; margin: 0; }
+#svg-profil { display: block; width: 100%; height: auto; color: var(--encre); }
+.reperes-profil { display: flex; justify-content: space-between; align-items: baseline; gap: var(--e2); flex-wrap: wrap; font-size: 16px; }
+
+/* Dangers */
+.dangers-plan { display: grid; gap: var(--e3); }
+.dangers-plan > h2 { font-size: 22px; margin: 0; }
+.liste-dangers { display: grid; gap: var(--e3); }
+.liste-dangers .alerte p { margin: 0; }
+.icone-danger {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.corps-danger { display: grid; gap: var(--e1); min-width: 0; }
+.repere-danger { font-weight: 700; }
+
+/* Cartes jour par jour */
+.jours-plan { display: grid; gap: var(--e3); }
+.jours-plan > h2 { font-size: 22px; margin: 0; }
+.liste-jours { display: grid; gap: var(--e3); }
+
+.carte-jour { display: grid; gap: var(--e2); }
+.carte-jour h3 { font-size: 20px; margin: 0; }
+.carte-jour p { margin: 0; }
+.carte-jour .etape-jour { font-weight: 700; }
+.carte-jour .mesures-jour { display: flex; flex-wrap: wrap; gap: var(--e2); }
+.carte-jour .pastille { background: var(--fond); }
+.carte-jour .fenetres-jour { font-weight: 700; }
+
+/* Cartes Eau et Nourriture */
+.bloc-ressource { display: grid; gap: var(--e2); }
+.bloc-ressource h2 { font-size: 20px; margin: 0; }
+.bloc-ressource p { margin: 0; }
+.bloc-ressource .grand { font: 800 26px/1.15 var(--font-titre); }
+.points-eau li { justify-content: space-between; align-items: center; gap: var(--e2); }
+.points-eau li:last-child { border-bottom: 0; padding-bottom: 0; }
+.point-eau-nom { display: flex; align-items: center; gap: var(--e2); min-width: 0; flex: 1; }
+.point-eau-nom svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.point-eau-km { font-weight: 700; white-space: nowrap; }
+
+/* Votre sac */
+.bloc-sac { display: grid; gap: var(--e2); }
+.bloc-sac h2 { font-size: 20px; margin: 0; }
+.liste-sac li { display: grid; gap: var(--e1); align-items: start; }
+.liste-sac li:last-child { border-bottom: 0; padding-bottom: 0; }
+.entete-sac { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--e2); width: 100%; }
+.nom-sac { font-weight: 700; }
+.pastille-obligatoire { background: var(--fond); }
+.pourquoi-sac { margin: 0; }
+
+/* Actions du bas et attribution */
+.actions-plan { display: grid; gap: var(--e3); }
+.attribution { margin: 0; }

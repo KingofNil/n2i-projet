@@ -7,18 +7,70 @@
 <title>Votre plan · Assistant de l'explorateur</title>
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/charte.css">
+<link rel="stylesheet" href="plan.css">
 <script src="/js/app.js"></script>
+<script src="plan.js" defer></script>
 </head>
 <body>
 <div class="app">
   <header class="entete">
     <h1>Votre plan</h1>
-    <p>Votre trajet, jour par jour.</p>
+    <p id="trajet-noms">Chargement…</p>
+    <p class="type-trajet" id="trajet-type"></p>
   </header>
-  <main class="contenu">
-    <p class="carte">Cet écran arrive bientôt. En attendant, ouvrez la carte ou les étapes.</p>
-    <a class="bouton" href="/carte/">Voir la carte</a>
-    <a class="bouton-2" href="/parcours/">Voir les étapes</a>
+  <main class="contenu" id="contenu">
+    <div class="zone-erreur" id="zone-erreur" hidden>
+      <p class="alerte" id="bandeau-plan" role="alert"></p>
+      <button type="button" class="bouton-2" id="btn-reessayer" hidden>Réessayer</button>
+    </div>
+
+    <section class="synthese" id="synthese" aria-label="Résumé du plan">
+      <p class="ligne-jours" id="ligne-jours">
+        <span class="chiffre" id="nb-jours">…</span>
+        <span class="mot-jours" id="mot-jours">jours</span>
+      </p>
+      <div class="pastilles" id="pastilles-plan"></div>
+      <p class="note-meteo" id="note-meteo" hidden></p>
+    </section>
+
+    <section class="profil-alti" id="section-profil" aria-labelledby="t-profil" hidden>
+      <h2 id="t-profil">Profil d'altitude</h2>
+      <svg id="svg-profil" viewBox="0 0 360 120" role="img" aria-label="Profil d'altitude du trajet"></svg>
+      <div class="reperes-profil">
+        <span>0 km</span>
+        <strong id="bornes-altitude"></strong>
+        <span id="km-total-profil"></span>
+      </div>
+    </section>
+
+    <section class="dangers-plan" id="section-dangers" aria-labelledby="t-dangers">
+      <h2 id="t-dangers">Dangers sur le trajet</h2>
+      <div class="liste-dangers" id="liste-dangers"></div>
+    </section>
+
+    <section class="jours-plan" id="section-jours" aria-labelledby="t-jours-plan">
+      <h2 id="t-jours-plan">Jour par jour</h2>
+      <div class="liste-jours" id="liste-jours">
+        <p>Chargement…</p>
+      </div>
+    </section>
+
+    <section class="carte bloc-ressource" id="carte-eau" aria-labelledby="t-eau" hidden></section>
+
+    <section class="carte bloc-ressource" id="carte-nourriture" aria-labelledby="t-nourriture" hidden></section>
+
+    <section class="carte bloc-sac" id="section-sac" aria-labelledby="t-sac" hidden>
+      <h2 id="t-sac">Votre sac</h2>
+      <ul class="liste liste-sac" id="liste-sac"></ul>
+    </section>
+
+    <nav class="actions-plan" aria-label="Actions du plan">
+      <a class="bouton" href="/carte/">Voir la carte</a>
+      <a class="bouton-2" href="/parcours/">Voir les étapes</a>
+      <a class="bouton-2" href="/inscription/?etape=3">Refaire mon plan</a>
+    </nav>
+
+    <p class="aide attribution" id="attribution-plan" hidden></p>
   </main>
 </div>
 </body>
