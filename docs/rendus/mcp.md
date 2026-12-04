@@ -31,7 +31,8 @@ Les 3 outils v2 sont en lecture seule. Les deux actions demandent une confirmati
 
 ### Sécurité
 
-- Jeton `MCP_TOKEN` : sans lui, réponse 401.
+- Aucun jeton n'est demandé : le jury se branche en une commande. Le jeton `MCP_TOKEN` reste une option du serveur.
+- Les deux actions demandent une confirmation (`confirmer: true`).
 - Contrôle de l'en-tête `Origin` : 403 si inconnu.
 - 64 Ko par message, 30 appels par minute et par adresse IP.
 - Textes venus des données isolés : protection contre l'injection de prompt.
@@ -44,21 +45,20 @@ Exemple : « Tu es le QG. Regarde l'état de l'explorateur et la météo, puis r
 
 ## Où le voir
 
-- En ligne : pas encore publié. Une fois en ligne : la même adresse que l'appli, suivie de `/mcp`.
+- En ligne : `http://83.228.210.76/mcp`, sans jeton.
 - Code : `app/mcp/` (`index.js`, `outils.js`, `securite.js`).
 - Notice complète (Claude Code, Claude Desktop, MCP Inspector) : `app/mcp/README.md`.
-- Jeton : jamais dans le dépôt. Il est remis au jury à part.
 
 ## Le tester en une commande
 
 ```bash
-curl -s -X POST http://localhost:8080/mcp -H "Content-Type: application/json" -H "Authorization: Bearer <jeton>" -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+curl -s -X POST http://83.228.210.76/mcp -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
-On doit voir la liste des 10 outils. Vérifié en local le 4 décembre à 04:38 : 10 outils listés.
+On doit voir la liste des 10 outils. Vérifié en ligne le 4 décembre à 07:17, sans jeton : 10 outils listés.
 
 Avec Claude Code :
 
 ```bash
-claude mcp add --transport http explorateur http://localhost:8080/mcp --header "Authorization: Bearer <jeton>"
+claude mcp add --transport http explorateur http://83.228.210.76/mcp
 ```

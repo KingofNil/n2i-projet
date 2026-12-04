@@ -24,6 +24,8 @@ le hors connexion v2 (R3-11) et l'écran du QG (B-01). Pas encore dans `main` : 
 - **Stocks, sac, tâches** : liens permanents vers Stocks et Rationnement, perte plus grande que le stock refusée, coche faite sans réseau renvoyée.
 - **Charte** : la fin de chaque page reste lisible au-dessus du bouton SOS.
 - **Sobriété** (B-04) : deux fonctions allégées après l'analyse GreenSkill.
+- **Plan et parcours** : un très long plan (455 jours) s'affiche par tranches, avec un bouton pour la suite.
+- **MCP** : aucun jeton n'est demandé. `MCP_TOKEN` reste une option du serveur.
 - **En ligne** : appli publiée à 06:47 sur `http://83.228.210.76`, avec déploiement automatique de `main`.
 - **Mesures finales** : accessibilité 100 / 100 sur 15 écrans et 3 biomes (`docs/accessibilite.md`), mémoire 89,4 Mo au pire (`docs/defis/ailes.md`).
 
