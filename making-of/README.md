@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-04** · Avancée · [Formulaire de description du parcours ajouté](news/2026-12-04-01-10-formulaire-de-description-du-parcours-ajoute.md)
 - **2026-12-04** · Avancée · [Amélioration du service worker : réseau et cache optimisés](news/2026-12-04-00-54-amelioration-du-service-worker-reseau-et-cache-opt.md)
 - **2026-12-04** · Avancée · [Améliorations majeures sur la carte : fonctionnalité hors ligne](news/2026-12-04-00-46-ameliorations-majeures-sur-la-carte-fonctionnalite.md)
 - **2026-12-04** · Avancée · [Recette finale en cours avec tests mobiles](news/2026-12-04-00-39-recette-finale-en-cours-avec-tests-mobiles.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-03** · Avancée · [Des polices allégées et auto-hébergées pour l'appli](news/2026-12-03-23-30-des-polices-allegees-et-auto-hebergees-pour-l-appl.md)
 - **2026-12-03** · Avancée · [Mise à jour de la page À propos : infos enrichies et styles améliorés](news/2026-12-03-23-24-mise-a-jour-de-la-page-a-propos-infos-enrichies-et.md)
 - **2026-12-03** · Avancée · [Ajout de la localisation pour choisir son biome](news/2026-12-03-23-24-ajout-de-la-localisation-pour-choisir-son-biome.md)
-- **2026-12-03** · Avancée · [Amélioration du contrôle du sac avant sortie](news/2026-12-03-23-20-amelioration-du-controle-du-sac-avant-sortie.md)
 <!-- NEWS:END -->

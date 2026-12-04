@@ -1,5 +1,49 @@
 [
   {
+    "id": "2026-12-04-01-10-formulaire-de-description-du-parcours-ajoute",
+    "date": "2026-12-04T01:10:39.193Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Formulaire de description du parcours ajouté",
+    "summary": "Un nouveau formulaire permet de décrire le parcours, enrichissant l'expérience utilisateur.",
+    "body": [
+      "Aujourd'hui, nous avons intégré un formulaire permettant aux utilisateurs de décrire leur parcours. Ce formulaire comprend un champ de texte pour la description, avant de recalculer les étapes en fonction de ces informations. C'est une avancée significative pour dynamiser l'interaction avec l'utilisateur et le rendre plus engagé dans le processus.",
+      "Des alertes ont aussi été ajoutées pour informer l'utilisateur en cas d'erreur dans la soumission du formulaire, garantissant une meilleure expérience utilisateur. Quand l'utilisateur tente de soumettre le formulaire sans description, un message d'erreur clair s'affiche, l'encourageant à fournir plus de détails.",
+      "Cette mise à jour permet d'exploiter au mieux les données saisies pour le recalcul des étapes, renforçant ainsi l'efficacité de notre application."
+    ],
+    "highlights": [
+      "Ajout d'un formulaire de description du parcours",
+      "Alertes d'erreur pour une meilleure UX",
+      "Renforcement de l'interaction utilisateur"
+    ],
+    "next": "Travailler sur la résolution échouée du workflow GitHub",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 3,
+      "insertions": 63,
+      "deletions": 1
+    },
+    "failedRuns": [
+      {
+        "name": "Making-of (news IA)",
+        "branch": "main",
+        "commit": "57becb8",
+        "title": "Merge pull request #52 from KingofNil/arthur-c/R3-06-vibration",
+        "url": "https://github.com/KingofNil/n2i-projet/actions/runs/47240156936",
+        "date": "2026-12-04T01:02:07Z"
+      }
+    ],
+    "commits": [
+      {
+        "sha": "86fb132f21165e7f4c7aa3365ea15a7e5772b8e9",
+        "short": "86fb132",
+        "subject": "[R3-07.1] parcours : formulaire de description et recalcul des étapes",
+        "author": "carthxr",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/86fb132f21165e7f4c7aa3365ea15a7e5772b8e9"
+      }
+    ]
+  },
+  {
     "id": "2026-12-04-00-54-amelioration-du-service-worker-reseau-et-cache-opt",
     "date": "2026-12-04T00:54:23.230Z",
     "branch": "main",
