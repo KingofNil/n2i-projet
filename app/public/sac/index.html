@@ -21,6 +21,7 @@
   <main class="contenu" id="contenu">
     <section class="carte check" id="check" aria-labelledby="t-check">
       <h2 id="t-check">Check du matin</h2>
+      <div class="check-form" id="check-form">
       <ul class="liste check-cases">
         <li><button type="button" class="case-zone" role="checkbox" aria-checked="false" aria-labelledby="c-present"><span class="case" aria-hidden="true"></span></button>
           <span class="objet-texte" id="c-present"><span class="objet-nom">Tout est présent</span></span></li>
@@ -39,6 +40,12 @@
       </div>
       <p class="check-manque" id="check-manque" aria-live="polite"></p>
       <button type="button" class="bouton" id="valider-check" disabled>Valider le check</button>
+      </div>
+      <div class="check-fait" id="check-fait" role="status" hidden>
+        <p class="check-ligne"><span class="check-icone" aria-hidden="true">✓</span> <span id="check-texte"></span></p>
+        <p class="check-ligne" id="check-reseau" hidden><span class="check-icone" aria-hidden="true">⚠</span> <span>Pas de réseau. Le QG sera prévenu plus tard.</span></p>
+        <button type="button" class="bouton-2" id="refaire-check">Refaire le check</button>
+      </div>
     </section>
     <p class="carte info" id="info" role="status" hidden><span aria-hidden="true">📱</span> <span></span></p>
     <ul class="liste" id="sac" aria-label="Objets du sac"></ul>
