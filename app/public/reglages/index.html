@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- propriétaire : Jules, rôle R2 (tâche R2-03) — seul R2 modifie ce dossier (app/public/reglages/) -->
+<!-- propriétaire : Jules, rôle R2 (tâches R2-03, R2-11) — seul R2 modifie ce dossier (app/public/reglages/) -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -17,6 +17,13 @@
 <div class="app">
   <header class="entete"><h1>Réglages</h1></header>
   <main class="contenu" id="contenu">
+    <section class="demo" aria-labelledby="titre-demo">
+      <h2 id="titre-demo">Me placer à…</h2>
+      <p class="aide">Touchez un lieu. Toute l'appli fait comme si vous y étiez.</p>
+      <ul class="liste-demo" id="lieux-demo" aria-label="Lieux de démonstration"></ul>
+      <button type="button" class="bouton-2" id="demo-arret">Revenir à ma vraie position</button>
+      <p class="demo-etat" id="demo-etat" aria-live="polite"></p>
+    </section>
     <section aria-labelledby="titre-biome">
       <h2 id="titre-biome">Votre biome</h2>
       <p class="aide">Touchez un biome. Les couleurs changent tout de suite.</p>

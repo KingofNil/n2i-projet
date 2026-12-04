@@ -1,15 +1,64 @@
-// Écran « Réglages » : choix du biome, à la main ou selon la position. propriétaire : Jules, rôle R2
-// Le sélecteur vient de biomes.js (partagé avec l'étape 5 de l'inscription).
+// Écran « Réglages » : mode démo « Me placer à… », puis choix du biome. propriétaire : Jules, rôle R2
+// Mode démo : N2I.setDemo(id) simule la position dans toute l'appli et pose le biome du lieu ; N2I.setDemo(null) l'arrête.
+// Le sélecteur de biome vient de biomes.js.
 // Position : navigator.geolocation, puis la zone de GET /api/biomes qui contient le point.
 // Textes passés par N2I.esc() avant innerHTML.
 'use strict';
 
 (function () {
   var conteneurBiomes = document.getElementById('biomes');
+
+  // ---------- Me placer à… (mode démo) ----------
+  var NOMS_BIOMES = { desert: 'Désert', montagne: 'Montagne', jungle: 'Jungle', banquise: 'Banquise', ocean: 'Océan', savane: 'Savane' };
+  var listeDemo = document.getElementById('lieux-demo');
+  var arretDemo = document.getElementById('demo-arret');
+  var etatDemo = document.getElementById('demo-etat');
+  var lieuxDemo = Array.isArray(N2I.lieuxDemo) ? N2I.lieuxDemo : [];
+  var demoDispo = lieuxDemo.length > 0 && typeof N2I.setDemo === 'function' && typeof N2I.demo === 'function';
+
+  // Le lieu actif : aria-pressed + coche « Actif » ; la phrase sous la liste ; la coche du biome choisi.
+  function marquerDemo() {
+    var cartes = conteneurBiomes.querySelectorAll('.biome-carte');
+    for (var j = 0; j < cartes.length; j++) cartes[j].setAttribute('aria-pressed', String(cartes[j].getAttribute('data-biome-id') === N2I.biome()));
+    if (!demoDispo) return;
+    var actif = N2I.demo();
+    var boutons = listeDemo.querySelectorAll('.lieu-demo');
+    for (var i = 0; i < boutons.length; i++) {
+      boutons[i].setAttribute('aria-pressed', String(!!actif && boutons[i].getAttribute('data-id') === actif.id));
+    }
+    etatDemo.textContent = actif ? 'Position simulée : ' + actif.nom + ". Toute l'appli suit." : 'Position réelle.';
+    arretDemo.disabled = !actif;
+  }
+
+  if (!demoDispo) {
+    // Vieux js/app.js en cache : pas de mode démo, mais l'écran ne plante pas.
+    listeDemo.hidden = true;
+    arretDemo.hidden = true;
+    etatDemo.textContent = 'Mode démo indisponible. Rechargez la page.';
+  } else {
+    listeDemo.innerHTML = lieuxDemo.map(function (l) {
+      return '<li><button type="button" class="carte lieu-demo" data-id="' + N2I.esc(l.id) + '" aria-pressed="false">' +
+        '<span class="lieu-demo-nom">' + N2I.esc(l.nom) + '</span>' +
+        '<span>' + N2I.esc(l.pays || 'En mer') + ' · Biome : ' + N2I.esc(NOMS_BIOMES[l.biome] || l.biome) + '</span>' +
+        '<span class="lieu-demo-etat"><span aria-hidden="true">✓</span> Actif</span>' +
+        '</button></li>';
+    }).join('');
+    listeDemo.addEventListener('click', function (e) {
+      var b = e.target.closest('.lieu-demo');
+      if (!b) return;
+      N2I.setDemo(b.getAttribute('data-id')); // position simulée partout + couleur du lieu, tout de suite
+      marquerDemo();
+    });
+    arretDemo.addEventListener('click', function () {
+      N2I.setDemo(null);
+      marquerDemo();
+    });
+    marquerDemo();
+  }
   var bouton = document.getElementById('ma-position');
   var resultat = document.getElementById('position-resultat');
 
-  afficherBiomes(conteneurBiomes);
+  afficherBiomes(conteneurBiomes).then(marquerDemo);
 
   function message(icone, texte) {
     resultat.innerHTML = '<p class="carte position-message"><span aria-hidden="true">' + icone + '</span> ' + N2I.esc(texte) + '</p>';

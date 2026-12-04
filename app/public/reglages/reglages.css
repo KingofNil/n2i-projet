@@ -7,3 +7,15 @@
 #position-resultat { display: grid; gap: var(--e3); }
 #position-resultat:empty { display: none; }
 .position-message { display: flex; gap: var(--e2); align-items: center; margin: 0; }
+
+/* Me placer à… : un bouton-carte par lieu de démo. Actif = filet Encre + coche + mot « Actif », jamais la couleur seule. */
+.demo { display: grid; gap: var(--e3); }
+.demo h2, .demo .aide { margin: 0; }
+.liste-demo { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e2); }
+.lieu-demo { display: grid; gap: var(--e1); width: 100%; min-height: 48px; text-align: left; font: inherit; cursor: pointer; border: var(--filet-leger); }
+.lieu-demo[aria-pressed="true"] { border: var(--filet); }
+.lieu-demo-nom { font: 800 21px/1.1 var(--font-titre); }
+.lieu-demo-etat { display: none; font-weight: 700; }
+.lieu-demo[aria-pressed="true"] .lieu-demo-etat { display: inline-flex; gap: var(--e1); }
+.demo-etat { margin: 0; font-weight: 700; }
+.demo .bouton-2:disabled { opacity: .45; cursor: not-allowed; }
