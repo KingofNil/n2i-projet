@@ -17,3 +17,14 @@
 /* Message hors connexion : icône + phrase. */
 .info { display: flex; gap: var(--e2); align-items: center; margin: 0; font-weight: 700; }
 [hidden] { display: none !important; }
+
+/* Check du matin (R1-11, Timothé R1) : carte au-dessus de la liste du sac. */
+.check { display: grid; gap: var(--e3); }
+.check h2 { margin: 0; }
+.check .liste li:last-child { border-bottom: 0; }
+.check .champ input { width: 100%; }
+.check-manque { margin: 0; font-weight: 700; }
+.check-manque:empty { display: none; }
+.check-form, .check-fait { display: grid; gap: var(--e3); }
+.check-ligne { display: flex; gap: var(--e2); align-items: flex-start; margin: 0; font-weight: 700; }
+.check-icone { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--encre); color: var(--surface); font-size: 16px; }
