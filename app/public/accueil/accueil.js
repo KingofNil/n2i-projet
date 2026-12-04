@@ -44,7 +44,12 @@
   // Le numéro du QG est indépendant : une panne météo ne le bloque pas.
   N2I.api('/api/urgences').then(afficherQG).catch(afficherIndisponible);
 
-  // Alerte la plus grave : danger > attention > info.
+  // Alerte la plus grave : danger > attention > info, et vibration sur nouveau danger.
+  var CLE_ALERTES_VUES = 'n2i.alertes_vues';
+  var DELAI_ALERTES_MS = 60000;
+  var MAX_ALERTES_VUES = 200;
+  var timerAlertes = null;
+
   var NIVEAUX = {
     danger: { rang: 3, mot: 'Danger', icone: '⚠' },
     attention: { rang: 2, mot: 'Attention', icone: '!' },
@@ -52,13 +57,53 @@
   };
   var INDISPO = '<p>⚠ Données indisponibles. Réessayez plus tard.</p>';
 
+  function lireAlertesVues() {
+    try {
+      var v = JSON.parse(localStorage.getItem(CLE_ALERTES_VUES));
+      return Array.isArray(v) ? v : [];
+    } catch (e) { return []; }
+  }
+
+  function ecrireAlertesVues(ids) {
+    try {
+      localStorage.setItem(CLE_ALERTES_VUES, JSON.stringify(ids.slice(-MAX_ALERTES_VUES)));
+    } catch (e) { /* stockage indisponible */ }
+  }
+
+  function vibrerAlerteGrave() {
+    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+      try { navigator.vibrate([200, 100, 200]); } catch (e) { /* vibration bloquée par le navigateur */ }
+    }
+  }
+
   function afficherAlerte(data) {
     var liste = (data && data.alertes) || [];
-    var pire = null;
+    var vues = lireAlertesVues();
+    var modifie = false;
+    var nouvelleDanger = null;
+
     liste.forEach(function (a) {
-      var r = (NIVEAUX[a.niveau] || { rang: 0 }).rang;
-      if (!pire || r > pire.rang) pire = { rang: r, alerte: a };
+      if (!a || !a.id) return;
+      if (vues.indexOf(a.id) < 0) {
+        if (a.niveau === 'danger') nouvelleDanger = a;
+        vues.push(a.id);
+        modifie = true;
+      }
     });
+
+    if (modifie) ecrireAlertesVues(vues);
+    if (nouvelleDanger) vibrerAlerteGrave();
+
+    var pire = null;
+    if (nouvelleDanger) {
+      pire = { rang: 3, alerte: nouvelleDanger };
+    } else {
+      liste.forEach(function (a) {
+        var r = (NIVEAUX[a.niveau] || { rang: 0 }).rang;
+        if (!pire || r >= pire.rang) pire = { rang: r, alerte: a };
+      });
+    }
+
     var zone = $('alerte');
     if (!pire) { zone.innerHTML = '<p class="carte">✔ Aucune alerte. Continuez prudemment.</p>'; return; }
     var a = pire.alerte, n = NIVEAUX[a.niveau] || { mot: 'Alerte', icone: '!' };
@@ -89,7 +134,47 @@
     return function () { $(id).innerHTML = '<h2>' + titre + '</h2>' + INDISPO; };
   }
 
-  N2I.api('/api/alertes').then(afficherAlerte).catch(function () { $('alerte').innerHTML = '<p class="alerte">⚠ Alertes indisponibles. Réessayez plus tard.</p>'; });
+  function chargerAlertes() {
+    return N2I.api('/api/alertes').then(afficherAlerte).catch(function () {
+      if (!$('alerte').innerHTML) {
+        $('alerte').innerHTML = '<p class="alerte" role="alert">⚠ Alertes indisponibles. Réessayez plus tard.</p>';
+      }
+    });
+  }
+
+  function arreterSuiviAlertes() {
+    if (timerAlertes !== null) {
+      clearInterval(timerAlertes);
+      timerAlertes = null;
+    }
+  }
+
+  function demarrerSuiviAlertes() {
+    if (document.visibilityState === 'hidden') return;
+    if (timerAlertes === null) {
+      timerAlertes = setInterval(function () {
+        if (document.visibilityState === 'hidden') {
+          arreterSuiviAlertes();
+          return;
+        }
+        chargerAlertes();
+      }, DELAI_ALERTES_MS);
+    }
+  }
+
+  if (typeof document.addEventListener === 'function') {
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') {
+        arreterSuiviAlertes();
+      } else {
+        chargerAlertes();
+        demarrerSuiviAlertes();
+      }
+    });
+  }
+
+  chargerAlertes();
+  demarrerSuiviAlertes();
   N2I.api('/api/parcours').then(afficherEtape).catch(enPanne('etape', 'Prochaine étape'));
   N2I.api('/api/stocks').then(afficherEau).catch(enPanne('eau', 'Eau'));
 })();
