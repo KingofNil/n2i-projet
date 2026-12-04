@@ -203,10 +203,16 @@ function recalculerSuivi(maintenant) {
   suivi.seuil_min = SEUIL_MIN;
   if (!liste.length) return { suivi, alerteImmobilite: false };
 
-  const triees = liste
-    .map((p) => ({ p, t: Date.parse(p.date) }))
-    .filter((x) => !Number.isNaN(x.t))
-    .sort((a, b) => a.t - b.t);
+  // Les positions arrivent presque toujours dans l'ordre : on ne trie que si besoin (GreenSkill, issue #25).
+  const triees = [];
+  let enOrdre = true;
+  for (const p of liste) {
+    const t = Date.parse(p.date);
+    if (Number.isNaN(t)) continue;
+    if (triees.length && t < triees[triees.length - 1].t) enOrdre = false;
+    triees.push({ p, t });
+  }
+  if (!enOrdre) triees.sort((a, b) => a.t - b.t);
   if (!triees.length) return { suivi, alerteImmobilite: false };
 
   const derniere = triees[triees.length - 1];
