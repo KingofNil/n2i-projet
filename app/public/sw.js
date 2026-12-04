@@ -3,7 +3,9 @@
 // propriétaire : Arthur C. (R3), tâche R3-05
 'use strict';
 
-var NOM_CACHE = 'n2i-v1';
+// v2 : nouveau nom, pour que chaque téléphone reprenne le nouveau socle (js/app.js, charte.css).
+var NOM_CACHE = 'n2i-v2';
+var DELAI_RESEAU_MS = 3000;
 
 var ECRANS = [
   'accueil',
@@ -97,25 +99,50 @@ function strategieApi(req) {
   });
 }
 
-// Autres GET : cache d'abord, puis réseau (avec mise en cache au passage).
+function depuisCache(cache, req, url) {
+  return cache.match(req).then(function (enCache) {
+    if (enCache) return enCache;
+    if (url.pathname.slice(-11) === '/index.html') {
+      return cache.match(url.pathname.slice(0, -10));
+    }
+    if (url.pathname.indexOf('.') < 0 && url.pathname.slice(-1) !== '/') {
+      return cache.match(url.pathname + '/');
+    }
+    return null;
+  });
+}
+
+function depuisReseau(cache, req) {
+  return fetch(req).then(function (res) {
+    if (res && res.status === 200) {
+      cache.put(req, res.clone());
+    }
+    return res;
+  });
+}
+
+// Autres GET : réseau d'abord (toujours la dernière version), copie en cache au passage.
+// Réseau absent, ou muet depuis 3 s : la copie en cache. Les polices ne changent jamais : cache d'abord.
 function strategieStatique(req, url) {
   return caches.open(NOM_CACHE).then(function (cache) {
-    return cache.match(req).then(function (enCache) {
-      if (enCache) return enCache;
-      if (url.pathname.slice(-11) === '/index.html') {
-        return cache.match(url.pathname.slice(0, -10));
-      }
-      if (url.pathname.indexOf('.') < 0 && url.pathname.slice(-1) !== '/') {
-        return cache.match(url.pathname + '/');
-      }
-      return null;
-    }).then(function (trouve) {
-      if (trouve) return trouve;
-      return fetch(req).then(function (res) {
-        if (res && res.status === 200) {
-          cache.put(req, res.clone());
-        }
-        return res;
+    if (url.pathname.indexOf('/fonts/') === 0) {
+      return depuisCache(cache, req, url).then(function (trouve) { return trouve || depuisReseau(cache, req); });
+    }
+    return new Promise(function (ok, ko) {
+      var fini = false;
+      var minuteur = setTimeout(function () {
+        depuisCache(cache, req, url).then(function (trouve) { if (trouve && !fini) { fini = true; ok(trouve); } });
+      }, DELAI_RESEAU_MS);
+      depuisReseau(cache, req).then(function (res) {
+        clearTimeout(minuteur);
+        if (!fini) { fini = true; ok(res); }
+      }, function () {
+        clearTimeout(minuteur);
+        depuisCache(cache, req, url).then(function (trouve) {
+          if (fini) return;
+          fini = true;
+          if (trouve) ok(trouve); else ko(new Error('Hors connexion.'));
+        });
       });
     });
   });

@@ -1802,7 +1802,7 @@
       ],
       "title": "Hors connexion : mise à jour v2",
       "details": [
-        "Cache n2i-v2, avec l'écran /plan/ et js/ondes.js.",
+        "Cache n2i-v3, avec l'écran /plan/ et js/ondes.js.",
         "Les routes avec ?lat=&lon= retombent sur leur dernière réponse quand le réseau manque."
       ],
       "files": [
