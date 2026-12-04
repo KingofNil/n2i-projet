@@ -70,6 +70,18 @@
   }
 
   function afficher(data) {
+    var desc = (data && data.description) ? String(data.description).trim() : '';
+    var pDesc = $('description-parcours');
+    if (desc) {
+      pDesc.textContent = desc;
+      pDesc.hidden = false;
+    } else {
+      pDesc.textContent = '';
+      pDesc.hidden = true;
+    }
+
+    try { localStorage.setItem('n2i.parcours', JSON.stringify(data)); } catch (e) { /* stockage indisponible */ }
+
     toutesEtapes = ((data && data.etapes) || []).slice().sort(function (a, b) { return (a.ordre || 0) - (b.ordre || 0); });
     $('filtres').hidden = !toutesEtapes.length;
     rendre();
@@ -77,9 +89,45 @@
 
   function erreur(e) {
     $('t-etapes').textContent = 'Parcours indisponible.';
+    $('description-parcours').hidden = true;
     $('filtres').hidden = true;
     $('liste-etapes').innerHTML = '<p class="alerte">⚠ Données indisponibles. ' + N2I.esc((e && e.message) || 'Réessayez plus tard.') + '</p>';
   }
+
+  function afficherErreurForm(texte) {
+    var zone = $('erreur-form');
+    zone.innerHTML = '<span aria-hidden="true">⚠</span><span>' + N2I.esc(texte) + '</span>';
+    zone.hidden = false;
+  }
+
+  $('form-parcours').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var champ = $('champ-description');
+    var description = String(champ.value || '').trim();
+    if (!description) {
+      afficherErreurForm('Décrivez votre parcours. Puis calculez.');
+      champ.focus();
+      return;
+    }
+
+    var btn = $('btn-calculer');
+    $('erreur-form').hidden = true;
+    btn.disabled = true;
+    btn.textContent = 'Calcul en cours…';
+
+    N2I.api('/api/parcours', { body: { description: description } })
+      .then(function (data) {
+        filtreActif = 'toutes';
+        afficher(data);
+      })
+      .catch(function (e) {
+        afficherErreurForm((e && e.message) || 'Calcul impossible. Réessayez plus tard.');
+      })
+      .then(function () {
+        btn.disabled = false;
+        btn.textContent = 'Calculer les étapes';
+      });
+  });
 
   $('filtres').addEventListener('click', function (ev) {
     var btn = ev.target.closest('[data-filtre]');
