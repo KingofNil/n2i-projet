@@ -1,5 +1,47 @@
 [
   {
+    "id": "2026-12-04-00-27-nouveau-filtre-pour-les-etapes-de-parcours",
+    "date": "2026-12-04T00:27:17.345Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Nouveau filtre pour les étapes de parcours",
+    "summary": "Nous avons ajouté une interface pour filtrer les étapes du parcours, permettant une navigation plus intuitive.",
+    "body": [
+      "Aujourd'hui, nous avons déployé une fonctionnalité importante qui permet de filtrer les étapes de parcours en fonction de leur type. L'utilisateur peut maintenant choisir de visualiser toutes les étapes, uniquement les étapes importantes, ou celles considérées comme dangereuses. Cela améliore considérablement l'expérience utilisateur en rendant les informations plus accessibles.",
+      "Avec cette mise à jour, la structure HTML et les styles CSS ont été adaptés pour intégrer ces nouveaux filtres qui apparaissent sous forme de boutons. Cela permet d'orienter l'utilisateur vers les informations les plus pertinentes selon ses besoins.",
+      "Le script JavaScript a également été enrichi pour gérer ces nouvelles options de filtrage, et pour afficher dynamiquement les étapes filtrées. Ces changements posent les bases d'une interface plus interactive et réactive."
+    ],
+    "highlights": [
+      "Ajout d'un filtre pour les étapes : facilitation de la navigation",
+      "Amélioration de l'interfaçage utilisateur avec des pastilles de filtrage",
+      "Mise à jour du JavaScript pour gérer les interactions dynamiques"
+    ],
+    "next": "Poursuivre les tests utilisateurs pour valider ces changements.",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 3,
+      "insertions": 135,
+      "deletions": 11
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "c39020dd4a0e039fa4ea8ffe9926024df5c7b520",
+        "short": "c39020d",
+        "subject": "[R3-03.2] parcours : filtre les étapes par type et met à jour le résumé",
+        "author": "carthxr",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/c39020dd4a0e039fa4ea8ffe9926024df5c7b520"
+      },
+      {
+        "sha": "e16d633f737932055fd8b773e7520c520bf64a87",
+        "short": "e16d633",
+        "subject": "[R3-03.1] parcours : frise verticale des étapes importantes et dangereuses",
+        "author": "carthxr",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/e16d633f737932055fd8b773e7520c520bf64a87"
+      }
+    ]
+  },
+  {
     "id": "2026-12-03-23-49-ajout-d-une-alerte-pour-les-stocks-bas",
     "date": "2026-12-03T23:49:55.199Z",
     "branch": "main",
