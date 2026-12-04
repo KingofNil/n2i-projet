@@ -1,0 +1,19 @@
+{
+  "lieux": [
+    { "nom": "Sossusvlei", "pays": "Namibie", "code_pays": "NA", "lat": -24.7275, "lon": 15.3420, "altitude_m": 575 },
+    { "nom": "Mont-Blanc", "pays": "France", "code_pays": "FR", "lat": 45.8550, "lon": 6.8300, "altitude_m": 3623 },
+    { "nom": "Amazonie", "pays": "Brésil", "code_pays": "BR", "lat": -3.4653, "lon": -62.2159, "altitude_m": 50 },
+    { "nom": "Svalbard", "pays": "Norvège", "code_pays": "SJ", "lat": 78.2232, "lon": 15.6267, "altitude_m": 26 },
+    { "nom": "Atlantique", "pays": null, "code_pays": null, "lat": 30.0, "lon": -40.0, "altitude_m": 0 },
+    { "nom": "Serengeti", "pays": "Tanzanie", "code_pays": "TZ", "lat": -2.3333, "lon": 34.8333, "altitude_m": 1469 },
+    { "nom": "Camp de Sossusvlei", "pays": "Namibie", "code_pays": "NA", "lat": -24.7275, "lon": 15.3420, "altitude_m": 575 },
+    { "nom": "Dune 45", "pays": "Namibie", "code_pays": "NA", "lat": -24.7340, "lon": 15.4710, "altitude_m": 627 },
+    { "nom": "Deadvlei", "pays": "Namibie", "code_pays": "NA", "lat": -24.7590, "lon": 15.2950, "altitude_m": 625 },
+    { "nom": "Canyon de Sesriem", "pays": "Namibie", "code_pays": "NA", "lat": -24.4900, "lon": 15.8000, "altitude_m": 780 },
+    { "nom": "Puits de Homeb", "pays": "Namibie", "code_pays": "NA", "lat": -23.6400, "lon": 15.1800, "altitude_m": 433 },
+    { "nom": "Walvis Bay", "pays": "Namibie", "code_pays": "NA", "lat": -22.9576, "lon": 14.5053, "altitude_m": 2 },
+    { "nom": "Windhoek", "pays": "Namibie", "code_pays": "NA", "lat": -22.5700, "lon": 17.0830, "altitude_m": 1663 },
+    { "nom": "Chamonix-Mont-Blanc", "pays": "France", "code_pays": "FR", "lat": 45.9237, "lon": 6.8693, "altitude_m": 1060 },
+    { "nom": "Courmayeur", "pays": "Italie", "code_pays": "IT", "lat": 45.7969, "lon": 6.9689, "altitude_m": 1217 }
+  ]
+}

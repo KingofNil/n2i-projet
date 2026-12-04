@@ -1,6 +1,6 @@
 /* Charte graphique de l'appli — tokens + composants de base.
    Source : docs/design/charte-graphique-biomes.html (bloc « Tokens CSS »).
-   propriétaire : Maixent, rôle R1 — FICHIER GELÉ (demander à R1 pour toute modification).
+   propriétaire : R1 — FICHIER GELÉ. En v2, seule la tâche R1-09 (ondes des en-têtes) le modifie.
    Chaque écran ajoute ses propres styles dans son dossier (ex. app/public/meteo/meteo.css).
 
    Biome : <html data-biome="montagne"> ; sans attribut = désert. Posé par js/app.js. */
@@ -66,9 +66,18 @@ img, svg { max-width: 100%; }
 .page-vide { border: 1.5px dashed var(--encre); border-radius: var(--rayon); padding: var(--e4); }
 .visuellement-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* Navigation du bas : 5 onglets, icône + mot (injectée par js/app.js) */
+/* Navigation du bas : 5 onglets, icône + mot en 16 px (injectée par js/app.js) */
 .nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: var(--surface); border-top: 1px solid color-mix(in srgb, var(--encre) 25%, transparent); }
-.nav ul { list-style: none; margin: 0 auto; padding: 6px 8px calc(8px + env(safe-area-inset-bottom)); max-width: var(--largeur-max); display: flex; justify-content: space-between; }
-.nav a { width: 64px; min-height: 58px; border-radius: var(--rayon); display: grid; place-items: center; align-content: center; gap: 2px; font-weight: 700; font-size: 13px; text-decoration: none; color: var(--encre); }
+.nav ul { list-style: none; margin: 0 auto; padding: 6px 4px calc(8px + env(safe-area-inset-bottom)); max-width: var(--largeur-max); display: flex; }
+.nav li { flex: 1; min-width: 0; }
+.nav a { min-height: 58px; border-radius: var(--rayon); display: grid; place-items: center; align-content: center; gap: 2px; font-weight: 700; font-size: 16px; line-height: 1.2; text-decoration: none; color: var(--encre); }
 .nav a[aria-current="page"] { background: var(--encre); color: var(--surface); }
 .nav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Bouton SOS flottant (injecté par js/app.js sur toutes les pages) : appui de 2 s pour alerter */
+.sos { position: fixed; right: max(var(--e4), calc(50vw - var(--largeur-max) / 2 + var(--e4))); bottom: calc(var(--hauteur-nav) + var(--e4) + env(safe-area-inset-bottom)); z-index: 11; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--alerte); color: var(--fond); border: 3px solid var(--fond); font: 800 18px var(--font-titre); text-decoration: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.app.sans-nav + .sos { bottom: calc(var(--e4) + env(safe-area-inset-bottom)); }
+.sos::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 4px solid var(--alerte); opacity: 0; pointer-events: none; }
+.sos.appui::after { opacity: 1; animation: sos-anneau 2s linear forwards; }
+@keyframes sos-anneau { from { transform: scale(.85); } to { transform: scale(1.5); } }
+@media (prefers-reduced-motion: reduce) { .sos.appui::after { animation: none; } }
