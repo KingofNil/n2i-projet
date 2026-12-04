@@ -8,6 +8,17 @@
 .sous-titre { font-size: 20px; margin: 0; }
 .prochaine { margin: 0; font-weight: 700; }
 
+/* Boutons de zoom : cibles tactiles >= 48 px */
+.controles-zoom {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: var(--e3);
+  align-items: center;
+}
+.zoom-btn { min-height: 48px; font-size: 24px; line-height: 1; }
+.zoom-btn:disabled { opacity: .45; cursor: not-allowed; }
+.zoom-niveau { font-weight: 700; min-width: 84px; text-align: center; }
+
 .cadre-svg {
   background: var(--surface);
   border-radius: var(--rayon);

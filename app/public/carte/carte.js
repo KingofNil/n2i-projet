@@ -7,6 +7,12 @@
   var LARGEUR = 360;
   var HAUTEUR = 440;
   var RAYON_TERRE_KM = 6371;
+  var CLE_PARCOURS = 'n2i.parcours';
+  var CLE_POSITIONS = 'n2i.positions';
+  var PALIERS_ZOOM = [1, 1.5, 2.25, 3.5, 5];
+
+  var indexZoom = 0;
+  var centreZoom = { x: LARGEUR / 2, y: HAUTEUR / 2 };
 
   function rad(deg) { return (Number(deg) * Math.PI) / 180; }
 
@@ -24,6 +30,23 @@
 
   function formaterKm(km) {
     return km.toFixed(1).replace('.', ',');
+  }
+
+  function borner(v, min, max) {
+    return Math.max(min, Math.min(max, v));
+  }
+
+  function lireStockage(cle) {
+    try {
+      var brut = localStorage.getItem(cle);
+      if (!brut) return null;
+      var parsed = JSON.parse(brut);
+      return (parsed && parsed.data) ? parsed.data : parsed;
+    } catch (e) { return null; }
+  }
+
+  function ecrireStockage(cle, valeur) {
+    try { localStorage.setItem(cle, JSON.stringify(valeur)); } catch (e) { /* stockage plein ou refusé */ }
   }
 
   // Boîte englobante en projection simple (x = lon, y = -lat) avec 10 % de marge.
@@ -51,8 +74,18 @@
     };
   }
 
-  function borner(v, min, max) {
-    return Math.max(min, Math.min(max, v));
+  // Applique le niveau de zoom courant autour de la position actuelle.
+  function appliquerZoom() {
+    var facteur = PALIERS_ZOOM[indexZoom];
+    var vw = Math.round((LARGEUR / facteur) * 10) / 10;
+    var vh = Math.round((HAUTEUR / facteur) * 10) / 10;
+    var vx = Math.round(borner(centreZoom.x - vw / 2, 0, LARGEUR - vw) * 10) / 10;
+    var vy = Math.round(borner(centreZoom.y - vh / 2, 0, HAUTEUR - vh) * 10) / 10;
+
+    $('svg-carte').setAttribute('viewBox', vx + ' ' + vy + ' ' + vw + ' ' + vh);
+    $('zoom-niveau').textContent = 'Zoom ×' + String(facteur).replace('.', ',');
+    $('zoom-moins').disabled = indexZoom <= 0;
+    $('zoom-plus').disabled = indexZoom >= PALIERS_ZOOM.length - 1;
   }
 
   // Détermine la prochaine étape à rejoindre d'après l'historique des positions.
@@ -73,7 +106,6 @@
       return etapes[Math.min(derniereAtteinte + 1, etapes.length - 1)];
     }
 
-    // Sinon, cherche le segment du parcours le plus proche de la position actuelle.
     var pos = positions[positions.length - 1];
     var meilleurIdx = 0;
     var meilleureDist = Infinity;
@@ -151,16 +183,20 @@
     var coords = etapes.map(function (e) { return projeter(e.lat, e.lon); });
     var pointsTrace = coords.map(function (p) { return p.x + ',' + p.y; }).join(' ');
 
+    var posProj = posActuelle ? projeter(posActuelle.lat, posActuelle.lon) : null;
+    centreZoom = posProj
+      ? { x: borner(posProj.x, 24, LARGEUR - 24), y: borner(posProj.y, 28, HAUTEUR - 24) }
+      : { x: LARGEUR / 2, y: HAUTEUR / 2 };
+
     var nord = '<text x="' + (LARGEUR - 16) + '" y="24" text-anchor="end" fill="var(--encre)" font-size="16" font-weight="800">N ↑</text>';
     var trace = '<polyline points="' + pointsTrace + '" fill="none" stroke="var(--encre)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
     var marqueurs = etapes.map(function (e, i) {
       return marqueurEtape(e, coords[i], e.ordre || (i + 1));
     }).join('');
-    var vous = posActuelle ? marqueurVous(projeter(posActuelle.lat, posActuelle.lon)) : '';
+    var vous = posProj ? marqueurVous(posProj) : '';
 
-    var svg = $('svg-carte');
-    svg.setAttribute('viewBox', '0 0 ' + LARGEUR + ' ' + HAUTEUR);
-    svg.innerHTML = nord + trace + marqueurs + vous;
+    $('svg-carte').innerHTML = nord + trace + marqueurs + vous;
+    appliquerZoom();
 
     var dep = parcoursData.depart && parcoursData.depart.nom ? parcoursData.depart.nom : etapes[0].nom;
     var arr = parcoursData.arrivee && parcoursData.arrivee.nom ? parcoursData.arrivee.nom : etapes[etapes.length - 1].nom;
@@ -175,6 +211,12 @@
     }
   }
 
+  function afficherBandeauHorsLigne() {
+    var err = $('erreur-carte');
+    err.innerHTML = '<span aria-hidden="true">⚠</span><span><strong>Hors connexion.</strong> Dernier parcours affiché.</span>';
+    err.hidden = false;
+  }
+
   function afficherErreur(e) {
     $('t-carte').textContent = 'Carte indisponible.';
     $('prochaine-etape').textContent = 'Position indisponible. Réessayez plus tard.';
@@ -183,10 +225,40 @@
     err.hidden = false;
   }
 
-  Promise.all([
-    N2I.api('/api/parcours'),
-    N2I.api('/api/positions').catch(function () { return { positions: [] }; })
-  ]).then(function (r) {
+  $('zoom-plus').addEventListener('click', function () {
+    if (indexZoom < PALIERS_ZOOM.length - 1) {
+      indexZoom++;
+      appliquerZoom();
+    }
+  });
+
+  $('zoom-moins').addEventListener('click', function () {
+    if (indexZoom > 0) {
+      indexZoom--;
+      appliquerZoom();
+    }
+  });
+
+  var horsLigne = false;
+  var pParcours = N2I.api('/api/parcours').then(function (data) {
+    ecrireStockage(CLE_PARCOURS, data);
+    return data;
+  }, function (e) {
+    var cache = lireStockage(CLE_PARCOURS);
+    if (!cache) throw e;
+    horsLigne = true;
+    return cache;
+  });
+
+  var pPositions = N2I.api('/api/positions').then(function (data) {
+    ecrireStockage(CLE_POSITIONS, data);
+    return data;
+  }, function () {
+    return lireStockage(CLE_POSITIONS) || { positions: [] };
+  });
+
+  Promise.all([pParcours, pPositions]).then(function (r) {
+    if (horsLigne) afficherBandeauHorsLigne();
     dessiner(r[0], r[1]);
   }).catch(afficherErreur);
 })();

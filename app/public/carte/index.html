@@ -21,6 +21,11 @@
       <div class="cadre-svg" id="cadre-svg">
         <svg id="svg-carte" viewBox="0 0 360 440" role="img" aria-label="Carte du parcours hors connexion"></svg>
       </div>
+      <div class="controles-zoom" role="group" aria-label="Zoom de la carte">
+        <button type="button" class="bouton-2 zoom-btn" id="zoom-moins" aria-label="Dézoomer" disabled>−</button>
+        <span class="zoom-niveau" id="zoom-niveau" aria-live="polite">Zoom ×1</span>
+        <button type="button" class="bouton-2 zoom-btn" id="zoom-plus" aria-label="Zoomer">+</button>
+      </div>
       <p class="carte prochaine" id="prochaine-etape" aria-live="polite">Calcul de votre position…</p>
     </section>
     <section class="carte legende" aria-labelledby="t-legende">
