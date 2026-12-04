@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- propriétaire : Arthur C. (R3), tâche R3-02 — seul R3 modifie ce dossier (app/public/meteo/) -->
+<!-- propriétaire : Timothé (R1), tâche R1-10 (avant : Arthur C., R3-02) — seul R1 modifie ce dossier (app/public/meteo/) -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -13,9 +13,23 @@
 </head>
 <body>
 <div class="app">
-  <header class="entete"><h1>Météo et alertes</h1></header>
+  <header class="entete" id="entete">
+    <h1>Météo</h1>
+    <p class="lieu" id="lieu">Chargement…</p>
+    <p class="etiquettes" id="etiquettes" hidden></p>
+    <p class="ressenti" id="ressenti" hidden><span class="chiffre" id="chiffre"></span><span class="mot">ressenti</span></p>
+    <p class="reel" id="reel"></p>
+  </header>
   <main class="contenu" id="contenu">
     <p class="alerte" id="bandeau" role="status" hidden></p>
+    <section class="mesures" id="mesures" aria-label="Mesures actuelles" hidden></section>
+    <div class="actualiser">
+      <button type="button" class="bouton-2" id="actualiser">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>
+        Actualiser
+      </button>
+      <p class="aide" id="maj" aria-live="polite"></p>
+    </div>
     <section class="alertes" id="alertes" aria-labelledby="t-alertes">
       <h2 id="t-alertes">Alertes</h2>
       <p>Chargement…</p>
@@ -28,6 +42,7 @@
       <h2 id="t-jours">5 jours</h2>
       <p>Chargement…</p>
     </section>
+    <p class="source">Données météo : <a href="https://open-meteo.com/" rel="noopener">Open-Meteo.com</a> (licence CC BY 4.0)</p>
   </main>
 </div>
 </body>
