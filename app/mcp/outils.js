@@ -116,6 +116,37 @@ function chargerUrgences() {
   return urgences;
 }
 
+// ---- Outils v2 : valeurs fermées, schéma d'un point, appel direct d'un module de l'API ----
+const SOURCES_PLAN = ['valhalla', 'ligne_droite', 'mock'];
+const TYPES_TRAJET = ['aller_simple', 'boucle', 'aller_retour'];
+const TYPES_DANGER = ['pente', 'sans_eau', 'chaleur', 'froid', 'orage', 'vent'];
+const SOURCES_METEO = ['open-meteo', 'mock'];
+const SOURCES_SECOURS = ['overpass', 'nominatim', 'mock']; // nominatim : repli utilisé par secours.js (R5)
+const ORAGES = [95, 96, 99];
+const hhmm = (v) => (typeof v === 'string' && /^\d{2}:\d{2}$/.test(v) ? v : '?');
+const SCHEMA_POINT = {
+  type: 'object',
+  properties: {
+    lat: { type: 'number', minimum: -90, maximum: 90, description: 'Latitude en degrés décimaux (ex. 45.92).' },
+    lon: { type: 'number', minimum: -180, maximum: 180, description: 'Longitude en degrés décimaux (ex. 6.87).' },
+  },
+  required: ['lat', 'lon'],
+  additionalProperties: false,
+};
+// Appelle un module v2 (app/api/meteo.js, secours.js) avec le même ctx que la route : même cache, même repli.
+// require à l'appel : app/api est déjà chargé par le serveur, on reçoit la même instance.
+async function moduleApi(fichier, fonction, params) {
+  let r;
+  try {
+    r = await require('../api/' + fichier)[fonction](params, require('../api').ctx);
+  } catch {
+    throw { outil: "L'API de l'appli ne répond pas." };
+  }
+  const [code, corps] = Array.isArray(r) ? r : [500, null];
+  if (code !== 200 || !corps) throw { outil: (corps && typeof corps.erreur === 'string' && corps.erreur.slice(0, 100)) || `L'API a répondu ${code}.` };
+  return corps;
+}
+
 // « 2026-12-03T20:30:00+01:00 » -> « 03/12 à 20:30 » (sans Date : l'heure locale de la mission est gardée).
 const quand = (iso) => (typeof iso === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(iso)
   ? `${iso.slice(8, 10)}/${iso.slice(5, 7)} à ${iso.slice(11, 16)}` : 'date inconnue');
@@ -257,6 +288,109 @@ const LISTE = [
       return texte(phrase, { centre: c.nom, type: c.type, raison: r.raison }, {
         centre: { id: c.id, telephone: c.telephone, lat: c.lat, lon: c.lon, competences: c.competences },
         distance_km: r.distance_km, numero_universel: universel,
+      });
+    },
+  },
+
+  // ---- Outils v2 (R6-11), en lecture seule : plan de marche, météo et secours d'un point. ----
+  {
+    name: 'plan_de_marche',
+    description:
+      "À utiliser pour « Quel est le plan ? », « Combien d'eau porter ? », « Quand marcher demain ? ». " +
+      'Renvoie le plan de marche en cours : départ → arrivée, distance, montée, durée, nombre de jours, ' +
+      'eau par jour et portage maximal, dangers avec leur consigne, et chaque jour (date, km, fenêtres de marche).',
+    inputSchema: SANS_ARGUMENT,
+    async handler() {
+      const p = await api('/plan');
+      const eau = p.eau || {};
+      const jours = Array.isArray(p.jours) ? p.jours : [];
+      const dangers = Array.isArray(p.dangers) ? p.dangers : [];
+      const lignes = [
+        `Plan (itinéraire ${parmi(p.source, SOURCES_PLAN)}, ${parmi(p.type, TYPES_TRAJET)}) : ${num(p.distance_km)} km, ` +
+          `${num(p.denivele_plus_m)} m de montée, ${num(p.duree_marche_h)} h de marche en ${num(p.nb_jours)} jour(s), ` +
+          `départ le ${jour(p.date_depart)}.`,
+        `Eau : ${num(eau.par_jour_l)} L par jour, ${num(eau.total_l)} L au total, portage maximal ${num(eau.portage_max_l)} L ` +
+          `(${Array.isArray(eau.points) ? eau.points.length : 0} point(s) d'eau sur le trajet).`,
+        dangers.length
+          ? `Dangers (${dangers.length}) : ` + dangers.map((d) => `${parmi(d.niveau, NIVEAUX).toUpperCase()} ${parmi(d.type, TYPES_DANGER)}` +
+            (typeof d.jour === 'number' ? ` jour ${num(d.jour)}` : '')).join(', ') + '.'
+          : 'Aucun danger relevé.',
+        'Jours :',
+        ...jours.map((j) => `- Jour ${num(j.jour)}, ${jour(j.date)} : ${num(j.km)} km, ${num(j.duree_h)} h, ` +
+          `marche ${(Array.isArray(j.fenetres) ? j.fenetres : []).map((f) => `${hhmm(f.debut)}-${hhmm(f.fin)}`).join(' et ') || '?'}.`),
+        'Le départ, l’arrivée, les titres et consignes des dangers et les résumés des jours sont dans les données.',
+      ];
+      return texte(lignes.join('\n'), {
+        depart: p.depart && p.depart.nom,
+        arrivee: p.arrivee && p.arrivee.nom,
+        dangers: dangers.map((d) => ({ type: d.type, titre: d.titre, message: d.message, consigne: d.consigne })),
+        jours: jours.map((j) => ({ jour: j.jour, resume: j.resume, arrivee: j.arrivee && j.arrivee.nom })),
+      }, {
+        id: p.id, source: p.source, type: p.type, date_depart: p.date_depart,
+        distance_km: p.distance_km, denivele_plus_m: p.denivele_plus_m, duree_marche_h: p.duree_marche_h, nb_jours: p.nb_jours,
+        eau: { par_jour_l: eau.par_jour_l, total_l: eau.total_l, portage_max_l: eau.portage_max_l },
+        jours: jours.map((j) => ({ jour: j.jour, date: j.date, km: j.km, duree_h: j.duree_h, fenetres: j.fenetres, eau_l: j.eau_l })),
+        dangers: dangers.map((d) => ({ type: d.type, niveau: d.niveau, jour: d.jour, km: d.km })),
+      });
+    },
+  },
+  {
+    name: 'meteo_du_point',
+    description:
+      "À utiliser pour la météo d'un endroit précis : « Quel temps fera-t-il à 45.92, 6.87 ? ». " +
+      'Prend lat et lon, renvoie le ressenti, les rafales, l’UV et les prévisions sur 5 jours à ce point (données réelles).',
+    inputSchema: SCHEMA_POINT,
+    async handler({ lat, lon }) {
+      const m = await moduleApi('meteo', 'meteo', { lat, lon });
+      const a = m.actuel || {};
+      const jours = (Array.isArray(m.jours) ? m.jours : []).slice(0, 5);
+      const lignes = [
+        `Maintenant au point ${num(lat)}, ${num(lon)} : ${num(a.temperature_c)} °C, ressenti ${num(a.ressenti_c)} °C, ` +
+          `vent ${num(a.vent_kmh)} km/h, rafales ${num(a.rafales_kmh)} km/h, UV ${num(a.uv)} (source ${parmi(m.source, SOURCES_METEO)}).`,
+        'Prévisions :',
+        ...jours.map((j) => `- ${jour(j.date)} : ${num(j.min_c)} à ${num(j.max_c)} °C, ressenti max ${num(j.ressenti_max_c)} °C, ` +
+          `rafales ${num(j.rafales_max_kmh)} km/h, UV ${num(j.uv_max)}, pluie ${num(j.pluie_mm)} mm` +
+          (ORAGES.includes(j.code) ? ', ORAGE.' : '.')),
+        'Le lieu et les résumés sont dans les données.',
+      ];
+      return texte(lignes.join('\n'), {
+        lieu: m.lieu, resume_actuel: a.resume, jours: jours.map((j) => ({ date: j.date, resume: j.resume })),
+      }, {
+        source: m.source, mis_a_jour: m.mis_a_jour,
+        actuel: { temperature_c: a.temperature_c, ressenti_c: a.ressenti_c, vent_kmh: a.vent_kmh, rafales_kmh: a.rafales_kmh, uv: a.uv, code: a.code },
+        soleil: m.soleil,
+        jours: jours.map((j) => ({ date: j.date, min_c: j.min_c, max_c: j.max_c, ressenti_max_c: j.ressenti_max_c,
+          rafales_max_kmh: j.rafales_max_kmh, uv_max: j.uv_max, pluie_mm: j.pluie_mm, code: j.code, risque_orage_pct: j.risque_orage_pct })),
+      });
+    },
+  },
+  {
+    name: 'secours_du_point',
+    description:
+      "À utiliser pour savoir qui appeler à un endroit précis : « Quel numéro d'urgence à 45.92, 6.87 ? ». " +
+      'Prend lat et lon, renvoie le pays, les numéros d’urgence (général, police, ambulance, pompiers, mer), ' +
+      "l'hôpital le plus proche avec sa distance et son téléphone, et le QG.",
+    inputSchema: SCHEMA_POINT,
+    async handler({ lat, lon }) {
+      const s = await moduleApi('secours', 'secours', { lat, lon });
+      const n = s.numeros || {};
+      const h = s.hopital;
+      const pays = s.pays && /^[A-Z]{2}$/.test(s.pays.code) ? s.pays.code : null;
+      const numeros = ['general', 'police', 'ambulance', 'pompiers'].filter((k) => tel(n[k]) !== '?').map((k) => `${k} ${tel(n[k])}`);
+      const lignes = [
+        pays ? `Pays : ${pays}.` : 'Aucun pays à ce point : en mer.',
+        `Numéros d'urgence : ${numeros.join(', ') || 'general 112'}.` + (n.mer ? ' En mer : voir les données.' : ''),
+        h ? `Hôpital le plus proche à ${num(h.distance_km)} km, téléphone ${h.telephone ? tel(h.telephone) : 'inconnu'}.`
+          : 'Aucun hôpital à moins de 300 km.',
+        `QG : ${tel(s.qg && s.qg.telephone)}. Source ${parmi(s.source, SOURCES_SECOURS)}.`,
+        "Le nom du pays, de l'hôpital et du QG sont dans les données.",
+      ];
+      return texte(lignes.join('\n'), {
+        pays: s.pays && s.pays.nom, hopital: h && h.nom, qg: s.qg && s.qg.nom, mer: n.mer,
+      }, {
+        position: { lat, lon }, pays, numeros: n, source: s.source,
+        hopital: h ? { lat: h.lat, lon: h.lon, distance_km: h.distance_km, telephone: h.telephone } : null,
+        qg: s.qg ? { telephone: s.qg.telephone } : null,
       });
     },
   },
