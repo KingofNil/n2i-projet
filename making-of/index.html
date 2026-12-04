@@ -45,9 +45,23 @@ code{font-size:.9em;overflow-wrap:anywhere}
 <header class="cover"><div class="in">
   <h1>Making-of</h1>
   <p>Le carnet de bord du projet, écrit par une IA à chaque changement poussé sur GitHub : avancées, échecs, correctifs et virages.</p>
-  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>69</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
+  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>70</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
 </div></header>
 <main><div class="in">
+
+<article class="news t-avancee" data-type="avancee" id="2026-12-04-03-48-mise-a-jour-du-service-worker-nouvelle-version-pou">
+  <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-04T03:48:32.342Z">4 décembre 2026 à 04:48</time><span>branche <code>main</code></span></div>
+  <h2><a href="#2026-12-04-03-48-mise-a-jour-du-service-worker-nouvelle-version-pou">Mise à jour du service worker : nouvelle version pour plus de cache</a></h2>
+  <p class="chapo">Nous avons mis à jour le service worker pour gérer correctement le cache des ressources en mode hors ligne.</p>
+  <p>La mise à jour de ce jour concerne le service worker, qui s&#39;occupe de la gestion du cache dans l&#39;application. Le nom du cache a été changé pour &#39;n2i-v3&#39;, afin de prendre en compte les dernières fonctionnalités intégrées, notamment l&#39;écran de plan et l&#39;API hors ligne.</p>
+  <p>Cette amélioration permettra à l&#39;application de mieux gérer les requêtes API en cas de perte de connexion. En effet, elle essayera d&#39;abord d&#39;accéder à la version en ligne des données, puis se tournera vers le cache, même en cas d&#39;erreur, ce qui est crucial pour l&#39;expérience utilisateur durant les situations de réseau faible.</p>
+  <ul class="hl"><li>Changement de NOM_CACHE à &#39;n2i-v3&#39;</li><li>Gestion améliorée des requêtes API en mode hors ligne</li></ul>
+  <p class="next"><strong>Et ensuite ?</strong> Intégrer d&#39;autres fonctionnalités en prévision de tests utilisateurs</p>
+  
+  <details><summary>1 commit(s) · +10 / −5</summary>
+    <ul><li><a href="https://github.com/KingofNil/n2i-projet/commit/44e9cef420c5c0140312222cb9e090cc0ffaa57d"><code>44e9cef</code></a> [R3-11.1] service worker : cache n2i-v3, écran plan, ondes et API hors ligne sans paramètres <small>— carthxr</small></li></ul>
+  </details>
+</article>
 
 <article class="news t-avancee" data-type="avancee" id="2026-12-04-03-45-nouveaux-ajouts-sur-la-carte-points-d-eau-et-direc">
   <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-04T03:45:27.916Z">4 décembre 2026 à 04:45</time><span>branche <code>main</code></span></div>
