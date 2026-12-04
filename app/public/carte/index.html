@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- propriétaire : Arthur C. (R3), tâche R3-04 — seul R3 modifie ce dossier (app/public/carte/) -->
+<!-- propriétaire : Arthur C. (R3), tâches R3-04, R3-10 — seul R3 modifie ce dossier (app/public/carte/) -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -17,46 +17,74 @@
   <main class="contenu" id="contenu">
     <p class="alerte" id="erreur-carte" role="alert" hidden></p>
     <section class="zone-carte" aria-labelledby="t-carte">
-      <h2 id="t-carte" class="sous-titre">Chargement du parcours…</h2>
+      <h2 id="t-carte" class="sous-titre">Chargement du trajet…</h2>
       <div class="cadre-svg" id="cadre-svg">
-        <svg id="svg-carte" viewBox="0 0 360 440" role="img" aria-label="Carte du parcours hors connexion"></svg>
+        <svg id="svg-carte" viewBox="0 0 340 420" role="img" aria-label="Carte du trajet hors connexion"></svg>
+      </div>
+      <div class="infos-position" id="infos-position">
+        <span class="pastille" id="badge-demo" hidden></span>
+        <p class="carte prochaine" id="prochaine-etape" aria-live="polite">Calcul de votre position…</p>
       </div>
       <div class="controles-zoom" role="group" aria-label="Zoom de la carte">
         <button type="button" class="bouton-2 zoom-btn" id="zoom-moins" aria-label="Dézoomer" disabled>−</button>
         <span class="zoom-niveau" id="zoom-niveau" aria-live="polite">Zoom ×1</span>
         <button type="button" class="bouton-2 zoom-btn" id="zoom-plus" aria-label="Zoomer">+</button>
       </div>
-      <p class="carte prochaine" id="prochaine-etape" aria-live="polite">Calcul de votre position…</p>
+    </section>
+
+    <section class="carte bloc-cap" aria-labelledby="t-cap">
+      <h2 id="t-cap">Cap</h2>
+      <p class="texte-cap" id="texte-cap" aria-live="polite">Calcul du cap…</p>
+      <div class="boussole" id="boussole" hidden>
+        <svg id="fleche-cap" viewBox="0 0 64 64" role="img" aria-label="Flèche vers le cap à suivre">
+          <circle cx="32" cy="32" r="29" fill="none" stroke="var(--encre)" stroke-width="1.5"/>
+          <path d="M32 8 L44 34 H35 V56 H29 V34 H20 Z" fill="var(--encre)"/>
+        </svg>
+        <span>Suivez la flèche.</span>
+      </div>
+      <button type="button" class="bouton-2" id="btn-boussole" hidden>Activer la boussole</button>
+    </section>
+
+    <section class="carte bloc-eau" id="section-eau" aria-labelledby="t-eau">
+      <h2 id="t-eau">Points d'eau</h2>
+      <p>Chargement…</p>
     </section>
     <section class="carte legende" aria-labelledby="t-legende">
       <h2 id="t-legende">Légende</h2>
       <ul class="liste">
         <li>
-          <svg class="symbole" viewBox="0 0 32 32" aria-hidden="true">
-            <circle cx="16" cy="16" r="11" fill="none" stroke="var(--encre)" stroke-width="1.5"/>
-            <circle cx="16" cy="16" r="7" fill="var(--encre)"/>
+          <svg class="symbole" viewBox="0 0 36 36" aria-hidden="true">
+            <circle cx="18" cy="18" r="12" fill="none" stroke="var(--encre)" stroke-width="1.5"/>
+            <circle cx="18" cy="18" r="7" fill="var(--encre)"/>
           </svg>
-          <span>Votre position actuelle (« Vous »)</span>
+          <span>Votre position (« Vous »)</span>
         </li>
         <li>
-          <svg class="symbole" viewBox="0 0 32 32" aria-hidden="true">
-            <line x1="3" y1="16" x2="29" y2="16" stroke="var(--encre)" stroke-width="2" stroke-linecap="round"/>
+          <svg class="symbole" viewBox="0 0 36 36" aria-hidden="true">
+            <line x1="4" y1="18" x2="32" y2="18" stroke="var(--encre)" stroke-width="2.5" stroke-linecap="round"/>
           </svg>
-          <span>Tracé du parcours entre les étapes</span>
+          <span>Tracé du trajet (départ → arrivée)</span>
         </li>
         <li>
-          <svg class="symbole" viewBox="0 0 32 32" aria-hidden="true">
-            <circle cx="16" cy="16" r="11" fill="var(--fond)" stroke="var(--encre)" stroke-width="2"/>
-            <text x="16" y="16" text-anchor="middle" dominant-baseline="central" fill="var(--encre)" font-size="13" font-weight="800">1</text>
+          <svg class="symbole" viewBox="0 0 36 36" aria-hidden="true">
+            <rect x="3" y="7" width="30" height="22" rx="11" fill="var(--fond)" stroke="var(--encre)" stroke-width="2"/>
+            <text x="18" y="18" text-anchor="middle" dominant-baseline="central" fill="var(--encre)" font-size="13" font-weight="800">J1</text>
           </svg>
-          <span>Étape importante (rond numéroté)</span>
+          <span>Bivouac de fin de journée (J1, J2…)</span>
         </li>
         <li>
-          <svg class="symbole" viewBox="0 0 32 32" aria-hidden="true">
-            <polygon points="16,3 29,27 3,27" fill="var(--alerte)" stroke="var(--encre)" stroke-width="2" stroke-linejoin="round"/>
-            <text x="16" y="20" text-anchor="middle" dominant-baseline="central" fill="var(--fond)" font-size="12" font-weight="800">2</text>
+          <svg class="symbole" viewBox="0 0 36 36" aria-hidden="true">
+            <circle cx="18" cy="18" r="13" fill="var(--fond)" stroke="var(--encre)" stroke-width="1.5"/>
+            <g transform="translate(7 7) scale(0.92)" fill="none" stroke="var(--encre)" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2.5C12 2.5 5 10.2 5 15a7 7 0 0 0 14 0c0-4.8-7-12.5-7-12.5z"/></g>
           </svg>
-          <span>Étape dangereuse (triangle numéroté)</span>
+          <span>Eau : source, puits ou robinet</span>
+        </li>
+        <li>
+          <svg class="symbole" viewBox="0 0 36 36" aria-hidden="true">
+            <polygon points="18,4 32,30 4,30" fill="var(--alerte)" stroke="var(--encre)" stroke-width="2" stroke-linejoin="round"/>
+            <text x="18" y="22" text-anchor="middle" dominant-baseline="central" fill="var(--fond)" font-size="14" font-weight="800">!</text>
+          </svg>
+          <span>Étape dangereuse (triangle)</span>
         </li>
       </ul>
     </section>
