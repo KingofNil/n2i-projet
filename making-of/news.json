@@ -1,5 +1,40 @@
 [
   {
+    "id": "2026-12-04-05-50-l-application-est-desormais-en-ligne-adresse-et-ac",
+    "date": "2026-12-04T05:50:52.140Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "L'application est désormais en ligne : adresse et accessibilité",
+    "summary": "Après maintes tentatives, l'application est accessible en ligne depuis ce matin, bien que des limitations subsistent.",
+    "body": [
+      "Nous avons le plaisir d'annoncer que l'application est officiellement en ligne depuis 06h47 ce matin à l'adresse `http://83.228.210.76`. Ce déploiement marque une étape importante, car l'accès direct aux fonctionnalités est désormais possible.",
+      "Cependant, il est essentiel de noter que l'application fonctionne en HTTP sans HTTPS, ce qui limite certaines fonctionnalités, comme l'utilisation du GPS et le mode hors connexion. Pour se localiser, les utilisateurs pourront passer par le mode démo des réglages.",
+      "Des mesures de performance ont également été réalisées : les six routes répondent en moins de 0,5 seconde, ce qui est encourageant pour l'expérience utilisateur."
+    ],
+    "highlights": [
+      "L'application est maintenant en ligne en HTTP.",
+      "Difficultés d'accès au GPS et hors connexion.",
+      "Performances mesurées : 6 routes en moins de 0,5 s."
+    ],
+    "next": "Renforcer la sécurité avec HTTPS et tester les fonctionnalités sur mobile.",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 4,
+      "insertions": 9,
+      "deletions": 5
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "04a7b96c457126e137220194065873c5b7dcf769",
+        "short": "04a7b96",
+        "subject": "[R1-13] L'appli est en ligne : adresse dans le README, les rendus et le CHANGELOG",
+        "author": "KingofNil",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/04a7b96c457126e137220194065873c5b7dcf769"
+      }
+    ]
+  },
+  {
     "id": "2026-12-04-05-49-controles-finaux-et-mises-a-jour-pour-la-gestion-d",
     "date": "2026-12-04T05:49:11.718Z",
     "branch": "main",
