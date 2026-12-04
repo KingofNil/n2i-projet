@@ -18,21 +18,20 @@ Il fait partie du serveur de l'appli. Rien à installer : Node 18 ou plus suffit
 ## Lancer le serveur
 
 ```bash
-MCP_TOKEN=votre-jeton node app/server.js
+node app/server.js
 ```
 
-Le MCP répond sur `http://localhost:8080/mcp`.
-Choisissez un jeton long et aléatoire, par exemple avec `openssl rand -hex 24`.
-Ne l'écrivez jamais dans le dépôt.
+Le MCP répond sur `http://localhost:8080/mcp`. Aucun jeton n'est demandé.
 
-Sans `MCP_TOKEN`, le serveur reste ouvert à tous : réservez ce mode à votre poste.
+Option : pour exiger un jeton, lancez `MCP_TOKEN=votre-jeton node app/server.js`.
+Chaque appel doit alors porter l'en-tête `Authorization: Bearer votre-jeton`, sinon 401.
+Ne l'écrivez jamais dans le dépôt.
 
 Vérifiez qu'il répond :
 
 ```bash
 curl -s -X POST http://localhost:8080/mcp \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer votre-jeton" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
@@ -58,7 +57,7 @@ Vous devez voir la liste des 10 outils.
 Avec MCP Inspector en ligne de commande (voir « Tester avec MCP Inspector ») :
 
 ```bash
-I="npx -y @modelcontextprotocol/inspector --cli http://localhost:8080/mcp --transport http --header 'Authorization: Bearer <jeton>'"
+I="npx -y @modelcontextprotocol/inspector --cli http://localhost:8080/mcp --transport http"
 
 # Le plan en cours (créé par POST /api/plan)
 eval "$I --method tools/call --tool-name plan_de_marche"
@@ -73,11 +72,11 @@ eval "$I --method tools/call --tool-name secours_du_point --tool-arg lat=45.9237
 Avec curl, en JSON-RPC brut :
 
 ```bash
-curl -s -X POST http://localhost:8080/mcp -H "Content-Type: application/json" -H "Authorization: Bearer <jeton>" \
+curl -s -X POST http://localhost:8080/mcp -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"meteo_du_point","arguments":{"lat":45.9237,"lon":6.8693}}}'
 ```
 
-Sans `MCP_TOKEN` sur le serveur, retirez l'en-tête `Authorization`.
+Si le serveur exige un jeton (`MCP_TOKEN`), ajoutez l'en-tête `Authorization: Bearer <jeton>`.
 
 ### Les actions demandent une confirmation
 
@@ -91,10 +90,10 @@ Claude vous montre l'aperçu et attend votre accord avant de confirmer.
 ## Brancher Claude Code
 
 ```bash
-claude mcp add --transport http explorateur http://83.228.210.76/mcp --header "Authorization: Bearer <jeton>"
+claude mcp add --transport http explorateur http://83.228.210.76/mcp
 ```
 
-Remplacez `<jeton>` par la valeur de `MCP_TOKEN`.
+Aucun jeton n'est demandé.
 Sur votre poste, remplacez l'adresse par `http://localhost:8080/mcp`.
 
 Vérifiez avec `claude mcp list` : la ligne `explorateur` doit indiquer « Connected ».
@@ -115,19 +114,17 @@ On passe donc par le pont `mcp-remote`, qui relaie vers notre adresse HTTP.
       "command": "npx",
       "args": [
         "-y", "mcp-remote", "http://83.228.210.76/mcp",
-        "--allow-http",
-        "--header", "Authorization:${AUTH_HEADER}"
-      ],
-      "env": { "AUTH_HEADER": "Bearer <jeton>" }
+        "--allow-http"
+      ]
     }
   }
 }
 ```
 
-3. Remplacez `<jeton>`, enregistrez et redémarrez Claude Desktop.
+3. Enregistrez et redémarrez Claude Desktop.
 
 `--allow-http` est nécessaire, car l'adresse n'est pas en HTTPS.
-Le jeton est passé par `env` pour éviter les soucis d'espaces dans les arguments.
+Aucun jeton n'est demandé.
 
 ## Tester avec MCP Inspector
 
@@ -137,19 +134,17 @@ npx @modelcontextprotocol/inspector
 
 1. Dans la page qui s'ouvre, choisissez le transport « Streamable HTTP ».
 2. URL : `http://localhost:8080/mcp` (ou l'adresse du serveur).
-3. Dans « Authentication », mettez l'en-tête `Authorization` à `Bearer <jeton>`.
-4. Cliquez sur « Connect », puis « List Tools ». Les 10 outils apparaissent.
+3. Cliquez sur « Connect », puis « List Tools ». Les 10 outils apparaissent.
 
 Sans navigateur, la même vérification tient en une ligne :
 
 ```bash
-npx @modelcontextprotocol/inspector --cli http://localhost:8080/mcp --transport http \
-  --header "Authorization: Bearer <jeton>" --method tools/list
+npx @modelcontextprotocol/inspector --cli http://localhost:8080/mcp --transport http --method tools/list
 ```
 
 ## Sécurité
 
-- **Jeton** : avec `MCP_TOKEN`, tout appel sans `Authorization: Bearer <jeton>` reçoit 401.
+- **Jeton, en option** : par défaut et en ligne, aucun jeton n'est demandé. Si `MCP_TOKEN` est défini au lancement, tout appel sans `Authorization: Bearer <jeton>` reçoit 401.
 - **Origine** : un en-tête `Origin` qui n'est ni localhost ni le site reçoit 403.
 - **Taille** : 64 Ko au plus par message, sinon 400.
 - **Débit** : 30 appels par minute et par adresse IP, sinon 429.

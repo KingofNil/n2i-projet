@@ -26,7 +26,7 @@ const compteurs = new Map();
 let prochainMenage = 0;
 
 function jetonValide(req) {
-  if (!JETON) return true; // pas de MCP_TOKEN : serveur ouvert (développement local)
+  if (!JETON) return true; // pas de MCP_TOKEN : aucun jeton demandé (réglage par défaut, y compris en ligne)
   const m = /^Bearer\s+(\S+)$/i.exec(req.headers.authorization || '');
   return m !== null && crypto.timingSafeEqual(empreinte(m[1]), JETON);
 }
