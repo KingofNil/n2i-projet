@@ -1,0 +1,42 @@
+/* Styles propres à l'écran « Votre plan ». propriétaire : Arthur C. (R3), tâche R3-08 */
+
+.entete { border-radius: 0; }
+.entete .type-trajet { font-weight: 700; margin-top: var(--e1); }
+
+.app { padding-bottom: calc(var(--hauteur-nav) + 84px); }
+.contenu > * { min-width: 0; }
+.alerte[hidden], .note-meteo[hidden], .attribution[hidden] { display: none; }
+
+/* Résumé en haut : nombre de jours en .chiffre + pastilles */
+.synthese { display: grid; gap: var(--e3); }
+.ligne-jours { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--e3); margin: 0; }
+.mot-jours { font: 800 34px/1 var(--font-titre); }
+
+.pastilles { display: flex; flex-wrap: wrap; gap: var(--e2); }
+.pastilles .pastille svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pastille-estime { border: var(--filet); }
+.note-meteo { margin: 0; font-weight: 700; }
+
+/* Cartes jour par jour */
+.jours-plan { display: grid; gap: var(--e3); }
+.jours-plan > h2 { margin: 0; }
+.liste-jours { display: grid; gap: var(--e3); }
+
+.carte-jour { display: grid; gap: var(--e2); }
+.carte-jour h3 { font-size: 20px; margin: 0; }
+.carte-jour p { margin: 0; }
+.carte-jour .etape-jour { font-weight: 700; }
+.carte-jour .mesures-jour { display: flex; flex-wrap: wrap; gap: var(--e2); }
+.carte-jour .pastille { background: var(--fond); }
+.carte-jour .fenetres-jour { font-weight: 700; }
+
+.attribution { margin: 0; }
