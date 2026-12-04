@@ -295,6 +295,24 @@ function avecPoint(q, suite) {
   return typeof p === 'string' ? [400, { erreur: p }] : suite(p);
 }
 
+// GET /api/tuile?z=&x=&y=  ->  tuile OpenStreetMap (PNG 256 px), passée par le serveur : le navigateur
+// n'appelle jamais un service extérieur. Cache 7 jours (règles d'usage des tuiles OSM). Issue #78.
+async function tuile(res, q) {
+  const [z, x, y] = ['z', 'x', 'y'].map((k) => Number(q.get(k)));
+  if (![z, x, y].every(Number.isInteger) || z < 1 || z > 19 || x < 0 || y < 0 || x >= 2 ** z || y >= 2 ** z) {
+    return erreur(res, 400, 'La tuile est invalide.');
+  }
+  let png;
+  try {
+    png = await ctx.externe.appel(`https://tile.openstreetmap.org/${z}/${x}/${y}.png`,
+      { brut: true, ttl_s: 7 * 86400, delai_ms: 6000, cle: `tuile ${z}/${x}/${y}` });
+  } catch {
+    return erreur(res, 502, 'Carte indisponible pour le moment.');
+  }
+  res.writeHead(200, { 'Content-Type': 'image/png', 'Content-Length': png.length, 'Cache-Control': 'public, max-age=604800' });
+  res.end(png);
+}
+
 // Un module qui plante ne fait jamais tomber le serveur : 502 et une phrase claire.
 async function executer(res, travail) {
   let resultat;
@@ -399,6 +417,7 @@ module.exports = async function api(req, res, url) {
       s.seuil_min = SEUIL_MIN;
       return json(res, 200, s);
     }
+    if (route === 'tuile') return tuile(res, url.searchParams);
     if (Object.hasOwn(V2, route)) {
       // Même une erreur immédiate (module en cours d'écriture) finit en 502, jamais en plantage.
       let travail;

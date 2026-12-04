@@ -1,5 +1,6 @@
 // Appels aux API extérieures (v2) : un seul endroit pour le cache, le délai et la politesse.
-// propriétaire : R0 — FICHIER GELÉ. Utilisé par meteo.js et secours.js (R5), trajet.js, plan.js et biome.js (R6).
+// propriétaire : R0 — FICHIER GELÉ. Utilisé par meteo.js et secours.js (R5), trajet.js, plan.js et biome.js (R6),
+// et par la route /api/tuile (mode brut, ajouté par Maixent R6 en l'absence de R1, issue #78).
 //
 //   const { appel, pays } = require('./externe');
 //   const d = await appel('https://api.open-meteo.com/v1/forecast?…', { ttl_s: 900 });   -> JSON (ou lève une erreur)
@@ -15,27 +16,33 @@ const UA = "n2i-explorateur/2.0 (Nuit de l'Info 2026, appli etudiante)";
 const HORS_LIGNE = process.env.HORS_LIGNE === '1';
 const MAX_CACHE = 300;          // garde-fou mémoire (défi « Prends tes ailes »)
 const cache = new Map();        // clé -> { fin, valeur }
+// Réponses brutes (tuiles de carte, PNG de 10 à 30 Ko) : cache à part, pour ne jamais chasser la météo
+// ou les itinéraires du cache JSON. 200 tuiles au plus, soit 6 Mo au pire.
+const MAX_CACHE_BRUT = 200;
+const cacheBrut = new Map();
 const enCours = new Map();      // clé -> promesse (deux demandes identiques = un seul appel)
 const files = new Map();        // hôte -> promesse (appels en file pour les services à 1 requête par seconde)
 
-function lireCache(cle) {
-  const c = cache.get(cle);
+function lireCache(cle, carte = cache) {
+  const c = carte.get(cle);
   if (!c) return undefined;
-  if (c.fin < Date.now()) { cache.delete(cle); return undefined; }
+  if (c.fin < Date.now()) { carte.delete(cle); return undefined; }
   return c.valeur;
 }
 
-function ecrireCache(cle, valeur, ttl_s) {
-  if (cache.size >= MAX_CACHE) cache.delete(cache.keys().next().value);
-  cache.set(cle, { fin: Date.now() + ttl_s * 1000, valeur });
+function ecrireCache(cle, valeur, ttl_s, carte = cache, max = MAX_CACHE) {
+  if (carte.size >= max) carte.delete(carte.keys().next().value);
+  carte.set(cle, { fin: Date.now() + ttl_s * 1000, valeur });
 }
 
 // options : ttl_s (durée du cache, 600 s par défaut), delai_ms (6000), methode, corps (texte), entetes,
-//           intervalle_ms (attente entre deux appels au même hôte, 0 par défaut), cle (clé de cache).
+//           intervalle_ms (attente entre deux appels au même hôte, 0 par défaut), cle (clé de cache),
+//           brut (true : renvoie un Buffer au lieu du JSON, pour les tuiles de carte).
 async function appel(url, options = {}) {
-  const { ttl_s = 600, delai_ms = 6000, methode = 'GET', corps, entetes = {}, intervalle_ms = 0 } = options;
-  const cle = options.cle || methode + ' ' + url + (corps ? ' ' + corps : '');
-  const garde = lireCache(cle);
+  const { ttl_s = 600, delai_ms = 6000, methode = 'GET', corps, entetes = {}, intervalle_ms = 0, brut = false } = options;
+  const cle = (brut ? 'brut ' : '') + (options.cle || methode + ' ' + url + (corps ? ' ' + corps : ''));
+  const carte = brut ? cacheBrut : cache;
+  const garde = lireCache(cle, carte);
   if (garde !== undefined) return garde;
   if (HORS_LIGNE) throw new Error('Hors ligne.');
   if (enCours.has(cle)) return enCours.get(cle);
@@ -43,12 +50,12 @@ async function appel(url, options = {}) {
   const lancer = async () => {
     const r = await fetch(url, {
       method: methode, body: corps,
-      headers: { 'User-Agent': UA, Accept: 'application/json', ...entetes },
+      headers: { 'User-Agent': UA, Accept: brut ? 'image/png' : 'application/json', ...entetes },
       signal: AbortSignal.timeout(delai_ms),
     });
     if (!r.ok) throw new Error('Service extérieur : ' + r.status + '.');
-    const data = await r.json();
-    ecrireCache(cle, data, ttl_s);
+    const data = brut ? Buffer.from(await r.arrayBuffer()) : await r.json();
+    ecrireCache(cle, data, ttl_s, carte, brut ? MAX_CACHE_BRUT : MAX_CACHE);
     return data;
   };
 
