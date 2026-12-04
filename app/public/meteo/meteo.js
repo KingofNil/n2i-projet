@@ -19,7 +19,33 @@
 
   function rang(a) { return (NIVEAUX[a.niveau] || { rang: 0 }).rang; }
 
-  function unAlerte(a) {
+  // Une même alerte sur plusieurs jours : une seule carte (le jour le plus proche), puis les autres jours.
+  function regrouper(liste) {
+    var groupes = [], parCle = {};
+    liste.forEach(function (a) {
+      var cle = [a.niveau, a.type, a.titre, a.consigne].join('|');
+      if (parCle[cle]) parCle[cle].autres.push(a);
+      else groupes.push(parCle[cle] = { a: a, autres: [] });
+    });
+    return groupes;
+  }
+
+  function jourDe(a) {
+    var d = new Date(a && a.debut);
+    return isNaN(d.getTime()) ? '' : d.toLocaleDateString('fr-FR', { weekday: 'long', timeZone: 'UTC' });
+  }
+
+  // « Aussi : samedi, dimanche. » Sans date lisible : « Même alerte 2 autres jours. »
+  function autresJours(autres) {
+    if (!autres.length) return '';
+    var jours = autres.map(jourDe).filter(Boolean);
+    var texte = jours.length === autres.length ? 'Aussi : ' + jours.join(', ') + '.'
+      : autres.length > 1 ? 'Même alerte ' + autres.length + ' autres jours.' : 'Même alerte un autre jour.';
+    return '<p>' + N2I.esc(texte) + '</p>';
+  }
+
+  function unAlerte(g) {
+    var a = g.a;
     var n = NIVEAUX[a.niveau] || { mot: 'Alerte' };
     var icone = ICONES[a.type] || ICONES.autre;
     return '<div class="alerte">' +
@@ -27,6 +53,7 @@
       '<div class="alerte-corps">' +
       '<strong>' + N2I.esc(n.mot) + ' : ' + N2I.esc(a.titre) + '</strong>' +
       '<p>' + N2I.esc(a.message) + '</p>' +
+      autresJours(g.autres) +
       '<p><strong>' + N2I.esc(a.consigne) + '</strong></p>' +
       '</div></div>';
   }
@@ -37,7 +64,7 @@
       .sort(function (x, y) { return rang(y.a) - rang(x.a) || x.i - y.i; })
       .map(function (x) { return x.a; });
     var html = '<h2 id="t-alertes">Alertes</h2>';
-    html += liste.length ? liste.map(unAlerte).join('') : '<p class="carte">✔ Aucune alerte. Bonne route.</p>';
+    html += liste.length ? regrouper(liste).map(unAlerte).join('') : '<p class="carte">✔ Aucune alerte. Bonne route.</p>';
     $('alertes').innerHTML = html;
   }
 
