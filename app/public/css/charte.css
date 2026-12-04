@@ -36,7 +36,7 @@ img, svg { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
 /* Mise en page mobile : une colonne de 420 px max., nav en bas */
-.app { max-width: var(--largeur-max); margin: 0 auto; min-height: 100dvh; padding-bottom: calc(var(--hauteur-nav) + var(--e4)); }
+.app { max-width: var(--largeur-max); margin: 0 auto; min-height: 100dvh; padding-bottom: calc(var(--hauteur-nav) + 88px); } /* 88 px : la fin de page passe au-dessus du bouton SOS */
 .app.sans-nav { padding-bottom: var(--e4); }
 .contenu { padding: var(--e4); display: grid; gap: var(--e4); }
 

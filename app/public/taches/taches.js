@@ -90,7 +90,10 @@
     (locales || []).forEach(function (t) { etats[t.id] = !!t.faite; });
     taches = trier((data && data.taches) || []).map(function (t) {
       var copie = { id: t.id, titre: t.titre, moment: t.moment, categorie: t.categorie, faite: !!t.faite };
-      if (Object.prototype.hasOwnProperty.call(etats, t.id)) copie.faite = etats[t.id]; // le téléphone l'emporte
+      if (Object.prototype.hasOwnProperty.call(etats, t.id) && etats[t.id] !== !!t.faite) {
+        copie.faite = etats[t.id]; // le téléphone l'emporte, et le serveur est remis à jour (coche faite sans réseau)
+        N2I.api('/api/taches', { body: { id: t.id, faite: copie.faite } }).catch(function () {});
+      }
       return copie;
     });
     if (!taches.length) { resume.textContent = 'Aucune tâche aujourd’hui. Reposez-vous.'; return; }
