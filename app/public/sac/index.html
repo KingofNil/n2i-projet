@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- propriétaire : Jules, rôle R2 (tâche R2-05) — seul R2 modifie ce dossier (app/public/sac/) -->
+<!-- propriétaire : Jules, rôle R2 (tâche R2-05) — seul R2 modifie ce dossier (app/public/sac/). Check du matin : Timothé (R1), tâche R1-11 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="sac.css">
 <script src="/js/app.js"></script>
 <script src="sac.js" defer></script>
+<script src="check.js" defer></script>
 </head>
 <body>
 <div class="app">
@@ -18,6 +19,27 @@
     <p id="sortie">Chargement du sac…</p>
   </header>
   <main class="contenu" id="contenu">
+    <section class="carte check" id="check" aria-labelledby="t-check">
+      <h2 id="t-check">Check du matin</h2>
+      <ul class="liste check-cases">
+        <li><button type="button" class="case-zone" role="checkbox" aria-checked="false" aria-labelledby="c-present"><span class="case" aria-hidden="true"></span></button>
+          <span class="objet-texte" id="c-present"><span class="objet-nom">Tout est présent</span></span></li>
+        <li><button type="button" class="case-zone" role="checkbox" aria-checked="false" aria-labelledby="c-charge"><span class="case" aria-hidden="true"></span></button>
+          <span class="objet-texte" id="c-charge"><span class="objet-nom">Tout est chargé</span><span class="objet-etat">Téléphone, balise, lampe</span></span></li>
+        <li><button type="button" class="case-zone" role="checkbox" aria-checked="false" aria-labelledby="c-etat"><span class="case" aria-hidden="true"></span></button>
+          <span class="objet-texte" id="c-etat"><span class="objet-nom">Tout est en état</span></span></li>
+      </ul>
+      <div class="champ">
+        <label for="eau">Eau restante (L)</label>
+        <input id="eau" type="number" inputmode="decimal" min="0" max="200" step="0.5" aria-describedby="check-manque">
+      </div>
+      <div class="champ">
+        <label for="nourriture">Nourriture restante (jours)</label>
+        <input id="nourriture" type="number" inputmode="numeric" min="0" max="200" step="1" aria-describedby="check-manque">
+      </div>
+      <p class="check-manque" id="check-manque" aria-live="polite"></p>
+      <button type="button" class="bouton" id="valider-check" disabled>Valider le check</button>
+    </section>
     <p class="carte info" id="info" role="status" hidden><span aria-hidden="true">📱</span> <span></span></p>
     <ul class="liste" id="sac" aria-label="Objets du sac"></ul>
     <div class="actions" id="actions" hidden>
