@@ -1,5 +1,40 @@
 [
   {
+    "id": "2026-12-04-06-20-mcp-en-ligne-sans-jeton-un-pas-vers-la-simplicite",
+    "date": "2026-12-04T06:20:38.384Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "MCP en ligne sans jeton : un pas vers la simplicité !",
+    "summary": "Le MCP est désormais accessible en ligne sans nécessiter de jeton, simplifiant ainsi l'accès pour tous.",
+    "body": [
+      "Aujourd'hui, nous avons fait une avancée significative avec le déploiement en ligne du serveur MCP accessible sans jeton. Cela facilite la connexion pour les utilisateurs et répond à la demande de Jules, qui souhaitait simplifier l'expérience d'accès.",
+      "Des mises à jour ont également été effectuées dans le README et le CHANGELOG pour refléter ce changement, tout en indiquant que le jeton `MCP_TOKEN` reste une option mais n'est plus obligatoire. Cela pourrait bien rendre notre application bien plus conviviale !",
+      "Enfin, l'affichage des plans longs a été amélioré, permettant désormais de visualiser un très long plan par tranches, ce qui pourrait rendre la navigation plus fluide."
+    ],
+    "highlights": [
+      "MCP accessible en ligne sans jeton.",
+      "Amélioration de l'affichage des longs plans.",
+      "Documentation mise à jour pour refléter ces changements."
+    ],
+    "next": "",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 3,
+      "insertions": 9,
+      "deletions": 7
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "bcbae123df3a41016ea7b2680e7bf35703952cad",
+        "short": "bcbae12",
+        "subject": "[R1-13] MCP sans jeton : README, rendu du défi et CHANGELOG",
+        "author": "KingofNil",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/bcbae123df3a41016ea7b2680e7bf35703952cad"
+      }
+    ]
+  },
+  {
     "id": "2026-12-04-06-18-modifications-majeures-sur-le-protocole-mcp-et-aff",
     "date": "2026-12-04T06:18:28.047Z",
     "branch": "main",

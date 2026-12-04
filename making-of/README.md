@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-04** · Avancée · [MCP en ligne sans jeton : un pas vers la simplicité !](news/2026-12-04-06-20-mcp-en-ligne-sans-jeton-un-pas-vers-la-simplicite.md)
 - **2026-12-04** · Avancée · [Modifications majeures sur le protocole MCP et affichage des données](news/2026-12-04-06-18-modifications-majeures-sur-le-protocole-mcp-et-aff.md)
 - **2026-12-04** · Avancée · [Rendu final et mise en ligne : tout est opérationnel](news/2026-12-04-06-13-rendu-final-et-mise-en-ligne-tout-est-operationnel.md)
 - **2026-12-04** · Avancée · [Mise à jour de l'adresse en ligne de l'application](news/2026-12-04-05-54-mise-a-jour-de-l-adresse-en-ligne-de-l-application.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-04** · Avancée · [Mise à jour de l'API : accès à OpenStreetMap pour les tuiles](news/2026-12-04-04-50-mise-a-jour-de-l-api-acces-a-openstreetmap-pour-le.md)
 - **2026-12-04** · Avancée · [Ajout d'itinéraires longs : exploration repensée](news/2026-12-04-04-46-ajout-d-itineraires-longs-exploration-repensee.md)
 - **2026-12-04** · Avancée · [Nouveau QG : Un écran pour suivre l'explorateur en direct](news/2026-12-04-04-34-nouveau-qg-un-ecran-pour-suivre-l-explorateur-en-d.md)
-- **2026-12-04** · Avancée · [Contrôles finaux : synchronisation de l'API et correction des alertes](news/2026-12-04-04-27-controles-finaux-synchronisation-de-l-api-et-corre.md)
 <!-- NEWS:END -->
