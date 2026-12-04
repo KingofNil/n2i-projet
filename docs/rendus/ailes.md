@@ -34,7 +34,23 @@ Côté serveur, le process Node pèse 18,9 Mo après 100 requêtes (rapport Gree
 - **Pas de polling agressif.** La position part une fois par minute.
 - **Code sobre vérifié par IA.** Notre skill GreenSkill a traqué les gaspillages (voir `greenskill.md`).
 
-Carte sans tuiles et cache du service worker : TODO, pas encore construits au moment de la mesure.
+- **Carte sans tuiles.** L'écran Carte dessine le parcours en SVG : aucune tuile d'image n'est chargée.
+- **Service worker.** `sw.js` garde les pages et les dernières réponses de l'API (cache `n2i-v2`).
+  Pour l'API : réseau d'abord, cache si le réseau ne répond pas dans les 3 s.
+
+Carte et service worker ont été construits après la mesure de 00:35 : ils n'y figurent pas.
+
+### En v2 : cache et replis
+
+La v2 ajoute des données réelles sans alourdir le téléphone.
+
+- **Le serveur appelle les services, jamais le navigateur.** Open-Meteo, Valhalla, Nominatim et Overpass passent tous par `app/api/externe.js`.
+- **Chaque réponse est gardée en cache** par le serveur : 10 minutes par défaut, 7 jours pour le pays d'un point.
+- **Un délai maximal** (6 s par défaut) : un service lent ne bloque pas l'appli.
+- **Les services limités à 1 requête par seconde** (Nominatim) sont appelés en file, un par un.
+- **Repli sur les données d'exemple** si un service ne répond pas : la réponse porte `"source": "mock"`.
+- **Côté téléphone**, la météo garde ses dernières données (`n2i.meteo`) pour s'afficher sans réseau.
+- `HORS_LIGNE=1` coupe tous les appels extérieurs, pour tester sans réseau.
 
 ## Où le voir
 
