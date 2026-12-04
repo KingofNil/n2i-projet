@@ -120,6 +120,7 @@ La v2 **ajoute** des routes et des champs. Rien de la v1 n'est retiré ni renomm
 | GET | `/api/lieux?lat=&lon=&type=eau\|hopital` | `app/api/secours.js` (R5) | Points d'eau ou hôpitaux autour (Overpass) | R3, R6 |
 | GET | `/api/geo?q=` | `app/api/trajet.js` (R6) | Chercher un lieu par son nom | R2 |
 | GET | `/api/biome?lat=&lon=` | `app/api/biome.js` (R6) | Biome automatique du point | R2 |
+| GET | `/api/tuile?z=&x=&y=` | `app/api/index.js` | Tuile OpenStreetMap (PNG 256 px), via le serveur | R3 |
 | GET | `/api/plan` | `app/api/index.js` | Le plan en cours (le mock tant qu'aucun n'est créé) | R3, R6 |
 | POST | `/api/plan` | `app/api/plan.js` (R6) | Créer le plan à partir du trajet | R2 |
 
@@ -172,6 +173,12 @@ Triés du plus proche au plus loin, 20 au plus. `type` absent = `eau`. Autre val
 ### Recherche d'un lieu — `GET /api/geo?q=`
 `{ "resultats": [ { "nom": "Chamonix-Mont-Blanc", "pays": "France", "code_pays": "FR", "lat": 45.9237, "lon": 6.8693, "altitude_m": 1060 } ], "source": "open-meteo"|"mock" }`
 5 résultats au plus. `q` de moins de 2 lettres : `400`. Aucun résultat : `"resultats": []`.
+
+### Tuile de carte — `GET /api/tuile?z=&x=&y=`
+Image PNG de 256 × 256 px (fond OpenStreetMap), en projection Web Mercator : `z` de 1 à 19, `x` et `y` de 0 à 2^z − 1.
+Le serveur va la chercher et la garde 7 jours ; le navigateur ne contacte jamais OpenStreetMap.
+Paramètres invalides : `400 { "erreur" }`. Service injoignable : `502 { "erreur" }` (la carte garde alors son fond uni).
+Mention obligatoire à l'écran : « © les contributeurs d'OpenStreetMap ».
 
 ### Biome automatique — `GET /api/biome?lat=&lon=`
 `{ "biome": "montagne", "raison": "Altitude : 3 623 m.", "altitude_m": 3623, "pays": "FR", "source": "regles" }`
