@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-04** · Avancée · [Nouveaux outils pour la sécurité et la météo intégrés !](news/2026-12-04-03-17-nouveaux-outils-pour-la-securite-et-la-meteo-integ.md)
 - **2026-12-04** · Avancée · [Inscription améliorée avec fiche médicale et nouvelles étapes](news/2026-12-04-03-16-inscription-amelioree-avec-fiche-medicale-et-nouve.md)
 - **2026-12-04** · Avancée · [Améliorations de l'écran d'accueil pour une meilleure expérience](news/2026-12-04-03-15-ameliorations-de-l-ecran-d-accueil-pour-une-meille.md)
 - **2026-12-04** · Avancée · [Introduction d'un biome automatique par règles](news/2026-12-04-03-14-introduction-d-un-biome-automatique-par-regles.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-04** · Avancée · [Formulaire de description du parcours ajouté](news/2026-12-04-01-10-formulaire-de-description-du-parcours-ajoute.md)
 - **2026-12-04** · Avancée · [Amélioration du service worker : réseau et cache optimisés](news/2026-12-04-00-54-amelioration-du-service-worker-reseau-et-cache-opt.md)
 - **2026-12-04** · Avancée · [Améliorations majeures sur la carte : fonctionnalité hors ligne](news/2026-12-04-00-46-ameliorations-majeures-sur-la-carte-fonctionnalite.md)
-- **2026-12-04** · Avancée · [Recette finale en cours avec tests mobiles](news/2026-12-04-00-39-recette-finale-en-cours-avec-tests-mobiles.md)
 <!-- NEWS:END -->
