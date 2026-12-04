@@ -1,1 +1,25 @@
-/* Styles propres à l'écran « Carte ». propriétaire : Timothé, tâche R3-04 */
+/* Styles propres à l'écran « Carte ». propriétaire : Arthur C. (R3), tâche R3-04 */
+
+.entete { border-radius: 0; }
+.contenu > * { min-width: 0; }
+.alerte[hidden] { display: none; }
+
+.zone-carte { display: grid; gap: var(--e3); }
+.sous-titre { font-size: 20px; margin: 0; }
+
+.cadre-svg {
+  background: var(--surface);
+  border-radius: var(--rayon);
+  overflow: hidden;
+}
+
+#svg-carte {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-titre);
+}
+
+.legende h2 { font-size: 20px; margin: 0 0 var(--e2); }
+.legende .liste li:last-child { border-bottom: 0; padding-bottom: 0; }
+.symbole { width: 32px; height: 32px; flex: none; font-family: var(--font-titre); }
