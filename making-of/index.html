@@ -45,9 +45,24 @@ code{font-size:.9em;overflow-wrap:anywhere}
 <header class="cover"><div class="in">
   <h1>Making-of</h1>
   <p>Le carnet de bord du projet, écrit par une IA à chaque changement poussé sur GitHub : avancées, échecs, correctifs et virages.</p>
-  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>52</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
+  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>53</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
 </div></header>
 <main><div class="in">
+
+<article class="news t-avancee" data-type="avancee" id="2026-12-04-02-59-nouvelles-fonctionnalites-pour-l-itineraire-et-l-a">
+  <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-04T02:59:50.514Z">4 décembre 2026 à 03:59</time><span>branche <code>main</code></span></div>
+  <h2><a href="#2026-12-04-02-59-nouvelles-fonctionnalites-pour-l-itineraire-et-l-a">Nouvelles fonctionnalités pour l&#39;itinéraire et l&#39;altitude</a></h2>
+  <p class="chapo">Intégration des services Open-Meteo pour une expérience enrichie de l&#39;itinéraire à pied et des altitudes.</p>
+  <p>Cette mise à jour apporte une connexion aux services de géocodage et d&#39;élévation d&#39;Open-Meteo, permettant ainsi de récupérer des données réelles pour la recherche de lieux et les altitudes lors de la création d&#39;itinéraires à pied.</p>
+  <p>Dans le commit 1350184, la recherche de lieu a été améliorée. Désormais, l&#39;application interroge l&#39;API d&#39;Open-Meteo Geocoding tout en gardant une option de secours sur le mock en cas d&#39;échec. Ce nouveau système améliore la pertinence des lieux suggérés et la robustesse de la fonctionnalité.</p>
+  <p>Le commit 72c2283 apporte la fonctionnalité d&#39;itinéraire à pied avec le service Valhalla, limitant la trace à 200 points pour une représentation plus claire, tout en gérant les situations où le service est injoignable grâce à un repli sur une ligne droite.</p>
+  <ul class="hl"><li>Intégration du géocodage Open-Meteo pour une meilleure recherche de lieux.</li><li>Fonctionnalité d&#39;itinéraire à pied via Valhalla ajoutée, avec backup en cas d&#39;échec.</li></ul>
+  
+  
+  <details><summary>2 commit(s) · +167 / −8</summary>
+    <ul><li><a href="https://github.com/KingofNil/n2i-projet/commit/72c2283fa6c114b30894200618942c4f6a1f6901"><code>72c2283</code></a> [R6-08.2] Itinéraire à pied réel (Valhalla, trace décodée et réduite à 200 points, repli en ligne droite avec un point tous les 2 km) et altitudes Open-Meteo par lots de 100 <small>— Maixent59</small></li><li><a href="https://github.com/KingofNil/n2i-projet/commit/1350184978b14b92fb500c0ff49232e860f58734"><code>1350184</code></a> [R6-08.1] Recherche de lieu réelle : /api/geo interroge Open-Meteo Geocoding, garde les lieux du mock en tête (5 max, sans doublon) et se replie sur le mock si le service ne répond pas <small>— Maixent59</small></li></ul>
+  </details>
+</article>
 
 <article class="news t-avancee" data-type="avancee" id="2026-12-04-02-48-optimisation-du-service-worker-pour-la-version-2-d">
   <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-04T02:48:07.063Z">4 décembre 2026 à 03:48</time><span>branche <code>main</code></span></div>
