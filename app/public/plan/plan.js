@@ -20,7 +20,24 @@
     montee: '<path d="M3 18l7-8 4 4 7-9"/><path d="M16 5h5v5"/>',
     marche: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     estime: '<path d="M3 12h3M10 12h4M18 12h3"/><circle cx="12" cy="12" r="9"/>',
-    goutte: '<path d="M12 2.5C12 2.5 5 10.2 5 15a7 7 0 0 0 14 0c0-4.8-7-12.5-7-12.5z"/>'
+    goutte: '<path d="M12 2.5C12 2.5 5 10.2 5 15a7 7 0 0 0 14 0c0-4.8-7-12.5-7-12.5z"/>',
+    obligatoire: '<path d="M12 3l8 4v5c0 5-3.4 8.4-8 9.8C7.4 20.4 4 17 4 12V7z"/><path d="M9 12l2 2 4-4"/>'
+  };
+
+  var ICONES_DANGER = {
+    chaleur: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    orage: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+    sans_eau: '<path d="M12 2.5C12 2.5 5 10.2 5 15a7 7 0 0 0 14 0c0-4.8-7-12.5-7-12.5z"/><path d="M4 4l16 16"/>',
+    pente: '<path d="M3 20l7-12 5 8 3-5 3 9z"/>',
+    vent: '<path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8"/>',
+    froid: '<path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1L19.1 4.9"/>',
+    autre: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>'
+  };
+
+  var NIVEAUX_DANGER = {
+    danger: { rang: 3, mot: 'Danger' },
+    attention: { rang: 2, mot: 'Attention' },
+    info: { rang: 1, mot: 'Info' }
   };
 
   function fr(valeur, decimales) {
@@ -101,7 +118,7 @@
       return;
     }
 
-    var W = 360, H = 120, Y_HAUT = 12, Y_BAS = 110, Y_SOCLE = 118;
+    var W = 360, Y_HAUT = 12, Y_BAS = 110, Y_SOCLE = 118;
     var dernierKm = Number(profil[profil.length - 1].km) || 0;
     var kmTotal = Number(plan.distance_km) || dernierKm || 1;
     var kmMax = Math.max(kmTotal, dernierKm, 0.1);
@@ -133,6 +150,41 @@
     $('bornes-altitude').textContent = 'De ' + fr(altMin, 0) + ' m à ' + fr(altMax, 0) + ' m';
     $('km-total-profil').textContent = fr(kmTotal, 1) + ' km';
     sec.hidden = false;
+  }
+
+  function afficherDangers(plan) {
+    var bruts = Array.isArray(plan.dangers) ? plan.dangers : [];
+    var tries = bruts.map(function (d, i) { return { d: d, i: i }; })
+      .sort(function (a, b) {
+        var ra = (NIVEAUX_DANGER[a.d && a.d.niveau] || { rang: 0 }).rang;
+        var rb = (NIVEAUX_DANGER[b.d && b.d.niveau] || { rang: 0 }).rang;
+        return rb - ra || a.i - b.i;
+      })
+      .map(function (x) { return x.d; });
+
+    $('section-dangers').hidden = false;
+    if (!tries.length) {
+      $('liste-dangers').innerHTML = '<p class="carte">✔ Aucun danger repéré. Restez prudent.</p>';
+      return;
+    }
+
+    $('liste-dangers').innerHTML = tries.map(function (d) {
+      var niv = NIVEAUX_DANGER[d && d.niveau] || { mot: 'Attention' };
+      var icone = ICONES_DANGER[d && d.type] || ICONES_DANGER.autre;
+      var reperes = [];
+      if (d && d.jour != null) reperes.push('Jour ' + N2I.esc(d.jour));
+      if (d && d.km != null) reperes.push('km ' + N2I.esc(fr(d.km, 1)));
+      var repHtml = reperes.length ? '<p class="repere-danger">' + reperes.join(' · ') + '</p>' : '';
+
+      return '<div class="alerte">' +
+        '<svg class="icone-danger" viewBox="0 0 24 24" aria-hidden="true">' + icone + '</svg>' +
+        '<div class="corps-danger">' +
+        '<strong>' + N2I.esc(niv.mot) + ' : ' + N2I.esc((d && d.titre) || '') + '</strong>' +
+        repHtml +
+        (d && d.message ? '<p>' + N2I.esc(d.message) + '</p>' : '') +
+        (d && d.consigne ? '<p><strong>' + N2I.esc(d.consigne) + '</strong></p>' : '') +
+        '</div></div>';
+    }).join('');
   }
 
   function afficherEau(plan) {
@@ -178,8 +230,39 @@
     sec.hidden = false;
   }
 
+  function afficherSac(plan) {
+    var sac = Array.isArray(plan.sac) ? plan.sac : [];
+    var sec = $('section-sac');
+    if (!sac.length) {
+      sec.hidden = true;
+      return;
+    }
+
+    $('liste-sac').innerHTML = sac.map(function (el) {
+      var nom = N2I.esc((el && el.nom) || '');
+      var qte = (el && el.quantite != null && String(el.quantite) !== '')
+        ? ' · ' + N2I.esc(el.quantite)
+        : '';
+      var badge = (el && el.obligatoire)
+        ? pastilleSvg(ICONES.obligatoire, 'Obligatoire', 'pastille-obligatoire')
+        : '';
+      var pourquoi = (el && el.pourquoi)
+        ? '<p class="pourquoi-sac">' + N2I.esc(el.pourquoi) + '</p>'
+        : '';
+
+      return '<li>' +
+        '<div class="entete-sac"><span class="nom-sac">' + nom + qte + '</span>' + badge + '</div>' +
+        pourquoi +
+        '</li>';
+    }).join('');
+    sec.hidden = false;
+  }
+
   function afficherPlan(plan) {
     plan = plan || {};
+    $('synthese').hidden = false;
+    $('section-jours').hidden = false;
+
     var dep = (plan.depart && plan.depart.nom) ? plan.depart.nom : 'Départ';
     var arr = (plan.arrivee && plan.arrivee.nom) ? plan.arrivee.nom : 'Arrivée';
     $('trajet-noms').textContent = dep + ' → ' + arr;
@@ -212,14 +295,17 @@
     }
 
     afficherProfil(plan);
-    afficherEau(plan);
-    afficherNourriture(plan, nbJours);
+    afficherDangers(plan);
 
     if (jours.length) {
       $('liste-jours').innerHTML = jours.map(carteJour).join('');
     } else {
       $('liste-jours').innerHTML = '<p class="carte">Aucun jour planifié pour le moment.</p>';
     }
+
+    afficherEau(plan);
+    afficherNourriture(plan, nbJours);
+    afficherSac(plan);
 
     var attr = $('attribution-plan');
     if (plan.attribution) {
@@ -242,31 +328,43 @@
   }
 
   function afficherHorsLigne() {
-    var b = $('bandeau-plan');
-    b.innerHTML = '<span aria-hidden="true">⚠</span><span><strong>Hors connexion.</strong> Dernier plan affiché.</span>';
-    b.hidden = false;
+    $('zone-erreur').hidden = false;
+    $('btn-reessayer').hidden = true;
+    $('bandeau-plan').innerHTML = '<span aria-hidden="true">⚠</span><span><strong>Hors connexion.</strong> Dernier plan affiché.</span>';
   }
 
-  function afficherErreur(e) {
+  function afficherErreur() {
     $('trajet-noms').textContent = 'Plan indisponible.';
     $('trajet-type').textContent = '';
-    $('nb-jours').textContent = '—';
-    $('liste-jours').innerHTML = '';
-    var b = $('bandeau-plan');
-    b.innerHTML = '<span aria-hidden="true">⚠</span><span>Plan indisponible. ' + N2I.esc((e && e.message) || 'Réessayez plus tard.') + '</span>';
-    b.hidden = false;
+    $('synthese').hidden = true;
+    $('section-profil').hidden = true;
+    $('section-dangers').hidden = true;
+    $('section-jours').hidden = true;
+    $('carte-eau').hidden = true;
+    $('carte-nourriture').hidden = true;
+    $('section-sac').hidden = true;
+    $('zone-erreur').hidden = false;
+    $('btn-reessayer').hidden = false;
+    $('bandeau-plan').innerHTML = '<span aria-hidden="true">⚠</span><span><strong>Plan indisponible. Réessayez.</strong></span>';
   }
 
-  N2I.api('/api/plan').then(function (plan) {
-    ecrireCache(plan);
-    afficherPlan(plan);
-  }).catch(function (e) {
-    var copie = lireCache();
-    if (copie) {
-      afficherHorsLigne();
-      afficherPlan(copie);
-      return;
-    }
-    afficherErreur(e);
-  });
+  function chargerPlan() {
+    $('zone-erreur').hidden = true;
+    $('btn-reessayer').hidden = true;
+    return N2I.api('/api/plan').then(function (plan) {
+      ecrireCache(plan);
+      afficherPlan(plan);
+    }).catch(function () {
+      var copie = lireCache();
+      if (copie) {
+        afficherHorsLigne();
+        afficherPlan(copie);
+        return;
+      }
+      afficherErreur();
+    });
+  }
+
+  $('btn-reessayer').addEventListener('click', chargerPlan);
+  chargerPlan();
 })();

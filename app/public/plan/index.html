@@ -19,7 +19,10 @@
     <p class="type-trajet" id="trajet-type"></p>
   </header>
   <main class="contenu" id="contenu">
-    <p class="alerte" id="bandeau-plan" role="status" hidden></p>
+    <div class="zone-erreur" id="zone-erreur" hidden>
+      <p class="alerte" id="bandeau-plan" role="alert"></p>
+      <button type="button" class="bouton-2" id="btn-reessayer" hidden>Réessayer</button>
+    </div>
 
     <section class="synthese" id="synthese" aria-label="Résumé du plan">
       <p class="ligne-jours" id="ligne-jours">
@@ -40,9 +43,10 @@
       </div>
     </section>
 
-    <section class="carte bloc-ressource" id="carte-eau" aria-labelledby="t-eau" hidden></section>
-
-    <section class="carte bloc-ressource" id="carte-nourriture" aria-labelledby="t-nourriture" hidden></section>
+    <section class="dangers-plan" id="section-dangers" aria-labelledby="t-dangers">
+      <h2 id="t-dangers">Dangers sur le trajet</h2>
+      <div class="liste-dangers" id="liste-dangers"></div>
+    </section>
 
     <section class="jours-plan" id="section-jours" aria-labelledby="t-jours-plan">
       <h2 id="t-jours-plan">Jour par jour</h2>
@@ -50,6 +54,21 @@
         <p>Chargement…</p>
       </div>
     </section>
+
+    <section class="carte bloc-ressource" id="carte-eau" aria-labelledby="t-eau" hidden></section>
+
+    <section class="carte bloc-ressource" id="carte-nourriture" aria-labelledby="t-nourriture" hidden></section>
+
+    <section class="carte bloc-sac" id="section-sac" aria-labelledby="t-sac" hidden>
+      <h2 id="t-sac">Votre sac</h2>
+      <ul class="liste liste-sac" id="liste-sac"></ul>
+    </section>
+
+    <nav class="actions-plan" aria-label="Actions du plan">
+      <a class="bouton" href="/carte/">Voir la carte</a>
+      <a class="bouton-2" href="/parcours/">Voir les étapes</a>
+      <a class="bouton-2" href="/inscription/?etape=3">Refaire mon plan</a>
+    </nav>
 
     <p class="aide attribution" id="attribution-plan" hidden></p>
   </main>
