@@ -4,7 +4,7 @@
 'use strict';
 
 // v3 : nouveau nom, pour que chaque téléphone reprenne les ajouts (plan, ondes, carte, accueil).
-var NOM_CACHE = 'n2i-v3';
+var NOM_CACHE = 'n2i-v4'; // v4 : /sac/check.js ajouté (check du matin hors connexion)
 var DELAI_RESEAU_MS = 3000;
 
 var ECRANS = [
@@ -36,6 +36,7 @@ var RESSOURCES = [
   '/js/suivi.js',
   '/reglages/biomes.css',
   '/reglages/biomes.js',
+  '/sac/check.js',
   '/vigilance/reflexe.js',
   '/vigilance/memoire.js',
   '/vigilance/logique.js'
