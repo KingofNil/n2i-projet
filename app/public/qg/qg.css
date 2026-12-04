@@ -1,0 +1,31 @@
+/* Styles propres à l'écran « QG ». propriétaire : Arthur P., tâche B-01 */
+
+.icone { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icone-petite { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.bouton[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+
+.entete-section { display: flex; justify-content: space-between; align-items: baseline; gap: var(--e2); }
+.entete-section h2 { margin-bottom: var(--e2); }
+
+.coords-qg {
+  font-family: var(--font-titre);
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1.2;
+  margin-bottom: var(--e2);
+}
+
+.liste li.notif-item {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--e1);
+}
+
+.notif-haut {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--e2);
+  flex-wrap: wrap;
+}

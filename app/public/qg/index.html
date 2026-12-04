@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- propriétaire : Arthur P., tâche B-01 — seul Arthur P. modifie ce dossier (app/public/qg/) -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QG · Assistant de l'explorateur</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/charte.css">
+<link rel="stylesheet" href="qg.css">
+<script src="/js/app.js"></script>
+<script src="qg.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <header class="entete">
+    <h1>QG</h1>
+    <p id="nom-explorateur">Suivi de l'explorateur</p>
+  </header>
+  <main class="contenu" id="contenu">
+
+    <a class="bouton" id="appel-explorateur" aria-disabled="true">
+      <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+      Appeler l'explorateur
+    </a>
+
+    <div id="message" role="status"></div>
+
+    <section aria-labelledby="titre-suivi">
+      <h2 id="titre-suivi">Dernière position</h2>
+      <div id="bloc-suivi" class="carte" aria-live="polite">
+        <p class="aide">Chargement du suivi…</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="titre-notifs">
+      <div class="entete-section">
+        <h2 id="titre-notifs">Notifications</h2>
+        <span class="aide" id="maj"></span>
+      </div>
+      <ul id="liste-notifs" class="liste" aria-live="polite">
+        <li class="aide">Chargement des notifications…</li>
+      </ul>
+    </section>
+
+  </main>
+</div>
+</body>
+</html>
