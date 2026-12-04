@@ -38,6 +38,9 @@
   overflow: hidden;
 }
 
+/* Mention obligatoire du fond de carte (licence ODbL d'OpenStreetMap) */
+.attribution { margin: calc(-1 * var(--e2)) 0 0; font-size: 16px; text-align: right; }
+
 #svg-carte {
   display: block;
   width: 100%;

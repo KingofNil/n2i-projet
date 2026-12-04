@@ -1,4 +1,5 @@
 // Écran « Carte » hors connexion (v2). propriétaire : Arthur C. (R3), tâches R3-04, R3-10
+// Fond OpenStreetMap (tuiles via /api/tuile) ajouté par Maixent (R6) en l'absence de R3, issue #79.
 // Données : voir contracts/api.md. Toujours N2I.esc() avant d'insérer du texte dans innerHTML.
 'use strict';
 
@@ -83,29 +84,73 @@
     return etapes.map(function (e) { return { lat: Number(e.lat), lon: Number(e.lon) }; });
   }
 
-  // Projection simple x = lon, y = -lat calée sur les bornes de la trace avec marge confortable.
-  function creerProjection(points) {
-    var xs = points.map(function (p) { return Number(p.lon); });
-    var ys = points.map(function (p) { return -Number(p.lat); });
-    var minX = Math.min.apply(null, xs);
-    var maxX = Math.max.apply(null, xs);
-    var minY = Math.min.apply(null, ys);
-    var maxY = Math.max.apply(null, ys);
-    var spanX = (maxX - minX) || 0.02;
-    var spanY = (maxY - minY) || 0.02;
-    var margeX = spanX * 0.18;
-    var margeY = spanY * 0.18;
-    var x0 = minX - margeX;
-    var y0 = minY - margeY;
-    var w = spanX + 2 * margeX;
-    var h = spanY + 2 * margeY;
+  // ---- Fond de carte OpenStreetMap (tuiles via /api/tuile : le navigateur n'appelle jamais OSM) ----
+  // Projection Web Mercator, celle des tuiles : 1 unité du SVG = 1 pixel de tuile au zoom de base.
+  // Ajouté par Maixent (R6) en l'absence de R3 (issue #79).
+  var TUILE = 256;
+  var ZOOM_MAX_TUILES = 19;
+  var projection = null; // dernière projection : sert à recharger les tuiles quand on zoome
 
-    return function projeter(lat, lon) {
-      return {
-        x: Math.round((((Number(lon) - x0) / w) * LARGEUR) * 10) / 10,
-        y: Math.round((((-Number(lat) - y0) / h) * HAUTEUR) * 10) / 10
-      };
+  function mercator(lat, lon, z) {
+    var n = TUILE * Math.pow(2, z);
+    var s = Math.sin(rad(Math.max(-85, Math.min(85, Number(lat)))));
+    return { x: ((Number(lon) + 180) / 360) * n, y: (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n };
+  }
+
+  function boite(points, z) {
+    var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    points.forEach(function (p) {
+      var m = mercator(p.lat, p.lon, z);
+      if (m.x < minX) minX = m.x; if (m.x > maxX) maxX = m.x;
+      if (m.y < minY) minY = m.y; if (m.y > maxY) maxY = m.y;
+    });
+    return { w: maxX - minX, h: maxY - minY, cx: (minX + maxX) / 2, cy: (minY + maxY) / 2 };
+  }
+
+  // Choisit le zoom le plus fort où tout le trajet tient (avec une marge), centré dans le cadre 340 × 420.
+  function creerProjection(points) {
+    var z = 17;
+    while (z > 1) {
+      var b = boite(points, z);
+      if (b.w <= LARGEUR * 0.82 && b.h <= HAUTEUR * 0.82) break;
+      z--;
+    }
+    var c = boite(points, z);
+    var x0 = c.cx - LARGEUR / 2;
+    var y0 = c.cy - HAUTEUR / 2;
+    var projeter = function (lat, lon) {
+      var m = mercator(lat, lon, z);
+      return { x: Math.round((m.x - x0) * 10) / 10, y: Math.round((m.y - y0) * 10) / 10 };
     };
+    projection = { zoom: z, x0: x0, y0: y0 };
+    return projeter;
+  }
+
+  // Tuiles qui couvrent la partie visible (vx, vy, vw, vh) du SVG, au zoom de base + le zoom de l'écran.
+  // Une tuile absente (hors connexion, service en panne) ne s'affiche pas : le fond uni reste.
+  function tuilesSvg(vx, vy, vw, vh, facteur) {
+    if (!projection) return '';
+    var dz = Math.max(0, Math.round(Math.log(facteur) / Math.LN2));
+    var z = Math.min(ZOOM_MAX_TUILES, projection.zoom + dz);
+    var k = Math.pow(2, z - projection.zoom);  // tuiles de ce zoom par tuile du zoom de base
+    var taille = TUILE / k;                     // taille d'une tuile dans le SVG
+    var max = Math.pow(2, z);
+    var tx0 = Math.floor((vx + projection.x0) / taille), tx1 = Math.floor((vx + vw + projection.x0) / taille);
+    var ty0 = Math.max(0, Math.floor((vy + projection.y0) / taille)), ty1 = Math.min(max - 1, Math.floor((vy + vh + projection.y0) / taille));
+    var out = '';
+    for (var ty = ty0; ty <= ty1; ty++) {
+      for (var tx = tx0; tx <= tx1; tx++) {
+        var x = ((tx % max) + max) % max;
+        out += '<image href="/api/tuile?z=' + z + '&amp;x=' + x + '&amp;y=' + ty + '" x="' + (tx * taille - projection.x0) +
+          '" y="' + (ty * taille - projection.y0) + '" width="' + taille + '" height="' + taille + '" preserveAspectRatio="none"/>';
+      }
+    }
+    return out;
+  }
+
+  function majTuiles(vx, vy, vw, vh, facteur) {
+    var fond = $('fond-carte');
+    if (fond) fond.innerHTML = tuilesSvg(vx, vy, vw, vh, facteur);
   }
 
   function distanceAuTrajetKm(pos, pointsTrace) {
@@ -125,6 +170,7 @@
     var vy = Math.round(borner(centreZoom.y - vh / 2, 0, HAUTEUR - vh) * 10) / 10;
 
     $('svg-carte').setAttribute('viewBox', vx + ' ' + vy + ' ' + vw + ' ' + vh);
+    majTuiles(vx, vy, vw, vh, facteur);
     $('zoom-niveau').textContent = 'Zoom ×' + String(facteur).replace('.', ',');
     $('zoom-moins').disabled = indexZoom <= 0;
     $('zoom-plus').disabled = indexZoom >= PALIERS_ZOOM.length - 1;
@@ -411,7 +457,9 @@
     }
 
     var nord = '<text x="' + (LARGEUR - 12) + '" y="24" text-anchor="end" fill="var(--encre)" font-size="16" font-weight="800">N ↑</text>';
-    var traceSvg = '<polyline points="' + attrPoints + '" fill="none" stroke="var(--encre)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
+    // Tracé épais avec un liseré clair : il reste lisible sur le fond de carte.
+    var traceSvg = '<polyline points="' + attrPoints + '" fill="none" stroke="var(--surface)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<polyline points="' + attrPoints + '" fill="none" stroke="var(--encre)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
 
     // Points d'eau (plan + autour de moi), dessinés seulement s'ils tiennent dans la carte.
     var eau = fusionnerEau(plan, lieuxEau);
@@ -421,7 +469,7 @@
       return marqueurEau(e, p);
     }).join('');
 
-    $('svg-carte').innerHTML = traceSvg + eauSvg + dangersSvg + joursSvg + depSvg + arrSvg + vousSvg + nord;
+    $('svg-carte').innerHTML = '<g id="fond-carte" aria-hidden="true"></g>' + traceSvg + eauSvg + dangersSvg + joursSvg + depSvg + arrSvg + vousSvg + nord;
     appliquerZoom();
 
     var nomDep = (depart && depart.nom) ? depart.nom : 'Départ';
