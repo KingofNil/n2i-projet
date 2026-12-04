@@ -1,5 +1,47 @@
 [
   {
+    "id": "2026-12-04-05-49-controles-finaux-et-mises-a-jour-pour-la-gestion-d",
+    "date": "2026-12-04T05:49:11.718Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Contrôles finaux et mises à jour pour la gestion des urgences",
+    "summary": "Des ajustements significatifs ont été apportés à la gestion des stocks, des rations et des alertes SOS pour améliorer l'application lors des situations critiques.",
+    "body": [
+      "Le dernier commit a apporté des améliorations cruciales à l'application, notamment en rendant le rationnement accessible même si aucun stock n'est bas. Cela facilite la gestion des rations pour les utilisateurs.",
+      "D'autres mises à jour permettent aux utilisateurs d'effectuer des tâches même sans connexion, avec une coche qui sera renvoyée au serveur lorsque la connexion sera rétablie. En cas de difficulté à envoyer une alerte SOS hors connexion, un message s'affiche à l'utilisateur avec des instructions claires.",
+      "De nombreuses traductions ont également été rationalisées, avec des messages d'erreur améliorés et liés à des coordonnées GPS qui s'affichent bien plus rapidement pour les utilisateurs en situation d'urgence. Ces changements visent à rendre l'application plus fiable et intuitive lors des situations critiques."
+    ],
+    "highlights": [
+      "Accessibilité des rations améliorée.",
+      "Envoi de tâches sans connexion supporté.",
+      "Messages d'erreur clairs pour les alertes SOS."
+    ],
+    "next": "Poursuivre les tests sur les fonctionnalités d'alerte et préparer la documentation.",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 10,
+      "insertions": 59,
+      "deletions": 22
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "8d99b75511592cb30c6a82978b0e421395777704",
+        "short": "8d99b75",
+        "subject": "[R0-11] Contrôle final · stocks, sac, tâches, vigilance, rations, bas de page",
+        "author": "KingofNil",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/8d99b75511592cb30c6a82978b0e421395777704"
+      },
+      {
+        "sha": "3edb3bda04f0eabf7b475e457e818d651e7762c8",
+        "short": "3edb3bd",
+        "subject": "[R0-11][R5-10][R3-11] Contrôle final · urgence : SOS hors connexion, position immédiate",
+        "author": "KingofNil",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/3edb3bda04f0eabf7b475e457e818d651e7762c8"
+      }
+    ]
+  },
+  {
     "id": "2026-12-04-05-42-corrections-applicatives-et-optimisation-des-perfo",
     "date": "2026-12-04T05:42:00.396Z",
     "branch": "main",

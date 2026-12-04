@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-04** · Avancée · [Contrôles finaux et mises à jour pour la gestion des urgences](news/2026-12-04-05-49-controles-finaux-et-mises-a-jour-pour-la-gestion-d.md)
 - **2026-12-04** · Correctif · [Corrections applicatives et optimisation des performances](news/2026-12-04-05-42-corrections-applicatives-et-optimisation-des-perfo.md)
 - **2026-12-04** · Avancée · [Ajustements de l'interface et du service hors connexion](news/2026-12-04-05-38-ajustements-de-l-interface-et-du-service-hors-conn.md)
 - **2026-12-04** · Avancée · [Contrôle final et mises à jour importantes dans le projet](news/2026-12-04-05-29-controle-final-et-mises-a-jour-importantes-dans-le.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-04** · Avancée · [Lancement de la v2.0 : une étape majeure vers la réalité](news/2026-12-04-03-44-lancement-de-la-v2-0-une-etape-majeure-vers-la-rea.md)
 - **2026-12-04** · Avancée · [Ajout d'informations sur les sources de données et leur licence](news/2026-12-04-03-35-ajout-d-informations-sur-les-sources-de-donnees-et.md)
 - **2026-12-04** · Avancée · [Nouveau système d'inscription avec gestion de trajet](news/2026-12-04-03-35-nouveau-systeme-d-inscription-avec-gestion-de-traj.md)
-- **2026-12-04** · Avancée · [Check du matin : une étape vers l'autonomie !](news/2026-12-04-03-30-check-du-matin-une-etape-vers-l-autonomie.md)
 <!-- NEWS:END -->
