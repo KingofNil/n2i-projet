@@ -72,3 +72,67 @@ self.addEventListener('activate', function (event) {
       .then(function () { return self.clients.claim(); })
   );
 });
+
+function reponseHorsLigneApi() {
+  return new Response(JSON.stringify({ erreur: 'Hors connexion.' }), {
+    status: 503,
+    headers: { 'Content-Type': 'application/json; charset=utf-8' }
+  });
+}
+
+// GET /api/* : réseau d'abord, copie en cache ; sinon cache ; sinon 503 JSON.
+function strategieApi(req) {
+  return fetch(req).then(function (res) {
+    if (res && res.ok) {
+      var copie = res.clone();
+      caches.open(NOM_CACHE).then(function (cache) { cache.put(req, copie); });
+    }
+    return res;
+  }).catch(function () {
+    return caches.open(NOM_CACHE).then(function (cache) {
+      return cache.match(req);
+    }).then(function (enCache) {
+      return enCache || reponseHorsLigneApi();
+    });
+  });
+}
+
+// Autres GET : cache d'abord, puis réseau (avec mise en cache au passage).
+function strategieStatique(req, url) {
+  return caches.open(NOM_CACHE).then(function (cache) {
+    return cache.match(req).then(function (enCache) {
+      if (enCache) return enCache;
+      if (url.pathname.slice(-11) === '/index.html') {
+        return cache.match(url.pathname.slice(0, -10));
+      }
+      if (url.pathname.indexOf('.') < 0 && url.pathname.slice(-1) !== '/') {
+        return cache.match(url.pathname + '/');
+      }
+      return null;
+    }).then(function (trouve) {
+      if (trouve) return trouve;
+      return fetch(req).then(function (res) {
+        if (res && res.status === 200) {
+          cache.put(req, res.clone());
+        }
+        return res;
+      });
+    });
+  });
+}
+
+self.addEventListener('fetch', function (event) {
+  var req = event.request;
+  if (req.method !== 'GET') return;
+
+  var url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname === '/mcp' || url.pathname.indexOf('/mcp/') === 0) return;
+
+  if (url.pathname.indexOf('/api/') === 0) {
+    event.respondWith(strategieApi(req));
+    return;
+  }
+
+  event.respondWith(strategieStatique(req, url));
+});
