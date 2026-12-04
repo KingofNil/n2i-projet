@@ -33,3 +33,23 @@
 .pourquoi p { margin: var(--e2) 0 0; }
 .fiche-medicale { display: grid; gap: var(--e4); }
 .fiche-medicale h3, .fiche-medicale .aide { margin: 0; }
+
+/* Étape 3 : recherche de lieu. La phrase d'état dit ce qui se passe (✓ Choisi, Aucun lieu trouvé, ⚠ Erreur). */
+.lieu-etat { margin: 0; font-weight: 700; }
+.lieu-etat:empty, #plan-aide:empty { display: none; }
+.lieu-liste li { padding: 0; }
+.lieu-resultat { display: grid; gap: 2px; width: 100%; min-height: 56px; padding: var(--e2) var(--e1); text-align: left; background: none; border: 0; border-radius: var(--rayon); color: var(--encre); font: inherit; cursor: pointer; }
+.lieu-nom { font-weight: 700; }
+.lieu-detail { font-size: 16px; }
+
+/* Type de trajet et rythme : boutons radio de 48 px. Choisi = point du radio + filet Encre + gras, jamais la couleur seule. */
+.choix { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: var(--e2); }
+.choix legend { font-weight: 700; padding: 0; margin-bottom: var(--e1); }
+.option { display: flex; align-items: center; gap: var(--e3); min-height: 48px; padding: 0 var(--e3); border: var(--filet-leger); border-radius: var(--rayon); cursor: pointer; }
+.option:has(input:checked) { border: var(--filet); background: var(--surface); font-weight: 700; }
+.option input { width: 24px; height: 24px; margin: 0; flex: none; accent-color: var(--encre); }
+.option-icone { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Profil déjà là : « Refaire seulement mon trajet », en haut de l'étape 1. */
+.deja-inscrit { display: grid; gap: var(--e3); }
+.deja-inscrit p { margin: 0; }
