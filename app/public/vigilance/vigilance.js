@@ -174,7 +174,7 @@
       chargerResultats();
     }).catch(function (err) {
       if (envoiAlerteEl && envoiAlerteMsgEl) {
-        envoiAlerteMsgEl.textContent = err && err.message ? err.message : 'Envoi impossible. Réessayez.';
+        envoiAlerteMsgEl.textContent = 'Résultat non enregistré. ' + (err && err.message ? err.message + ' ' : '') + 'Refaites le test.';
         envoiAlerteEl.hidden = false;
       }
     });

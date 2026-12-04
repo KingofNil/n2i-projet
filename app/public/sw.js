@@ -113,7 +113,8 @@ function strategieApi(req) {
 }
 
 function depuisCache(cache, req, url) {
-  return cache.match(req).then(function (enCache) {
+  // Sans tenir compte des paramètres : hors connexion, /urgence/?sos=1 (appui long SOS) doit ouvrir l'écran Urgence.
+  return cache.match(req, { ignoreSearch: true }).then(function (enCache) {
     if (enCache) return enCache;
     if (url.pathname.slice(-11) === '/index.html') {
       return cache.match(url.pathname.slice(0, -10));

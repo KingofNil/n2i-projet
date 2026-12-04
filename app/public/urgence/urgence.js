@@ -47,25 +47,29 @@
 
   function copierTexte(texte, btn) {
     var ok = function () { btn.textContent = 'Copié'; setTimeout(function () { btn.textContent = 'Copier'; }, 2000); };
+    // Presse-papiers refusé : on essaie la sélection ; sinon on le dit.
+    var parSelection = function () {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = texte; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var fait = document.execCommand('copy'); ta.remove();
+        if (fait) ok(); else btn.textContent = 'Copie impossible';
+      } catch (e) { btn.textContent = 'Copie impossible'; }
+    };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(texte).then(ok).catch(function () {});
+      navigator.clipboard.writeText(texte).then(ok).catch(parSelection);
       return;
     }
-    try {
-      var ta = document.createElement('textarea');
-      ta.value = texte; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
-      ok();
-    } catch (e) {}
+    parSelection();
   }
 
   // 0. Alerte SOS déclenchée par appui long (?sos=1)
   var params = new URLSearchParams(location.search);
   var sosActif = params.get('sos') === '1';
-  if (sosActif) {
-    params.delete('sos');
-    var q = params.toString();
-    history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
+  // Message tout de suite (le GPS peut mettre 6 s), et un bouton pour renvoyer si l'alerte n'est pas partie.
+  function envoyerSos() {
+    alerte(message, "Envoi de l'alerte au QG…");
     N2I.position().then(function (pos) {
       var coords = pos.lat.toFixed(4) + ', ' + pos.lon.toFixed(4);
       var prefixe = pos.source === 'demo' ? '[DÉMO] ' : '';
@@ -75,8 +79,16 @@
     }).then(function () {
       alerte(message, 'Alerte envoyée au QG.');
     }).catch(function () {
-      alerte(message, 'Pas de réseau. Appelez le 112.');
+      message.innerHTML = alerteHtml('Alerte non envoyée. Appelez le 112.') +
+        "<button type='button' class='bouton' id='sos-renvoyer'>Renvoyer l'alerte</button>";
+      document.getElementById('sos-renvoyer').addEventListener('click', envoyerSos);
     });
+  }
+  if (sosActif) {
+    params.delete('sos');
+    var q = params.toString();
+    history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
+    envoyerSos();
   }
 
   function afficherAppels(s) {
@@ -104,7 +116,7 @@
 
   function afficherPosition(p, s) {
     var coords = p.lat.toFixed(4) + ', ' + p.lon.toFixed(4);
-    var paysTxt = s && s.pays && s.pays.nom
+    var paysTxt = s === undefined ? 'Recherche du pays…' : s && s.pays && s.pays.nom
       ? s.pays.nom
       : (s && s.numeros && s.numeros.mer ? 'En mer' : 'Pays inconnu');
     var avert = '';
@@ -125,7 +137,7 @@
 
   function afficherHopital(s) {
     var h = s && s.hopital;
-    if (!h) {
+    if (!h || !isFinite(Number(h.distance_km)) || !isFinite(Number(h.lat)) || !isFinite(Number(h.lon))) {
       blocHopital.innerHTML = '<p>Aucun hôpital à moins de 300 km.</p>';
       return;
     }
@@ -171,7 +183,7 @@
     var lon4 = p.lon.toFixed(4);
     var pays = s && s.pays && s.pays.nom ? ' (' + s.pays.nom + ')' : '';
 
-    var morceaux = ['SOS.'];
+    var morceaux = [(p.source === 'demo' ? '[DÉMO] ' : '') + 'SOS.'];
     if (identite) morceaux.push('Je suis ' + identite + '.');
     morceaux.push('Position : ' + lat4 + ', ' + lon4 + pays + '.');
     morceaux.push('Carte : https://www.openstreetmap.org/?mlat=' + lat4 + '&mlon=' + lon4);
@@ -184,6 +196,13 @@
 
   var med = lireJson(CLE_MEDICAL);
   afficherMedical(med);
+
+  // Coordonnées et SMS tout de suite : les secours (pays, hôpital) peuvent mettre 8 s à répondre.
+  N2I.position().then(function (p) {
+    if (blocPos.querySelector('.coords')) return;
+    afficherPosition(p, undefined);
+    preparerSms(p, null, med);
+  });
 
   // 1. Chargement secours + position (avec cache hors ligne n2i.secours)
   Promise.all([N2I.position(), N2I.apiIci('/api/secours').then(function (s) {
@@ -212,12 +231,17 @@
 
   // 2. Situations v1
   function afficherCentre(situation, pos, r) {
+    // Un centre d'exemple à des milliers de km n'aide personne : on renvoie vers les numéros du haut.
+    if (!(Number(r.distance_km) <= 300)) {
+      alerte(resultat, 'Aucun centre adapté à moins de 300 km. Appelez le numéro en haut.', NOMS[situation] + '.');
+      return;
+    }
     var c = r.centre || {};
     var tel = numero(c.telephone);
     var km = Number(r.distance_km).toLocaleString('fr-FR', { maximumFractionDigits: 1 });
     resultat.innerHTML =
       '<div class="carte">' +
-        '<p class="aide">' + N2I.esc(NOMS[situation]) + ' · ' + N2I.esc(pos.nom || pos.source) + '</p>' +
+        '<p class="aide">' + N2I.esc(NOMS[situation]) + ' · ' + N2I.esc(pos.nom || ({ gps: 'Position GPS', memoire: 'Dernière position connue', demo: 'Position simulée' })[pos.source] || 'Position par défaut') + '</p>' +
         '<h3>' + N2I.esc(c.nom) + '</h3>' +
         '<p>À ' + N2I.esc(km) + ' km. ' + N2I.esc(r.raison) + '</p>' +
         (tel

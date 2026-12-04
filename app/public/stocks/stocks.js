@@ -253,6 +253,13 @@
       return;
     }
 
+    var reste = Number(trouverArticle(articleId).quantite);
+    if (isFinite(reste) && quantite > reste) {
+      erreurPerte('Quantité trop grande. Il en reste ' + nombre(reste) + '.');
+      perteQuantiteEl.focus();
+      return;
+    }
+
     var corps = { article_id: articleId, quantite: quantite };
     if (raison) corps.raison = raison;
 

@@ -96,7 +96,7 @@
       ? '<span class="pastille ration-etat"><svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">' + ICONE_BAISSE + '</svg>Rationné</span>'
       : '<span class="pastille ration-etat"><svg class="icone-etat" viewBox="0 0 24 24" aria-hidden="true">' + ICONE_OK + '</svg>Ration normale</span>';
     var stock = a
-      ? 'Stock : ' + nombre(a.quantite) + ' ' + a.unite + ' pour ' + texteJours(dansJours) + '.'
+      ? 'Stock : ' + nombre(a.quantite) + ' ' + a.unite + (dansJours > 0 ? ' pour ' + texteJours(dansJours) : '') + '.'
       : 'Stock introuvable. Ration normale affichée.';
     var conseil = calcul.limitee
       ? 'Normalement ' + nombre(besoin.par_jour) + ' ' + unite + ' par jour.'
