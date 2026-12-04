@@ -1,5 +1,39 @@
 [
   {
+    "id": "2026-12-04-05-27-ameliorations-des-alertes-sos-et-service-hors-conn",
+    "date": "2026-12-04T05:27:48.629Z",
+    "branch": "main",
+    "type": "avancee",
+    "title": "Améliorations des alertes SOS et service hors connexion",
+    "summary": "Des ajustements ont été réalisés sur le mécanisme SOS et le service worker, renforçant l'application sur les réseaux lents.",
+    "body": [
+      "Aujourd'hui, nous avons effectué des changements cruciaux concernant le signalement d'alerte SOS. Auparavant, une longue pression sur le bouton renvoyait l'utilisateur vers une page sans alerte en cas de lenteur du réseau. Désormais, après un appui de 2 secondes, le lien passe directement en ?sos=1, garantissant qu'une alerte sera toujours envoyée, même si la page met un peu plus de temps à charger.",
+      "En parallèle, le service worker a été mis à jour pour inclure le fichier '/sac/check.js' dans la mise en cache. Cela signifie que lors de vérifications du matin en mode hors connexion, l'application pourra fonctionner correctement, ce qui représente un pas en avant pour l'expérience utilisateur dans des conditions réseau défavorables."
+    ],
+    "highlights": [
+      "Amélioration du mécanisme SOS sur réseau lent",
+      "Service worker désormais opérationnel hors connexion",
+      "Consolidation de l'expérience utilisateur"
+    ],
+    "next": "Suite à ces changements, l'équipe se concentrera sur d'autres tests d'ergonomie et de fiabilité.",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 2,
+      "insertions": 4,
+      "deletions": 2
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "a4c317c55c4711fde2966ba0c7c463a61f2accc2",
+        "short": "a4c317c",
+        "subject": "[R0-11] Contrôle final · SOS fiable sur réseau lent, check du matin hors connexion",
+        "author": "KingofNil",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/a4c317c55c4711fde2966ba0c7c463a61f2accc2"
+      }
+    ]
+  },
+  {
     "id": "2026-12-04-04-53-un-fond-openstreetmap-pour-une-navigation-ameliore",
     "date": "2026-12-04T04:53:11.578Z",
     "branch": "main",
