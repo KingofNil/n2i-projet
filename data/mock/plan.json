@@ -1,0 +1,136 @@
+{
+  "id": "plan-1",
+  "cree_le": "2026-12-03T21:00:00+01:00",
+  "source": "mock",
+  "depart": { "nom": "Camp de Sossusvlei", "lat": -24.7275, "lon": 15.342 },
+  "arrivee": { "nom": "Canyon de Sesriem", "lat": -24.49, "lon": 15.8 },
+  "type": "aller_simple",
+  "passages": [
+    { "nom": "Dune 45", "lat": -24.734, "lon": 15.471 }
+  ],
+  "date_depart": "2026-12-10",
+  "heures_par_jour": 6,
+  "rythme": "normal",
+  "poids_kg": 74,
+  "distance_km": 62.2,
+  "denivele_plus_m": 205,
+  "denivele_moins_m": 0,
+  "altitude_min_m": 575,
+  "altitude_max_m": 780,
+  "duree_marche_h": 12.8,
+  "nb_jours": 3,
+  "trace": [
+    [-24.7275, 15.342],
+    [-24.7206, 15.3742],
+    [-24.738, 15.4065],
+    [-24.7239, 15.4388],
+    [-24.734, 15.471],
+    [-24.7059, 15.5039],
+    [-24.6894, 15.5368],
+    [-24.6511, 15.5697],
+    [-24.6432, 15.6026],
+    [-24.6, 15.6355],
+    [-24.5944, 15.6684],
+    [-24.5535, 15.7013],
+    [-24.543, 15.7342],
+    [-24.5107, 15.7671],
+    [-24.49, 15.8]
+  ],
+  "profil": [
+    { "km": 0, "altitude_m": 575 },
+    { "km": 3.5, "altitude_m": 590 },
+    { "km": 7.6, "altitude_m": 612 },
+    { "km": 11.4, "altitude_m": 618 },
+    { "km": 15, "altitude_m": 627 },
+    { "km": 19.9, "altitude_m": 640 },
+    { "km": 23.9, "altitude_m": 655 },
+    { "km": 29.6, "altitude_m": 668 },
+    { "km": 33.3, "altitude_m": 684 },
+    { "km": 39.5, "altitude_m": 702 },
+    { "km": 43.1, "altitude_m": 721 },
+    { "km": 49, "altitude_m": 735 },
+    { "km": 52.8, "altitude_m": 752 },
+    { "km": 58, "altitude_m": 768 },
+    { "km": 62.2, "altitude_m": 780 }
+  ],
+  "jours": [
+    {
+      "jour": 1,
+      "date": "2026-12-10",
+      "km": 20.7,
+      "denivele_plus_m": 68,
+      "duree_h": 4.3,
+      "depart": { "nom": "Camp de Sossusvlei", "lat": -24.7275, "lon": 15.342 },
+      "arrivee": { "nom": "Bivouac de la Dune 45", "lat": -24.6894, "lon": 15.5368 },
+      "fenetres": [
+        { "debut": "06:00", "fin": "10:30" },
+        { "debut": "16:30", "fin": "19:30" }
+      ],
+      "eau_l": 6.4,
+      "nourriture_kcal": 3685,
+      "resume": "Montée douce vers la Dune 45."
+    },
+    {
+      "jour": 2,
+      "date": "2026-12-11",
+      "km": 20.7,
+      "denivele_plus_m": 68,
+      "duree_h": 4.3,
+      "depart": { "nom": "Bivouac de la Dune 45", "lat": -24.6894, "lon": 15.5368 },
+      "arrivee": { "nom": "Bivouac de la plaine", "lat": -24.5944, "lon": 15.6684 },
+      "fenetres": [
+        { "debut": "06:00", "fin": "10:30" },
+        { "debut": "16:30", "fin": "19:30" }
+      ],
+      "eau_l": 6.4,
+      "nourriture_kcal": 3685,
+      "resume": "Aucune ombre. Marchez tôt."
+    },
+    {
+      "jour": 3,
+      "date": "2026-12-12",
+      "km": 20.7,
+      "denivele_plus_m": 68,
+      "duree_h": 4.3,
+      "depart": { "nom": "Bivouac de la plaine", "lat": -24.5944, "lon": 15.6684 },
+      "arrivee": { "nom": "Canyon de Sesriem", "lat": -24.49, "lon": 15.8 },
+      "fenetres": [
+        { "debut": "06:00", "fin": "10:30" },
+        { "debut": "16:30", "fin": "19:30" }
+      ],
+      "eau_l": 6.4,
+      "nourriture_kcal": 3685,
+      "resume": "Arrivée au canyon de Sesriem."
+    }
+  ],
+  "eau": {
+    "litres_par_heure": 1,
+    "par_jour_l": 6.4,
+    "total_l": 19.2,
+    "portage_max_l": 12.8,
+    "points": [
+      { "nom": "Robinet du camp de Sossusvlei", "type": "robinet", "lat": -24.7275, "lon": 15.342, "km": 0 },
+      { "nom": "Réservoir de la Dune 45", "type": "robinet", "lat": -24.734, "lon": 15.471, "km": 15 },
+      { "nom": "Puits de Sesriem", "type": "puits", "lat": -24.4869, "lon": 15.799, "km": 62.2 }
+    ]
+  },
+  "nourriture": { "kcal_par_jour": 3685, "poids_par_jour_g": 877, "poids_total_kg": 2.6 },
+  "dangers": [
+    { "type": "chaleur", "niveau": "danger", "titre": "Chaleur extrême", "message": "Le ressenti atteint 51 °C.", "consigne": "Marchez avant 10 h 30 et après 16 h 30.", "jour": 1 },
+    { "type": "sans_eau", "niveau": "attention", "titre": "Long tronçon sans eau", "message": "Aucun point d'eau pendant 47 km.", "consigne": "Portez 12,8 L en quittant la Dune 45.", "km": 15, "jour": 1 },
+    { "type": "orage", "niveau": "attention", "titre": "Orage possible", "message": "Orage prévu le soir du jour 3.", "consigne": "Sortez du canyon si le ciel gronde.", "jour": 3 }
+  ],
+  "sac": [
+    { "nom": "Eau", "quantite": "12,8 L", "pourquoi": "Le plus long tronçon sans point d'eau.", "obligatoire": true },
+    { "nom": "Nourriture", "quantite": "2,6 kg", "pourquoi": "3685 kcal par jour pendant 3 jours.", "obligatoire": true },
+    { "nom": "Chapeau et lunettes", "quantite": "1", "pourquoi": "UV de 11 à midi.", "obligatoire": true },
+    { "nom": "Crème solaire", "quantite": "1", "pourquoi": "UV de 11 à midi.", "obligatoire": true },
+    { "nom": "Téléphone et batterie", "quantite": "1", "pourquoi": "Position, météo et SOS.", "obligatoire": true },
+    { "nom": "Trousse de secours", "quantite": "1", "pourquoi": "Les secours sont loin.", "obligatoire": true },
+    { "nom": "Lampe frontale", "quantite": "1", "pourquoi": "Départs avant le lever du soleil.", "obligatoire": true },
+    { "nom": "Boussole", "quantite": "1", "pourquoi": "Aucun repère dans les dunes.", "obligatoire": true },
+    { "nom": "Couverture de survie", "quantite": "1", "pourquoi": "Les nuits tombent à 19 °C.", "obligatoire": false }
+  ],
+  "meteo": "prevision",
+  "attribution": "Itinéraire : Valhalla (FOSSGIS), © les contributeurs d'OpenStreetMap. Altitude et météo : Open-Meteo.com."
+}

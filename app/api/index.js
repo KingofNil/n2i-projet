@@ -8,6 +8,10 @@
 //  - chaque POST qui modifie l'état l'écrit dans data/state/<nom>.json
 //    (écriture dans un .tmp puis renommage : le fichier n'est jamais à moitié écrit).
 // Le FORMAT des réponses ne change pas : voir contracts/api.md.
+//
+// V2 (R0-11) : ce fichier ne fait qu'AIGUILLER les routes v2 vers un module par domaine.
+//   meteo.js, secours.js  -> R5        trajet.js, plan.js, biome.js -> R6        externe.js (appels + cache) -> R0
+// On n'ajoute plus de logique ici : chacun travaille dans son module, sans toucher à celui des autres.
 
 'use strict';
 const fs = require('node:fs');
@@ -244,7 +248,63 @@ const LECTURE = {
   profil: 'profil', biomes: 'biomes', parcours: 'parcours', meteo: 'meteo', alertes: 'alertes',
   stocks: 'stocks', rations: 'rations', positions: 'positions', tests: 'tests', urgences: 'urgences',
   taches: 'taches', sac: 'sac', 'centre/notifications': 'notifications', 'suivi/statut': 'suivi',
+  plan: 'plan',
 };
+
+// ---------- v2 : routes aiguillées vers les modules par domaine ----------
+
+// Ce que chaque module reçoit en second paramètre.
+const ctx = {
+  lireEtat,
+  remplacer: (nom, valeur) => { etat.set(nom, valeur); },
+  sauver,
+  haversine,
+  externe: require('./externe'),
+};
+
+// Lit lat et lon dans l'URL. Renvoie { lat, lon }, ou une phrase d'erreur.
+function pointParam(q) {
+  const lat = nombreParam(q.get('lat'));
+  const lon = nombreParam(q.get('lon'));
+  if (lat === null || lat < -90 || lat > 90) return 'La latitude est invalide.';
+  if (lon === null || lon < -180 || lon > 180) return 'La longitude est invalide.';
+  return { lat, lon };
+}
+
+// route -> (paramètres de l'URL) => [code, réponse] ou promesse. Une route absente d'ici suit le chemin v1.
+const V2 = {
+  // Avec lat et lon : données réelles du point. Sans : le mock, comme en v1.
+  meteo: (q) => (q.has('lat') || q.has('lon') ? avecPoint(q, (p) => require('./meteo').meteo(p, ctx)) : null),
+  alertes: (q) => (q.has('lat') || q.has('lon') ? avecPoint(q, (p) => require('./meteo').alertes(p, ctx)) : null),
+  secours: (q) => avecPoint(q, (p) => require('./secours').secours(p, ctx)),
+  lieux: (q) => {
+    const type = q.get('type') || 'eau';
+    if (type !== 'eau' && type !== 'hopital') return [400, { erreur: 'Le type est inconnu : eau ou hopital.' }];
+    return avecPoint(q, (p) => require('./secours').lieux({ ...p, type }, ctx));
+  },
+  biome: (q) => avecPoint(q, (p) => require('./biome').biome(p, ctx)),
+  geo: (q) => {
+    const texte = (q.get('q') || '').trim();
+    if (texte.length < 2 || texte.length > 80) return [400, { erreur: 'Écrivez 2 lettres au moins.' }];
+    return require('./trajet').geo({ q: texte }, ctx);
+  },
+};
+
+function avecPoint(q, suite) {
+  const p = pointParam(q);
+  return typeof p === 'string' ? [400, { erreur: p }] : suite(p);
+}
+
+// Un module qui plante ne fait jamais tomber le serveur : 502 et une phrase claire.
+async function executer(res, travail) {
+  let resultat;
+  try { resultat = await travail(); }
+  catch (e) {
+    console.error('[v2] ' + (e && e.message));
+    return erreur(res, 502, 'Service indisponible. Réessayez plus tard.');
+  }
+  return json(res, resultat[0], resultat[1]);
+}
 
 // Chaque action valide, modifie l'état, le sauve, puis renvoie [code, réponse].
 // Elle renvoie [400, { erreur }] si une entrée est invalide.
@@ -338,6 +398,12 @@ module.exports = async function api(req, res, url) {
       s.seuil_min = SEUIL_MIN;
       return json(res, 200, s);
     }
+    if (V2[route]) {
+      // Même une erreur immédiate (module en cours d'écriture) finit en 502, jamais en plantage.
+      let travail;
+      try { travail = V2[route](url.searchParams); } catch (e) { travail = Promise.reject(e); }
+      if (travail) return executer(res, () => travail);
+    }
     if (LECTURE[route]) return json(res, 200, lireEtat(LECTURE[route]));
     return erreur(res, 404, 'Ressource inconnue. Voir contracts/api.md.');
   }
@@ -352,6 +418,8 @@ module.exports = async function api(req, res, url) {
       const [code, reponse] = await ACTIONS[route](corps, maintenant);
       return json(res, code, reponse);
     }
+
+    if (route === 'plan') return executer(res, () => require('./plan').creer(corps, ctx));
 
     if (route === 'profil') {
       const err = erreurProfil(corps);
@@ -384,3 +452,5 @@ module.exports = async function api(req, res, url) {
 
 module.exports.lireMock = lireMock;
 module.exports.lireEtat = lireEtat;
+
+module.exports.ctx = ctx;

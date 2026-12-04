@@ -1,0 +1,11 @@
+{
+  "lieux": [
+    { "id": "l1", "categorie": "eau", "nom": "Robinet du camp de Sossusvlei", "type": "robinet", "lat": -24.7275, "lon": 15.3420 },
+    { "id": "l2", "categorie": "eau", "nom": "Réservoir de la Dune 45", "type": "robinet", "lat": -24.7340, "lon": 15.4710 },
+    { "id": "l3", "categorie": "eau", "nom": "Puits de Sesriem", "type": "puits", "lat": -24.4869, "lon": 15.7990 },
+    { "id": "l4", "categorie": "eau", "nom": "Puits de Homeb", "type": "puits", "lat": -23.6400, "lon": 15.1800 },
+    { "id": "l5", "categorie": "eau", "nom": "Source de Solitaire", "type": "source", "lat": -23.8936, "lon": 16.0072 },
+    { "id": "l6", "categorie": "hopital", "nom": "Hôpital de Walvis Bay", "type": "hopital", "lat": -22.9480, "lon": 14.5110, "telephone": "+264642183111" },
+    { "id": "l7", "categorie": "hopital", "nom": "Clinique de Swakopmund", "type": "clinique", "lat": -22.6780, "lon": 14.5270, "telephone": "+264644124200" }
+  ]
+}

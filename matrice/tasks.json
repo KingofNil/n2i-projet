@@ -59,7 +59,7 @@
       "code": "R1",
       "nom": "Intégration et rendus",
       "biome": "desert",
-      "resume": "Squelette, README, contrôle des fichiers, recettes, déploiement, textes de rendu. Le leader (Maixent) dépose les rendus.",
+      "resume": "Squelette, README, contrôle des fichiers, recettes, déploiement, textes de rendu. Le leader (Maixent) dépose les rendus. V2 : ondes des en-têtes, page Météo réelle, check du matin, sources de données, README et rendus.",
       "defis": [
         "national"
       ]
@@ -68,7 +68,7 @@
       "code": "R2",
       "nom": "Inscription et biomes",
       "biome": "montagne",
-      "resume": "Inscription en étapes, mot de passe, choix du biome, Mes tâches, Mon sac, polices allégées, mesure mémoire.",
+      "resume": "Inscription en étapes, mot de passe, choix du biome, Mes tâches, Mon sac, polices allégées, mesure mémoire. V2 : inscription en 3 étapes avec le trajet, mode démo et biome automatique.",
       "defis": [
         "national",
         "ailes"
@@ -78,7 +78,7 @@
       "code": "R3",
       "nom": "Cockpit et carte",
       "biome": "savane",
-      "resume": "Accueil (cockpit), météo et alertes, parcours, carte hors connexion, service worker.",
+      "resume": "Accueil (cockpit), météo et alertes, parcours, carte hors connexion, service worker. V2 : écran « Votre plan », accueil « aujourd'hui », carte au vrai tracé, hors connexion.",
       "defis": [
         "national",
         "ailes"
@@ -88,7 +88,7 @@
       "code": "R4",
       "nom": "Vigilance et ressources",
       "biome": "jungle",
-      "resume": "Tests de réflexe, mémoire et logique, stocks et pertes, rationnement.",
+      "resume": "Tests de réflexe, mémoire et logique, stocks et pertes, rationnement. V2 : aucune tâche (Sasha a terminé).",
       "defis": [
         "national"
       ]
@@ -97,7 +97,7 @@
       "code": "R5",
       "nom": "Back et urgence",
       "biome": "ocean",
-      "resume": "API persistante, centre d'urgence le plus proche, immobilité, écran Urgence, version curl.",
+      "resume": "API persistante, centre d'urgence le plus proche, immobilité, écran Urgence, version curl. V2 : météo réelle, secours réels (numéros du pays, hôpital, points d'eau), écran Urgence.",
       "defis": [
         "national",
         "curl"
@@ -107,7 +107,7 @@
       "code": "R6",
       "nom": "IA (MCP, GreenSkill)",
       "biome": "banquise",
-      "resume": "Serveur MCP branché sur l'API, sécurité, skill GreenSkill appliquée au code.",
+      "resume": "Serveur MCP branché sur l'API, sécurité, skill GreenSkill appliquée au code. V2 : trajet réel, calcul du plan, biome automatique, outils MCP v2.",
       "defis": [
         "mcp",
         "greenskill"
@@ -139,9 +139,9 @@
       "titre": "Merge 2 : branché sur l'API + défis"
     },
     {
-      "heure": "2026-12-04T05:30:00+01:00",
+      "heure": "2026-12-04T06:00:00+01:00",
       "court": "Gel",
-      "titre": "Gel des fonctionnalités : corrections seulement"
+      "titre": "Gel de la v2 : corrections seulement"
     },
     {
       "heure": "2026-12-04T06:30:00+01:00",
@@ -255,6 +255,51 @@
       "branch": "main",
       "merge_by": "2026-12-03T23:30:00+01:00",
       "done_when": "http://83.228.210.76:8420 répond (avec mot de passe)."
+    },
+    {
+      "id": "R0-11",
+      "owner": "R0",
+      "order": 11,
+      "weight": 2,
+      "defis": [],
+      "title": "Fondations v2 : contrat, modules d'API, position, mode démo, barre du bas, bouton SOS",
+      "details": [
+        "contracts/api.md : la partie « v2 — données réelles » (routes, formats, formules du plan).",
+        "app/api/ : un module par domaine (meteo.js et secours.js pour R5 ; trajet.js, plan.js et biome.js pour R6), aiguillés par index.js, et externe.js (appels, cache, repli).",
+        "app/public/js/app.js : N2I.position(), N2I.apiIci(), mode démo (N2I.setDemo), barre du bas Accueil · Trajet · Météo · Sac · Routine en 16 px, bouton SOS flottant.",
+        "Les bouchons répondent avec les mocks : chaque écran peut avancer avant que le vrai back soit prêt."
+      ],
+      "files": [
+        "app/",
+        "contracts/",
+        "data/mock/",
+        "matrice/"
+      ],
+      "branch": "claude/R0-11-v2",
+      "merge_by": "2026-12-04T04:30:00+01:00",
+      "done_when": "Les routes v2 répondent avec les bouchons, N2I.position() existe, et les 20 tâches v2 sont dans la matrice avec leurs prompts."
+    },
+    {
+      "id": "R0-12",
+      "owner": "R0",
+      "order": 12,
+      "weight": 2,
+      "defis": [
+        "national"
+      ],
+      "title": "Mettre l'appli en ligne en HTTPS",
+      "details": [
+        "Sans HTTPS : pas de géolocalisation, pas de service worker, pas de capteurs sur téléphone.",
+        "Un sous-domaine (n2i.halfnil.fr) vers le VPS, nginx en proxy vers le port 8080, certificat Let's Encrypt.",
+        "pm2 : l'appli (node app/server.js) et sa mise à jour automatique depuis main.",
+        "Fait par Jules et Claude : il faut le DNS et les droits d'administration du VPS."
+      ],
+      "files": [
+        "deploy/"
+      ],
+      "branch": "claude/R0-12-https",
+      "merge_by": "2026-12-04T05:00:00+01:00",
+      "done_when": "L'appli répond en https sur un téléphone, la géolocalisation est proposée, et curl -sL sur la même adresse affiche la version texte."
     },
     {
       "id": "R1-00",
@@ -616,6 +661,200 @@
           "title": "Ouvrir la Pull Request et merger dans main",
           "merge": true,
           "done_when": "La PR « [R1-08] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R1-09",
+      "owner": "R1",
+      "order": 9,
+      "weight": 3,
+      "defis": [
+        "national"
+      ],
+      "title": "Dessiner les ondes des en-têtes",
+      "details": [
+        "Des courbes de niveau imbriquées dans chaque en-tête (22 % d'opacité), dessinées par un seul fichier : js/ondes.js.",
+        "Un motif par biome, un fondu de 600 ms au changement de biome.",
+        "Une dérive lente et des cercles qui pulsent, coupés par prefers-reduced-motion.",
+        "Le générateur existe déjà : la fonction topo() de docs/design/charte-graphique.html."
+      ],
+      "files": [
+        "app/public/js/ondes.js",
+        "app/public/css/charte.css"
+      ],
+      "branch": "{slug}/R1-09-ondes",
+      "merge_by": "2026-12-04T05:00:00+01:00",
+      "done_when": "Chaque en-tête montre des courbes de niveau propres à son biome ; changer de biome fait un fondu ; rien ne bouge si le système demande moins d'animations.",
+      "steps": [
+        {
+          "id": "R1-09.1",
+          "title": "Dessiner les courbes de niveau dans chaque en-tête",
+          "done_when": "Sur /accueil/, /meteo/ et /reglages/ à 390 px, l'en-tête montre des courbes de niveau claires sous le titre, sans gêner la lecture ni décaler la page."
+        },
+        {
+          "id": "R1-09.2",
+          "title": "Un motif par biome, et un mouvement lent",
+          "done_when": "Dans /reglages/, changer de biome change le motif de l'en-tête avec un fondu ; avec « réduire les animations » activé dans le système, plus rien ne bouge."
+        },
+        {
+          "id": "R1-09.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R1-09] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R1-10",
+      "owner": "R1",
+      "order": 10,
+      "weight": 2,
+      "defis": [
+        "national"
+      ],
+      "title": "Page Météo : la vraie météo de ma position",
+      "details": [
+        "N2I.apiIci('/api/meteo') et N2I.apiIci('/api/alertes') : la météo suit la position (réelle ou simulée).",
+        "Le ressenti en gros, puis UV, rafales, humidité, lever et coucher du soleil, et 5 jours.",
+        "Alertes avec icône + mot ; mention obligatoire « Données météo : Open-Meteo.com »."
+      ],
+      "files": [
+        "app/public/meteo/"
+      ],
+      "branch": "{slug}/R1-10-meteo-reelle",
+      "merge_by": "2026-12-04T05:15:00+01:00",
+      "done_when": "En mode démo « Mont-Blanc », /meteo/ affiche le ressenti en gros, UV, rafales, soleil, 5 jours, la pastille « Position simulée » et la mention Open-Meteo.",
+      "steps": [
+        {
+          "id": "R1-10.1",
+          "title": "Afficher la vraie météo de ma position",
+          "done_when": "/meteo/ affiche le ressenti en gros, UV, rafales, humidité, lever et coucher du soleil, et 5 jours ; la page marche encore sans réseau grâce au cache."
+        },
+        {
+          "id": "R1-10.2",
+          "title": "Alertes, source des données et position simulée",
+          "done_when": "Dans /reglages/ je choisis le Mont-Blanc en mode démo, puis /meteo/ affiche une autre météo que Sossusvlei, la pastille « Position simulée » et la mention Open-Meteo."
+        },
+        {
+          "id": "R1-10.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R1-10] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R1-11",
+      "owner": "R1",
+      "order": 11,
+      "weight": 2,
+      "defis": [
+        "national"
+      ],
+      "title": "Check du matin dans Mon sac",
+      "details": [
+        "En haut de /sac/ : 3 cases (présent, chargé, en état), l'eau et la nourriture restantes.",
+        "Un écart d'eau devient une perte (POST /api/stocks/pertes).",
+        "Le signal « je vais bien » part au QG (POST /api/centre/alerte).",
+        "Le check du jour est gardé sur le téléphone (n2i.check) : l'accueil s'en sert pour son rappel."
+      ],
+      "files": [
+        "app/public/sac/"
+      ],
+      "branch": "{slug}/R1-11-check-matin",
+      "merge_by": "2026-12-04T05:30:00+01:00",
+      "done_when": "Valider le check avec 30 L d'eau met le stock d'eau à 30, crée une perte de 8 L et envoie « Check du matin fait » au QG.",
+      "steps": [
+        {
+          "id": "R1-11.1",
+          "title": "Construire le check du matin",
+          "done_when": "/sac/ affiche le check du matin en haut ; le bouton s'active quand les 3 cases sont cochées et les 2 champs remplis, à 390 px."
+        },
+        {
+          "id": "R1-11.2",
+          "title": "Enregistrer le check et prévenir le QG",
+          "done_when": "Je valide le check avec 30 L d'eau : curl localhost:8080/api/stocks montre l'eau à 30 et une perte de 8, et curl localhost:8080/api/centre/notifications montre le message « Check du matin fait »."
+        },
+        {
+          "id": "R1-11.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R1-11] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R1-12",
+      "owner": "R1",
+      "order": 12,
+      "weight": 1,
+      "defis": [
+        "national"
+      ],
+      "title": "Citer les sources de données (Open-Meteo, OpenStreetMap)",
+      "details": [
+        "Mentions obligatoires : Open-Meteo (CC BY 4.0), OpenStreetMap (ODbL), Valhalla (FOSSGIS), Nominatim, Overpass.",
+        "Dans /a-propos/ et dans le README."
+      ],
+      "files": [
+        "app/public/a-propos/",
+        "README.md"
+      ],
+      "branch": "{slug}/R1-12-attributions",
+      "merge_by": "2026-12-04T05:45:00+01:00",
+      "done_when": "/a-propos/ et le README citent Open-Meteo (CC BY 4.0), OpenStreetMap (ODbL), Valhalla, Nominatim et Overpass, avec des liens.",
+      "steps": [
+        {
+          "id": "R1-12.1",
+          "title": "Citer les sources de données",
+          "done_when": "/a-propos/ cite Open-Meteo (CC BY 4.0), OpenStreetMap (ODbL), Valhalla, Nominatim et Overpass, avec des liens ; le README a la même section."
+        },
+        {
+          "id": "R1-12.2",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R1-12] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R1-13",
+      "owner": "R1",
+      "order": 13,
+      "weight": 2,
+      "defis": [
+        "national"
+      ],
+      "title": "README, rendus et CHANGELOG de la v2",
+      "details": [
+        "README et textes de rendu à jour avec la v2, sans « TODO » ni « (en cours) ».",
+        "CHANGELOG v2.0 et tag v2.0 sur main."
+      ],
+      "files": [
+        "README.md",
+        "docs/rendus/",
+        "CHANGELOG.md"
+      ],
+      "branch": "{slug}/R1-13-rendus-v2",
+      "merge_by": "2026-12-04T07:15:00+01:00",
+      "done_when": "README.md et docs/rendus/ décrivent la v2 sans aucun « TODO », CHANGELOG.md a l'entrée v2.0 et le tag v2.0 existe.",
+      "steps": [
+        {
+          "id": "R1-13.1",
+          "title": "Mettre à jour le README et les rendus",
+          "done_when": "README.md et docs/rendus/ ne contiennent plus aucun « TODO » ni « (en cours) », et décrivent le parcours v2."
+        },
+        {
+          "id": "R1-13.2",
+          "title": "Écrire le CHANGELOG v2 et poser le tag",
+          "done_when": "CHANGELOG.md a l'entrée v2.0, et git tag montre v2.0 sur main."
+        },
+        {
+          "id": "R1-13.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R1-13] … » est mergée : la tâche passe « Validée »."
         }
       ]
     },
@@ -986,6 +1225,122 @@
       ]
     },
     {
+      "id": "R2-09",
+      "owner": "R2",
+      "order": 9,
+      "weight": 3,
+      "defis": [
+        "national"
+      ],
+      "title": "Inscription en 3 étapes : compte, profil, fiche médicale",
+      "details": [
+        "De 5 à 3 étapes : Votre compte, Votre profil, Votre trajet.",
+        "Un bloc « Pourquoi on vous le demande ».",
+        "Une fiche médicale facultative, gardée seulement sur le téléphone (n2i.medical), jamais envoyée."
+      ],
+      "files": [
+        "app/public/inscription/"
+      ],
+      "branch": "{slug}/R2-09-inscription-3",
+      "merge_by": "2026-12-04T05:00:00+01:00",
+      "done_when": "/inscription/ tient en 3 étapes ; la fiche médicale est dans localStorage n2i.medical et absente de POST /api/profil.",
+      "steps": [
+        {
+          "id": "R2-09.1",
+          "title": "Passer de 5 à 3 étapes : Compte, Profil, Trajet",
+          "done_when": "/inscription/ affiche 3 étapes ; « Continuer » refuse un mail invalide ou un mot de passe faible avec un message sous le champ, à 390 px."
+        },
+        {
+          "id": "R2-09.2",
+          "title": "Expliquer « Pourquoi on vous le demande » et ajouter la fiche médicale",
+          "done_when": "Je remplis la fiche médicale puis je termine : localStorage n2i.medical contient mes réponses, et l'onglet Réseau montre que POST /api/profil ne les contient pas."
+        },
+        {
+          "id": "R2-09.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R2-09] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R2-10",
+      "owner": "R2",
+      "order": 10,
+      "weight": 3,
+      "defis": [
+        "national"
+      ],
+      "title": "Étape « Votre trajet » : créer le plan",
+      "details": [
+        "Départ et arrivée cherchés par leur nom (GET /api/geo?q=), ou « Partir d'ici ».",
+        "Type de trajet, date de départ, heures de marche par jour, rythme.",
+        "À la fin : POST /api/profil, POST /api/plan, biome trouvé d'après le départ, puis l'écran /plan/."
+      ],
+      "files": [
+        "app/public/inscription/"
+      ],
+      "branch": "{slug}/R2-10-trajet",
+      "merge_by": "2026-12-04T05:30:00+01:00",
+      "done_when": "Finir l'inscription de Chamonix à Courmayeur ouvre /plan/, et GET /api/plan montre ce départ et cette arrivée.",
+      "steps": [
+        {
+          "id": "R2-10.1",
+          "title": "Construire l'étape « Votre trajet »",
+          "done_when": "À l'étape 3, taper « dune » propose « Dune 45 » ; après avoir choisi un départ et une arrivée, le bouton « Créer mon plan » s'active."
+        },
+        {
+          "id": "R2-10.2",
+          "title": "Envoyer le profil, créer le plan, trouver le biome",
+          "done_when": "Je termine l'inscription de Chamonix à Courmayeur : j'arrive sur /plan/, curl localhost:8080/api/plan montre mon départ et mon arrivée, et la couleur de l'appli a suivi le biome."
+        },
+        {
+          "id": "R2-10.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R2-10] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R2-11",
+      "owner": "R2",
+      "order": 11,
+      "weight": 2,
+      "defis": [
+        "national"
+      ],
+      "title": "Réglages : mode démo et biome automatique",
+      "details": [
+        "« Me placer à… » : Sossusvlei, Mont-Blanc, Amazonie, Svalbard, Atlantique, Serengeti (N2I.setDemo).",
+        "Biome trouvé tout seul (GET /api/biome), avec sa raison, et possibilité de le forcer."
+      ],
+      "files": [
+        "app/public/reglages/"
+      ],
+      "branch": "{slug}/R2-11-demo-biome",
+      "merge_by": "2026-12-04T05:45:00+01:00",
+      "done_when": "Choisir « Svalbard » passe l'appli aux couleurs de la banquise et /meteo/ affiche sa météo ; « Biome détecté » affiche la raison.",
+      "steps": [
+        {
+          "id": "R2-11.1",
+          "title": "Ajouter le mode démo « Me placer à… »",
+          "done_when": "Dans /reglages/, je clique « Svalbard » : la page passe aux couleurs de la banquise, et /meteo/ affiche ensuite la météo du Svalbard."
+        },
+        {
+          "id": "R2-11.2",
+          "title": "Trouver le biome tout seul, et pouvoir le forcer",
+          "done_when": "Avec « Biome automatique » actif et le Mont-Blanc choisi en démo, /reglages/ affiche « Biome détecté : Montagne » et sa raison ; choisir « Jungle » à la main coupe l'automatique."
+        },
+        {
+          "id": "R2-11.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R2-11] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
       "id": "R3-00",
       "owner": "R3",
       "order": 0,
@@ -1308,6 +1663,165 @@
           "title": "Ouvrir la Pull Request et merger dans main",
           "merge": true,
           "done_when": "La PR « [R3-07] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R3-08",
+      "owner": "R3",
+      "order": 8,
+      "weight": 3,
+      "defis": [
+        "national"
+      ],
+      "title": "Écran « Votre plan »",
+      "details": [
+        "L'écran qui suit l'inscription, et l'onglet « Trajet » de la barre du bas.",
+        "Résumé (jours, distance, montée, durée), une carte par jour avec ses fenêtres de marche.",
+        "Profil altimétrique en SVG, eau (portage, points d'eau), nourriture.",
+        "Dangers, liste de sac, attribution, liens vers la carte et les étapes."
+      ],
+      "files": [
+        "app/public/plan/"
+      ],
+      "branch": "{slug}/R3-08-plan",
+      "merge_by": "2026-12-04T05:00:00+01:00",
+      "done_when": "/plan/ affiche 3 jours, 62,2 km, le profil, « Portez 12,8 L au plus. », 3 dangers et 9 éléments de sac, à 390 px.",
+      "steps": [
+        {
+          "id": "R3-08.1",
+          "title": "Afficher le résumé du plan et les jours",
+          "done_when": "/plan/ affiche « 3 jours », 62,2 km, 205 m, 12,8 h et une carte par jour avec ses fenêtres de marche, à 390 px."
+        },
+        {
+          "id": "R3-08.2",
+          "title": "Dessiner le profil, l'eau et la nourriture",
+          "done_when": "/plan/ montre le profil du trajet, la phrase « Portez 12,8 L au plus. », les 3 points d'eau et « 2,6 kg pour 3 jours »."
+        },
+        {
+          "id": "R3-08.3",
+          "title": "Afficher les dangers, la liste de sac et les liens",
+          "done_when": "/plan/ affiche les 3 dangers avec icône + mot, les 9 éléments du sac, les 3 boutons et l'attribution ; rien ne déborde à 390 px."
+        },
+        {
+          "id": "R3-08.4",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R3-08] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R3-09",
+      "owner": "R3",
+      "order": 9,
+      "weight": 2,
+      "defis": [
+        "national"
+      ],
+      "title": "Accueil « aujourd'hui » : ressenti, bulletin, eau, check",
+      "details": [
+        "Le ressenti en gros chiffre, à ma position (réelle ou simulée).",
+        "Le bulletin du matin : la journée en 2 phrases, avec les fenêtres de marche.",
+        "L'eau restante face au besoin du jour, le jour du plan, le rappel du check du matin.",
+        "La vibration ne part plus au chargement (avertissement du navigateur)."
+      ],
+      "files": [
+        "app/public/accueil/"
+      ],
+      "branch": "{slug}/R3-09-aujourdhui",
+      "merge_by": "2026-12-04T05:30:00+01:00",
+      "done_when": "/accueil/ affiche le ressenti en gros, le bulletin du matin, l'eau restante face au besoin du jour et le rappel du check ; plus d'avertissement « vibrate » en console.",
+      "steps": [
+        {
+          "id": "R3-09.1",
+          "title": "Mettre le ressenti et le bulletin du matin en tête",
+          "done_when": "/accueil/ affiche le ressenti en gros et le bulletin du matin ; la console ne montre plus « Blocked call to navigator.vibrate »."
+        },
+        {
+          "id": "R3-09.2",
+          "title": "Afficher l'eau, le jour du plan et le rappel du check",
+          "done_when": "/accueil/ affiche « Jour … sur 3 » ou « Départ dans … jours », l'eau restante face au besoin du jour, et le rappel « Check du matin à faire » tant que n2i.check n'est pas daté du jour."
+        },
+        {
+          "id": "R3-09.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R3-09] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R3-10",
+      "owner": "R3",
+      "order": 10,
+      "weight": 2,
+      "defis": [
+        "national",
+        "ailes"
+      ],
+      "title": "Carte : le vrai tracé, ma position, les points d'eau",
+      "details": [
+        "La carte SVG hors connexion dessine le tracé du plan, le départ, l'arrivée et les fins de journée.",
+        "Ma position (N2I.position()), les points d'eau, et le cap vers la prochaine étape.",
+        "Si le temps le permet : la boussole."
+      ],
+      "files": [
+        "app/public/carte/"
+      ],
+      "branch": "{slug}/R3-10-trace",
+      "merge_by": "2026-12-04T06:00:00+01:00",
+      "done_when": "/carte/ dessine le trajet du plan avec J1 et J2, ma position, les points d'eau et la ligne « Cap ».",
+      "steps": [
+        {
+          "id": "R3-10.1",
+          "title": "Tracer le vrai trajet et ma position",
+          "done_when": "/carte/ dessine le trajet du plan (15 points pour le mock) avec départ, arrivée, J1 et J2, et ma position."
+        },
+        {
+          "id": "R3-10.2",
+          "title": "Ajouter les points d'eau et le cap",
+          "done_when": "/carte/ montre les points d'eau avec leur distance et la ligne « Cap : …° … · … km »."
+        },
+        {
+          "id": "R3-10.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R3-10] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R3-11",
+      "owner": "R3",
+      "order": 11,
+      "weight": 1,
+      "defis": [
+        "national",
+        "ailes"
+      ],
+      "title": "Hors connexion : mise à jour v2",
+      "details": [
+        "Cache n2i-v2, avec l'écran /plan/ et js/ondes.js.",
+        "Les routes avec ?lat=&lon= retombent sur leur dernière réponse quand le réseau manque."
+      ],
+      "files": [
+        "app/public/sw.js"
+      ],
+      "branch": "{slug}/R3-11-hors-ligne-v2",
+      "merge_by": "2026-12-04T06:00:00+01:00",
+      "done_when": "Réseau coupé après une visite : /accueil/, /plan/ et /meteo/ s'affichent encore avec leurs dernières données.",
+      "steps": [
+        {
+          "id": "R3-11.1",
+          "title": "Mettre le hors connexion à jour pour la v2",
+          "done_when": "Après une visite en ligne de /accueil/, /plan/ et /meteo/, je coupe le réseau : les 3 écrans s'affichent encore avec leurs dernières données."
+        },
+        {
+          "id": "R3-11.2",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R3-11] … » est mergée : la tâche passe « Validée »."
         }
       ]
     },
@@ -1929,6 +2443,165 @@
       ]
     },
     {
+      "id": "R5-08",
+      "owner": "R5",
+      "order": 8,
+      "weight": 3,
+      "defis": [
+        "national"
+      ],
+      "title": "Météo réelle et alertes par règles",
+      "details": [
+        "GET /api/meteo?lat=&lon= : Open-Meteo (sans clé), converti au format du contrat, cache de 15 min.",
+        "GET /api/alertes?lat=&lon= : chaleur, orage, vent, UV et froid, calculés par règles.",
+        "Repli sur le mock si le service ne répond pas ; sans lat ni lon, le mock comme en v1."
+      ],
+      "files": [
+        "app/api/meteo.js"
+      ],
+      "branch": "{slug}/R5-08-meteo-reelle",
+      "merge_by": "2026-12-04T05:00:00+01:00",
+      "done_when": "curl \"…/api/meteo?lat=45.855&lon=6.83\" renvoie source \"open-meteo\" avec 5 jours ; curl \"…/api/meteo\" renvoie toujours le mock (47 °C).",
+      "steps": [
+        {
+          "id": "R5-08.1",
+          "title": "Servir la vraie météo du point",
+          "done_when": "curl \"localhost:8080/api/meteo?lat=45.855&lon=6.83\" renvoie source \"open-meteo\", 6 heures et 5 jours avec des températures de montagne ; curl \"localhost:8080/api/meteo\" renvoie toujours le mock de Sossusvlei (47 °C) ; avec HORS_LIGNE=1 node app/server.js, la première commande renvoie source \"mock\"."
+        },
+        {
+          "id": "R5-08.2",
+          "title": "Calculer les alertes par règles",
+          "done_when": "curl \"localhost:8080/api/alertes?lat=78.2232&lon=15.6267\" (Svalbard) renvoie au moins une alerte de type froid ou vent si la météo du jour le justifie, et sinon \"alertes\": [] ; curl \"localhost:8080/api/alertes\" renvoie toujours les 3 alertes du mock."
+        },
+        {
+          "id": "R5-08.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R5-08] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R5-09",
+      "owner": "R5",
+      "order": 9,
+      "weight": 3,
+      "defis": [
+        "national"
+      ],
+      "title": "Secours réels : numéros du pays et hôpital le plus proche",
+      "details": [
+        "GET /api/secours?lat=&lon= : le pays (Nominatim), ses numéros d'urgence (table sûre, 112 par défaut).",
+        "L'hôpital le plus proche : Overpass, puis Nominatim, puis le mock.",
+        "En mer : pas de pays, canal 16."
+      ],
+      "files": [
+        "app/api/secours.js",
+        "app/api/numeros.json"
+      ],
+      "branch": "{slug}/R5-09-secours",
+      "merge_by": "2026-12-04T05:15:00+01:00",
+      "done_when": "curl \"…/api/secours?lat=45.855&lon=6.83\" renvoie FR, le 112, le 15, le 17, le 18 et un hôpital réel à moins de 40 km.",
+      "steps": [
+        {
+          "id": "R5-09.1",
+          "title": "Donner les vrais numéros d'urgence du pays",
+          "done_when": "curl \"localhost:8080/api/secours?lat=45.855&lon=6.83\" renvoie pays FR et les numéros 112, 15, 17, 18 ; avec lat=30&lon=-40, pays null et le canal 16."
+        },
+        {
+          "id": "R5-09.2",
+          "title": "Trouver le vrai hôpital le plus proche",
+          "done_when": "curl \"localhost:8080/api/secours?lat=45.855&lon=6.83\" renvoie un hôpital réel de la vallée de Chamonix ou de Sallanches à moins de 40 km, avec source \"overpass\" ou \"nominatim\" ; le même appel une seconde fois répond en moins de 100 ms (cache)."
+        },
+        {
+          "id": "R5-09.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R5-09] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R5-10",
+      "owner": "R5",
+      "order": 10,
+      "weight": 3,
+      "defis": [
+        "national"
+      ],
+      "title": "Écran Urgence v2 : vrai numéro, coordonnées, hôpital, SMS",
+      "details": [
+        "Le numéro d'urgence du pays en premier bouton, mes coordonnées en très gros, l'hôpital le plus proche.",
+        "Un SMS de secours pré-rempli, la fiche médicale (gardée sur le téléphone).",
+        "/urgence/?sos=1 (appui long sur le bouton SOS) alerte le QG une seule fois.",
+        "En mode démo : l'écran dit que la position est simulée."
+      ],
+      "files": [
+        "app/public/urgence/"
+      ],
+      "branch": "{slug}/R5-10-urgence-v2",
+      "merge_by": "2026-12-04T05:30:00+01:00",
+      "done_when": "/urgence/?sos=1 affiche « Alerte envoyée au QG » et crée une seule notification sos ; l'écran montre le numéro du pays, mes coordonnées en très gros et l'hôpital le plus proche.",
+      "steps": [
+        {
+          "id": "R5-10.1",
+          "title": "Afficher le vrai numéro, mes coordonnées et l'hôpital",
+          "done_when": "/urgence/ à 390 px : le bouton d'appel du numéro du pays en premier, mes coordonnées en très gros, l'hôpital le plus proche avec sa distance ; en mode démo, l'avertissement « Position simulée » est visible."
+        },
+        {
+          "id": "R5-10.2",
+          "title": "Préparer le SMS, la fiche médicale et l'alerte SOS",
+          "done_when": "J'ouvre /urgence/?sos=1 : « Alerte envoyée au QG » s'affiche, curl localhost:8080/api/centre/notifications montre une notification de type sos, et recharger la page n'en crée pas une seconde ; le lien SMS contient mes coordonnées."
+        },
+        {
+          "id": "R5-10.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R5-10] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R5-11",
+      "owner": "R5",
+      "order": 11,
+      "weight": 2,
+      "defis": [
+        "national"
+      ],
+      "title": "Points d'eau réels et suivi en mode démo",
+      "details": [
+        "GET /api/lieux?lat=&lon=&type=eau|hopital : Overpass, puis Nominatim, puis le mock.",
+        "suivi.js utilise N2I.position() et n'envoie jamais une position simulée au QG.",
+        "Si le temps le permet : la pré-alerte d'immobilité."
+      ],
+      "files": [
+        "app/api/secours.js",
+        "app/public/js/suivi.js"
+      ],
+      "branch": "{slug}/R5-11-eau-suivi",
+      "merge_by": "2026-12-04T06:00:00+01:00",
+      "done_when": "curl \"…/api/lieux?lat=45.9237&lon=6.8693&type=eau\" renvoie des points d'eau réels ; en mode démo, aucun POST /api/positions ne part.",
+      "steps": [
+        {
+          "id": "R5-11.1",
+          "title": "Servir les vrais points d'eau et hôpitaux autour",
+          "done_when": "curl \"localhost:8080/api/lieux?lat=45.9237&lon=6.8693&type=eau\" renvoie des points d'eau réels autour de Chamonix avec source \"overpass\" ou \"nominatim\" ; avec HORS_LIGNE=1, la réponse vient du mock."
+        },
+        {
+          "id": "R5-11.2",
+          "title": "Faire suivre le mode démo au suivi de position",
+          "done_when": "Avec le mode démo actif, l'onglet Réseau ne montre aucun POST /api/positions ; sans mode démo, sur localhost avec la géolocalisation autorisée, le POST part toutes les 60 s."
+        },
+        {
+          "id": "R5-11.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R5-11] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
       "id": "R6-00",
       "owner": "R6",
       "order": 0,
@@ -2240,6 +2913,151 @@
           "title": "Ouvrir la Pull Request et merger dans main",
           "merge": true,
           "done_when": "La PR « [R6-07] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R6-08",
+      "owner": "R6",
+      "order": 8,
+      "weight": 3,
+      "defis": [
+        "national"
+      ],
+      "title": "Trajet réel : chercher un lieu, itinéraire à pied, altitudes",
+      "details": [
+        "GET /api/geo?q= : Open-Meteo Geocoding, plus les lieux de démo.",
+        "itineraire() : Valhalla (piéton), repli en ligne droite. altitudes() : Open-Meteo Elevation.",
+        "Tout est mis en cache ; aucune fonction ne lève d'erreur."
+      ],
+      "files": [
+        "app/api/trajet.js"
+      ],
+      "branch": "{slug}/R6-08-trajet",
+      "merge_by": "2026-12-04T05:00:00+01:00",
+      "done_when": "curl \"…/api/geo?q=Chamonix\" renvoie Chamonix-Mont-Blanc avec source \"open-meteo\", et itineraire() renvoie une trace Valhalla de 200 points au plus.",
+      "steps": [
+        {
+          "id": "R6-08.1",
+          "title": "Chercher un lieu par son nom",
+          "done_when": "curl \"localhost:8080/api/geo?q=Chamonix\" renvoie Chamonix-Mont-Blanc (France, 45.92, 6.87, 1060 m) avec source \"open-meteo\" ; curl \"localhost:8080/api/geo?q=dune\" renvoie toujours « Dune 45 »."
+        },
+        {
+          "id": "R6-08.2",
+          "title": "Tracer l'itinéraire à pied et lire les altitudes",
+          "done_when": "node -e \"const t=require('./app/api/trajet');t.itineraire([{lat:45.9237,lon:6.8693},{lat:45.8992,lon:6.9281}],{externe:require('./app/api/externe'),haversine:()=>0}).then(r=>console.log(r.source,r.distance_km,r.trace.length))\" affiche valhalla, une distance de 3 à 5 km et 200 points au plus."
+        },
+        {
+          "id": "R6-08.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R6-08] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R6-09",
+      "owner": "R6",
+      "order": 9,
+      "weight": 3,
+      "defis": [
+        "national"
+      ],
+      "title": "Calculer le plan de marche",
+      "details": [
+        "calculer() : durée (Naismith), jours, fenêtres de marche, eau, nourriture, dangers, liste de sac — les formules du contrat.",
+        "POST /api/plan : itinéraire, altitudes, météo et points d'eau réels, avec repli à chaque étape.",
+        "Le plan met aussi à jour le parcours et la mission : accueil, étapes, carte, curl et MCP suivent."
+      ],
+      "files": [
+        "app/api/plan.js"
+      ],
+      "branch": "{slug}/R6-09-plan",
+      "merge_by": "2026-12-04T05:30:00+01:00",
+      "done_when": "POST /api/plan de Chamonix à Courmayeur renvoie un plan source \"valhalla\" ; GET /api/parcours et GET /api/profil suivent ce trajet.",
+      "steps": [
+        {
+          "id": "R6-09.1",
+          "title": "Écrire le calcul pur du plan",
+          "done_when": "node -e \"const p=require('./app/api/plan');const m=require('./data/mock/plan.json');const r=p.calculer({demande:{type:'aller_simple',date_depart:'2026-12-10',heures_par_jour:6,rythme:'normal',poids_kg:74,depart:m.depart,arrivee:m.arrivee},distance_km:62.2,trace:m.trace,altitudes:m.profil.map(x=>x.altitude_m),source:'valhalla',jours_meteo:[{max_c:46,ressenti_max_c:50,code:0}],points_eau:m.eau.points});console.log(r.duree_marche_h,r.nb_jours,r.eau.par_jour_l,r.nourriture.kcal_par_jour)\" affiche 12.8 3 6.4 3685."
+        },
+        {
+          "id": "R6-09.2",
+          "title": "Assembler le plan réel et le brancher sur toute l'appli",
+          "done_when": "curl -X POST localhost:8080/api/plan -H \"Content-Type: application/json\" -d '{\"depart\":{\"nom\":\"Chamonix\",\"lat\":45.9237,\"lon\":6.8693},\"arrivee\":{\"nom\":\"Courmayeur\",\"lat\":45.7969,\"lon\":6.9689}}' renvoie un plan source \"valhalla\" avec une trace, un profil et des jours ; ensuite curl localhost:8080/api/parcours montre des étapes de ce trajet et curl localhost:8080/api/profil la mission « Chamonix → Courmayeur »."
+        },
+        {
+          "id": "R6-09.3",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R6-09] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R6-10",
+      "owner": "R6",
+      "order": 10,
+      "weight": 2,
+      "defis": [
+        "national"
+      ],
+      "title": "Biome automatique",
+      "details": [
+        "GET /api/biome?lat=&lon= : altitude, pays, température et pluie de l'année.",
+        "Règles dans l'ordre : montagne, banquise, océan, désert, jungle, savane ; sinon null.",
+        "Une raison courte avec le chiffre qui décide."
+      ],
+      "files": [
+        "app/api/biome.js"
+      ],
+      "branch": "{slug}/R6-10-biome-auto",
+      "merge_by": "2026-12-04T05:45:00+01:00",
+      "done_when": "Les 6 lieux du mode démo donnent chacun leur biome, avec une raison chiffrée.",
+      "steps": [
+        {
+          "id": "R6-10.1",
+          "title": "Trouver le biome d'un point par règles",
+          "done_when": "Les 6 lieux de démo donnent le bon biome : curl \"localhost:8080/api/biome?lat=-24.7275&lon=15.342\" desert ; lat=45.855&lon=6.83 montagne ; lat=-3.4653&lon=-62.2159 jungle ; lat=78.2232&lon=15.6267 banquise ; lat=30&lon=-40 ocean ; lat=-2.3333&lon=34.8333 savane (ou montagne si l'altitude dépasse 1 500 m : dis-le-moi)."
+        },
+        {
+          "id": "R6-10.2",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R6-10] … » est mergée : la tâche passe « Validée »."
+        }
+      ]
+    },
+    {
+      "id": "R6-11",
+      "owner": "R6",
+      "order": 11,
+      "weight": 2,
+      "defis": [
+        "mcp"
+      ],
+      "title": "MCP v2 : plan, météo et secours d'un point",
+      "details": [
+        "3 outils en lecture seule : plan_de_marche, meteo_du_point, secours_du_point.",
+        "Mêmes protections que les outils existants."
+      ],
+      "files": [
+        "app/mcp/"
+      ],
+      "branch": "{slug}/R6-11-mcp-v2",
+      "merge_by": "2026-12-04T06:00:00+01:00",
+      "done_when": "tools/list montre les 3 nouveaux outils, et tools/call plan_de_marche renvoie le résumé du plan en cours.",
+      "steps": [
+        {
+          "id": "R6-11.1",
+          "title": "Ajouter les outils MCP de la v2",
+          "done_when": "Un appel tools/list sur POST /mcp montre plan_de_marche, meteo_du_point et secours_du_point ; tools/call plan_de_marche renvoie le résumé du plan en cours."
+        },
+        {
+          "id": "R6-11.2",
+          "title": "Ouvrir la Pull Request et merger dans main",
+          "merge": true,
+          "done_when": "La PR « [R6-11] … » est mergée : la tâche passe « Validée »."
         }
       ]
     },
