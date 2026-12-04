@@ -76,7 +76,7 @@ L'application répond au **sujet national** (2018, Stéphane Lévin) avec ses tr
 
 **GreenSkill** — La skill `/greenskill-analyser` (`.claude/skills/greenskill-analyser/`) traque le code gourmand et propose des correctifs en diff. Appliquée à tout le dépôt : 9 problèmes trouvés, 4 corrigés, 5 transmis par issue. Détails : [docs/rendus/greenskill.md](docs/rendus/greenskill.md).
 
-**IA qu'à demander** — Le serveur MCP en HTTP JSON-RPC 2.0 répond en `POST` sur `http://localhost:8080/mcp` (`app/mcp/`). Il expose 10 outils branchés sur l'API, dont 3 ajoutés en v2 : `plan_de_marche`, `meteo_du_point` et `secours_du_point`. Les deux actions (`declarer_perte`, `alerter_le_qg`) demandent une confirmation. Sécurité : `MCP_TOKEN`, contrôle d'`Origin`, 30 appels par minute. Détails : [docs/rendus/mcp.md](docs/rendus/mcp.md).
+**IA qu'à demander** — Le serveur MCP en HTTP JSON-RPC 2.0 répond en `POST` sur `http://83.228.210.76/mcp` (en local : `http://localhost:8080/mcp`, code dans `app/mcp/`). Aucun jeton n'est demandé. Il expose 10 outils branchés sur l'API, dont 3 ajoutés en v2 : `plan_de_marche`, `meteo_du_point` et `secours_du_point`. Les deux actions (`declarer_perte`, `alerter_le_qg`) demandent une confirmation. Sécurité : contrôle d'`Origin`, 30 appels par minute, jeton `MCP_TOKEN` en option. Détails : [docs/rendus/mcp.md](docs/rendus/mcp.md).
 
 **Making-of** — Le journal du projet est généré automatiquement à chaque avancée sur `main` grâce aux workflows GitHub Actions. Vous pouvez le consulter dans le dossier `making-of/` (`making-of/index.html` et `making-of/news/`).
 
