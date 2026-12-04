@@ -15,8 +15,18 @@
 <div class="app">
   <header class="entete"><h1>Mon parcours</h1></header>
   <main class="contenu" id="contenu">
+    <form class="carte form-parcours" id="form-parcours" novalidate>
+      <div class="champ">
+        <label for="champ-description">Décrivez votre parcours</label>
+        <p class="aide" id="aide-description">Départ, arrivée, durée.</p>
+        <textarea id="champ-description" name="description" rows="3" aria-describedby="aide-description"></textarea>
+      </div>
+      <p class="alerte" id="erreur-form" role="alert" hidden></p>
+      <button type="submit" class="bouton" id="btn-calculer">Calculer les étapes</button>
+    </form>
     <section id="etapes" aria-labelledby="t-etapes">
       <h2 id="t-etapes" class="resume" aria-live="polite">Chargement…</h2>
+      <p class="description-parcours" id="description-parcours" hidden></p>
       <div class="filtres" id="filtres" role="group" aria-label="Filtrer les étapes" hidden>
         <button type="button" class="pastille filtre" data-filtre="toutes" aria-pressed="true">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="6" cy="18" r="2"/><path d="M11 6h9M11 12h9M11 18h9"/></svg>

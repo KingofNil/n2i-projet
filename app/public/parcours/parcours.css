@@ -2,7 +2,11 @@
 
 .entete { border-radius: 0; }
 .contenu > * { min-width: 0; }
-.resume { font-size: 22px; margin: 0 0 var(--e3); }
+.form-parcours { display: grid; gap: var(--e3); }
+.form-parcours .aide { margin: 0; }
+.description-parcours { margin: 0 0 var(--e3); }
+.description-parcours[hidden] { display: none; }
+.resume { font-size: 22px; margin: 0 0 var(--e2); }
 
 /* Filtres en pastilles-boutons de 48 px minimum */
 .filtres { display: flex; flex-wrap: wrap; gap: var(--e2); margin-bottom: var(--e4); }
