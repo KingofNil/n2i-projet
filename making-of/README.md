@@ -44,6 +44,7 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 ## Dernières news
 
 <!-- NEWS:START -->
+- **2026-12-04** · Avancée · [Améliorations de l'écran d'accueil pour une meilleure expérience](news/2026-12-04-03-15-ameliorations-de-l-ecran-d-accueil-pour-une-meille.md)
 - **2026-12-04** · Avancée · [Introduction d'un biome automatique par règles](news/2026-12-04-03-14-introduction-d-un-biome-automatique-par-regles.md)
 - **2026-12-04** · Avancée · [Intégration du plan de marche dans l'application](news/2026-12-04-03-11-integration-du-plan-de-marche-dans-l-application.md)
 - **2026-12-04** · Avancée · [Amélioration du système de secours avec numéros d'urgence et hôpitaux](news/2026-12-04-03-10-amelioration-du-systeme-de-secours-avec-numeros-d-.md)
@@ -58,5 +59,4 @@ Astuce : des messages de commit clairs (« revert : … », « fix : le login pl
 - **2026-12-04** · Avancée · [Améliorations majeures sur la carte : fonctionnalité hors ligne](news/2026-12-04-00-46-ameliorations-majeures-sur-la-carte-fonctionnalite.md)
 - **2026-12-04** · Avancée · [Recette finale en cours avec tests mobiles](news/2026-12-04-00-39-recette-finale-en-cours-avec-tests-mobiles.md)
 - **2026-12-04** · Avancée · [Nouveau filtre pour les étapes de parcours](news/2026-12-04-00-27-nouveau-filtre-pour-les-etapes-de-parcours.md)
-- **2026-12-03** · Avancée · [Ajout d'une alerte pour les stocks bas](news/2026-12-03-23-49-ajout-d-une-alerte-pour-les-stocks-bas.md)
 <!-- NEWS:END -->
