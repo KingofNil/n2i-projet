@@ -2,7 +2,7 @@
 // propriétaire : Maixent, rôle R6 (tâche R6-09) — seul R6 modifie ce fichier.
 //
 // calculer() : le calcul pur du plan, formules du contrat à la lettre, sans réseau (R6-09.1).
-// creer() : encore le BOUCHON posé par R0 (renvoie data/mock/plan.json), branché sur calculer() à l'étape R6-09.2.
+// creer() : assemble le plan réel (trajet.js, meteo.js, secours.js), puis met à jour plan, parcours et profil (R6-09.2).
 // Formules et format : contracts/api.md, « v2 », partie « Plan ». ctx : voir app/api/meteo.js.
 
 'use strict';
@@ -26,23 +26,108 @@ function erreurDemande(c) {
 }
 
 // POST /api/plan  ->  [201, plan]  ou  [400, { erreur }]
+// Assemble le plan réel : itinéraire, altitudes, météo au départ, points d'eau, puis calculer().
+// Chaque service peut manquer : le plan se calcule quand même. Le tout tient sous 25 s.
+const BUDGET_MS = 22000;   // marge sous les 25 s (le calcul et l'écriture prennent peu)
+
+// Attend une promesse au plus « ms » ; sinon (ou si elle échoue) renvoie « repli ».
+function auPlus(promesse, ms, repli) {
+  let minuteur;
+  const delai = new Promise((ok) => { minuteur = setTimeout(() => ok(repli), Math.max(0, ms)); });
+  return Promise.race([Promise.resolve(promesse).catch(() => repli), delai]).finally(() => clearTimeout(minuteur));
+}
+
 exports.creer = async function creer(corps, ctx) {
+  if (corps === null || typeof corps !== 'object' || Array.isArray(corps)) return [400, { erreur: 'Envoyez le trajet en JSON.' }];
   const err = erreurDemande(corps);
   if (err) return [400, { erreur: err }];
-  const nom = (p, defaut) => (typeof p.nom === 'string' && p.nom.trim() ? p.nom.trim().slice(0, 80) : defaut);
-  const plan = {
-    ...structuredClone(ctx.lireEtat('plan')),
-    cree_le: new Date().toISOString(),
-    depart: { nom: nom(corps.depart, 'Départ'), lat: corps.depart.lat, lon: corps.depart.lon },
-    arrivee: { nom: nom(corps.arrivee, 'Arrivée'), lat: corps.arrivee.lat, lon: corps.arrivee.lon },
-    type: corps.type || 'aller_simple',
-    source: 'mock',
-  };
-  if (corps.date_depart) plan.date_depart = corps.date_depart;
-  if (corps.heures_par_jour) plan.heures_par_jour = corps.heures_par_jour;
-  if (corps.rythme) plan.rythme = corps.rythme;
+  const debut = Date.now();
+  const reste = () => BUDGET_MS - (Date.now() - debut);
+  const trajet = require('./trajet');
+  const { depart, arrivee } = corps;
+
+  // 1) Points dans l'ordre ; en boucle, on revient au départ.
+  const points = [depart, ...(corps.passages || []), arrivee];
+  if (corps.type === 'boucle') points.push(depart);
+
+  // 4) Météo au départ, lancée tout de suite, en parallèle de l'itinéraire.
+  const meteo = auPlus(
+    require('./meteo').meteo({ lat: depart.lat, lon: depart.lon }, ctx).then(([, m]) => m), BUDGET_MS, null);
+
+  // 2) Itinéraire (ne lève jamais d'erreur ; Valhalla a 12 s au plus).
+  const t = await trajet.itineraire(points, ctx);
+
+  // 3) et 5) Altitudes et points d'eau en parallèle, dans le temps qui reste.
+  const milieu = t.trace[Math.floor(t.trace.length / 2)];
+  const fin = t.trace[t.trace.length - 1];
+  const autour = [[depart.lat, depart.lon], milieu, fin].map(([lat, lon]) =>
+    require('./secours').lieux({ lat, lon, type: 'eau' }, ctx).then(([, r]) => (r && Array.isArray(r.lieux) ? r.lieux : [])).catch(() => []));
+  const [altitudes, lots, m] = await Promise.all([
+    auPlus(trajet.altitudes(t.trace, ctx), reste(), null),
+    auPlus(Promise.all(autour), reste(), []),
+    meteo,
+  ]);
+  // Points d'eau sans doublon ; calculer() ne garde que ceux à moins de 2 km de la trace et calcule leur km.
+  const vus = new Set();
+  const points_eau = [];
+  for (const l of lots.flat()) {
+    if (!l || !estNombre(l.lat) || !estNombre(l.lon)) continue;
+    const cle = l.lat.toFixed(5) + ',' + l.lon.toFixed(5);
+    if (vus.has(cle)) continue;
+    vus.add(cle);
+    points_eau.push({ nom: l.nom, type: ['source', 'puits', 'robinet'].includes(l.type) ? l.type : 'source', lat: l.lat, lon: l.lon });
+  }
+
+  // 6) Le plan.
+  const profil = ctx.lireEtat('profil');
+  const poids = estNombre(corps.poids_kg) ? corps.poids_kg : estNombre(profil.poids_kg) ? profil.poids_kg : 70;
+  const aujourdhui = new Date().toISOString().slice(0, 10);
+  const plan = calculer({
+    demande: { ...corps, poids_kg: poids },
+    distance_km: t.distance_km, trace: t.trace, altitudes, source: t.source,
+    jours_meteo: m && Array.isArray(m.jours) ? m.jours : [],
+    soleil: m && m.soleil, points_eau, aujourdhui,
+  });
+  plan.id = 'plan-' + Date.now().toString(36);
+  plan.cree_le = new Date().toISOString();
+  const finTrajet = plusJours(plan.date_depart, plan.nb_jours - 1);
+  plan.meteo = (Date.parse(finTrajet) - Date.parse(aujourdhui)) / 86400000 < 16 ? 'prevision' : 'habituelle';
+  plan.attribution = ATTRIBUTION;
+
+  // Parcours (format v1) : une étape importante par fin de journée et par point d'eau, une dangereuse par danger situé.
+  const D = t.distance_km;
+  const cum = kmCumules(plan.trace, D);
+  const position = (km) => pointAuKm(plan.trace, cum, km > D ? 2 * D - km : km); // aller-retour : le retour repasse par l'aller
+  const jourAuKm = (km) => { let s = 0; for (const j of plan.jours) { s += j.km; if (km <= s + 0.05) return j.jour; } return plan.nb_jours; };
+  const brutes = [];
+  let kmFait = 0;
+  for (const j of plan.jours) {
+    kmFait += j.km;
+    const derniere = j.jour === plan.nb_jours;
+    brutes.push({ km: kmFait, nom: j.arrivee.nom, lat: j.arrivee.lat, lon: j.arrivee.lon, jour: j.jour, type: 'importante',
+      raison: derniere ? 'Arrivée.' : `Fin du jour ${j.jour} : ${virgule(j.km)} km.`,
+      consigne: derniere ? 'Prévenez le QG de votre arrivée.' : 'Installez le bivouac, buvez et mangez.' });
+  }
+  for (const p of plan.eau.points) {
+    brutes.push({ km: p.km, nom: p.nom, lat: p.lat, lon: p.lon, jour: jourAuKm(p.km), type: 'importante',
+      raison: `Point d'eau (${p.type}).`, consigne: 'Remplissez toutes les gourdes.' });
+  }
+  for (const d of plan.dangers) {
+    if (!estNombre(d.km)) continue;
+    const [lat, lon] = position(d.km);
+    brutes.push({ km: d.km, nom: d.titre, lat, lon, jour: d.jour || jourAuKm(d.km), type: 'dangereuse', raison: d.message, consigne: d.consigne });
+  }
+  brutes.sort((a, b) => a.km - b.km);
+  const etapes = brutes.map(({ km, ...e }, i) => ({ id: 'e' + (i + 1), ordre: i + 1, ...e }));
+  const km = Math.round(plan.distance_km);
   ctx.remplacer('plan', plan);
-  await ctx.sauver('plan');
+  ctx.remplacer('parcours', {
+    id: 'parcours-' + plan.id.slice(5),
+    description: `De ${plan.depart.nom} à ${plan.arrivee.nom}, ${km} km, ${plan.nb_jours} jour${plan.nb_jours > 1 ? 's' : ''}.`,
+    depart: plan.depart, arrivee: plan.arrivee, etapes,
+  });
+  ctx.remplacer('profil', { ...profil, mission: { nom: `${plan.depart.nom} → ${plan.arrivee.nom}`, debut: plan.date_depart, duree_jours: plan.nb_jours, jour: 1 } });
+  await Promise.all([ctx.sauver('plan'), ctx.sauver('parcours'), ctx.sauver('profil')]);
   return [201, plan];
 };
 
@@ -261,7 +346,7 @@ function calculer({ demande = {}, distance_km, trace, altitudes, source, jours_m
     const maxC = m && estNombre(m.max_c) ? m.max_c : MAX_DEFAUT_C;
     const lph = litresParHeure(maxC);
     const [lat, lon] = pointAuKm(traceTout, cumTout, kmFin);
-    const fin = dernier ? (ar ? { ...depart } : arrivee) : { nom: `Bivouac du jour ${n}`, lat, lon };
+    const fin = dernier ? (ar || type === 'boucle' ? { ...depart } : arrivee) : { nom: `Bivouac du jour ${n}`, lat, lon }; // boucle et aller-retour : retour au départ
     const dplus = Math.round(interpoler(xs, montee, kmFin) - interpoler(xs, montee, kmDebut));
     const km = r1(kmFin - kmDebut);
     jours.push({
