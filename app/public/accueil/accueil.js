@@ -1,27 +1,109 @@
-// Écran « Accueil » (cockpit). propriétaire : Arthur C. (R3), tâche R3-01
+// Écran « Accueil » (cockpit v2). propriétaire : Arthur C. (R3), tâches R3-01, R3-06, R3-09
 // Données : voir contracts/api.md. Toujours N2I.esc() avant d'insérer du texte dans innerHTML.
 'use strict';
 
 (function () {
   var $ = function (id) { return document.getElementById(id); };
 
-  // En-tête : « Jour 3 sur 121 », chiffre vital (température) et résumé.
-  function afficherEntete(profil, meteo) {
-    var m = profil.mission || {};
-    $('jour').innerHTML = 'Jour ' + N2I.esc(m.jour) + ' sur ' + N2I.esc(m.duree_jours);
-    $('chiffre').innerHTML = N2I.esc(meteo.actuel.temperature_c) + ' °C';
-    $('resume').innerHTML = N2I.esc(meteo.actuel.resume);
+  function appelIci(chemin) {
+    return typeof N2I.apiIci === 'function' ? N2I.apiIci(chemin) : N2I.api(chemin);
+  }
+
+  function lirePosition() {
+    return typeof N2I.position === 'function'
+      ? N2I.position()
+      : Promise.resolve({ source: 'defaut' });
+  }
+
+  var ICONE_LIEU = '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>';
+  var ICONE_EXEMPLE = '<circle cx="12" cy="12" r="9"/><path d="M12 8v.5M12 11v5"/>';
+
+  function phraseFenetres(fenetres) {
+    var liste = Array.isArray(fenetres) ? fenetres.filter(function (f) { return f && f.debut && f.fin; }) : [];
+    if (!liste.length) return '';
+    var segments = liste.map(function (f) {
+      return 'de ' + f.debut + ' à ' + f.fin;
+    });
+    if (segments.length === 1) return 'Marchez ' + segments[0] + '.';
+    return 'Marchez ' + segments.slice(0, -1).join(', ') + ', puis ' + segments[segments.length - 1] + '.';
+  }
+
+  function jourCourantPlan(plan, jourMission) {
+    var jours = (plan && Array.isArray(plan.jours)) ? plan.jours : [];
+    if (!jours.length) return null;
+    for (var i = 0; i < jours.length; i++) {
+      if (jours[i] && Number(jours[i].jour) === Number(jourMission)) return jours[i];
+    }
+    return jours[0];
+  }
+
+  // En-tête : jour de mission, pastilles démo/mock, ressenti en gros + réel à côté, et bulletin du matin.
+  function afficherEntete(profil, meteo, plan, pos) {
+    var m = (profil && profil.mission) || {};
+    var jourNum = m.jour != null ? m.jour : 1;
+    var duree = m.duree_jours != null ? m.duree_jours : ((plan && plan.nb_jours) || '—');
+    $('jour').textContent = 'Jour ' + jourNum + ' sur ' + duree;
+
+    // Pastilles d'état : position simulée et/ou données d'exemple.
+    var badges = [];
+    if (pos && pos.source === 'demo') {
+      badges.push('<span class="pastille"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICONE_LIEU + '</svg>' +
+        '<span>Position simulée : ' + N2I.esc(pos.nom || 'Démo') + '</span></span>');
+    }
+    if (meteo && meteo.source === 'mock') {
+      badges.push('<span class="pastille"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICONE_EXEMPLE + '</svg>' +
+        '<span>Données d\'exemple</span></span>');
+    }
+    var zoneBadges = $('pastilles-entete');
+    if (badges.length) {
+      zoneBadges.innerHTML = badges.join('');
+      zoneBadges.hidden = false;
+    } else {
+      zoneBadges.innerHTML = '';
+      zoneBadges.hidden = true;
+    }
+
+    var act = (meteo && meteo.actuel) || {};
+    var ressenti = act.ressenti_c != null ? act.ressenti_c : act.temperature_c;
+    $('chiffre').textContent = (ressenti != null ? ressenti : '—') + ' °C';
+    $('mot-ressenti').textContent = 'ressenti';
+    $('temp-reelle').textContent = act.temperature_c != null ? (act.temperature_c + ' °C réel') : '';
+
+    // Bulletin du matin : phrase 1 (météo du jour), phrase 2 (fenêtres de marche du jour).
+    var j0 = (meteo && Array.isArray(meteo.jours) && meteo.jours[0]) ? meteo.jours[0] : null;
+    var maxC = (j0 && j0.max_c != null) ? j0.max_c : act.temperature_c;
+    var uvMax = (j0 && j0.uv_max != null) ? j0.uv_max : act.uv;
+    var phrase1 = maxC != null
+      ? ('Aujourd\'hui : ' + maxC + ' °C au plus' + (uvMax != null ? ', UV ' + uvMax : '') + '.')
+      : (act.resume || '');
+    $('resume').textContent = phrase1;
+
+    var jp = jourCourantPlan(plan, jourNum);
+    var phrase2 = jp ? phraseFenetres(jp.fenetres) : '';
+    var pFen = $('fenetres-matin');
+    if (phrase2) {
+      pFen.textContent = phrase2;
+      pFen.hidden = false;
+    } else {
+      pFen.textContent = '';
+      pFen.hidden = true;
+    }
+
+    var mention = $('mention-meteo');
+    if (mention) mention.hidden = !(meteo && meteo.source === 'open-meteo');
   }
 
   function afficherErreur(e) {
     $('entete').classList.add('erreur');
     $('jour').textContent = 'Données indisponibles';
     $('chiffre').textContent = '⚠ Erreur';
-    $('resume').innerHTML = N2I.esc((e && e.message) || 'Erreur inconnue. Réessayez.');
+    $('mot-ressenti').textContent = '';
+    $('temp-reelle').textContent = '';
+    $('resume').textContent = ((e && e.message) || 'Erreur inconnue.') + ' Réessayez.';
+    $('fenetres-matin').hidden = true;
   }
 
   // Bouton « Appeler le QG » : lien tel: vers urgences.qg.telephone.
-  // Le bouton reste visible même si la donnée manque (il est alors grisé).
   function afficherQG(urgences) {
     var tel = String((urgences && urgences.qg && urgences.qg.telephone) || '').replace(/[^+\d]/g, '');
     if (!tel) throw new Error('Pas de numéro.');
@@ -36,19 +118,34 @@
     m.hidden = false;
   }
 
-  // Les données arrivent en parallèle.
-  Promise.all([N2I.api('/api/profil'), N2I.api('/api/meteo')])
-    .then(function (r) { afficherEntete(r[0], r[1]); })
-    .catch(afficherErreur);
+  // Chargement en parallèle de l'en-tête et du bulletin du matin.
+  Promise.all([
+    N2I.api('/api/profil').catch(function () { return {}; }),
+    appelIci('/api/meteo'),
+    N2I.api('/api/plan').catch(function () { return null; }),
+    lirePosition()
+  ]).then(function (r) {
+    afficherEntete(r[0], r[1], r[2], r[3]);
+  }).catch(afficherErreur);
 
   // Le numéro du QG est indépendant : une panne météo ne le bloque pas.
   N2I.api('/api/urgences').then(afficherQG).catch(afficherIndisponible);
 
-  // Alerte la plus grave : danger > attention > info, et vibration sur nouveau danger.
+  // Alerte la plus grave et vibration uniquement après un geste de l'utilisateur (premier pointerdown).
   var CLE_ALERTES_VUES = 'n2i.alertes_vues';
   var DELAI_ALERTES_MS = 60000;
   var MAX_ALERTES_VUES = 200;
   var timerAlertes = null;
+  var gesteUtilisateur = false;
+
+  if (typeof document.addEventListener === 'function') {
+    document.addEventListener('pointerdown', function activerVibration() {
+      gesteUtilisateur = true;
+      if (typeof document.removeEventListener === 'function') {
+        document.removeEventListener('pointerdown', activerVibration);
+      }
+    });
+  }
 
   var NIVEAUX = {
     danger: { rang: 3, mot: 'Danger', icone: '⚠' },
@@ -71,8 +168,9 @@
   }
 
   function vibrerAlerteGrave() {
+    if (!gesteUtilisateur) return;
     if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-      try { navigator.vibrate([200, 100, 200]); } catch (e) { /* vibration bloquée par le navigateur */ }
+      try { navigator.vibrate([200, 100, 200]); } catch (e) { /* vibration non autorisée */ }
     }
   }
 
@@ -135,7 +233,7 @@
   }
 
   function chargerAlertes() {
-    return N2I.api('/api/alertes').then(afficherAlerte).catch(function () {
+    return appelIci('/api/alertes').then(afficherAlerte).catch(function () {
       if (!$('alerte').innerHTML) {
         $('alerte').innerHTML = '<p class="alerte" role="alert">⚠ Alertes indisponibles. Réessayez plus tard.</p>';
       }

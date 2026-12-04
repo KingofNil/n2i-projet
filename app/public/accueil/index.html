@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- propriétaire : Arthur C. (R3), tâche R3-01 — seul R3 modifie ce dossier (app/public/accueil/) -->
+<!-- propriétaire : Arthur C. (R3), tâches R3-01, R3-06, R3-09 — seul R3 modifie ce dossier (app/public/accueil/) -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -15,8 +15,18 @@
 <div class="app">
   <header class="entete" id="entete">
     <small id="jour">Jour … sur …</small>
-    <div class="chiffre" id="chiffre" aria-live="polite">…</div>
-    <p id="resume">Chargement…</p>
+    <div class="pastilles-entete" id="pastilles-entete" hidden></div>
+    <div class="bloc-ressenti">
+      <div class="chiffre" id="chiffre" aria-live="polite">…</div>
+      <div class="details-temp">
+        <span class="mot-ressenti" id="mot-ressenti">ressenti</span>
+        <span class="temp-reelle" id="temp-reelle"></span>
+      </div>
+    </div>
+    <div class="bulletin" id="bulletin">
+      <p id="resume">Chargement…</p>
+      <p id="fenetres-matin" hidden></p>
+    </div>
   </header>
   <main class="contenu" id="contenu">
     <p class="alerte" id="message" role="status" hidden></p>
@@ -34,6 +44,7 @@
       <a class="bouton-2" href="/parcours/">Mon parcours</a>
       <a class="bouton-2" href="/urgence/">Urgence</a>
     </nav>
+    <p class="aide" id="mention-meteo" hidden>Données météo : Open-Meteo.com</p>
   </main>
 </div>
 <div class="appel">
