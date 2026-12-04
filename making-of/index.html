@@ -45,9 +45,24 @@ code{font-size:.9em;overflow-wrap:anywhere}
 <header class="cover"><div class="in">
   <h1>Making-of</h1>
   <p>Le carnet de bord du projet, écrit par une IA à chaque changement poussé sur GitHub : avancées, échecs, correctifs et virages.</p>
-  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>78</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>1</span></button></div>
+  <div class="filters" role="group" aria-label="Filtrer par type"><button type="button" data-filter="avancee" aria-pressed="false">Avancée <span>78</span></button><button type="button" data-filter="correctif" aria-pressed="false">Correctif <span>2</span></button></div>
 </div></header>
 <main><div class="in">
+
+<article class="news t-correctif" data-type="correctif" id="2026-12-04-05-42-corrections-applicatives-et-optimisation-des-perfo">
+  <div class="meta"><span class="tag">Correctif</span><time datetime="2026-12-04T05:42:00.396Z">4 décembre 2026 à 06:42</time><span>branche <code>main</code></span></div>
+  <h2><a href="#2026-12-04-05-42-corrections-applicatives-et-optimisation-des-perfo">Corrections applicatives et optimisation des performances</a></h2>
+  <p class="chapo">Deux correctifs importants ont été appliqués, améliorant la gestion des positions et l&#39;escapement des caractères.</p>
+  <p>Aujourd&#39;hui, nous avons déployé deux correctifs majeurs. Le premier concerne le traitement des positions, où désormais nous ne trions les données que lorsque cela est nécessaire. Cela devrait réduire le temps de traitement et optimiser les performances de l&#39;application.</p>
+  <p>Le second correctif améliore la gestion de l&#39;escapement des caractères dans l&#39;application, en évitant la création d&#39;objets redondants pour chaque caractère échappé. Ces ajustements simplifient le code et améliorent la lisibilité tout en maintenant la fonctionnalité intacte.</p>
+  <p>On notera que certains autres points des issues ont été jugés trop risqués à appliquer maintenant, ce qui témoigne d&#39;une gestion prudente des évolutions. Les tests ont montré que les corrections apportées fonctionnent correctement, sans échecs signalés.</p>
+  <ul class="hl"><li>Optimisation du tri des positions</li><li>Amélioration de l&#39;escapement des caractères</li></ul>
+  
+  
+  <details><summary>1 commit(s) · +13 / −7</summary>
+    <ul><li><a href="https://github.com/KingofNil/n2i-projet/commit/7ce355cac6c30fd40775747c3a3e8a0a8b24b026"><code>7ce355c</code></a> [R0-11][B-04] GreenSkill : deux correctifs appliqués (issues #25 et #26) <small>— KingofNil</small></li></ul>
+  </details>
+</article>
 
 <article class="news t-avancee" data-type="avancee" id="2026-12-04-05-38-ajustements-de-l-interface-et-du-service-hors-conn">
   <div class="meta"><span class="tag">Avancée</span><time datetime="2026-12-04T05:38:38.291Z">4 décembre 2026 à 06:38</time><span>branche <code>main</code></span></div>

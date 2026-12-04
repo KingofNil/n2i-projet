@@ -1,5 +1,39 @@
 [
   {
+    "id": "2026-12-04-05-42-corrections-applicatives-et-optimisation-des-perfo",
+    "date": "2026-12-04T05:42:00.396Z",
+    "branch": "main",
+    "type": "correctif",
+    "title": "Corrections applicatives et optimisation des performances",
+    "summary": "Deux correctifs importants ont été appliqués, améliorant la gestion des positions et l'escapement des caractères.",
+    "body": [
+      "Aujourd'hui, nous avons déployé deux correctifs majeurs. Le premier concerne le traitement des positions, où désormais nous ne trions les données que lorsque cela est nécessaire. Cela devrait réduire le temps de traitement et optimiser les performances de l'application.",
+      "Le second correctif améliore la gestion de l'escapement des caractères dans l'application, en évitant la création d'objets redondants pour chaque caractère échappé. Ces ajustements simplifient le code et améliorent la lisibilité tout en maintenant la fonctionnalité intacte.",
+      "On notera que certains autres points des issues ont été jugés trop risqués à appliquer maintenant, ce qui témoigne d'une gestion prudente des évolutions. Les tests ont montré que les corrections apportées fonctionnent correctement, sans échecs signalés."
+    ],
+    "highlights": [
+      "Optimisation du tri des positions",
+      "Amélioration de l'escapement des caractères"
+    ],
+    "next": "",
+    "model": "gpt-4o-mini",
+    "stats": {
+      "files": 2,
+      "insertions": 13,
+      "deletions": 7
+    },
+    "failedRuns": [],
+    "commits": [
+      {
+        "sha": "7ce355cac6c30fd40775747c3a3e8a0a8b24b026",
+        "short": "7ce355c",
+        "subject": "[R0-11][B-04] GreenSkill : deux correctifs appliqués (issues #25 et #26)",
+        "author": "KingofNil",
+        "url": "https://github.com/KingofNil/n2i-projet/commit/7ce355cac6c30fd40775747c3a3e8a0a8b24b026"
+      }
+    ]
+  },
+  {
     "id": "2026-12-04-05-38-ajustements-de-l-interface-et-du-service-hors-conn",
     "date": "2026-12-04T05:38:38.291Z",
     "branch": "main",
