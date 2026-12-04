@@ -17,3 +17,8 @@
   width: 24px; height: 24px; flex: none;
   fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
 }
+
+/* Nos données (R1-12) : une source par ligne, ses liens en dessous. */
+.carte .liste.sources li { display: grid; gap: var(--e1); }
+.sources .lien-carte { justify-self: start; }
+.phrase-icone { display: flex; gap: var(--e2); align-items: flex-start; font-weight: 700; }

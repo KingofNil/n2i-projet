@@ -62,6 +62,26 @@ L'application répond au **sujet national** (2018, Stéphane Lévin) avec ses tr
 
 **Prends tes ailes** *(en cours)* — L'application vise une empreinte mémoire inférieure à 300 Mo et des polices allégées. Les polices (`Atkinson Hyperlegible` et `Bricolage Grotesque`) sont configurées dans `app/public/css/fonts.css` et doivent encore être auto-hébergées en `.woff2` allégé.
 
+## Sources de données et licences
+
+Depuis la v2, l'appli utilise des données réelles, partout dans le monde :
+
+| Donnée | Source | Licence / mention |
+|---|---|---|
+| Météo, altitude et recherche de lieux | [Open-Meteo.com](https://open-meteo.com/) | CC BY 4.0 — « Données météo : Open-Meteo.com » |
+| Itinéraires à pied | [Valhalla](https://github.com/valhalla/valhalla), serveur de [FOSSGIS e.V.](https://www.fossgis.de/) | données © les contributeurs d'OpenStreetMap |
+| Pays, hôpitaux et points d'eau | © les contributeurs d'[OpenStreetMap](https://www.openstreetmap.org/copyright), via [Nominatim](https://nominatim.org/) et [Overpass](https://overpass-api.de/) | ODbL |
+
+Les règles :
+
+- **Le serveur appelle ces services, jamais le navigateur** (`app/api/externe.js`, une requête à la fois, avec un délai maximal).
+- **Chaque réponse est mise en cache** par le serveur, pour ménager ces services gratuits.
+- **Sans réseau, l'appli se replie sur ses données d'exemple** (`data/mock/`) : la réponse porte alors `"source": "mock"`.
+- La fiche médicale reste sur le téléphone (`localStorage`, clé `n2i.medical`) : elle n'est jamais envoyée au serveur.
+- En mode démo (« Me placer à… »), la position est simulée.
+
+Ces mentions sont aussi sur l'écran « À propos » (`/a-propos/`).
+
 ## L'équipe
 
 Équipe **120F** (B1 EPSI Lille) — Nuit de l'Info 2026 :

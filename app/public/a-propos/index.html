@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- propriétaire : Timothé (R1), tâche R1-03 — seul R1 modifie ce dossier (app/public/a-propos/) -->
+<!-- propriétaire : Timothé (R1), tâches R1-03 et R1-12 — seul R1 modifie ce dossier (app/public/a-propos/) -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -37,6 +37,35 @@
       <p>Une appli mobile pour un explorateur seul dans le Namib.</p>
       <p>Elle l'aide à rester vigilant et en sécurité.</p>
       <p class="aide">Nuit de l'Info 2026.</p>
+    </section>
+
+    <section class="carte" aria-labelledby="t-donnees">
+      <h2 id="t-donnees">Nos données</h2>
+      <p>Notre serveur interroge ces services. Votre téléphone, jamais.</p>
+      <ul class="liste sources">
+        <li>
+          <strong>Météo, altitude et recherche de lieux</strong>
+          <span>Open-Meteo.com, licence CC BY 4.0.</span>
+          <a class="lien-carte" href="https://open-meteo.com/" rel="noopener">Open-Meteo.com</a>
+        </li>
+        <li>
+          <strong>Itinéraires à pied</strong>
+          <span>Valhalla, serveur de FOSSGIS e.V.</span>
+          <a class="lien-carte" href="https://github.com/valhalla/valhalla" rel="noopener">Valhalla</a>
+          <a class="lien-carte" href="https://www.fossgis.de/" rel="noopener">FOSSGIS e.V.</a>
+        </li>
+        <li>
+          <strong>Pays, hôpitaux et points d'eau</strong>
+          <span>© les contributeurs d'OpenStreetMap, licence ODbL.</span>
+          <span>Via Nominatim et Overpass.</span>
+          <a class="lien-carte" href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap : droits d'auteur</a>
+          <a class="lien-carte" href="https://nominatim.org/" rel="noopener">Nominatim</a>
+          <a class="lien-carte" href="https://overpass-api.de/" rel="noopener">Overpass</a>
+        </li>
+      </ul>
+      <p class="phrase-icone"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Votre fiche médicale reste sur votre téléphone.</p>
+      <p class="phrase-icone"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>En mode démo, la position est simulée.</p>
+      <p class="aide">Sans réseau, l'appli affiche ses données d'exemple.</p>
     </section>
 
     <section class="carte" aria-labelledby="t-licence">
