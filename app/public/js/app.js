@@ -66,10 +66,10 @@
     ['routine', 'Routine', '/taches/', ['/taches/', '/vigilance/']]
   ];
 
+  // Table créée une seule fois (GreenSkill, issue #26) : avant, un objet par caractère échappé.
+  var ENTITES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
   function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ENTITES[c]; });
   }
 
   function nav(app) {
