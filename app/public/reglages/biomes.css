@@ -1,4 +1,4 @@
-/* Sélecteur de biome partagé (inscription + Réglages). propriétaire : Jules, rôle R2
+/* Sélecteur « Forcer un biome » de la page Réglages. propriétaire : Jules, rôle R2
    Aucune couleur en dur : seules les pastilles reçoivent les couleurs du JSON en style inline. */
 .liste-biomes { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e3); }
 

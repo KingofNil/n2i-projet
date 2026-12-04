@@ -24,13 +24,19 @@
       <button type="button" class="bouton-2" id="demo-arret">Revenir à ma vraie position</button>
       <p class="demo-etat" id="demo-etat" aria-live="polite"></p>
     </section>
-    <section aria-labelledby="titre-biome">
+    <section class="biome" aria-labelledby="titre-biome">
       <h2 id="titre-biome">Votre biome</h2>
-      <p class="aide">Touchez un biome. Les couleurs changent tout de suite.</p>
-      <div class="position">
-        <button type="button" class="bouton-2" id="ma-position"><span aria-hidden="true">📍</span> Utiliser ma position</button>
-        <div id="position-resultat" aria-live="polite"></div>
-      </div>
+      <!-- Interrupteur : une .case + le mot « Activé » / « Coupé ». Mémorisé dans localStorage n2i.biome.auto. -->
+      <button type="button" class="interrupteur" id="biome-auto" role="switch" aria-checked="true" aria-labelledby="biome-auto-nom" aria-describedby="biome-auto-aide">
+        <span class="case" aria-hidden="true">✓</span>
+        <span id="biome-auto-nom">Biome automatique</span>
+        <strong class="interrupteur-etat" aria-hidden="true">Activé</strong>
+      </button>
+      <p class="aide" id="biome-auto-aide">La couleur suit le lieu où vous êtes.</p>
+      <button type="button" class="bouton-2" id="detecter">Détecter maintenant</button>
+      <div id="biome-resultat" aria-live="polite"></div>
+      <h3 id="titre-forcer">Forcer un biome</h3>
+      <p class="aide">Touchez un biome. L'automatique se coupe.</p>
       <div id="biomes"></div>
     </section>
     <a class="bouton-2" href="/a-propos/">À propos</a>
