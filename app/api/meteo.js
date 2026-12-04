@@ -104,6 +104,60 @@ exports.meteo = async function meteo({ lat, lon }, ctx) {
   }
 };
 
+const JOURS_FR = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+function nomJour(dateStr) {
+  const d = new Date(dateStr + 'T12:00:00Z');
+  return Number.isNaN(d.getTime()) ? dateStr : JOURS_FR[d.getUTCDay()];
+}
+
+const REGLES_ALERTES = [
+  (j, jour) => j.ressenti_max_c > 40 && {
+    cle: 'chaleur', type: 'chaleur', niveau: 'danger', titre: 'Forte chaleur',
+    message: `Ressenti de ${j.ressenti_max_c} °C ${jour}.`,
+    consigne: "Restez à l'ombre de 12 h à 16 h.",
+  },
+  (j, jour) => ORAGES.has(j.code) && {
+    cle: 'orage', type: 'orage', niveau: 'danger', titre: 'Orage annoncé',
+    message: `Risque d'orage ${jour}.`,
+    consigne: 'Évitez les hauteurs et les canyons.',
+  },
+  (j, jour) => j.rafales_max_kmh > 60 && {
+    cle: 'vent', type: 'vent', niveau: 'attention', titre: 'Rafales fortes',
+    message: `Rafales à ${j.rafales_max_kmh} km/h ${jour}.`,
+    consigne: 'Abritez le camp et fixez le matériel.',
+  },
+  (j, jour) => j.uv_max > 8 && {
+    cle: 'uv', type: 'autre', niveau: 'attention', titre: 'UV très forts',
+    message: `Indice UV de ${j.uv_max} ${jour}.`,
+    consigne: 'Portez chapeau, lunettes et crème solaire.',
+  },
+  (j, jour) => j.ressenti_min_c < -10 && {
+    cle: 'froid', type: 'froid', niveau: j.ressenti_min_c < -25 ? 'danger' : 'attention',
+    titre: j.ressenti_min_c < -25 ? 'Froid extrême' : 'Froid intense',
+    message: `Ressenti de ${j.ressenti_min_c} °C ${jour}.`,
+    consigne: 'Couvrez-vous bien et protégez vos extrémités.',
+  },
+];
+
 exports.alertes = async function alertes({ lat, lon }, ctx) {
-  return [200, { ...ctx.lireEtat('alertes'), source: 'mock' }];
+  const [, m] = await exports.meteo({ lat, lon }, ctx);
+  if (m.source === 'mock') {
+    return [200, { ...ctx.lireEtat('alertes'), source: 'mock' }];
+  }
+  const liste = [];
+  for (const j of m.jours || []) {
+    const jour = nomJour(j.date);
+    const debut = `${j.date}T00:00:00.000Z`;
+    const fin = `${j.date}T23:59:59.000Z`;
+    for (const regle of REGLES_ALERTES) {
+      const a = regle(j, jour);
+      if (a) {
+        liste.push({
+          id: `${a.cle}-${j.date}`, type: a.type, niveau: a.niveau,
+          titre: a.titre, message: a.message, consigne: a.consigne, debut, fin,
+        });
+      }
+    }
+  }
+  return [200, { alertes: liste, niveaux: ['info', 'attention', 'danger'], source: m.source }];
 };
