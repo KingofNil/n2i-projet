@@ -207,7 +207,7 @@ export default {
     type: 'ui', lire: [`app/public/sw.js`, `app/public/js/app.js`],
     etapes: [
       [`Mettre le hors connexion à jour pour la v2`, [
-        `Dans app/public/sw.js : passe le cache à 'n2i-v2' (l'ancien 'n2i-v1' est supprimé à l'activation). Ajoute 'plan' à ECRANS et '/js/ondes.js' à RESSOURCES. Un fichier absent de la liste ne doit pas faire échouer toute l'installation (ajoute chaque fichier un par un, en ignorant les erreurs).`,
+        `Dans app/public/sw.js (R0 l'a déjà passé en 'n2i-v2' et en « réseau d'abord » pour les pages et les scripts : garde cette stratégie) : passe le cache à 'n2i-v3' pour que chaque téléphone reprenne tes ajouts. Ajoute 'plan' à ECRANS et '/js/ondes.js' à RESSOURCES. Un fichier absent de la liste ne doit pas faire échouer toute l'installation (c'est déjà le cas : vérifie-le).`,
         `Les appels /api/… restent en « réseau d'abord, puis cache ». Comme les adresses v2 portent ?lat=…&lon=…, en cas d'échec du réseau cherche d'abord la même adresse dans le cache, puis la même route sans tenir compte des paramètres (caches.match avec ignoreSearch).`,
         `Ne mets jamais en cache une réponse en erreur (code 400 ou plus), ni les POST.`,
         `Vérifie avec les outils de développement : Application > Service Workers, puis mode hors connexion.`,
