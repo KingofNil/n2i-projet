@@ -51,7 +51,7 @@ Un **bouton SOS** flotte sur toutes les pages. Un appui de 2 secondes ouvre `/ur
 | Mes stocks | `/stocks/` | Stocks restants, déclarer une perte |
 | Rationnement | `/rations/` | Combien manger et boire par jour |
 | Urgence | `/urgence/` | Vrai numéro d'urgence du pays, coordonnées en gros, hôpital le plus proche, SMS de secours |
-| Réglages | `/reglages/` | Choisir son biome (la couleur de l'appli change) |
+| Réglages | `/reglages/` | Se placer à un lieu de démonstration, biome automatique ou forcé |
 | À propos | `/a-propos/` | Équipe, licence, sources de données et crédits |
 
 ## Le parcours v2
@@ -77,7 +77,7 @@ L'application répond au **sujet national** (2018, Stéphane Lévin) avec ses tr
 
 **Making-of** — Le journal du projet est généré automatiquement à chaque avancée sur `main` grâce aux workflows GitHub Actions. Vous pouvez le consulter dans le dossier `making-of/` (`making-of/index.html` et `making-of/news/`).
 
-**Prends tes ailes** — Limite : 300 Mo de mémoire. Maximum mesuré : 62,3 Mo (écran Réglages, mesure du 4 décembre vers 00:35, avant la v2). Zéro framework, zéro dépendance, polices auto-hébergées en `.woff2` allégé (`app/public/fonts/`). En v2, le serveur garde en cache chaque réponse des services extérieurs, et se replie sur ses données d'exemple sans réseau. Détails : [docs/rendus/ailes.md](docs/rendus/ailes.md).
+**Prends tes ailes** — Limite : 300 Mo de mémoire. Maximum mesuré : 62,3 Mo (écran Réglages, mesure du 4 décembre vers 00:35, avant la v2). Contrôle de la v2 vers 05:00 : 33 à 41 Mo par onglet sur 15 écrans (Chrome 158). Zéro framework, zéro dépendance, polices auto-hébergées en `.woff2` allégé (`app/public/fonts/`). En v2, le serveur garde en cache chaque réponse des services extérieurs, et se replie sur ses données d'exemple sans réseau. Détails : [docs/rendus/ailes.md](docs/rendus/ailes.md).
 
 ## Sources de données et licences
 
